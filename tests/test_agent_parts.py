@@ -430,3 +430,25 @@ def test_no_key_is_said_plainly(monkeypatch, tmp_path):
         monkeypatch.delenv(k, raising=False)
     with pytest.raises(llm.NoKey, match="No model key found"):
         llm.Model.from_env()
+
+
+def test_a_corrected_server_command_is_still_a_server():
+    # From a real run: the right fix was called a failure because we waited for the server to exit.
+    old = "# X\n\n```sh\npython -m http.server 8080\n```\n"
+    new = old.replace("python ", "python3 ")
+    plan = {"filled": {}, "skipped": [], "steps": [{"run": "python -m http.server 8080", "source_line": 4,
+                                                    "serves": "http://localhost:8080/"}]}
+    after = planner.replan(plan, old, new, 0)[0]
+    assert after["steps"][0]["run"].startswith("python3") and after["steps"][0]["serves"] == "http://localhost:8080/"
+
+
+def test_a_cause_the_output_never_mentions_is_dropped():
+    # From a real run: Future AGI scored this claim 0 and our own check had let it through.
+    step = {"run": "python -m http.server 8080 --bind 127.0.0.1", "stdout": "", "exit_code": 127,
+            "stderr": "line 17: python: command not found"}
+    rounds = [{"evidence": {"attempts": [{"steps": [step]}]}}]
+    where = {"round": 0, "attempt": 0, "step": 0, "quote": step["stderr"], "exit_code": 127}
+    say = lambda text: evidence.claim_problem({"text": text, "evidence": where}, rounds)  # noqa: E731
+    assert say("Even after changing to 'python3' it failed because the '--bind' option is not recognized.")
+    assert say("It failed because --bind is not supported.")
+    assert say("The guide tried to run 'python' which is not installed.") is None

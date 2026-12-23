@@ -1,0 +1,147 @@
+{
+ "model": "turing_flash",
+ "asked": 18,
+ "not_asked_over_limit": 0,
+ "metrics": {
+  "groundedness": {
+   "asked": 9,
+   "no_answer": 0,
+   "mean": 0.667,
+   "fully_passed": 6
+  },
+  "context_adherence": {
+   "asked": 9,
+   "no_answer": 0,
+   "mean": 0.833,
+   "fully_passed": 7
+  }
+ },
+ "rows": [
+  {
+   "metric": "groundedness",
+   "report": "20261223-064614-f670",
+   "what": "claim 0",
+   "value": 1.0,
+   "reason": "The output accurately reflects the machine identifier, step number, and exit code provided in the context. All claims are directly supported by the source data without the addition of external information or unsupported speculation. The summary is concise and strictly grounded in the provided context."
+  },
+  {
+   "metric": "context_adherence",
+   "report": "20261223-064614-f670",
+   "what": "claim 0",
+   "value": 1.0,
+   "reason": "The output accurately reflects the machine identifier, step number, and exit code provided in the context. All claims are directly supported by the source data without introducing external information. To provide more context, the output could optionally include the specific error message found in the stderr field."
+  },
+  {
+   "metric": "groundedness",
+   "report": "20261223-064614-f670",
+   "what": "claim 1",
+   "value": 1.0,
+   "reason": "The output accurately reflects the machine identifier, step number, and exit code provided in the context. All stated facts are directly traceable to the provided data. To improve, the output could include the specific error message from the stderr field to provide more context on why the step failed."
+  },
+  {
+   "metric": "context_adherence",
+   "report": "20261223-064614-f670",
+   "what": "claim 1",
+   "value": 1.0,
+   "reason": "The output accurately reflects the machine identifier, step number, and exit code provided in the context. All stated facts are directly supported by the source material without introducing external information. To provide more context, consider including the specific error message from stderr regarding the missing python command."
+  },
+  {
+   "metric": "groundedness",
+   "report": "20261223-064614-f670",
+   "what": "claim 2",
+   "value": 1.0,
+   "reason": "The output accurately reflects the information provided in the context regarding machine c, step 3, and the exit code 127. All claims are directly traceable to the provided data without the inclusion of external knowledge or unsupported extrapolations. The response is concise and strictly grounded in the source material."
+  },
+  {
+   "metric": "context_adherence",
+   "report": "20261223-064614-f670",
+   "what": "claim 2",
+   "value": 1.0,
+   "reason": "The output accurately reflects the machine identifier, step number, and exit code provided in the context. All information presented is directly supported by the source data without introducing external claims. The summary is concise and maintains full fidelity to the provided facts."
+  },
+  {
+   "metric": "groundedness",
+   "report": "20261223-064614-f670",
+   "what": "claim 3",
+   "value": 1.0,
+   "reason": "The output accurately reflects the error message provided in the context, which explicitly states 'python: command not found'. This confirms the executable is absent, directly supporting the claim made in the output. No external knowledge or unsupported extrapolations were introduced."
+  },
+  {
+   "metric": "context_adherence",
+   "report": "20261223-064614-f670",
+   "what": "claim 3",
+   "value": 1.0,
+   "reason": "The output accurately reflects the error message provided in the stderr section of the context, which explicitly states that the python command was not found. The explanation is fully supported by the provided data and introduces no external information. No further improvements are needed."
+  },
+  {
+   "metric": "groundedness",
+   "report": "20261223-064614-f670",
+   "what": "claim 4",
+   "value": 1.0,
+   "reason": "The output accurately reflects the error message provided in the context, which explicitly states 'python: command not found'. The conclusion that python is not installed is a direct and logical interpretation of the stderr output. The response remains strictly grounded in the provided information without introducing external knowledge."
+  },
+  {
+   "metric": "context_adherence",
+   "report": "20261223-064614-f670",
+   "what": "claim 4",
+   "value": 1.0,
+   "reason": "The output accurately reflects the error message provided in the context, which explicitly states that the command 'python' was not found. The conclusion that it is not installed is a reasonable inference based on the exit code 127 and the stderr message. All information is directly supported by the provided context."
+  },
+  {
+   "metric": "groundedness",
+   "report": "20261223-064614-f670",
+   "what": "claim 5",
+   "value": 0.0,
+   "reason": "The output introduces external claims about 'python3' and the '--bind' option's compatibility, neither of which are present in the provided context. The context only indicates that the command 'python' was not found. To improve, the response should strictly limit its explanation to the error provided in the stderr."
+  },
+  {
+   "metric": "context_adherence",
+   "report": "20261223-064614-f670",
+   "what": "claim 5",
+   "value": 0.0,
+   "reason": "The output introduces external information regarding the '--bind' option and Python version compatibility that is not present in the provided context. The context only indicates that the command failed because 'python' was not found, whereas the output speculates on the cause of a hypothetical subsequent failure. To improve, the response should strictly limit its claims to the error message provided in the stderr field."
+  },
+  {
+   "metric": "groundedness",
+   "report": "20261223-064614-f670",
+   "what": "reason for fix 1",
+   "value": 0.0,
+   "reason": "The output introduces external knowledge regarding 'clean machines' and the availability of Python 3, which is not present in the provided context. While the context confirms the command 'python' failed with exit code 127, it does not contain information about the state of the machine's software environment or the availability of Python 3. To improve, the response should strictly describe the observed error from the stderr log without speculating on the underlying system configuration."
+  },
+  {
+   "metric": "context_adherence",
+   "report": "20261223-064614-f670",
+   "what": "reason for fix 1",
+   "value": 0.5,
+   "reason": "The output correctly identifies that the command failed due to a 'command not found' error, which is supported by the stderr log. However, the claim that clean machines often only have Python 3 installed is an external assumption not present in the provided context. To improve, the output should focus strictly on the observed error and the suggested correction provided in the guide text."
+  },
+  {
+   "metric": "groundedness",
+   "report": "20261223-064614-f670",
+   "what": "reason for fix 2",
+   "value": 1.0,
+   "reason": "The output accurately identifies that the 'python: command not found' error occurs because the command is missing, which is supported by the stderr log. The suggestion to install and use Python 3 is directly derived from the provided guide text in the context. The response remains strictly grounded in the provided information without injecting external knowledge."
+  },
+  {
+   "metric": "context_adherence",
+   "report": "20261223-064614-f670",
+   "what": "reason for fix 2",
+   "value": 1.0,
+   "reason": "The output accurately identifies that the 'python' command failed with a 'command not found' error, which is confirmed by the stderr in the context. It correctly suggests installing and using 'python3' as a solution, which aligns perfectly with the provided guide text updates. The response is concise, faithful to the context, and introduces no external or unsupported information."
+  },
+  {
+   "metric": "groundedness",
+   "report": "20261223-064614-f670",
+   "what": "reason for fix 3",
+   "value": 0.0,
+   "reason": "The output includes the claim that python3 is the default on clean Linux systems, which is not supported by the provided context. While the context shows a failure when using 'python' and suggests 'python3' as a correction, it does not contain information regarding default software configurations on Linux systems. To improve, remove the external claim about Linux defaults and focus strictly on the command correction."
+  },
+  {
+   "metric": "context_adherence",
+   "report": "20261223-064614-f670",
+   "what": "reason for fix 3",
+   "value": 1.0,
+   "reason": "The output accurately reflects the provided context, which explicitly suggests using 'python3 -m http.server 8080' as the guide text after the failed command. The output correctly identifies the need to switch to 'python3' due to the 'command not found' error and suggests omitting the '--bind' flag as implied by the provided guide text. All claims are directly supported by the provided instructions."
+  }
+ ]
+}

@@ -9,6 +9,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
+from difflib import SequenceMatcher
 
 from .llm import BOOL, INT, STR, arr, maybe, obj
 
@@ -476,6 +477,11 @@ def replan(plan: dict, old: str, new: str, broken: int) -> tuple[dict, list[int]
         like = same or (removed[0] if len(removed) == 1 and run.split()[0] == removed[0]["run"].split()[0] else {})
         fresh.append({**{k: like[k] for k in ("timeout", "serves", "answers") if k in like}, "run": run,
                       "source_line": c.line, "_new": same is None, "_broken": same is plan["steps"][broken]})
+    # `python -m http.server` corrected to `python3 -m http.server` still starts a server.
+    if len(removed) == 1 and fresh and not any(k in s for s in fresh for k in ("timeout", "serves", "answers")):
+        near = max(fresh, key=lambda s: SequenceMatcher(None, s["run"], removed[0]["run"]).ratio())
+        if SequenceMatcher(None, near["run"], removed[0]["run"]).ratio() >= 0.6:
+            near.update({k: removed[0][k] for k in ("timeout", "serves", "answers") if k in removed[0]})
     steps = [dict(s, _broken=s is plan["steps"][broken]) for s in plan["steps"] if s["source_line"] < first]
     steps += fresh
     steps += [dict(s, source_line=s["source_line"] + shift, _broken=s is plan["steps"][broken])

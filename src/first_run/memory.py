@@ -11,7 +11,7 @@ class Memory:
         self.tried: list[dict] = []
 
     def add(self, fix: dict, result: str, detail: str, guide_after: str = "") -> None:
-        """result: refused (our checks said no), failed (it ran and did not work) or worked."""
+        """result: refused (our checks said no), failed (it ran and did not work), unclear (the test ran out of time) or worked."""
         self.tried.append({"fix": {k: fix[k] for k in ("find", "replace", "reason")}, "result": result,
                            "detail": detail[:600], "_after": guide_after})
 

@@ -95,7 +95,8 @@ def check(repo: str, guide_path: str | None, model, runner, *, limits: Limits = 
                 fix, claims = fixer.propose(model, guide, plan, step, first["evidence"], first["verdict"], memory)
                 s.set("find", fix["find"])
                 s.set("replace", fix["replace"])
-            r["claims"] += [{"text": c["text"], "evidence": {"round": 0, **{k: c[k] for k in ("attempt", "step", "quote", "exit_code")}}}
+            # Later suggestions talk about failed fixes, which these claims can't point at. Only the first is about the guide.
+            r["claims"] += [] if n else [{"text": c["text"], "evidence": {"round": 0, **{k: c[k] for k in ("attempt", "step", "quote", "exit_code")}}}
                             for c in claims]
             if not fix["find"]:
                 r["notes"].append("The model found no fix that the evidence supports.")
@@ -127,6 +128,10 @@ def check(repo: str, guide_path: str | None, model, runner, *, limits: Limits = 
             at = next((a for a in result["evidence"]["attempts"] if a["failed_step"] is not None),
                       result["evidence"]["attempts"][0])
             failed = at["steps"][-1]
+            if failed["timed_out"] and now["verdict"] == "unclear":
+                memory.add(fix, "unclear", "The test of this fix ran out of time.", text)
+                r["notes"].append("The test of the fix ran out of time, so we can't say if it works. We stopped there.")
+                return
             memory.add(fix, "failed", f"{why} Output: {(failed['stderr'] or failed['stdout'])[-300:]}", text)
             if now["verdict"] == "network":
                 r["notes"].append("The network failed while testing the fix, so the test says nothing about it.")

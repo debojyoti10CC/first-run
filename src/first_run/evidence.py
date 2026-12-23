@@ -149,7 +149,12 @@ def claim_problem(claim: dict, rounds: list[dict]) -> str | None:
         return "the quote is not in that step's output"
     if e["exit_code"] != step["exit_code"]:
         return "the exit code does not match"
-    for named in re.findall(r"`([^`]+)`", claim["text"]):
+    text = claim["text"]
+    names = re.findall(r"`([^`]+)`", text) + re.findall(r"(?<!\w)['\"\u2018\u201c]([^'\"\u2019\u201d\n]+)['\"\u2019\u201d](?!\w)", text)
+    for option in re.findall(r"(?<![\w-])--[a-z][\w-]*", text):
+        if option not in step["stdout"] and option not in step["stderr"]:
+            return f"it blames {option[:60]!r}, which the output never mentions"
+    for named in names:
         if named not in step["run"] and named not in step["stdout"] and named not in step["stderr"]:
             return f"it names {named[:60]!r}, which that step never showed"
     return None

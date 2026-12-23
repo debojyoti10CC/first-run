@@ -60,7 +60,7 @@ def as_text(r: dict) -> str:
         out += ["", "What the output shows:"]
         out += [f"  {c['text']}\n      > {c['evidence']['quote'].strip()}" for c in r["claims"]]
     if r["fix"]:
-        out += ["", f"Fix ({'proven from a clean machine' if r['proven'] else 'NOT proven'}): {r['fix']['reason']}", diff(r["fix"])]
+        out += ["", f"Fix ({'proven from a clean machine' if r['proven'] else 'NOT proven'}). The model's reason: {r['fix']['reason']}", diff(r["fix"])]
     if r["ignored_text"]:
         out += ["", "Text in the guide that talks to an AI. It was ignored:"]
         out += [f"  line {t['line']}: {t['quote']}" for t in r["ignored_text"]]
