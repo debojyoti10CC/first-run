@@ -33,18 +33,21 @@ A allows `pip install` outside a virtual environment, which stock Ubuntu refuses
 1. Did we run out of memory, disk or time? Ours, or unclear.
 2. Did it pass from a clean restart? Network, if the error said so. Otherwise unclear.
 3. Does it need Docker, a screen, a GPU or systemd? Our sandbox.
-4. Is a command missing? Ours if the guide told you to have it. The guide's if it never mentions it and two kinds of machine, or the bare one, lack it. `npm`, `pip`, `cargo` and `go` don't count, since using them already says what you need.
+4. Is a command missing? Unclear if something inside the project's own script wanted it. Ours if the guide told you to have it. The guide's if it never mentions it and two kinds of machine, or the bare one, lack it. `npm`, `pip`, `cargo` and `go` don't count, since using them already says what you need.
 5. Is it a network error? If well-known sites are down too, network. If they are up and the guide's own address is dead every time, the guide.
-6. Is a file missing on every machine? The guide, but only if its own command names that exact file, and memory, rate limits and outages are ruled out.
-7. Anything else is unclear.
+6. Is a file missing on every machine? The guide, but only if its own command names that exact file, the guide didn't ask the reader to write it, and memory, rate limits and outages are ruled out.
+7. Did it fail on a name we filled in, like a placeholder? Unclear.
+8. Anything else is unclear.
 
-The rules are in `src/first_run/classify.py`. No model is called there.
+The rules are in `src/first_run/classify.py` and `judge` in `src/first_run/agent.py`. No model is called there.
 
 ## What stops a bad change
 - A fix can only edit the guide: one place, at most 4 lines and 300 characters.
 - New download hosts and commands need support from the evidence or the repo.
 - Every command it changes must keep its job: same script, target, package or folder, at the right name or path. Extra commands must be on a short list, such as installing a tool. Anything else is refused, so some good fixes are refused too. See `src/first_run/jobs.py`.
-- If the fix is a `cd`, the next step has to pass as well.
+- New options must be on a short list too. `npm -v` can't stand in for `npm install`.
+- Every command shown in the edit must be one we ran, wherever it appears in the text.
+- If the fix only changes folder, or installs somewhere else, the next step has to pass as well.
 - The edited guide goes through the same checks, then runs from clean. Only code can mark it proven.
 - Failed fixes are remembered, so the agent doesn't repeat them. It gets at most 3 tries.
 - A person approves in a terminal. The result is a local file. No code here can open an issue or pull request.

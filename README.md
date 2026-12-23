@@ -29,10 +29,19 @@ Guides picked by a written rule, with expected answers published before any run.
 
 **The simple check is right more often. First Run never blamed a project that didn't deserve it.** It pays for that by saying "unclear" a lot: 9 of its 10 misses. We think that's the right trade before you tell a maintainer their docs are broken.
 
-- These rows test the judging rules on step lists written by hand. The whole agent hasn't been run over the set yet.
+- These rows test the judging rules on step lists written by hand. The whole agent does worse, see below.
 - With only 3 docs mistakes in the set, the miss rate is a rough guess.
 - Claude read the logs behind these answers. No person has checked them yet.
 - An easier warm-up came first: 5 repos and 7 faults we caused, all 12 right.
+
+**The whole agent, reading each guide by itself:**
+
+| Test | Right | Good guides wrongly blamed | Docs mistakes missed | Said unclear |
+|---|---|---|---|---|
+| 18 real repos, first pass | 9 | **0** | 1 of 3 | 9 |
+| 8 fresh repos | 3 | **0** | none in this set | 5 |
+
+It's cautious to a fault. When it gives an answer it's usually right, but it gives up on about half the repos. The main reasons: a guide too long for the free model, a plan that didn't match the guide word for word, our machines, and our own bugs. One of the 9 is generous: on diffusers it only cloned the repo. And two of the 18, vdo.ninja and RL-ADN, had failed earlier runs that led to bug fixes, so those two aren't first tries. Re-running 10 of the 18 after more fixes turned only one more right. Reports: [first pass](evals/results/agent-first-pass), [fresh 8](evals/results/agent-fresh), [re-runs](evals/results/agent-rerun).
 
 **One full run, start to finish:** on vdo.ninja the agent found that the guide uses `python` without saying to install it, tried one fix that still failed on the barest machine, then found one that ran from clean on all three kinds. [Report and scores](evals/results/agent-vdo-ninja-after).
 

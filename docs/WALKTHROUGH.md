@@ -38,7 +38,12 @@ from a clean start.
 **What is it bad at?** Steps that need Docker, a GPU or a screen, steps written only in words, and commands that succeed
 but do the wrong thing.
 
-**Why 11 of 18?** That was the first try, with answers fixed before we ran it. Six of the seven misses said "unclear".
+**How often is it right?** The whole agent got 9 of 18, then 3 of 8 fresh repos. Every other answer was "unclear", except one where it
+blamed our own machine for lacking Docker. It never blamed a good guide, and it missed one of three real mistakes. The judging rules alone, with steps written by hand, got 11 of
+18 on the first try.
+
+**Isn't 3 of 8 bad?** It's low, and we say so. We expected all 8 guides to work, and the 5 misses were "I don't know", not false reports.
+Two had nothing to do with judging: our internet dropped, and one guide was too long for the free model.
 
 **Wouldn't something simpler do better?** "Any failure means the guide is wrong" gets 14 of 18. It also blames 4 good
 projects, and we blamed none. We'd rather be unsure than send a maintainer a false report.

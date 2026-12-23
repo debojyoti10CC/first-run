@@ -31,7 +31,22 @@ not a fair test, since the changes came from those logs.
 **Misses.** Four were stock Ubuntu refusing `pip install` outside a virtual environment. Others needed systemd, a real
 terminal, more memory, a newer Node, or a different start folder. One package failed to build on two of three machines.
 
-**Whole agent.** Two repos so far. On Climate-Shield it found a missing file and suggested no fix, since nothing in the
+**Whole agent.** Here the model reads the guide too, using a free model (gpt-oss-120b on Groq).
+
+| Set | Right | False alarms | Missed mistakes | Said unclear |
+|---|---|---|---|---|
+| 18, first pass | 9 | 0 | 1 of 3 | 9 |
+| 8 fresh, code frozen first | 3 | 0 | none in set | 5 |
+
+- One right answer in the first pass is hollow: on diffusers the agent only cloned the repo.
+- vdo.ninja and RL-ADN had failed in earlier runs that led to fixes, and vdo.ninja's report comes from slightly older code.
+  So the 18 are not all first tries on one version.
+- On the fresh 8, we had already read the logs from the rules test, but the agent had never run on them.
+- Two of the fresh misses weren't about judging at all: a dropped connection on our PC, and a guide too long for the model.
+- We re-ran 10 of the 18 after fixing bugs from the first pass. One changed to right. One more was lost to a brief GitHub
+  error, now retried.
+
+**Two runs in detail.** On Climate-Shield it found a missing file and suggested no fix, since nothing in the
 repo supported one. On vdo.ninja its first run marked a working fix as failed, because of our bug, and then published a
 made-up cause. Future AGI's groundedness and context adherence evals both scored that claim 0. After fixes, a second run
 proved an edit on all three machines.
@@ -44,19 +59,22 @@ proved an edit on all three machines.
 One run each on one repo. This shows the evals found a bug. It doesn't measure a trend.
 
 ## Independent review
-A separate Claude agent that had not seen the build attacked the code twice. The first time it got empty fixes such as
+A separate Claude agent that had not seen the build attacked the code three times. The first time it got empty fixes such as
 `pip -V` marked proven, got the guide blamed for memory, GPU and rate-limit failures, and hid commands in link titles and
 image text. We refused those cases one by one. The second time it got through again with `npm init -y && npm install`, which
 makes up the missing file. So we stopped listing bad edits and listed good ones: a changed command must keep its job, and an
-extra command must be a known kind of setup. Hidden text is now found by rendering the page. All these cases are tests.
+extra command must be a known kind of setup. Hidden text is now found by rendering the page. The third time it swapped
+`npm install` for `npm -v`, made up the missing file with `pnpm init`, and got the guide blamed for a bug inside a project's
+own script. Options are now a short allowed list too, and a missing file or tool counts against the guide only if the
+guide's own command asked for it. All these cases are tests. No fourth review has checked the last fixes.
 
-The table's scores come from the rules as they stood before either review. The current rules score 16 of 18 and 5 of 8,
+The rules table comes from the rules as they stood before any review. The current rules score 16 of 18 and 5 of 8,
 the same as the rules just before the reviews.
 
 ## Limits
 - 3 docs mistakes is too few to estimate how many we miss.
 - Claude wrote the expected answers and read the logs. No person has checked them.
-- Step lists in the table were written by hand, so planning mistakes aren't counted.
+- Step lists in the rules table were written by hand, so planning mistakes only show in the whole-agent table.
 - The list of allowed edits is short on purpose, so some good fixes are refused.
 - We can't see a command that succeeds but does the wrong thing, or test guides needing Docker, a GPU or a screen.
 

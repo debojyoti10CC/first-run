@@ -1,5 +1,25 @@
 # Progress
 
+## Milestone 4 (23 Dec 2026): whole agent measured, third review fixed
+| What | How it was checked |
+|---|---|
+| Whole agent, first pass over the 18: 9 right, 0 false alarms, 1 of 3 mistakes missed | `evals/score_agent.py evals/results/agent-first-pass` |
+| Whole agent, 8 fresh repos, code frozen at 79956d4: 3 right, 0 false alarms, 5 unclear | `evals/results/agent-fresh` |
+| 10 re-runs on the same frozen code: 1 right (memorix), diffusers lost to a brief GitHub 404 | `evals/results/agent-rerun` |
+| Third review: 2 critical, 8 important findings | Fixed, with tests from its attacks. Saved runs re-judged: no verdict changed |
+| Clean Windows install by the README | The reviewer did it: 394 passed, 3 skipped |
+| Dropped downloads and brief GitHub lookup failures are retried | Tests |
+| 477 tests pass on this PC | 454, plus 23 for the runner |
+
+### Not proven yet
+- No fourth review has checked the fixes to the third one.
+- No person has checked the expected answers or the logs.
+- Nobody has been interviewed.
+
+### Next
+1. For the user: register by 31 Dec 11:59 PM IST, entrant names, licence, replace the keys pasted in chat, interviews, video.
+2. The user names a Cloudflare subdomain, or we skip the public page. 3. Submit by 7 Jan 11:59 PM IST.
+
 ## Milestone 3 (23 Dec 2026): fresh repos, first proven fix, first review
 | What | How it was checked |
 |---|---|
