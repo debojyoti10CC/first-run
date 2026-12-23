@@ -9,7 +9,7 @@ from pathlib import Path
 
 from . import evidence, report
 from .agent import Limits, check
-from .executor import GitHubRunner
+from .executor import RUNNER_REPO, GitHubRunner
 from .llm import Model, ModelError, load_env
 from .planner import PATH_RE, REPO_RE
 
@@ -88,9 +88,12 @@ def main(argv: list[str] | None = None) -> int:
         if a.do == "check":
             if not REPO_RE.fullmatch(a.repo) or (a.guide and not PATH_RE.fullmatch(a.guide)):
                 ap.error("expected owner/repo, and a plain path for --guide")
+            home = load_env().get("FIRST_RUN_REPO") or RUNNER_REPO
+            if not REPO_RE.fullmatch(home):
+                ap.error("FIRST_RUN_REPO should look like your-name/first-run")
             model = Model.from_env(max_calls=a.max_model_calls)
             _setup_tracing()
-            r = check(a.repo, a.guide, model, GitHubRunner(RUNS), limits=Limits(cloud_runs=a.max_cloud_runs),
+            r = check(a.repo, a.guide, model, GitHubRunner(RUNS, home), limits=Limits(cloud_runs=a.max_cloud_runs),
                       runs_dir=RUNS, say=lambda t: print(t, flush=True))
             print("\n" + report.as_text(r))
             print(f"\nSaved in {report.folder(RUNS, r['id'])}")
