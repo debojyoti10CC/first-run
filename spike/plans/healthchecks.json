@@ -1,0 +1,56 @@
+{
+ "repo": "healthchecks/healthchecks",
+ "sha": "54c16e9243a4e43a695ca24b1d547f266aa7fe17",
+ "stated_prereqs": [
+  "git",
+  "sudo"
+ ],
+ "steps": [
+  {
+   "run": "sudo apt update"
+  },
+  {
+   "run": "sudo apt install -y python3-venv"
+  },
+  {
+   "run": "mkdir -p ~/webapps"
+  },
+  {
+   "run": "cd ~/webapps"
+  },
+  {
+   "run": "python3 -m venv .venv"
+  },
+  {
+   "run": "source .venv/bin/activate"
+  },
+  {
+   "run": "git clone https://github.com/healthchecks/healthchecks.git"
+  },
+  {
+   "run": "pip install -r healthchecks/requirements.txt -r healthchecks/requirements-dev.txt"
+  },
+  {
+   "run": "cd ~/webapps/healthchecks"
+  },
+  {
+   "run": "./manage.py migrate"
+  },
+  {
+   "run": "./manage.py createsuperuser",
+   "answers": [
+    "newcomer@example.org",
+    "correct-horse-9",
+    "correct-horse-9"
+   ]
+  },
+  {
+   "run": "./manage.py test",
+   "timeout": 600
+  },
+  {
+   "run": "./manage.py runserver",
+   "serves": "http://localhost:8000"
+  }
+ ]
+}

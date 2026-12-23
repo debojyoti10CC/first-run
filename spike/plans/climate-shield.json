@@ -1,0 +1,39 @@
+{
+ "repo": "thetechguardians/Climate-Shield",
+ "sha": "8c974a18e4bbcb86b6155f48cd4a6e26147a69e5",
+ "stated_prereqs": [
+  "python3",
+  "pip",
+  "git"
+ ],
+ "steps": [
+  {
+   "run": "git clone https://github.com/thetechguardians/Climate-Shield.git"
+  },
+  {
+   "run": "cd Climate-Shield"
+  },
+  {
+   "run": "python3 -m venv venv"
+  },
+  {
+   "run": "source venv/bin/activate"
+  },
+  {
+   "run": "python -m pip install --upgrade pip"
+  },
+  {
+   "run": "pip install -r requirements.txt"
+  },
+  {
+   "run": "pip install python-dotenv"
+  },
+  {
+   "run": "echo 'OPENWEATHER_API_KEY=your_api_key_here' > .env"
+  },
+  {
+   "run": "python backend/alertsystem.py",
+   "serves": "http://127.0.0.1:5000"
+  }
+ ]
+}

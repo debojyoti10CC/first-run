@@ -1,0 +1,8 @@
+{
+ "id": "08-healthchecks-cdn-down",
+ "plan": "healthchecks",
+ "fault": {
+  "type": "blackhole",
+  "host": "files.pythonhosted.org"
+ }
+}

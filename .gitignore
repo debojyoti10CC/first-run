@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+node_modules/
+__pycache__/
+.venv/
+dist/
+out/
+.deps/
+.pytest_cache/
+*.egg-info/
+# private working notes, not for the public repo
+CLAUDE.md
+IDEAS.md
+.secrets/

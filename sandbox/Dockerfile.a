@@ -1,0 +1,10 @@
+# Machine A: a plain Ubuntu LTS desktop-like box with git, curl and distro Python.
+FROM ubuntu:24.04
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      ca-certificates curl wget git sudo unzip xz-utils bsdutils procps \
+      python3 python3-pip python3-venv nodejs npm \
+ && useradd -m -s /bin/bash newcomer \
+ && echo 'newcomer ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/newcomer
+USER newcomer
+WORKDIR /home/newcomer

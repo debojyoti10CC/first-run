@@ -1,0 +1,8 @@
+{
+ "id": "11-helicone-offline-late",
+ "plan": "helicone",
+ "fault": {
+  "type": "disconnect",
+  "before_step": 1
+ }
+}

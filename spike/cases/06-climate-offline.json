@@ -1,0 +1,8 @@
+{
+ "id": "06-climate-offline",
+ "plan": "climate-shield",
+ "fault": {
+  "type": "disconnect",
+  "before_step": 0
+ }
+}

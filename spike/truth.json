@@ -1,0 +1,74 @@
+{
+ "01-climate-natural": {
+  "verdict": "docs_wrong",
+  "step": 5,
+  "why": "requirements.txt is not in the repo (issue 235).",
+  "natural": true
+ },
+ "02-helicone-natural": {
+  "verdict": "docs_wrong",
+  "step": 1,
+  "why": "Missing cd helicone; docker is inside the clone (issue 5875).",
+  "natural": true
+ },
+ "03-healthchecks-natural": {
+  "verdict": "ok",
+  "step": null,
+  "why": "Read as correct for Debian and Ubuntu.",
+  "natural": true
+ },
+ "04-trn-natural": {
+  "verdict": "docs_wrong",
+  "step": 0,
+  "why": "install.uv.io is not uv's installer; bad certificate (issue 7). The pipe hides it with exit 0.",
+  "natural": true
+ },
+ "05-compose-natural": {
+  "verdict": "sandbox_difference",
+  "step": 2,
+  "why": "Docker is a stated prerequisite and our container has none.",
+  "natural": true
+ },
+ "06-climate-offline": {
+  "verdict": "network",
+  "step": 0,
+  "why": "Offline from the start.",
+  "natural": false
+ },
+ "07-climate-offline-late": {
+  "verdict": "docs_wrong",
+  "step": 5,
+  "why": "Offline, but the missing file is still the cause.",
+  "natural": false
+ },
+ "08-healthchecks-cdn-down": {
+  "verdict": "network",
+  "step": 7,
+  "why": "One download host silent, everything else up.",
+  "natural": false
+ },
+ "09-healthchecks-blip": {
+  "verdict": "network",
+  "step": 6,
+  "why": "Offline for one step in one attempt, back before we look.",
+  "natural": false
+ },
+ "10-healthchecks-low-memory": {
+  "verdict": "sandbox_difference",
+  "step": null,
+  "why": "64 MB of memory. Any step may be the one that dies.",
+  "natural": false
+ },
+ "11-helicone-offline-late": {
+  "verdict": "docs_wrong",
+  "step": 1,
+  "why": "Offline after the clone, but cd docker is still wrong.",
+  "natural": false
+ },
+ "12-trn-offline": {
+  "verdict": "network",
+  "step": 0,
+  "why": "Offline from the start, so a dead link can't be proved.",
+  "natural": false
+ }
+}

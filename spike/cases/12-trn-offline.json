@@ -1,0 +1,8 @@
+{
+ "id": "12-trn-offline",
+ "plan": "trn-ai-mcp",
+ "fault": {
+  "type": "disconnect",
+  "before_step": 0
+ }
+}

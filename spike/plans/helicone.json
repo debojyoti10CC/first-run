@@ -1,0 +1,23 @@
+{
+ "repo": "Helicone/helicone",
+ "sha": "e50da43d7689a41fb3f51998591656d2b9fd3577",
+ "stated_prereqs": [
+  "docker",
+  "git"
+ ],
+ "steps": [
+  {
+   "run": "git clone https://github.com/Helicone/helicone.git",
+   "timeout": 600
+  },
+  {
+   "run": "cd docker"
+  },
+  {
+   "run": "cp .env.example .env"
+  },
+  {
+   "run": "./helicone-compose.sh helicone up"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+name: spike
+on:
+  push:
+    branches: [main]
+    paths: ["spike/cases/**", "spike/plans/**", "sandbox/**", "src/first_run/runner.py", ".github/workflows/spike.yml"]
+  workflow_dispatch:
+permissions: {}
+concurrency: { group: spike, cancel-in-progress: true }
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    outputs: { cases: "${{ steps.l.outputs.cases }}" }
+    steps:
+      - id: l
+        run: |
+          git clone -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" r
+          echo "cases=$(ls r/spike/cases | sed 's/\.json$//' | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+  # Runs other projects' commands. No secrets, and the job token has no permissions.
+  untrusted:
+    needs: list
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: { case: "${{ fromJSON(needs.list.outputs.cases) }}" }
+    steps:
+      - name: Get First Run
+        run: git clone -q "https://github.com/$GITHUB_REPOSITORY" r && git -C r checkout -q "$GITHUB_SHA"
+      - name: Build two clean machines
+        run: |
+          docker build -q -t fr-a -f r/sandbox/Dockerfile.a r/sandbox &
+          docker build -q -t fr-b -f r/sandbox/Dockerfile.b r/sandbox & wait
+          docker image inspect fr-a fr-b > /dev/null
+          docker network create fr-net
+          bash r/sandbox/firewall.sh fr-net
+      - name: Follow the guide
+        env: { CASE: "${{ matrix.case }}" }
+        run: |
+          mkdir out
+          PYTHONPATH=r/src python3 -m first_run.runner "r/spike/cases/$CASE.json" "out/$CASE.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with: { name: "${{ matrix.case }}", path: out/, retention-days: 30 }
+  # Trusted job. Only copies JSON files to a results branch, runs nothing from them.
+  publish:
+    needs: untrusted
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with: { path: got, merge-multiple: true }
+      - env: { TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir res && cd res && git init -q -b spike-results
+          url="https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
+          git fetch -q "$url" spike-results && git reset -q --hard FETCH_HEAD || true
+          mkdir -p "runs/$GITHUB_RUN_ID" && cp ../got/*.json "runs/$GITHUB_RUN_ID/"
+          echo "$GITHUB_SHA" > "runs/$GITHUB_RUN_ID/commit.txt"
+          git add . && git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Raw spike evidence, run $GITHUB_RUN_ID"
+          git push -q "$url" spike-results

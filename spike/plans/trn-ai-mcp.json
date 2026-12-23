@@ -1,0 +1,27 @@
+{
+ "repo": "cloudsteak/trn-ai-mcp",
+ "sha": "56521b60ce3dd019bf6ed28e655116ca791787f8",
+ "stated_prereqs": [
+  "python3"
+ ],
+ "steps": [
+  {
+   "run": "curl -sSL https://install.uv.io | sh"
+  },
+  {
+   "run": "uv init my-project"
+  },
+  {
+   "run": "cd my-project"
+  },
+  {
+   "run": "uv venv .venv"
+  },
+  {
+   "run": "source .venv/bin/activate"
+  },
+  {
+   "run": "uv add \"mcp[cli]\""
+  }
+ ]
+}

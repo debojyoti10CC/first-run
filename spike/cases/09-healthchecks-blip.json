@@ -1,0 +1,12 @@
+{
+ "id": "09-healthchecks-blip",
+ "plan": "healthchecks",
+ "fault": {
+  "type": "disconnect",
+  "before_step": 6,
+  "attempts": [
+   1
+  ],
+  "restore_before_probe": true
+ }
+}
