@@ -43,14 +43,14 @@ one of three real mistakes and wrongly blamed one good guide. The judging rules 
 on the first try and blamed no good guide.
 
 **Tell me about the false alarm.** PyVista's guide says `pip install`, "or via conda". The agent ran both, found no conda on
-our machines, and blamed the guide. A person would have caught it at the approval step. Now code refuses a plan that takes
+our machines, and blamed the guide. Nothing was sent, since a person has to approve first. Now code refuses a plan that takes
 both options.
 
 **Isn't 3 of 8 bad?** It's low, and we say so. Four of the 5 misses were "I don't know", not a false report. One of those was a
 guide too long for the free model.
 
 **Wouldn't something simpler do better?** "Any failure means the guide is wrong" gets 14 of 18. It also blames 4 good
-projects. The same rules blamed none, and the whole agent blamed 1 across 26 repos. We'd rather be unsure than send a maintainer a false report.
+projects. Our judging rules blamed none, and the whole agent blamed 1 across 26 repos. We'd rather be unsure than send a maintainer a false report.
 
 **Who wrote the code?** Claude wrote most of it, directed by a person. We say so in the README.
 

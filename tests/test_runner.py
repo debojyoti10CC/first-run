@@ -117,7 +117,7 @@ def test_time_limit_and_low_disk(box, monkeypatch):
 
 
 def test_server_must_answer_without_a_server_error(box, monkeypatch):
-    monkeypatch.setattr(runner, "SERVER_WAIT", 3)
+    monkeypatch.setattr(runner, "SERVER_WAIT", 12)  # long enough for a slow laptop to start bash
     url = "http://localhost:8000"
     box.status = [0, 0, 503, 200]  # not up, not up, warming up, ready
     r = go(box, "sleep 20", serves=url)

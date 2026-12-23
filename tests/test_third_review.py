@@ -139,9 +139,13 @@ def test_only_a_step_that_ran_out_of_time_says_so():
 
 
 def test_odd_guides_are_quick_and_damaged_reports_are_named(tmp_path):
-    started = time.monotonic()
-    planner.commands("`x` " + "![" * 20_000)
-    assert time.monotonic() - started < 3
+    def seconds(n):
+        started = time.perf_counter()
+        planner.commands("`x` " + "![" * n)
+        return time.perf_counter() - started
+    seconds(100)
+    # Eight times the text may take about eight times as long. The bug this guards against took 64. Fair on slow laptops too.
+    assert seconds(20_000) < 25 * max(seconds(2_500), 0.02)
     (tmp_path / "x").mkdir()
     (tmp_path / "x" / "report.json").write_text("[]", encoding="utf-8")
     with pytest.raises(ValueError, match="damaged"):
