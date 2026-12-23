@@ -16,7 +16,7 @@ function h(tag, props, ...children) {
     if (k === "onclick") el.addEventListener("click", v);
     else el.setAttribute(k, v === true ? "" : v);
   }
-  for (const c of children.flat()) if (c !== null && c !== undefined && c !== false) el.append(c instanceof Node ? c : clean(c));
+  for (const c of children.flat(Infinity)) if (c !== null && c !== undefined && c !== false) el.append(c instanceof Node ? c : clean(c));
   return el;
 }
 

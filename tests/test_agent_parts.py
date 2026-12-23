@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from first_run import evidence, fixer, llm, planner
+from first_run import agent, evidence, fixer, llm, planner
 from first_run.memory import Memory
 
 SHA = "a" * 40
@@ -518,3 +518,10 @@ def test_a_server_that_was_already_there_proves_nothing():
     for t in (a, b):
         t["steps"][1]["notes"] = ["answered_before_start"]
     assert not evidence.proof(pack([a, a, b]), 1, {"a", "b"})[0]
+
+
+def test_a_windows_only_guide_says_so(tmp_path):
+    text = f"# D\n\n```bash\n{CLONE}\npy -3 -m pip install .\n```\n"
+    steps = reply([st(CLONE, 4), st("py -3 -m pip install .", 5)], stated_prereqs=[])
+    r = agent.check("acme/demo", None, FakeModel(steps, steps), None, runs_dir=tmp_path, fetch=lambda *_: guide(text))
+    assert r["verdict"]["verdict"] == "unclear" and "for Windows" in r["verdict"]["why"]

@@ -153,7 +153,9 @@ def check(repo: str, guide_path: str | None, model, runner, *, limits: Limits = 
             if first["verdict"]["verdict"] == "docs_wrong":
                 fix_it(guide, plan, first)
         except planner.PlanRejected as e:
-            r["verdict"] = _unclear("We could not make a plan that matches the guide word for word.")
+            other = [re.search(r"is for (.+), not Linux", p) for p in e.problems]
+            r["verdict"] = _unclear(f"The guide's commands are for {other[0].group(1)}. We only test on Linux." if other and all(other)
+                                    else "We could not make a plan that matches the guide word for word.")
             r["notes"] += [p[:300] for p in e.problems[:10]]
         except (planner.GuideError, ModelError, RunFailed, ev.BadEvidence) as e:
             # Once the guide has been judged, trouble while testing a fix does not change that.
