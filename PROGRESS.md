@@ -18,6 +18,11 @@ are called ours, memory limit 4 GB to 8 GB (litellm ran out), reports show every
 - The whole agent across the test set, and enough hosted evals to report.
 - An independent review.
 
+### Stopped here (usage limit, 23 Dec 2026, about 12:25 IST)
+Agent run 20261223-064614-f670 on vdo-ninja suggested a fix and was proving it from clean (cloud run ...-r1). The result
+was not seen. Read `runs/20261223-064614-f670/report.json`, or run `python -m first_run show 20261223-064614-f670`.
+`out/classify_v1.py` is the old rules file, same as commit 76c5cac.
+
 ### Next
 1. Fresh repos picked by the same rule, answers fixed first.
 2. Whole agent over the test set, inside Groq's free limits.
