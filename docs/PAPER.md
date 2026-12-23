@@ -36,15 +36,20 @@ terminal, more memory, a newer Node, or a different start folder. One package fa
 | Set | Right | False alarms | Missed mistakes | Said unclear |
 |---|---|---|---|---|
 | 18, first pass | 9 | 0 | 1 of 3 | 9 |
-| 8 fresh, code frozen first | 3 | 0 | none in set | 5 |
+| 8 fresh | 3 | 1 | none in set | 4 |
 
 - One right answer in the first pass is hollow: on diffusers the agent only cloned the repo.
 - vdo.ninja and RL-ADN had failed in earlier runs that led to fixes, and vdo.ninja's report comes from slightly older code.
   So the 18 are not all first tries on one version.
 - On the fresh 8, we had already read the logs from the rules test, but the agent had never run on them.
-- Two of the fresh misses weren't about judging at all: a dropped connection on our PC, and a guide too long for the model.
+- The false alarm is PyVista. Its guide offers pip "or" conda. The agent ran both and blamed the guide for not mentioning
+  conda. The first run on frozen code died on our own connection, so we count the re-run, which used slightly newer code.
+  The other 7 ran on code frozen beforehand. Plans that take both options are now refused.
+- One fresh "unclear" wasn't about judging: the guide was too long for the model.
 - We re-ran 10 of the 18 after fixing bugs from the first pass. One changed to right. One more was lost to a brief GitHub
   error, now retried.
+- The same guide can get a different plan each time. On a later run of vdo.ninja the model forgot to mark a step as a
+  server, and the verdict went from a proven fix to "unclear". Code now works that out from the port in the guide.
 
 **Two runs in detail.** On Climate-Shield it found a missing file and suggested no fix, since nothing in the
 repo supported one. On vdo.ninja its first run marked a working fix as failed, because of our bug, and then published a

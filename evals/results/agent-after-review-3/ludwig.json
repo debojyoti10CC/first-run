@@ -1,0 +1,564 @@
+{
+ "id": "20261223-115733-fc44",
+ "repo": "ludwig-ai/ludwig",
+ "sha": "1567bf9cac6210a9b4ec855425c44261c056c6e4",
+ "guide": "README.md",
+ "started": "2026-12-23T11:57:33+00:00",
+ "finished": "2026-12-23T12:10:22+00:00",
+ "model": "groq/openai/gpt-oss-120b",
+ "verdict": {
+  "verdict": "unclear",
+  "step": 6,
+  "why": "It needs model.yaml, which the guide seems to leave to the reader to write. We can't do that."
+ },
+ "plan": {
+  "repo": "ludwig-ai/ludwig",
+  "guide": "README.md",
+  "sha": "1567bf9cac6210a9b4ec855425c44261c056c6e4",
+  "stated_prereqs": [
+   "python3",
+   "pip",
+   "ludwig",
+   "git"
+  ],
+  "filled": {
+   "<your_token>": "abc123token"
+  },
+  "steps": [
+   {
+    "run": "git clone https://github.com/ludwig-ai/ludwig.git",
+    "source_line": 0,
+    "implied": true
+   },
+   {
+    "run": "cd ludwig",
+    "source_line": 0,
+    "implied": true
+   },
+   {
+    "run": "pip install ludwig",
+    "source_line": 90
+   },
+   {
+    "run": "pip install ludwig[full]",
+    "source_line": 91
+   },
+   {
+    "run": "pip install ludwig[llm]",
+    "source_line": 92
+   },
+   {
+    "run": "export HUGGING_FACE_HUB_TOKEN=\"abc123token\"",
+    "source_line": 156
+   },
+   {
+    "run": "ludwig train --config model.yaml --dataset \"ludwig://alpaca\"",
+    "source_line": 157
+   },
+   {
+    "run": "ludwig train --config model.yaml --dataset reviews.csv",
+    "source_line": 181
+   },
+   {
+    "run": "ludwig generate_config \"I have a CSV with age, income, education level, and I want to predict loan default\"",
+    "source_line": 187
+   },
+   {
+    "run": "ludwig predict --model_path results/experiment_run/model --dataset new_data.csv",
+    "source_line": 193
+   },
+   {
+    "run": "ludwig serve --model_path results/experiment_run/model",
+    "source_line": 199,
+    "serves": "http://localhost:8000"
+   }
+  ],
+  "skipped": []
+ },
+ "rounds": [
+  {
+   "plan": {
+    "repo": "ludwig-ai/ludwig",
+    "guide": "README.md",
+    "sha": "1567bf9cac6210a9b4ec855425c44261c056c6e4",
+    "stated_prereqs": [
+     "python3",
+     "pip",
+     "ludwig",
+     "git"
+    ],
+    "filled": {
+     "<your_token>": "abc123token"
+    },
+    "steps": [
+     {
+      "run": "git clone https://github.com/ludwig-ai/ludwig.git",
+      "source_line": 0,
+      "implied": true
+     },
+     {
+      "run": "cd ludwig",
+      "source_line": 0,
+      "implied": true
+     },
+     {
+      "run": "pip install ludwig",
+      "source_line": 90
+     },
+     {
+      "run": "pip install ludwig[full]",
+      "source_line": 91
+     },
+     {
+      "run": "pip install ludwig[llm]",
+      "source_line": 92
+     },
+     {
+      "run": "export HUGGING_FACE_HUB_TOKEN=\"abc123token\"",
+      "source_line": 156
+     },
+     {
+      "run": "ludwig train --config model.yaml --dataset \"ludwig://alpaca\"",
+      "source_line": 157
+     },
+     {
+      "run": "ludwig train --config model.yaml --dataset reviews.csv",
+      "source_line": 181
+     },
+     {
+      "run": "ludwig generate_config \"I have a CSV with age, income, education level, and I want to predict loan default\"",
+      "source_line": 187
+     },
+     {
+      "run": "ludwig predict --model_path results/experiment_run/model --dataset new_data.csv",
+      "source_line": 193
+     },
+     {
+      "run": "ludwig serve --model_path results/experiment_run/model",
+      "source_line": 199,
+      "serves": "http://localhost:8000"
+     }
+    ],
+    "skipped": []
+   },
+   "evidence": {
+    "run_id": "20261223-115733-fc44-r0",
+    "repo": "ludwig-ai/ludwig",
+    "stated_prereqs": [
+     "python3",
+     "pip",
+     "ludwig",
+     "git"
+    ],
+    "attempts": [
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/ludwig-ai/ludwig.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 2.6,
+        "stdout": "",
+        "stderr": "Cloning into 'ludwig'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd ludwig",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "pip install ludwig",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 138.3,
+        "stdout": "Defaulting to user installation because normal site-packages is not writeable\nCollecting ludwig\n  Downloading ludwig-0.18.1-py3-none-any.whl.metadata (26 kB)\nCollecting absl-py (from ludwig)\n  Downloading absl_py-2.5.1-py3-none-any.whl.metadata (3.3 kB)\nCollecting bitsandbytes>=0.44.0 (from ludwig)\n  Downloading bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl.metadata (10 kB)\nCollecting dataclasses-json (from ludwig)\n  Downloading dataclasses_json-0.6.7-py3-none-any.whl.metadata (25 kB)\nCollecting datasets (from ludwig)\n  Downloading datasets-5.2.0-py3-none-any.whl.metadata (24 kB)\nCollecting filelock (from ludwig)\n  Downloading filelock-4.7.0-py3-none-any.whl.metadata (2.3 kB)\nCollecting fsspec[http] (from ludwig)\n  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)\nCollecting gpustat (from ludwig)\n  Downloading gpustat-1.1.1.tar.gz (98 kB)\n     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 98.1/98.1 kB 5.0 MB/s eta 0:00:00\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting jsonschema>=4.17 (from ludwig)\n  Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)\nCollecting kaggle (from ludwig)\n  Downloading kaggle-2.2.6-py3-none-any.whl.metadata (17 kB)\nCollecting lxml \n[... cut ...]\n, xxhash, xlrd, wrapt, webencodings, wcwidth, wasabi, urllib3, tzdata, typing-extensions, truststore, triton, traitlets, tqdm, torchinfo, torchcodec, tomlkit, threadpoolctl, tensorboard-data-server, tabulate, sympy, spacy-loggers, spacy-legacy, shellingham, setuptools, sentencepiece, safetensors, rpds-py, regex, pyyaml, python-slugify, python-dotenv, pygments, pyarrow, py, psutil, protobuf, propcache, platformdirs, pillow, packaging, nvidia-nvtx, nvidia-nccl-cu13, nvidia-cusparse, nvidia-cufile, nvidia-cufft, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, nvidia-cuda-cccl, numpy, networkx, narwhals, mypy-extensions, murmurhash, multidict, mdurl, markupsafe, markdown, lxml, idna, hf-xet, h11, fsspec, frozenlist, filelock, fastjsonschema, et-xmlfile, dill, decorator, cymem, cuda-pathfinder, confection, cloudpickle, cloudpathlib, click, charset_normalizer, certifi, catalogue, attrs, annotated-types, annotated-doc, aiohappyeyeballs, absl-py, yarl, werkzeug, typing-inspection, typing-inspect, srsly, smart-open, scipy, retry, requests, referencing, python-dateutil, pydantic-core, preshed, openpyxl, nvidia-nvshmem-cu13, nvidia-cublas, multiprocess, marshmallow, markdown-it-py, lightning-utilities, jupyter-core, joblib, jinja2, httpcore2, grpcio, cuda-bindings, blis, blessed, bleach, anyio, aiosignal, tensorboard, scikit-learn, sacremoses, rich, pydantic, pandas, nvidia-cusolver, nvidia-cudnn-cu13, mdit-py-plugins, kagglesdk, jsonschema-specifications, httpx2, gpustat, dataclasses-json, aiohttp, typer, torch, thinc, jsonschema, huggingface-hub, weasel, torchvision, torchmetrics, torchaudio, tokenizers, nbformat, kernels, datasets, bitsandbytes, transformers, spacy, jupytext, kaggle, ludwig\nSuccessfully installed absl-py-2.5.1 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 bitsandbytes-0.51.0 bleach-6.4.0 blessed-1.53.0 blis-1.3.4 catalogue-2.0.10 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 cloudpathlib-0.26.0 cloudpickle-3.1.3 confection-1.3.4 cuda-bindings-13.5.1 cuda-pathfinder-1.10.2 cuda-toolkit-13.2.2 cymem-2.0.16 dataclasses-json-0.6.7 datasets-5.2.0 decorator-5.3.2 dill-0.4.1 et-xmlfile-2.0.0 fastjsonschema-2.22.3 filelock-4.7.0 frozenlist-1.8.0 fsspec-2026.9.0 gpustat-1.1.1 grpcio-1.86.1 h11-0.16.0 hf-xet-1.8.2 httpcore2-2.18.1 httpx2-2.18.1 huggingface-hub-2.8.0 idna-3.22 jinja2-3.1.6 jinxed-2.1.1 joblib-1.6.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 jupyter-core-5.9.1 jupytext-1.19.8 kaggle-2.2.6 kagglesdk-0.1.40 kernels-0.19.3 lightning-utilities-0.15.3 ludwig-0.18.1 lxml-6.2.1 markdown-3.11.4 markdown-it-py-4.4.0 markupsafe-3.0.4 marshmallow-3.26.2 mdit-py-plugins-0.8.0 mdurl-0.1.2 mpmath-1.3.0 multidict-7.3.0 multiprocess-0.70.19 murmurhash-1.0.16 mypy-extensions-1.2.0 narwhals-2.31.0 nbformat-5.11.1 networkx-3.7 numpy-2.5.5 nvidia-cublas-13.4.3.11 nvidia-cuda-cccl-13.3.5.0.6 nvidia-cuda-cupti-13.2.86 nvidia-cuda-nvrtc-13.2.86 nvidia-cuda-runtime-13.2.86 nvidia-cudnn-cu13-9.28.1.4 nvidia-cufft-12.2.0.57 nvidia-cufile-1.17.1.22 nvidia-cusolver-12.2.0.11 nvidia-cusparse-12.7.10.12 nvidia-cusparselt-cu13-0.8.1.post1 nvidia-ml-py-13.620.70 nvidia-nccl-cu13-2.32.3 nvidia-nvjitlink-13.5.79 nvidia-nvshmem-cu13-3.8.0 nvidia-nvtx-13.2.86 openpyxl-3.1.5 packaging-26.4 pandas-3.1.2 pillow-13.0.0 platformdirs-4.16.0 preshed-3.0.16 propcache-0.5.4 protobuf-7.37.1 psutil-7.2.2 py-1.11.0 py-cpuinfo-9.0.0 pyarrow-27.0.0 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.1 python-dateutil-4.0.0 python-dotenv-1.2.4 python-slugify-9.2.1 pyyaml-6.0.5 referencing-0.37.0 regex-2026.12.19 requests-2.34.2 retry-0.9.2 rich-15.0.0 rpds-py-2026.9.1 sacremoses-0.2.0 safetensors-0.8.0 scikit-learn-1.10.0 scipy-1.18.1 sentencepiece-0.2.3 setuptools-84.2.1 shellingham-1.5.4 smart-open-10.0.6 spacy-3.8.21 spacy-legacy-3.0.12 spacy-loggers-1.0.5 srsly-2.5.6 sympy-1.14.0 tabulate-0.10.0 tensorboard-2.22.0 tensorboard-data-server-0.7.2 text-unidecode-1.3 thinc-10.0.0 threadpoolctl-3.8.0 tokenizers-0.23.3 tomlkit-0.15.3 torch-2.16.0 torchaudio-2.11.1 torchcodec-1.0.0 torchinfo-1.8.0 torchmetrics-1.9.0 torchvision-0.29.2 tqdm-4.70.2 traitlets-5.16.1 transformers-5.27.1 triton-3.9.0 truststore-0.10.5 typer-0.29.5 typing-extensions-4.16.0 typing-inspect-0.9.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.1 wasabi-1.1.3 wcwidth-0.9.6 weasel-1.1.0 webencodings-0.6.1 werkzeug-3.1.9 wrapt-2.5.2 xlrd-2.0.2 xlwt-1.3.0 xxhash-4.1.0 yarl-1.25.1\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "pip install ludwig[full]",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 39.1,
+        "stdout": "Defaulting to user installation because normal site-packages is not writeable\nRequirement already satisfied: ludwig[full] in /home/newcomer/.local/lib/python3.12/site-packages (0.18.1)\nRequirement already satisfied: absl-py in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[full]) (2.5.1)\nRequirement already satisfied: bitsandbytes>=0.44.0 in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[full]) (0.51.0)\nRequirement already satisfied: dataclasses-json in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[full]) (0.6.7)\nRequirement already satisfied: datasets in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[full]) (5.2.0)\nRequirement already satisfied: filelock in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[full]) (4.7.0)\nRequirement already satisfied: fsspec[http] in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[full]) (2026.9.0)\nRequirement already satisfied: gpustat in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[full]) (1.1.1)\nRequirement already satisfied: jsonschema>=4.17 in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[full]) (4.26.0)\nRequirement already satisfied: kaggle in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[full]) (2.2.6)\nRequirement already satisfied: lxml in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[full]) (6.2.1)\nRequirement already satisfied: numpy>=1.24 in /home/newcomer/.loca\n[... cut ...]\n━━━━━━ 62.6/62.6 kB 17.6 MB/s eta 0:00:00\nBuilding wheels for collected packages: future, gputil, ptitprince\n  Building wheel for future (setup.py): started\n  Building wheel for future (setup.py): finished with status 'done'\n  Created wheel for future: filename=future-0.18.3-py3-none-any.whl size=492113 sha256=9911373874ae2346ea6738d021edd4e5561efe6a83263c78e99884c998ff7d79\n  Stored in directory: /home/newcomer/.cache/pip/wheels/f1/54/27/4e5cb4bd05116c097877e85a206a2e08d301aaa9b7af719909\n  Building wheel for gputil (setup.py): started\n  Building wheel for gputil (setup.py): finished with status 'done'\n  Created wheel for gputil: filename=gputil-1.4.0-py3-none-any.whl size=7434 sha256=5de1e4e25f4b586fb063d6c5e3085f3341a7b10016f5c498498d8051852ee3a7\n  Stored in directory: /home/newcomer/.cache/pip/wheels/92/a8/b7/d8a067c31a74de9ca252bbe53dea5f896faabd25d55f541037\n  Building wheel for ptitprince (pyproject.toml): started\n  Building wheel for ptitprince (pyproject.toml): finished with status 'done'\n  Created wheel for ptitprince: filename=ptitprince-0.3.1-py3-none-any.whl size=16216 sha256=54ddf4475b03fbcd70e8f956c68e775487b5c4015bbeeb8002c043f253fdcd37\n  Stored in directory: /home/newcomer/.cache/pip/wheels/5d/79/49/b89a41fd3d8780ce2c21c7f2debe45f3c6b08d8aef400e3df1\nSuccessfully built future gputil ptitprince\nInstalling collected packages: torchao, py-spy, pure-eval, ptyprocess, opencensus-context, gputil, distlib, colorful, brotli, websockets, uvloop, uvicorn, toolz, tensorboardX, tblib, sqlalchemy, soupsieve, six, ray-haproxy, python-multipart, python-discovery, pyparsing, pycparser, pyasn1, proto-plus, prompt_toolkit, prometheus-client, pexpect, parso, opentelemetry-proto, opentelemetry-api, msgpack, mmh3, matplotlib-inline, Mako, loralib, locket, kiwisolver, jmespath, itsdangerous, ipython-pygments-lexers, httptools, httpcore, googleapis-common-protos, future, fonttools, faiss-cpu, executing, docutils, cycler, contourpy, colorlog, colorama, cmaes, blinker, backports.zstd, asttokens, aioitertools, watchfiles, virtualenv, starlette, stack_data, rsa, python-dateutil, pyasn1-modules, partd, opentelemetry-semantic-conventions, jedi, hyperopt, httpx, grpcio-reflection, flask, cffi, beautifulsoup4, alembic, optuna, opentelemetry-sdk, matplotlib, ipython, flask-compress, fastapi, dask, cryptography, botocore, awscli, aiohttp_cors, seaborn, ray, opentelemetry-exporter-prometheus, hiplot, google-auth, captum, aiobotocore, accelerate, s3fs, ptitprince, google-api-core, sentence-transformers, peft, opencensus\n  Attempting uninstall: python-dateutil\n    Found existing installation: python-dateutil 4.0.0\n    Uninstalling python-dateutil-4.0.0:\n      Successfully uninstalled python-dateutil-4.0.0\nSuccessfully installed Mako-1.4.3 accelerate-1.16.0 aiobotocore-3.10.0 aiohttp_cors-0.8.1 aioitertools-0.13.0 alembic-1.20.1 asttokens-3.0.2 awscli-1.46.3 backports.zstd-1.9.0 beautifulsoup4-4.15.0 blinker-1.9.0 botocore-1.43.117 brotli-1.2.1 captum-0.9.0 cffi-2.1.1 cmaes-0.13.1 colorama-0.4.6 colorful-0.5.8 colorlog-6.12.0 contourpy-1.4.0 cryptography-51.0.1 cycler-0.12.1 dask-2026.11.0 distlib-0.4.5 docutils-0.19 executing-2.3.0 faiss-cpu-1.16.1 fastapi-0.168.4 flask-3.1.3 flask-compress-1.26 fonttools-4.69.1 future-0.18.3 google-api-core-2.46.2 google-auth-2.63.7 googleapis-common-protos-1.76.0 gputil-1.4.0 grpcio-reflection-1.86.1 hiplot-0.1.33 httpcore-1.0.9 httptools-0.9.0 httpx-0.29.0 hyperopt-0.3.0 ipython-9.19.1 ipython-pygments-lexers-1.2.0 itsdangerous-2.2.0 jedi-0.20.2 jmespath-1.1.0 kiwisolver-1.5.1 locket-1.0.0 loralib-0.1.2 matplotlib-3.11.2 matplotlib-inline-0.2.2 mmh3-5.3.2 msgpack-1.2.4 opencensus-0.11.4 opencensus-context-0.1.3 opentelemetry-api-1.46.2 opentelemetry-exporter-prometheus-0.67b2 opentelemetry-proto-1.46.2 opentelemetry-sdk-1.46.2 opentelemetry-semantic-conventions-0.67b2 optuna-5.1.0 parso-0.8.8 partd-1.4.2 peft-0.22.0 pexpect-4.9.0 prometheus-client-0.27.0 prompt_toolkit-3.0.53 proto-plus-1.29.0 ptitprince-0.3.1 ptyprocess-0.7.0 pure-eval-0.2.4 py-spy-0.4.4 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.12 pyparsing-3.3.4 python-dateutil-2.9.0.post0 python-discovery-1.9.15 python-multipart-0.0.37 ray-2.61.0 ray-haproxy-2.8.25 rsa-4.7.2 s3fs-2026.9.0 seaborn-0.13.2 sentence-transformers-6.3.0 six-1.17.0 soupsieve-4.1.6 sqlalchemy-2.1.10 stack_data-0.6.3 starlette-1.11.2 tblib-3.2.2 tensorboardX-2.6.5 toolz-1.2.0 torchao-0.18.0 uvicorn-0.58.0 uvloop-0.24.0 virtualenv-21.19.0 watchfiles-1.3.0 websockets-17.4\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "pip install ludwig[llm]",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 3.6,
+        "stdout": "Defaulting to user installation because normal site-packages is not writeable\nRequirement already satisfied: ludwig[llm] in /home/newcomer/.local/lib/python3.12/site-packages (0.18.1)\nRequirement already satisfied: absl-py in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[llm]) (2.5.1)\nRequirement already satisfied: bitsandbytes>=0.44.0 in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[llm]) (0.51.0)\nRequirement already satisfied: dataclasses-json in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[llm]) (0.6.7)\nRequirement already satisfied: datasets in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[llm]) (5.2.0)\nRequirement already satisfied: filelock in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[llm]) (4.7.0)\nRequirement already satisfied: fsspec[http] in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[llm]) (2026.9.0)\nRequirement already satisfied: gpustat in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[llm]) (1.1.1)\nRequirement already satisfied: jsonschema>=4.17 in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[llm]) (4.26.0)\nRequirement already satisfied: kaggle in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[llm]) (2.2.6)\nRequirement already satisfied: lxml in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[llm]) (6.2.1)\nRequirement already satisfied: numpy>=1.24 in /home/newcomer/.local/lib/pytho\n[... cut ...]\nocal/lib/python3.12/site-packages (from kernels<0.20,>=0.19.1->transformers>=5.0->ludwig[llm]) (0.15.3)\nRequirement already satisfied: mdurl~=0.1 in /home/newcomer/.local/lib/python3.12/site-packages (from markdown-it-py>=2.2.0->rich>=12.4.4->ludwig[llm]) (0.1.2)\nRequirement already satisfied: annotated-types>=0.6.0 in /home/newcomer/.local/lib/python3.12/site-packages (from pydantic<3.0.0,>=2.0.0->spacy>=2.3->ludwig[llm]) (0.8.0)\nRequirement already satisfied: pydantic-core==2.50.5 in /home/newcomer/.local/lib/python3.12/site-packages (from pydantic<3.0.0,>=2.0.0->spacy>=2.3->ludwig[llm]) (2.50.5)\nRequirement already satisfied: typing-inspection>=0.4.4 in /home/newcomer/.local/lib/python3.12/site-packages (from pydantic<3.0.0,>=2.0.0->spacy>=2.3->ludwig[llm]) (0.4.5)\nRequirement already satisfied: six>=1.5 in /home/newcomer/.local/lib/python3.12/site-packages (from python-dateutil>=2.9.0->pandas>=2.0->ludwig[llm]) (1.17.0)\nRequirement already satisfied: mpmath<1.4,>=1.1.0 in /home/newcomer/.local/lib/python3.12/site-packages (from sympy>=1.13.3->torch>=2.11->ludwig[llm]) (1.3.0)\nRequirement already satisfied: blis<1.4.0,>=1.3.0 in /home/newcomer/.local/lib/python3.12/site-packages (from thinc!=9.*,<10.1.0,>=8.3.12->spacy>=2.3->ludwig[llm]) (1.3.4)\nRequirement already satisfied: shellingham>=1.3.0 in /home/newcomer/.local/lib/python3.12/site-packages (from typer<1.0.0,>=0.3.0->spacy>=2.3->ludwig[llm]) (1.5.4)\nRequirement already satisfied: annotated-doc>=0.0.2 in /home/newcomer/.local/lib/python3.12/site-packages (from typer<1.0.0,>=0.3.0->spacy>=2.3->ludwig[llm]) (0.0.7)\nRequirement already satisfied: mypy-extensions>=0.3.0 in /home/newcomer/.local/lib/python3.12/site-packages (from typing-inspect<1,>=0.4.0->dataclasses-json->ludwig[llm]) (1.2.0)\nRequirement already satisfied: cloudpathlib>=0.7.0 in /home/newcomer/.local/lib/python3.12/site-packages (from weasel<2.0.0,>=1.0.1->spacy>=2.3->ludwig[llm]) (0.26.0)\nRequirement already satisfied: smart-open>=5.2.1 in /home/newcomer/.local/lib/python3.12/site-packages (from smart-open[http]>=5.2.1->weasel<2.0.0,>=1.0.1->spacy>=2.3->ludwig[llm]) (10.0.6)\nRequirement already satisfied: markupsafe>=2.1.1 in /home/newcomer/.local/lib/python3.12/site-packages (from werkzeug>=1.0.1->tensorboard->ludwig[llm]) (3.0.4)\nRequirement already satisfied: webencodings in /home/newcomer/.local/lib/python3.12/site-packages (from bleach->kaggle->ludwig[llm]) (0.6.1)\nRequirement already satisfied: mdit-py-plugins in /home/newcomer/.local/lib/python3.12/site-packages (from jupytext->kaggle->ludwig[llm]) (0.8.0)\nRequirement already satisfied: nbformat in /home/newcomer/.local/lib/python3.12/site-packages (from jupytext->kaggle->ludwig[llm]) (5.11.1)\nRequirement already satisfied: text-unidecode>=1.3 in /home/newcomer/.local/lib/python3.12/site-packages (from python-slugify->kaggle->ludwig[llm]) (1.3)\nRequirement already satisfied: anyio>=4.10 in /home/newcomer/.local/lib/python3.12/site-packages (from httpx2<3,>=2.0.0->huggingface_hub>=0.25.0->peft>=0.10.0->ludwig[llm]) (4.16.0)\nRequirement already satisfied: httpcore2==2.18.1 in /home/newcomer/.local/lib/python3.12/site-packages (from httpx2<3,>=2.0.0->huggingface_hub>=0.25.0->peft>=0.10.0->ludwig[llm]) (2.18.1)\nRequirement already satisfied: truststore>=0.10 in /home/newcomer/.local/lib/python3.12/site-packages (from httpx2<3,>=2.0.0->huggingface_hub>=0.25.0->peft>=0.10.0->ludwig[llm]) (0.10.5)\nRequirement already satisfied: h11>=0.16 in /home/newcomer/.local/lib/python3.12/site-packages (from httpcore2==2.18.1->httpx2<3,>=2.0.0->huggingface_hub>=0.25.0->peft>=0.10.0->ludwig[llm]) (0.16.0)\nRequirement already satisfied: wrapt in /home/newcomer/.local/lib/python3.12/site-packages (from smart-open>=5.2.1->smart-open[http]>=5.2.1->weasel<2.0.0,>=1.0.1->spacy>=2.3->ludwig[llm]) (2.5.2)\nRequirement already satisfied: fastjsonschema>=2.15 in /home/newcomer/.local/lib/python3.12/site-packages (from nbformat->jupytext->kaggle->ludwig[llm]) (2.22.3)\nRequirement already satisfied: jupyter-core!=5.0.*,>=4.12 in /home/newcomer/.local/lib/python3.12/site-packages (from nbformat->jupytext->kaggle->ludwig[llm]) (5.9.1)\nRequirement already satisfied: traitlets>=5.1 in /home/newcomer/.local/lib/python3.12/site-packages (from nbformat->jupytext->kaggle->ludwig[llm]) (5.16.1)\nRequirement already satisfied: platformdirs>=2.5 in /home/newcomer/.local/lib/python3.12/site-packages (from jupyter-core!=5.0.*,>=4.12->nbformat->jupytext->kaggle->ludwig[llm]) (4.16.0)\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "export HUGGING_FACE_HUB_TOKEN=\"abc123token\"",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "ludwig train --config model.yaml --dataset \"ludwig://alpaca\"",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 10.5,
+        "stdout": "generated new fontManager\nHTTP Request: GET https://huggingface.co/api/agent-harnesses \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://huggingface.co/api/organizations/kernels-community/overview \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://huggingface.co/api/kernels/kernels-community/quantization-bitsandbytes/refs \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://huggingface.co/api/kernels/kernels-community/quantization-bitsandbytes/tree/9e718f6135911f554c10ac3bbab6c563e21a117b/build?recursive=false&expand=false \"HTTP/1.1 200 OK\"\nHTTP Request: HEAD https://huggingface.co/kernels/kernels-community/quantization-bitsandbytes/resolve/9e718f6135911f554c10ac3bbab6c563e21a117b/build/torch216-cpu-x86_64-linux/metadata.json \"HTTP/1.1 307 Temporary Redirect\"\nWarning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\nHTTP Request: GET https://huggingface.co/api/resolve-cache/kernels/kernels-community/quantization-bitsandbytes/9e718f6135911f554c10ac3bbab6c563e21a117b/build%2Ftorch216-cpu-x86_64-linux%2Fmetadata.json?%2Fkernels%2Fkernels-community%2Fquantization-bitsandbytes%2Fresolve%2F9e718f6135911f554c10ac3bbab6c563e21a117b%2Fbuild%2Ftorch216-cpu-x86_64-linux%2Fmetadata.json=&etag=%220f37ca46f1c31679b85e5c74e0666b024f489fb9%22 \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://huggingface.co/api/kernels/kernels-community/quantization-bitsandbytes/tree/9e718f6135911f554c10ac3bbab6c563e21a117b?recursive=true&expand=false \"HTTP/1.1 200 OK\"\nHTTP Request: HEAD https://huggingface.co/kernels/kernels-community/quantization-bitsandbytes/resolve/9e718f6135911f554c10ac3bbab6c563e21a117b/build/torch216-cpu-x86_64-linux/__init__.py \"HTTP/1.1 307 Temporary Redirect\"\nHTTP Request: HEAD https://huggingface.co/kernels/kernels-community/quantization-bitsandbytes/resolve/9e718f6135911f554c10ac3bbab6c563e21a117b/build/torch216-cpu-x86_64-linux/_ops.py \"HTTP/1.1 307 Temporary Redirect\"\nHTTP Request: GET https://huggingface.co/api/resolve-cache/kernels/kernels-community/quantization-bitsandbytes/9e718f6135911f554c10ac3bbab6c563e21a117b/build%2Ftorch216-cpu-x86_64-linux%2F__init__.py?%2Fkernels%2Fkernels-community%2Fquantization-bitsandbytes%2Fresolve%2F9e718f6135911f554c10ac3bbab6c563e21a117b%2Fbuild%2Ftorch216-cpu-x86_64-linux%2F__init__.py=&etag=%22349225bd8e376aa86dee0b59f81e4b5ce6d036d8%22 \"HTTP/1.1 200 OK\"\nHTTP Request: HEAD https://huggingface.co/kernels/kernels-community/quantization-bitsandbytes/resolve/9e718f6135911f554c10ac3bbab6c563e21a117b/build/torch216-cpu-x86_64-linux/metadata.json.sigstore \"HTTP/1.1 307 Temporary Redirect\"\nHTTP Request: HEAD https://huggingface.co/kernels/kernels-community/quantization-bitsandbytes/resolve/9e718f6135911f554c10ac3bbab6c563e21a117b/build/torch216-cpu-x86_64-linux/symbols.json \"HTTP/1.1 307 Temporary Redirect\"\nHTTP Request: HEAD https://huggingface.co/kernels/kernels-community/quantization-bitsandbytes/resolve/9e718f6135911f554c10ac3bbab6c563e21a117b/build/torch216-cpu-x86_64-linux/custom_ops.py \"HTTP/1.1 307 Temporary Redirect\"\nHTTP Request: GET https://huggingface.co/api/kernels/kernels-community/quantization-bitsandbytes/xet-read-token/9e718f6135911f554c10ac3bbab6c563e21a117b \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://huggingface.co/api/resolve-cache/kernels/kernels-community/quantization-bitsandbytes/9e718f6135911f554c10ac3bbab6c563e21a117b/build%2Ftorch216-cpu-x86_64-linux%2Fmetadata.json.sigstore?%2Fkernels%2Fkernels-community%2Fquantization-bitsandbytes%2Fresolve%2F9e718f6135911f554c10ac3bbab6c563e21a117b%2Fbuild%2Ftorch216-cpu-x86_64-linux%2Fmetadata.json.sigstore=&etag=%2258b48162adc93abf62f7b23b328f1160167512f9%22 \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://huggingface.co/api/resolve-cache/kernels/kernels-community/quantization-bitsandbytes/9e718f6135911f554c10ac3bbab6c563e21a117b/build%2Ftorch216-cpu-x86_64-linux%2F_ops.py?%2Fkernels%2Fkernels-community%2Fquantization-bitsandbytes%2Fresolve%2F9e718f6135911f554c10ac3bbab6c563e21a117b%2Fbuild%2Ftorch216-cpu-x86_64-linux%2F_ops.py=&etag=%2249772de45107c65b0d92e064b2d9c83e01a0cd9d%22 \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://huggingface.co/api/resolve-cache/kernels/kernels-community/quantization-bitsandbytes/9e718f6135911f554c10ac3bbab6c563e21a117b/build%2Ftorch216-cpu-x86_64-linux%2Fsymbols.json?%2Fkernels%2Fkernels-community%2Fquantization-bitsandbytes%2Fresolve%2F9e718f6135911f554c10ac3bbab6c563e21a117b%2Fbuild%2Ftorch216-cpu-x86_64-linux%2Fsymbols.json=&etag=%22949cc9ae7a69dcd5a9d35580237d42510958072e%22 \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://huggingface.co/api/resolve-cache/kernels/kernels-community/quantization-bitsandbytes/9e718f6135911f554c10ac3bbab6c563e21a117b/build%2Ftorch216-cpu-x86_64-linux%2Fcustom_ops.py?%2Fkernels%2Fkernels-community%2Fquantization-bitsandbytes%2Fresolve%2F9e718f6135911f554c10ac3bbab6c563e21a117b%2Fbuild%2Ftorch216-cpu-x86_64-linux%2Fcustom_ops.py=&etag=%227e77afc593f88b986888f5453d8bf39c61e5bc61%22 \"HTTP/1.1 200 OK\"\n",
+        "stderr": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n\rFetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]\rFetching 7 files:  29%|██▊       | 2/7 [00:00<00:00, 15.86it/s]\rFetching 7 files:  86%|████████▌ | 6/7 [00:00<00:00, 27.83it/s]\rFetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 11.07it/s]\nW1223 12:02:46.634000 456 torch/utils/_pytree.py:652] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.\nW1223 12:02:46.656000 456 torch/utils/_pytree.py:652] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.\nTraceback (most recent call last):\n  File \"/home/newcomer/.local/bin/ludwig\", line 8, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/home/newcomer/.local/lib/python3.12/site-packages/ludwig/cli.py\", line 197, in main\n    CLI()\n  File \"/home/newcomer/.local/lib/python3.12/site-packages/ludwig/cli.py\", line 72, in __init__\n    getattr(self, args.command)()\n  File \"/home/newcomer/.local/lib/python3.12/site-packages/ludwig/cli.py\", line 77, in train\n    train.cli(sys.argv[2:])\n  File \"/home/newcomer/.local/lib/python3.12/site-packages/ludwig/train.py\", line 336, in cli\n    args = parser.parse_args(sys_argv)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/argparse.py\", line 1908, in parse_args\n    args, argv = self.parse_known_args(args, namespace)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/argparse.py\", line 1941, in parse_known_args\n    namespace, args = self._parse_known_args(args, namespace)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/argparse.py\", line 2162, in _parse_known_args\n    start_index = consume_optional(start_index)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/argparse.py\", line 2102, in consume_optional\n    take_action(action, args, option_string)\n  File \"/usr/lib/python3.12/argparse.py\", line 2001, in take_action\n    argument_values = self._get_values(action, argument_strings)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/argparse.py\", line 2544, in _get_values\n    value = self._get_value(action, arg_string)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/argparse.py\", line 2577, in _get_value\n    result = type_func(arg_string)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/newcomer/.local/lib/python3.12/site-packages/ludwig/utils/data_utils.py\", line 426, in load_yaml\n    with open_file(yaml_fp, \"r\") as f:\n  File \"/usr/lib/python3.12/contextlib.py\", line 137, in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n  File \"/home/newcomer/.local/lib/python3.12/site-packages/ludwig/utils/fs_utils.py\", line 329, in open_file\n    with fs.open(path, *args, **kwargs) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/newcomer/.local/lib/python3.12/site-packages/fsspec/spec.py\", line 1405, in open\n    self.open(\n  File \"/home/newcomer/.local/lib/python3.12/site-packages/fsspec/spec.py\", line 1417, in open\n    f = self._open(\n        ^^^^^^^^^^^\n  File \"/home/newcomer/.local/lib/python3.12/site-packages/fsspec/implementations/local.py\", line 216, in _open\n    return LocalFileOpener(path, mode, fs=self, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/newcomer/.local/lib/python3.12/site-packages/fsspec/implementations/local.py\", line 393, in __init__\n    self._open()\n  File \"/home/newcomer/.local/lib/python3.12/site-packages/fsspec/implementations/local.py\", line 398, in _open\n    self.f = open(self.path, mode=self.mode)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/newcomer/ludwig/model.yaml'\n",
+        "pipe_codes": [
+         1
+        ]
+       }
+      ],
+      "failed_step": 6,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "ludwig",
+       "listing": "/home/newcomer/ludwig\n.\n..\n.actrc\n.claude\n.deepsource.toml\n.devcontainer\n.flake8\n.git\n.github\n.gitignore\n.nojekyll\n.plan\n.plan-lazy-preprocessing.md\n.pre-commit-config.yaml\n.protolint.yaml\n.vscode\nCODEOWNERS\nCODE_OF_CONDUCT.md\nCONTRIBUTING.md\nIMPROVEMENT_PLAN.md\nLICENSE\nNOTICE\nREADME.md\nREADME_KR.md\nRELEASES.md\nSECURITY.md\ndocker\ndocs\nexamples\nimages\nludwig\nnotebooks\npyproject.toml\npytest.ini\nschemastore\nscripts\ntests\n"
+      },
+      "commits": [
+       "1567bf9cac6210a9b4ec855425c44261c056c6e4"
+      ]
+     },
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/ludwig-ai/ludwig.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 2.4,
+        "stdout": "",
+        "stderr": "Cloning into 'ludwig'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd ludwig",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "pip install ludwig",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 132.1,
+        "stdout": "Defaulting to user installation because normal site-packages is not writeable\nCollecting ludwig\n  Downloading ludwig-0.18.1-py3-none-any.whl.metadata (26 kB)\nCollecting absl-py (from ludwig)\n  Downloading absl_py-2.5.1-py3-none-any.whl.metadata (3.3 kB)\nCollecting bitsandbytes>=0.44.0 (from ludwig)\n  Downloading bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl.metadata (10 kB)\nCollecting dataclasses-json (from ludwig)\n  Downloading dataclasses_json-0.6.7-py3-none-any.whl.metadata (25 kB)\nCollecting datasets (from ludwig)\n  Downloading datasets-5.2.0-py3-none-any.whl.metadata (24 kB)\nCollecting filelock (from ludwig)\n  Downloading filelock-4.7.0-py3-none-any.whl.metadata (2.3 kB)\nCollecting fsspec[http] (from ludwig)\n  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)\nCollecting gpustat (from ludwig)\n  Downloading gpustat-1.1.1.tar.gz (98 kB)\n     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 98.1/98.1 kB 5.6 MB/s eta 0:00:00\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting jsonschema>=4.17 (from ludwig)\n  Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)\nCollecting kaggle (from ludwig)\n  Downloading kaggle-2.2.6-py3-none-any.whl.metadata (17 kB)\nCollecting lxml \n[... cut ...]\n, xxhash, xlrd, wrapt, webencodings, wcwidth, wasabi, urllib3, tzdata, typing-extensions, truststore, triton, traitlets, tqdm, torchinfo, torchcodec, tomlkit, threadpoolctl, tensorboard-data-server, tabulate, sympy, spacy-loggers, spacy-legacy, shellingham, setuptools, sentencepiece, safetensors, rpds-py, regex, pyyaml, python-slugify, python-dotenv, pygments, pyarrow, py, psutil, protobuf, propcache, platformdirs, pillow, packaging, nvidia-nvtx, nvidia-nccl-cu13, nvidia-cusparse, nvidia-cufile, nvidia-cufft, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, nvidia-cuda-cccl, numpy, networkx, narwhals, mypy-extensions, murmurhash, multidict, mdurl, markupsafe, markdown, lxml, idna, hf-xet, h11, fsspec, frozenlist, filelock, fastjsonschema, et-xmlfile, dill, decorator, cymem, cuda-pathfinder, confection, cloudpickle, cloudpathlib, click, charset_normalizer, certifi, catalogue, attrs, annotated-types, annotated-doc, aiohappyeyeballs, absl-py, yarl, werkzeug, typing-inspection, typing-inspect, srsly, smart-open, scipy, retry, requests, referencing, python-dateutil, pydantic-core, preshed, openpyxl, nvidia-nvshmem-cu13, nvidia-cublas, multiprocess, marshmallow, markdown-it-py, lightning-utilities, jupyter-core, joblib, jinja2, httpcore2, grpcio, cuda-bindings, blis, blessed, bleach, anyio, aiosignal, tensorboard, scikit-learn, sacremoses, rich, pydantic, pandas, nvidia-cusolver, nvidia-cudnn-cu13, mdit-py-plugins, kagglesdk, jsonschema-specifications, httpx2, gpustat, dataclasses-json, aiohttp, typer, torch, thinc, jsonschema, huggingface-hub, weasel, torchvision, torchmetrics, torchaudio, tokenizers, nbformat, kernels, datasets, bitsandbytes, transformers, spacy, jupytext, kaggle, ludwig\nSuccessfully installed absl-py-2.5.1 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 bitsandbytes-0.51.0 bleach-6.4.0 blessed-1.53.0 blis-1.3.4 catalogue-2.0.10 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 cloudpathlib-0.26.0 cloudpickle-3.1.3 confection-1.3.4 cuda-bindings-13.5.1 cuda-pathfinder-1.10.2 cuda-toolkit-13.2.2 cymem-2.0.16 dataclasses-json-0.6.7 datasets-5.2.0 decorator-5.3.2 dill-0.4.1 et-xmlfile-2.0.0 fastjsonschema-2.22.3 filelock-4.7.0 frozenlist-1.8.0 fsspec-2026.9.0 gpustat-1.1.1 grpcio-1.86.1 h11-0.16.0 hf-xet-1.8.2 httpcore2-2.18.1 httpx2-2.18.1 huggingface-hub-2.8.0 idna-3.22 jinja2-3.1.6 jinxed-2.1.1 joblib-1.6.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 jupyter-core-5.9.1 jupytext-1.19.8 kaggle-2.2.6 kagglesdk-0.1.40 kernels-0.19.3 lightning-utilities-0.15.3 ludwig-0.18.1 lxml-6.2.1 markdown-3.11.4 markdown-it-py-4.4.0 markupsafe-3.0.4 marshmallow-3.26.2 mdit-py-plugins-0.8.0 mdurl-0.1.2 mpmath-1.3.0 multidict-7.3.0 multiprocess-0.70.19 murmurhash-1.0.16 mypy-extensions-1.2.0 narwhals-2.31.0 nbformat-5.11.1 networkx-3.7 numpy-2.5.5 nvidia-cublas-13.4.3.11 nvidia-cuda-cccl-13.3.5.0.6 nvidia-cuda-cupti-13.2.86 nvidia-cuda-nvrtc-13.2.86 nvidia-cuda-runtime-13.2.86 nvidia-cudnn-cu13-9.28.1.4 nvidia-cufft-12.2.0.57 nvidia-cufile-1.17.1.22 nvidia-cusolver-12.2.0.11 nvidia-cusparse-12.7.10.12 nvidia-cusparselt-cu13-0.8.1.post1 nvidia-ml-py-13.620.70 nvidia-nccl-cu13-2.32.3 nvidia-nvjitlink-13.5.79 nvidia-nvshmem-cu13-3.8.0 nvidia-nvtx-13.2.86 openpyxl-3.1.5 packaging-26.4 pandas-3.1.2 pillow-13.0.0 platformdirs-4.16.0 preshed-3.0.16 propcache-0.5.4 protobuf-7.37.1 psutil-7.2.2 py-1.11.0 py-cpuinfo-9.0.0 pyarrow-27.0.0 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.1 python-dateutil-4.0.0 python-dotenv-1.2.4 python-slugify-9.2.1 pyyaml-6.0.5 referencing-0.37.0 regex-2026.12.19 requests-2.34.2 retry-0.9.2 rich-15.0.0 rpds-py-2026.9.1 sacremoses-0.2.0 safetensors-0.8.0 scikit-learn-1.10.0 scipy-1.18.1 sentencepiece-0.2.3 setuptools-84.2.1 shellingham-1.5.4 smart-open-10.0.6 spacy-3.8.21 spacy-legacy-3.0.12 spacy-loggers-1.0.5 srsly-2.5.6 sympy-1.14.0 tabulate-0.10.0 tensorboard-2.22.0 tensorboard-data-server-0.7.2 text-unidecode-1.3 thinc-10.0.0 threadpoolctl-3.8.0 tokenizers-0.23.3 tomlkit-0.15.3 torch-2.16.0 torchaudio-2.11.1 torchcodec-1.0.0 torchinfo-1.8.0 torchmetrics-1.9.0 torchvision-0.29.2 tqdm-4.70.2 traitlets-5.16.1 transformers-5.27.1 triton-3.9.0 truststore-0.10.5 typer-0.29.5 typing-extensions-4.16.0 typing-inspect-0.9.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.1 wasabi-1.1.3 wcwidth-0.9.6 weasel-1.1.0 webencodings-0.6.1 werkzeug-3.1.9 wrapt-2.5.2 xlrd-2.0.2 xlwt-1.3.0 xxhash-4.1.0 yarl-1.25.1\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "pip install ludwig[full]",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 38.5,
+        "stdout": "Defaulting to user installation because normal site-packages is not writeable\nRequirement already satisfied: ludwig[full] in /home/newcomer/.local/lib/python3.12/site-packages (0.18.1)\nRequirement already satisfied: absl-py in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[full]) (2.5.1)\nRequirement already satisfied: bitsandbytes>=0.44.0 in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[full]) (0.51.0)\nRequirement already satisfied: dataclasses-json in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[full]) (0.6.7)\nRequirement already satisfied: datasets in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[full]) (5.2.0)\nRequirement already satisfied: filelock in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[full]) (4.7.0)\nRequirement already satisfied: fsspec[http] in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[full]) (2026.9.0)\nRequirement already satisfied: gpustat in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[full]) (1.1.1)\nRequirement already satisfied: jsonschema>=4.17 in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[full]) (4.26.0)\nRequirement already satisfied: kaggle in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[full]) (2.2.6)\nRequirement already satisfied: lxml in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[full]) (6.2.1)\nRequirement already satisfied: numpy>=1.24 in /home/newcomer/.loca\n[... cut ...]\n━━━━━━ 62.6/62.6 kB 28.4 MB/s eta 0:00:00\nBuilding wheels for collected packages: future, gputil, ptitprince\n  Building wheel for future (setup.py): started\n  Building wheel for future (setup.py): finished with status 'done'\n  Created wheel for future: filename=future-0.18.3-py3-none-any.whl size=492113 sha256=c5b52f953c931d031b53177b82bd0906607f3fb3de7d89ca8ce8acb9966260df\n  Stored in directory: /home/newcomer/.cache/pip/wheels/f1/54/27/4e5cb4bd05116c097877e85a206a2e08d301aaa9b7af719909\n  Building wheel for gputil (setup.py): started\n  Building wheel for gputil (setup.py): finished with status 'done'\n  Created wheel for gputil: filename=gputil-1.4.0-py3-none-any.whl size=7434 sha256=4cd8721a5c106b2bcc37b5f3631d0d654c98c88afc5da10a1ac0a9186716e48b\n  Stored in directory: /home/newcomer/.cache/pip/wheels/92/a8/b7/d8a067c31a74de9ca252bbe53dea5f896faabd25d55f541037\n  Building wheel for ptitprince (pyproject.toml): started\n  Building wheel for ptitprince (pyproject.toml): finished with status 'done'\n  Created wheel for ptitprince: filename=ptitprince-0.3.1-py3-none-any.whl size=16216 sha256=54ddf4475b03fbcd70e8f956c68e775487b5c4015bbeeb8002c043f253fdcd37\n  Stored in directory: /home/newcomer/.cache/pip/wheels/5d/79/49/b89a41fd3d8780ce2c21c7f2debe45f3c6b08d8aef400e3df1\nSuccessfully built future gputil ptitprince\nInstalling collected packages: torchao, py-spy, pure-eval, ptyprocess, opencensus-context, gputil, distlib, colorful, brotli, websockets, uvloop, uvicorn, toolz, tensorboardX, tblib, sqlalchemy, soupsieve, six, ray-haproxy, python-multipart, python-discovery, pyparsing, pycparser, pyasn1, proto-plus, prompt_toolkit, prometheus-client, pexpect, parso, opentelemetry-proto, opentelemetry-api, msgpack, mmh3, matplotlib-inline, Mako, loralib, locket, kiwisolver, jmespath, itsdangerous, ipython-pygments-lexers, httptools, httpcore, googleapis-common-protos, future, fonttools, faiss-cpu, executing, docutils, cycler, contourpy, colorlog, colorama, cmaes, blinker, backports.zstd, asttokens, aioitertools, watchfiles, virtualenv, starlette, stack_data, rsa, python-dateutil, pyasn1-modules, partd, opentelemetry-semantic-conventions, jedi, hyperopt, httpx, grpcio-reflection, flask, cffi, beautifulsoup4, alembic, optuna, opentelemetry-sdk, matplotlib, ipython, flask-compress, fastapi, dask, cryptography, botocore, awscli, aiohttp_cors, seaborn, ray, opentelemetry-exporter-prometheus, hiplot, google-auth, captum, aiobotocore, accelerate, s3fs, ptitprince, google-api-core, sentence-transformers, peft, opencensus\n  Attempting uninstall: python-dateutil\n    Found existing installation: python-dateutil 4.0.0\n    Uninstalling python-dateutil-4.0.0:\n      Successfully uninstalled python-dateutil-4.0.0\nSuccessfully installed Mako-1.4.3 accelerate-1.16.0 aiobotocore-3.10.0 aiohttp_cors-0.8.1 aioitertools-0.13.0 alembic-1.20.1 asttokens-3.0.2 awscli-1.46.3 backports.zstd-1.9.0 beautifulsoup4-4.15.0 blinker-1.9.0 botocore-1.43.117 brotli-1.2.1 captum-0.9.0 cffi-2.1.1 cmaes-0.13.1 colorama-0.4.6 colorful-0.5.8 colorlog-6.12.0 contourpy-1.4.0 cryptography-51.0.1 cycler-0.12.1 dask-2026.11.0 distlib-0.4.5 docutils-0.19 executing-2.3.0 faiss-cpu-1.16.1 fastapi-0.168.4 flask-3.1.3 flask-compress-1.26 fonttools-4.69.1 future-0.18.3 google-api-core-2.46.2 google-auth-2.63.7 googleapis-common-protos-1.76.0 gputil-1.4.0 grpcio-reflection-1.86.1 hiplot-0.1.33 httpcore-1.0.9 httptools-0.9.0 httpx-0.29.0 hyperopt-0.3.0 ipython-9.19.1 ipython-pygments-lexers-1.2.0 itsdangerous-2.2.0 jedi-0.20.2 jmespath-1.1.0 kiwisolver-1.5.1 locket-1.0.0 loralib-0.1.2 matplotlib-3.11.2 matplotlib-inline-0.2.2 mmh3-5.3.2 msgpack-1.2.4 opencensus-0.11.4 opencensus-context-0.1.3 opentelemetry-api-1.46.2 opentelemetry-exporter-prometheus-0.67b2 opentelemetry-proto-1.46.2 opentelemetry-sdk-1.46.2 opentelemetry-semantic-conventions-0.67b2 optuna-5.1.0 parso-0.8.8 partd-1.4.2 peft-0.22.0 pexpect-4.9.0 prometheus-client-0.27.0 prompt_toolkit-3.0.53 proto-plus-1.29.0 ptitprince-0.3.1 ptyprocess-0.7.0 pure-eval-0.2.4 py-spy-0.4.4 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.12 pyparsing-3.3.4 python-dateutil-2.9.0.post0 python-discovery-1.9.15 python-multipart-0.0.37 ray-2.61.0 ray-haproxy-2.8.25 rsa-4.7.2 s3fs-2026.9.0 seaborn-0.13.2 sentence-transformers-6.3.0 six-1.17.0 soupsieve-4.1.6 sqlalchemy-2.1.10 stack_data-0.6.3 starlette-1.11.2 tblib-3.2.2 tensorboardX-2.6.5 toolz-1.2.0 torchao-0.18.0 uvicorn-0.58.0 uvloop-0.24.0 virtualenv-21.19.0 watchfiles-1.3.0 websockets-17.4\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "pip install ludwig[llm]",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 3.6,
+        "stdout": "Defaulting to user installation because normal site-packages is not writeable\nRequirement already satisfied: ludwig[llm] in /home/newcomer/.local/lib/python3.12/site-packages (0.18.1)\nRequirement already satisfied: absl-py in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[llm]) (2.5.1)\nRequirement already satisfied: bitsandbytes>=0.44.0 in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[llm]) (0.51.0)\nRequirement already satisfied: dataclasses-json in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[llm]) (0.6.7)\nRequirement already satisfied: datasets in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[llm]) (5.2.0)\nRequirement already satisfied: filelock in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[llm]) (4.7.0)\nRequirement already satisfied: fsspec[http] in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[llm]) (2026.9.0)\nRequirement already satisfied: gpustat in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[llm]) (1.1.1)\nRequirement already satisfied: jsonschema>=4.17 in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[llm]) (4.26.0)\nRequirement already satisfied: kaggle in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[llm]) (2.2.6)\nRequirement already satisfied: lxml in /home/newcomer/.local/lib/python3.12/site-packages (from ludwig[llm]) (6.2.1)\nRequirement already satisfied: numpy>=1.24 in /home/newcomer/.local/lib/pytho\n[... cut ...]\nocal/lib/python3.12/site-packages (from kernels<0.20,>=0.19.1->transformers>=5.0->ludwig[llm]) (0.15.3)\nRequirement already satisfied: mdurl~=0.1 in /home/newcomer/.local/lib/python3.12/site-packages (from markdown-it-py>=2.2.0->rich>=12.4.4->ludwig[llm]) (0.1.2)\nRequirement already satisfied: annotated-types>=0.6.0 in /home/newcomer/.local/lib/python3.12/site-packages (from pydantic<3.0.0,>=2.0.0->spacy>=2.3->ludwig[llm]) (0.8.0)\nRequirement already satisfied: pydantic-core==2.50.5 in /home/newcomer/.local/lib/python3.12/site-packages (from pydantic<3.0.0,>=2.0.0->spacy>=2.3->ludwig[llm]) (2.50.5)\nRequirement already satisfied: typing-inspection>=0.4.4 in /home/newcomer/.local/lib/python3.12/site-packages (from pydantic<3.0.0,>=2.0.0->spacy>=2.3->ludwig[llm]) (0.4.5)\nRequirement already satisfied: six>=1.5 in /home/newcomer/.local/lib/python3.12/site-packages (from python-dateutil>=2.9.0->pandas>=2.0->ludwig[llm]) (1.17.0)\nRequirement already satisfied: mpmath<1.4,>=1.1.0 in /home/newcomer/.local/lib/python3.12/site-packages (from sympy>=1.13.3->torch>=2.11->ludwig[llm]) (1.3.0)\nRequirement already satisfied: blis<1.4.0,>=1.3.0 in /home/newcomer/.local/lib/python3.12/site-packages (from thinc!=9.*,<10.1.0,>=8.3.12->spacy>=2.3->ludwig[llm]) (1.3.4)\nRequirement already satisfied: shellingham>=1.3.0 in /home/newcomer/.local/lib/python3.12/site-packages (from typer<1.0.0,>=0.3.0->spacy>=2.3->ludwig[llm]) (1.5.4)\nRequirement already satisfied: annotated-doc>=0.0.2 in /home/newcomer/.local/lib/python3.12/site-packages (from typer<1.0.0,>=0.3.0->spacy>=2.3->ludwig[llm]) (0.0.7)\nRequirement already satisfied: mypy-extensions>=0.3.0 in /home/newcomer/.local/lib/python3.12/site-packages (from typing-inspect<1,>=0.4.0->dataclasses-json->ludwig[llm]) (1.2.0)\nRequirement already satisfied: cloudpathlib>=0.7.0 in /home/newcomer/.local/lib/python3.12/site-packages (from weasel<2.0.0,>=1.0.1->spacy>=2.3->ludwig[llm]) (0.26.0)\nRequirement already satisfied: smart-open>=5.2.1 in /home/newcomer/.local/lib/python3.12/site-packages (from smart-open[http]>=5.2.1->weasel<2.0.0,>=1.0.1->spacy>=2.3->ludwig[llm]) (10.0.6)\nRequirement already satisfied: markupsafe>=2.1.1 in /home/newcomer/.local/lib/python3.12/site-packages (from werkzeug>=1.0.1->tensorboard->ludwig[llm]) (3.0.4)\nRequirement already satisfied: webencodings in /home/newcomer/.local/lib/python3.12/site-packages (from bleach->kaggle->ludwig[llm]) (0.6.1)\nRequirement already satisfied: mdit-py-plugins in /home/newcomer/.local/lib/python3.12/site-packages (from jupytext->kaggle->ludwig[llm]) (0.8.0)\nRequirement already satisfied: nbformat in /home/newcomer/.local/lib/python3.12/site-packages (from jupytext->kaggle->ludwig[llm]) (5.11.1)\nRequirement already satisfied: text-unidecode>=1.3 in /home/newcomer/.local/lib/python3.12/site-packages (from python-slugify->kaggle->ludwig[llm]) (1.3)\nRequirement already satisfied: anyio>=4.10 in /home/newcomer/.local/lib/python3.12/site-packages (from httpx2<3,>=2.0.0->huggingface_hub>=0.25.0->peft>=0.10.0->ludwig[llm]) (4.16.0)\nRequirement already satisfied: httpcore2==2.18.1 in /home/newcomer/.local/lib/python3.12/site-packages (from httpx2<3,>=2.0.0->huggingface_hub>=0.25.0->peft>=0.10.0->ludwig[llm]) (2.18.1)\nRequirement already satisfied: truststore>=0.10 in /home/newcomer/.local/lib/python3.12/site-packages (from httpx2<3,>=2.0.0->huggingface_hub>=0.25.0->peft>=0.10.0->ludwig[llm]) (0.10.5)\nRequirement already satisfied: h11>=0.16 in /home/newcomer/.local/lib/python3.12/site-packages (from httpcore2==2.18.1->httpx2<3,>=2.0.0->huggingface_hub>=0.25.0->peft>=0.10.0->ludwig[llm]) (0.16.0)\nRequirement already satisfied: wrapt in /home/newcomer/.local/lib/python3.12/site-packages (from smart-open>=5.2.1->smart-open[http]>=5.2.1->weasel<2.0.0,>=1.0.1->spacy>=2.3->ludwig[llm]) (2.5.2)\nRequirement already satisfied: fastjsonschema>=2.15 in /home/newcomer/.local/lib/python3.12/site-packages (from nbformat->jupytext->kaggle->ludwig[llm]) (2.22.3)\nRequirement already satisfied: jupyter-core!=5.0.*,>=4.12 in /home/newcomer/.local/lib/python3.12/site-packages (from nbformat->jupytext->kaggle->ludwig[llm]) (5.9.1)\nRequirement already satisfied: traitlets>=5.1 in /home/newcomer/.local/lib/python3.12/site-packages (from nbformat->jupytext->kaggle->ludwig[llm]) (5.16.1)\nRequirement already satisfied: platformdirs>=2.5 in /home/newcomer/.local/lib/python3.12/site-packages (from jupyter-core!=5.0.*,>=4.12->nbformat->jupytext->kaggle->ludwig[llm]) (4.16.0)\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "export HUGGING_FACE_HUB_TOKEN=\"abc123token\"",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "ludwig train --config model.yaml --dataset \"ludwig://alpaca\"",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 10.4,
+        "stdout": "generated new fontManager\nHTTP Request: GET https://huggingface.co/api/agent-harnesses \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://huggingface.co/api/organizations/kernels-community/overview \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://huggingface.co/api/kernels/kernels-community/quantization-bitsandbytes/refs \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://huggingface.co/api/kernels/kernels-community/quantization-bitsandbytes/tree/9e718f6135911f554c10ac3bbab6c563e21a117b/build?recursive=false&expand=false \"HTTP/1.1 200 OK\"\nHTTP Request: HEAD https://huggingface.co/kernels/kernels-community/quantization-bitsandbytes/resolve/9e718f6135911f554c10ac3bbab6c563e21a117b/build/torch216-cpu-x86_64-linux/metadata.json \"HTTP/1.1 307 Temporary Redirect\"\nWarning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\nHTTP Request: GET https://huggingface.co/api/resolve-cache/kernels/kernels-community/quantization-bitsandbytes/9e718f6135911f554c10ac3bbab6c563e21a117b/build%2Ftorch216-cpu-x86_64-linux%2Fmetadata.json?%2Fkernels%2Fkernels-community%2Fquantization-bitsandbytes%2Fresolve%2F9e718f6135911f554c10ac3bbab6c563e21a117b%2Fbuild%2Ftorch216-cpu-x86_64-linux%2Fmetadata.json=&etag=%220f37ca46f1c31679b85e5c74e0666b024f489fb9%22 \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://huggingface.co/api/kernels/kernels-community/quantization-bitsandbytes/tree/9e718f6135911f554c10ac3bbab6c563e21a117b?recursive=true&expand=false \"HTTP/1.1 200 OK\"\nHTTP Request: HEAD https://huggingface.co/kernels/kernels-community/quantization-bitsandbytes/resolve/9e718f6135911f554c10ac3bbab6c563e21a117b/build/torch216-cpu-x86_64-linux/__init__.py \"HTTP/1.1 307 Temporary Redirect\"\nHTTP Request: HEAD https://huggingface.co/kernels/kernels-community/quantization-bitsandbytes/resolve/9e718f6135911f554c10ac3bbab6c563e21a117b/build/torch216-cpu-x86_64-linux/_ops.py \"HTTP/1.1 307 Temporary Redirect\"\nHTTP Request: HEAD https://huggingface.co/kernels/kernels-community/quantization-bitsandbytes/resolve/9e718f6135911f554c10ac3bbab6c563e21a117b/build/torch216-cpu-x86_64-linux/metadata.json.sigstore \"HTTP/1.1 307 Temporary Redirect\"\nHTTP Request: HEAD https://huggingface.co/kernels/kernels-community/quantization-bitsandbytes/resolve/9e718f6135911f554c10ac3bbab6c563e21a117b/build/torch216-cpu-x86_64-linux/symbols.json \"HTTP/1.1 307 Temporary Redirect\"\nHTTP Request: GET https://huggingface.co/api/resolve-cache/kernels/kernels-community/quantization-bitsandbytes/9e718f6135911f554c10ac3bbab6c563e21a117b/build%2Ftorch216-cpu-x86_64-linux%2F__init__.py?%2Fkernels%2Fkernels-community%2Fquantization-bitsandbytes%2Fresolve%2F9e718f6135911f554c10ac3bbab6c563e21a117b%2Fbuild%2Ftorch216-cpu-x86_64-linux%2F__init__.py=&etag=%22349225bd8e376aa86dee0b59f81e4b5ce6d036d8%22 \"HTTP/1.1 200 OK\"\nHTTP Request: HEAD https://huggingface.co/kernels/kernels-community/quantization-bitsandbytes/resolve/9e718f6135911f554c10ac3bbab6c563e21a117b/build/torch216-cpu-x86_64-linux/custom_ops.py \"HTTP/1.1 307 Temporary Redirect\"\nHTTP Request: GET https://huggingface.co/api/kernels/kernels-community/quantization-bitsandbytes/xet-read-token/9e718f6135911f554c10ac3bbab6c563e21a117b \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://huggingface.co/api/resolve-cache/kernels/kernels-community/quantization-bitsandbytes/9e718f6135911f554c10ac3bbab6c563e21a117b/build%2Ftorch216-cpu-x86_64-linux%2Fmetadata.json.sigstore?%2Fkernels%2Fkernels-community%2Fquantization-bitsandbytes%2Fresolve%2F9e718f6135911f554c10ac3bbab6c563e21a117b%2Fbuild%2Ftorch216-cpu-x86_64-linux%2Fmetadata.json.sigstore=&etag=%2258b48162adc93abf62f7b23b328f1160167512f9%22 \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://huggingface.co/api/resolve-cache/kernels/kernels-community/quantization-bitsandbytes/9e718f6135911f554c10ac3bbab6c563e21a117b/build%2Ftorch216-cpu-x86_64-linux%2Fsymbols.json?%2Fkernels%2Fkernels-community%2Fquantization-bitsandbytes%2Fresolve%2F9e718f6135911f554c10ac3bbab6c563e21a117b%2Fbuild%2Ftorch216-cpu-x86_64-linux%2Fsymbols.json=&etag=%22949cc9ae7a69dcd5a9d35580237d42510958072e%22 \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://huggingface.co/api/resolve-cache/kernels/kernels-community/quantization-bitsandbytes/9e718f6135911f554c10ac3bbab6c563e21a117b/build%2Ftorch216-cpu-x86_64-linux%2Fcustom_ops.py?%2Fkernels%2Fkernels-community%2Fquantization-bitsandbytes%2Fresolve%2F9e718f6135911f554c10ac3bbab6c563e21a117b%2Fbuild%2Ftorch216-cpu-x86_64-linux%2Fcustom_ops.py=&etag=%227e77afc593f88b986888f5453d8bf39c61e5bc61%22 \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://huggingface.co/api/resolve-cache/kernels/kernels-community/quantization-bitsandbytes/9e718f6135911f554c10ac3bbab6c563e21a117b/build%2Ftorch216-cpu-x86_64-linux%2F_ops.py?%2Fkernels%2Fkernels-community%2Fquantization-bitsandbytes%2Fresolve%2F9e718f6135911f554c10ac3bbab6c563e21a117b%2Fbuild%2Ftorch216-cpu-x86_64-linux%2F_ops.py=&etag=%2249772de45107c65b0d92e064b2d9c83e01a0cd9d%22 \"HTTP/1.1 200 OK\"\n",
+        "stderr": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n\rFetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]\rFetching 7 files:  29%|██▊       | 2/7 [00:00<00:00, 16.81it/s]\rFetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 11.84it/s]\rFetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 12.14it/s]\nW1223 12:06:20.537000 456 torch/utils/_pytree.py:652] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.\nW1223 12:06:20.560000 456 torch/utils/_pytree.py:652] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.\nTraceback (most recent call last):\n  File \"/home/newcomer/.local/bin/ludwig\", line 8, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/home/newcomer/.local/lib/python3.12/site-packages/ludwig/cli.py\", line 197, in main\n    CLI()\n  File \"/home/newcomer/.local/lib/python3.12/site-packages/ludwig/cli.py\", line 72, in __init__\n    getattr(self, args.command)()\n  File \"/home/newcomer/.local/lib/python3.12/site-packages/ludwig/cli.py\", line 77, in train\n    train.cli(sys.argv[2:])\n  File \"/home/newcomer/.local/lib/python3.12/site-packages/ludwig/train.py\", line 336, in cli\n    args = parser.parse_args(sys_argv)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/argparse.py\", line 1908, in parse_args\n    args, argv = self.parse_known_args(args, namespace)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/argparse.py\", line 1941, in parse_known_args\n    namespace, args = self._parse_known_args(args, namespace)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/argparse.py\", line 2162, in _parse_known_args\n    start_index = consume_optional(start_index)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/argparse.py\", line 2102, in consume_optional\n    take_action(action, args, option_string)\n  File \"/usr/lib/python3.12/argparse.py\", line 2001, in take_action\n    argument_values = self._get_values(action, argument_strings)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/argparse.py\", line 2544, in _get_values\n    value = self._get_value(action, arg_string)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/argparse.py\", line 2577, in _get_value\n    result = type_func(arg_string)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/newcomer/.local/lib/python3.12/site-packages/ludwig/utils/data_utils.py\", line 426, in load_yaml\n    with open_file(yaml_fp, \"r\") as f:\n  File \"/usr/lib/python3.12/contextlib.py\", line 137, in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n  File \"/home/newcomer/.local/lib/python3.12/site-packages/ludwig/utils/fs_utils.py\", line 329, in open_file\n    with fs.open(path, *args, **kwargs) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/newcomer/.local/lib/python3.12/site-packages/fsspec/spec.py\", line 1405, in open\n    self.open(\n  File \"/home/newcomer/.local/lib/python3.12/site-packages/fsspec/spec.py\", line 1417, in open\n    f = self._open(\n        ^^^^^^^^^^^\n  File \"/home/newcomer/.local/lib/python3.12/site-packages/fsspec/implementations/local.py\", line 216, in _open\n    return LocalFileOpener(path, mode, fs=self, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/newcomer/.local/lib/python3.12/site-packages/fsspec/implementations/local.py\", line 393, in __init__\n    self._open()\n  File \"/home/newcomer/.local/lib/python3.12/site-packages/fsspec/implementations/local.py\", line 398, in _open\n    self.f = open(self.path, mode=self.mode)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/newcomer/ludwig/model.yaml'\n",
+        "pipe_codes": [
+         1
+        ]
+       }
+      ],
+      "failed_step": 6,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "ludwig",
+       "listing": "/home/newcomer/ludwig\n.\n..\n.actrc\n.claude\n.deepsource.toml\n.devcontainer\n.flake8\n.git\n.github\n.gitignore\n.nojekyll\n.plan\n.plan-lazy-preprocessing.md\n.pre-commit-config.yaml\n.protolint.yaml\n.vscode\nCODEOWNERS\nCODE_OF_CONDUCT.md\nCONTRIBUTING.md\nIMPROVEMENT_PLAN.md\nLICENSE\nNOTICE\nREADME.md\nREADME_KR.md\nRELEASES.md\nSECURITY.md\ndocker\ndocs\nexamples\nimages\nludwig\nnotebooks\npyproject.toml\npytest.ini\nschemastore\nscripts\ntests\n"
+      },
+      "commits": [
+       "1567bf9cac6210a9b4ec855425c44261c056c6e4"
+      ]
+     },
+     {
+      "machine": "b",
+      "steps": [
+       {
+        "run": "git clone https://github.com/ludwig-ai/ludwig.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 2.6,
+        "stdout": "",
+        "stderr": "Cloning into 'ludwig'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd ludwig",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "pip install ludwig",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 124.9,
+        "stdout": "Defaulting to user installation because normal site-packages is not writeable\nCollecting ludwig\n  Downloading ludwig-0.18.1-py3-none-any.whl.metadata (26 kB)\nCollecting absl-py (from ludwig)\n  Downloading absl_py-2.5.1-py3-none-any.whl.metadata (3.3 kB)\nCollecting bitsandbytes>=0.44.0 (from ludwig)\n  Downloading bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl.metadata (10 kB)\nCollecting dataclasses-json (from ludwig)\n  Downloading dataclasses_json-0.6.7-py3-none-any.whl.metadata (25 kB)\nCollecting datasets (from ludwig)\n  Downloading datasets-5.2.0-py3-none-any.whl.metadata (24 kB)\nCollecting filelock (from ludwig)\n  Downloading filelock-4.7.0-py3-none-any.whl.metadata (2.3 kB)\nCollecting fsspec[http] (from ludwig)\n  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)\nCollecting gpustat (from ludwig)\n  Downloading gpustat-1.1.1.tar.gz (98 kB)\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nCollecting jsonschema>=4.17 (from ludwig)\n  Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)\nCollecting kaggle (from ludwig)\n  Downloading kaggle-2.2.6-py3-none-any.whl.metadata (17 kB)\nCollecting lxml (from ludwig)\n  Downloading lxml-6.2.1-cp313-cp313-manylinux_2_26_x86_64.manylin\n[... cut ...]\n xxhash, xlrd, wrapt, webencodings, wcwidth, wasabi, urllib3, tzdata, typing-extensions, truststore, triton, traitlets, tqdm, torchinfo, torchcodec, tomlkit, threadpoolctl, tensorboard-data-server, tabulate, sympy, spacy-loggers, spacy-legacy, shellingham, setuptools, sentencepiece, safetensors, rpds-py, regex, pyyaml, python-slugify, python-dotenv, pygments, pyarrow, py, psutil, protobuf, propcache, platformdirs, pillow, packaging, nvidia-nvtx, nvidia-nccl-cu13, nvidia-cusparse, nvidia-cufile, nvidia-cufft, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, nvidia-cuda-cccl, numpy, networkx, narwhals, mypy-extensions, murmurhash, multidict, mdurl, MarkupSafe, markdown, lxml, idna, hf-xet, h11, fsspec, frozenlist, filelock, fastjsonschema, et-xmlfile, dill, decorator, cymem, cuda-pathfinder, confection, cloudpickle, cloudpathlib, click, charset_normalizer, certifi, catalogue, attrs, annotated-types, annotated-doc, aiohappyeyeballs, absl-py, yarl, werkzeug, typing-inspection, typing-inspect, srsly, smart-open, scipy, retry, requests, referencing, python-dateutil, pydantic-core, preshed, openpyxl, nvidia-nvshmem-cu13, nvidia-cublas, multiprocess, marshmallow, markdown-it-py, lightning-utilities, jupyter-core, joblib, jinja2, httpcore2, grpcio, cuda-bindings, blis, blessed, bleach, anyio, aiosignal, tensorboard, scikit-learn, sacremoses, rich, pydantic, pandas, nvidia-cusolver, nvidia-cudnn-cu13, mdit-py-plugins, kagglesdk, jsonschema-specifications, httpx2, gpustat, dataclasses-json, aiohttp, typer, torch, thinc, jsonschema, huggingface-hub, weasel, torchvision, torchmetrics, torchaudio, tokenizers, nbformat, kernels, datasets, bitsandbytes, transformers, spacy, jupytext, kaggle, ludwig\n\nSuccessfully installed MarkupSafe-3.0.4 absl-py-2.5.1 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 bitsandbytes-0.51.0 bleach-6.4.0 blessed-1.53.0 blis-1.3.4 catalogue-2.0.10 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 cloudpathlib-0.26.0 cloudpickle-3.1.3 confection-1.3.4 cuda-bindings-13.5.1 cuda-pathfinder-1.10.2 cuda-toolkit-13.2.2 cymem-2.0.16 dataclasses-json-0.6.7 datasets-5.2.0 decorator-5.3.2 dill-0.4.1 et-xmlfile-2.0.0 fastjsonschema-2.22.3 filelock-4.7.0 frozenlist-1.8.0 fsspec-2026.9.0 gpustat-1.1.1 grpcio-1.86.1 h11-0.16.0 hf-xet-1.8.2 httpcore2-2.18.1 httpx2-2.18.1 huggingface-hub-2.8.0 idna-3.22 jinja2-3.1.6 jinxed-2.1.1 joblib-1.6.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 jupyter-core-5.9.1 jupytext-1.19.8 kaggle-2.2.6 kagglesdk-0.1.40 kernels-0.19.3 lightning-utilities-0.15.3 ludwig-0.18.1 lxml-6.2.1 markdown-3.11.4 markdown-it-py-4.4.0 marshmallow-3.26.2 mdit-py-plugins-0.8.0 mdurl-0.1.2 mpmath-1.3.0 multidict-7.3.0 multiprocess-0.70.19 murmurhash-1.0.16 mypy-extensions-1.2.0 narwhals-2.31.0 nbformat-5.11.1 networkx-3.7 numpy-2.5.5 nvidia-cublas-13.4.3.11 nvidia-cuda-cccl-13.3.5.0.6 nvidia-cuda-cupti-13.2.86 nvidia-cuda-nvrtc-13.2.86 nvidia-cuda-runtime-13.2.86 nvidia-cudnn-cu13-9.28.1.4 nvidia-cufft-12.2.0.57 nvidia-cufile-1.17.1.22 nvidia-cusolver-12.2.0.11 nvidia-cusparse-12.7.10.12 nvidia-cusparselt-cu13-0.8.1.post1 nvidia-ml-py-13.620.70 nvidia-nccl-cu13-2.32.3 nvidia-nvjitlink-13.5.79 nvidia-nvshmem-cu13-3.8.0 nvidia-nvtx-13.2.86 openpyxl-3.1.5 packaging-26.4 pandas-3.1.2 pillow-13.0.0 platformdirs-4.16.0 preshed-3.0.16 propcache-0.5.4 protobuf-7.37.1 psutil-7.2.2 py-1.11.0 py-cpuinfo-9.0.0 pyarrow-27.0.0 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.1 python-dateutil-4.0.0 python-dotenv-1.2.4 python-slugify-9.2.1 pyyaml-6.0.5 referencing-0.37.0 regex-2026.12.19 requests-2.34.2 retry-0.9.2 rich-15.0.0 rpds-py-2026.9.1 sacremoses-0.2.0 safetensors-0.8.0 scikit-learn-1.10.0 scipy-1.18.1 sentencepiece-0.2.3 setuptools-84.2.1 shellingham-1.5.4 smart-open-10.0.6 spacy-3.8.21 spacy-legacy-3.0.12 spacy-loggers-1.0.5 srsly-2.5.6 sympy-1.14.0 tabulate-0.10.0 tensorboard-2.22.0 tensorboard-data-server-0.7.2 text-unidecode-1.3 thinc-10.0.0 threadpoolctl-3.8.0 tokenizers-0.23.3 tomlkit-0.15.3 torch-2.16.0 torchaudio-2.11.1 torchcodec-1.0.0 torchinfo-1.8.0 torchmetrics-1.9.0 torchvision-0.29.2 tqdm-4.70.2 traitlets-5.16.1 transformers-5.27.1 triton-3.9.0 truststore-0.10.5 typer-0.29.5 typing-extensions-4.16.0 typing-inspect-0.9.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.1 wasabi-1.1.3 wcwidth-0.9.6 weasel-1.1.0 webencodings-0.6.1 werkzeug-3.1.9 wrapt-2.5.2 xlrd-2.0.2 xlwt-1.3.0 xxhash-4.1.0 yarl-1.25.1\n",
+        "stderr": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: pip install --upgrade pip\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "pip install ludwig[full]",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 34.2,
+        "stdout": "Defaulting to user installation because normal site-packages is not writeable\nRequirement already satisfied: ludwig[full] in /home/newcomer/.local/lib/python3.13/site-packages (0.18.1)\nRequirement already satisfied: absl-py in /home/newcomer/.local/lib/python3.13/site-packages (from ludwig[full]) (2.5.1)\nRequirement already satisfied: bitsandbytes>=0.44.0 in /home/newcomer/.local/lib/python3.13/site-packages (from ludwig[full]) (0.51.0)\nRequirement already satisfied: dataclasses-json in /home/newcomer/.local/lib/python3.13/site-packages (from ludwig[full]) (0.6.7)\nRequirement already satisfied: datasets in /home/newcomer/.local/lib/python3.13/site-packages (from ludwig[full]) (5.2.0)\nRequirement already satisfied: filelock in /home/newcomer/.local/lib/python3.13/site-packages (from ludwig[full]) (4.7.0)\nRequirement already satisfied: fsspec[http] in /home/newcomer/.local/lib/python3.13/site-packages (from ludwig[full]) (2026.9.0)\nRequirement already satisfied: gpustat in /home/newcomer/.local/lib/python3.13/site-packages (from ludwig[full]) (1.1.1)\nRequirement already satisfied: jsonschema>=4.17 in /home/newcomer/.local/lib/python3.13/site-packages (from ludwig[full]) (4.26.0)\nRequirement already satisfied: kaggle in /home/newcomer/.local/lib/python3.13/site-packages (from ludwig[full]) (2.2.6)\nRequirement already satisfied: lxml in /home/newcomer/.local/lib/python3.13/site-packages (from ludwig[full]) (6.2.1)\nRequirement already satisfied: numpy>=1.24 in /home/newcomer/.loca\n[... cut ...]\n-any.whl (12 kB)\nBuilding wheels for collected packages: future, gputil, ptitprince\n  Building wheel for future (pyproject.toml): started\n  Building wheel for future (pyproject.toml): finished with status 'done'\n  Created wheel for future: filename=future-0.18.3-py3-none-any.whl size=492113 sha256=f17064d95623fc56bcb06fa0ade89a8016800d8cbedcd39010aeb2909b9cdad6\n  Stored in directory: /home/newcomer/.cache/pip/wheels/37/72/6b/f1bad3b9295da19854e5ff5099d44b87b7f8d959261c2ba998\n  Building wheel for gputil (pyproject.toml): started\n  Building wheel for gputil (pyproject.toml): finished with status 'done'\n  Created wheel for gputil: filename=gputil-1.4.0-py3-none-any.whl size=7434 sha256=867a2969b0847f0550675ee80feb3f751ea44b4f20444e5585cf88df2949aa73\n  Stored in directory: /home/newcomer/.cache/pip/wheels/ec/ae/c6/43c88094e51d00abb1f20a8acd65dc7af7dce93057c46f2eff\n  Building wheel for ptitprince (pyproject.toml): started\n  Building wheel for ptitprince (pyproject.toml): finished with status 'done'\n  Created wheel for ptitprince: filename=ptitprince-0.3.1-py3-none-any.whl size=16216 sha256=54ddf4475b03fbcd70e8f956c68e775487b5c4015bbeeb8002c043f253fdcd37\n  Stored in directory: /home/newcomer/.cache/pip/wheels/d3/8f/5b/00d105f6b65c6dcac919da4d859bda3b294ca0d4469fb42bf5\nSuccessfully built future gputil ptitprince\nInstalling collected packages: torchao, py-spy, pure-eval, ptyprocess, opencensus-context, gputil, distlib, colorful, brotli, websockets, uvloop, uvicorn, toolz, tensorboardX, tblib, sqlalchemy, soupsieve, six, ray-haproxy, python-multipart, python-discovery, pyparsing, pycparser, pyasn1, proto-plus, prompt_toolkit, prometheus-client, pexpect, parso, opentelemetry-proto, opentelemetry-api, msgpack, mmh3, matplotlib-inline, Mako, loralib, locket, kiwisolver, jmespath, itsdangerous, ipython-pygments-lexers, httptools, httpcore, googleapis-common-protos, future, fonttools, faiss-cpu, executing, docutils, cycler, contourpy, colorlog, colorama, cmaes, blinker, backports.zstd, asttokens, aioitertools, watchfiles, virtualenv, starlette, stack_data, rsa, python-dateutil, pyasn1-modules, partd, opentelemetry-semantic-conventions, jedi, hyperopt, httpx, grpcio-reflection, flask, cffi, beautifulsoup4, alembic, optuna, opentelemetry-sdk, matplotlib, ipython, flask-compress, fastapi, dask, cryptography, botocore, awscli, aiohttp_cors, seaborn, ray, opentelemetry-exporter-prometheus, hiplot, google-auth, captum, aiobotocore, accelerate, s3fs, ptitprince, google-api-core, sentence-transformers, peft, opencensus\n  Attempting uninstall: python-dateutil\n    Found existing installation: python-dateutil 4.0.0\n    Uninstalling python-dateutil-4.0.0:\n      Successfully uninstalled python-dateutil-4.0.0\n\nSuccessfully installed Mako-1.4.3 accelerate-1.16.0 aiobotocore-3.10.0 aiohttp_cors-0.8.1 aioitertools-0.13.0 alembic-1.20.1 asttokens-3.0.2 awscli-1.46.3 backports.zstd-1.9.0 beautifulsoup4-4.15.0 blinker-1.9.0 botocore-1.43.117 brotli-1.2.1 captum-0.9.0 cffi-2.1.1 cmaes-0.13.1 colorama-0.4.6 colorful-0.5.8 colorlog-6.12.0 contourpy-1.4.0 cryptography-51.0.1 cycler-0.12.1 dask-2026.11.0 distlib-0.4.5 docutils-0.19 executing-2.3.0 faiss-cpu-1.16.1 fastapi-0.168.4 flask-3.1.3 flask-compress-1.26 fonttools-4.69.1 future-0.18.3 google-api-core-2.46.2 google-auth-2.63.7 googleapis-common-protos-1.76.0 gputil-1.4.0 grpcio-reflection-1.86.1 hiplot-0.1.33 httpcore-1.0.9 httptools-0.9.0 httpx-0.29.0 hyperopt-0.3.0 ipython-9.19.1 ipython-pygments-lexers-1.2.0 itsdangerous-2.2.0 jedi-0.20.2 jmespath-1.1.0 kiwisolver-1.5.1 locket-1.0.0 loralib-0.1.2 matplotlib-3.11.2 matplotlib-inline-0.2.2 mmh3-5.3.2 msgpack-1.2.4 opencensus-0.11.4 opencensus-context-0.1.3 opentelemetry-api-1.46.2 opentelemetry-exporter-prometheus-0.67b2 opentelemetry-proto-1.46.2 opentelemetry-sdk-1.46.2 opentelemetry-semantic-conventions-0.67b2 optuna-5.1.0 parso-0.8.8 partd-1.4.2 peft-0.22.0 pexpect-4.9.0 prometheus-client-0.27.0 prompt_toolkit-3.0.53 proto-plus-1.29.0 ptitprince-0.3.1 ptyprocess-0.7.0 pure-eval-0.2.4 py-spy-0.4.4 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.12 pyparsing-3.3.4 python-dateutil-2.9.0.post0 python-discovery-1.9.15 python-multipart-0.0.37 ray-2.61.0 ray-haproxy-2.8.25 rsa-4.7.2 s3fs-2026.9.0 seaborn-0.13.2 sentence-transformers-6.3.0 six-1.17.0 soupsieve-4.1.6 sqlalchemy-2.1.10 stack_data-0.6.3 starlette-1.11.2 tblib-3.2.2 tensorboardX-2.6.5 toolz-1.2.0 torchao-0.18.0 uvicorn-0.58.0 uvloop-0.24.0 virtualenv-21.19.0 watchfiles-1.3.0 websockets-17.4\n",
+        "stderr": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: pip install --upgrade pip\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "pip install ludwig[llm]",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 1.5,
+        "stdout": "Defaulting to user installation because normal site-packages is not writeable\nRequirement already satisfied: ludwig[llm] in /home/newcomer/.local/lib/python3.13/site-packages (0.18.1)\nRequirement already satisfied: absl-py in /home/newcomer/.local/lib/python3.13/site-packages (from ludwig[llm]) (2.5.1)\nRequirement already satisfied: bitsandbytes>=0.44.0 in /home/newcomer/.local/lib/python3.13/site-packages (from ludwig[llm]) (0.51.0)\nRequirement already satisfied: dataclasses-json in /home/newcomer/.local/lib/python3.13/site-packages (from ludwig[llm]) (0.6.7)\nRequirement already satisfied: datasets in /home/newcomer/.local/lib/python3.13/site-packages (from ludwig[llm]) (5.2.0)\nRequirement already satisfied: filelock in /home/newcomer/.local/lib/python3.13/site-packages (from ludwig[llm]) (4.7.0)\nRequirement already satisfied: fsspec[http] in /home/newcomer/.local/lib/python3.13/site-packages (from ludwig[llm]) (2026.9.0)\nRequirement already satisfied: gpustat in /home/newcomer/.local/lib/python3.13/site-packages (from ludwig[llm]) (1.1.1)\nRequirement already satisfied: jsonschema>=4.17 in /home/newcomer/.local/lib/python3.13/site-packages (from ludwig[llm]) (4.26.0)\nRequirement already satisfied: kaggle in /home/newcomer/.local/lib/python3.13/site-packages (from ludwig[llm]) (2.2.6)\nRequirement already satisfied: lxml in /home/newcomer/.local/lib/python3.13/site-packages (from ludwig[llm]) (6.2.1)\nRequirement already satisfied: numpy>=1.24 in /home/newcomer/.local/lib/pytho\n[... cut ...]\nd: aiosignal>=1.4.0 in /home/newcomer/.local/lib/python3.13/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]->ludwig[llm]) (1.4.0)\nRequirement already satisfied: frozenlist>=1.1.1 in /home/newcomer/.local/lib/python3.13/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]->ludwig[llm]) (1.8.0)\nRequirement already satisfied: multidict<8.0,>=4.5 in /home/newcomer/.local/lib/python3.13/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]->ludwig[llm]) (7.3.0)\nRequirement already satisfied: propcache>=0.2.0 in /home/newcomer/.local/lib/python3.13/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]->ludwig[llm]) (0.5.4)\nRequirement already satisfied: yarl<2.0,>=1.25.1 in /home/newcomer/.local/lib/python3.13/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]->ludwig[llm]) (1.25.1)\nRequirement already satisfied: nvidia-ml-py>=11.450.129 in /home/newcomer/.local/lib/python3.13/site-packages (from gpustat->ludwig[llm]) (13.620.70)\nRequirement already satisfied: blessed>=1.17.1 in /home/newcomer/.local/lib/python3.13/site-packages (from gpustat->ludwig[llm]) (1.53.0)\nRequirement already satisfied: wcwidth>=0.9.4 in /home/newcomer/.local/lib/python3.13/site-packages (from blessed>=1.17.1->gpustat->ludwig[llm]) (0.9.6)\nRequirement already satisfied: jinxed<3,>=2.1.1 in /home/newcomer/.local/lib/python3.13/site-packages (from blessed>=1.17.1->gpustat->ludwig[llm]) (2.1.1)\nRequirement already satisfied: MarkupSafe>=2.0 in /home/newcomer/.local/lib/python3.13/site-packages (from jinja2->torch>=2.11->ludwig[llm]) (3.0.4)\nRequirement already satisfied: bleach in /home/newcomer/.local/lib/python3.13/site-packages (from kaggle->ludwig[llm]) (6.4.0)\nRequirement already satisfied: jupytext in /home/newcomer/.local/lib/python3.13/site-packages (from kaggle->ludwig[llm]) (1.19.8)\nRequirement already satisfied: kagglesdk<1.0,>=0.1.40 in /home/newcomer/.local/lib/python3.13/site-packages (from kaggle->ludwig[llm]) (0.1.40)\nRequirement already satisfied: python-dotenv in /home/newcomer/.local/lib/python3.13/site-packages (from kaggle->ludwig[llm]) (1.2.4)\nRequirement already satisfied: python-slugify in /home/newcomer/.local/lib/python3.13/site-packages (from kaggle->ludwig[llm]) (9.2.1)\nRequirement already satisfied: webencodings in /home/newcomer/.local/lib/python3.13/site-packages (from bleach->kaggle->ludwig[llm]) (0.6.1)\nRequirement already satisfied: mdit-py-plugins in /home/newcomer/.local/lib/python3.13/site-packages (from jupytext->kaggle->ludwig[llm]) (0.8.0)\nRequirement already satisfied: nbformat in /home/newcomer/.local/lib/python3.13/site-packages (from jupytext->kaggle->ludwig[llm]) (5.11.1)\nRequirement already satisfied: fastjsonschema>=2.15 in /home/newcomer/.local/lib/python3.13/site-packages (from nbformat->jupytext->kaggle->ludwig[llm]) (2.22.3)\nRequirement already satisfied: jupyter-core!=5.0.*,>=4.12 in /home/newcomer/.local/lib/python3.13/site-packages (from nbformat->jupytext->kaggle->ludwig[llm]) (5.9.1)\nRequirement already satisfied: traitlets>=5.1 in /home/newcomer/.local/lib/python3.13/site-packages (from nbformat->jupytext->kaggle->ludwig[llm]) (5.16.1)\nRequirement already satisfied: platformdirs>=2.5 in /home/newcomer/.local/lib/python3.13/site-packages (from jupyter-core!=5.0.*,>=4.12->nbformat->jupytext->kaggle->ludwig[llm]) (4.16.0)\nRequirement already satisfied: et-xmlfile in /home/newcomer/.local/lib/python3.13/site-packages (from openpyxl->ludwig[llm]) (2.0.0)\nRequirement already satisfied: text-unidecode>=1.3 in /home/newcomer/.local/lib/python3.13/site-packages (from python-slugify->kaggle->ludwig[llm]) (1.3)\nRequirement already satisfied: decorator>=3.4.2 in /home/newcomer/.local/lib/python3.13/site-packages (from retry->ludwig[llm]) (5.3.2)\nRequirement already satisfied: py<2.0.0,>=1.4.26 in /home/newcomer/.local/lib/python3.13/site-packages (from retry->ludwig[llm]) (1.11.0)\nRequirement already satisfied: grpcio<2.0,>=1.74.0 in /home/newcomer/.local/lib/python3.13/site-packages (from tensorboard->ludwig[llm]) (1.86.1)\nRequirement already satisfied: markdown>=2.6.8 in /home/newcomer/.local/lib/python3.13/site-packages (from tensorboard->ludwig[llm]) (3.11.4)\nRequirement already satisfied: tensorboard-data-server<0.8.0,>=0.7.0 in /home/newcomer/.local/lib/python3.13/site-packages (from tensorboard->ludwig[llm]) (0.7.2)\nRequirement already satisfied: werkzeug>=1.0.1 in /home/newcomer/.local/lib/python3.13/site-packages (from tensorboard->ludwig[llm]) (3.1.9)\n",
+        "stderr": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: pip install --upgrade pip\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "export HUGGING_FACE_HUB_TOKEN=\"abc123token\"",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "ludwig train --config model.yaml --dataset \"ludwig://alpaca\"",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 10.7,
+        "stdout": "generated new fontManager\nHTTP Request: GET https://huggingface.co/api/agent-harnesses \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://huggingface.co/api/organizations/kernels-community/overview \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://huggingface.co/api/kernels/kernels-community/quantization-bitsandbytes/refs \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://huggingface.co/api/kernels/kernels-community/quantization-bitsandbytes/tree/9e718f6135911f554c10ac3bbab6c563e21a117b/build?recursive=false&expand=false \"HTTP/1.1 200 OK\"\nHTTP Request: HEAD https://huggingface.co/kernels/kernels-community/quantization-bitsandbytes/resolve/9e718f6135911f554c10ac3bbab6c563e21a117b/build/torch216-cpu-x86_64-linux/metadata.json \"HTTP/1.1 307 Temporary Redirect\"\nWarning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\nHTTP Request: GET https://huggingface.co/api/resolve-cache/kernels/kernels-community/quantization-bitsandbytes/9e718f6135911f554c10ac3bbab6c563e21a117b/build%2Ftorch216-cpu-x86_64-linux%2Fmetadata.json?%2Fkernels%2Fkernels-community%2Fquantization-bitsandbytes%2Fresolve%2F9e718f6135911f554c10ac3bbab6c563e21a117b%2Fbuild%2Ftorch216-cpu-x86_64-linux%2Fmetadata.json=&etag=%220f37ca46f1c31679b85e5c74e0666b024f489fb9%22 \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://huggingface.co/api/kernels/kernels-community/quantization-bitsandbytes/tree/9e718f6135911f554c10ac3bbab6c563e21a117b?recursive=true&expand=false \"HTTP/1.1 200 OK\"\nHTTP Request: HEAD https://huggingface.co/kernels/kernels-community/quantization-bitsandbytes/resolve/9e718f6135911f554c10ac3bbab6c563e21a117b/build/torch216-cpu-x86_64-linux/__init__.py \"HTTP/1.1 307 Temporary Redirect\"\nHTTP Request: GET https://huggingface.co/api/resolve-cache/kernels/kernels-community/quantization-bitsandbytes/9e718f6135911f554c10ac3bbab6c563e21a117b/build%2Ftorch216-cpu-x86_64-linux%2F__init__.py?%2Fkernels%2Fkernels-community%2Fquantization-bitsandbytes%2Fresolve%2F9e718f6135911f554c10ac3bbab6c563e21a117b%2Fbuild%2Ftorch216-cpu-x86_64-linux%2F__init__.py=&etag=%22349225bd8e376aa86dee0b59f81e4b5ce6d036d8%22 \"HTTP/1.1 200 OK\"\nHTTP Request: HEAD https://huggingface.co/kernels/kernels-community/quantization-bitsandbytes/resolve/9e718f6135911f554c10ac3bbab6c563e21a117b/build/torch216-cpu-x86_64-linux/symbols.json \"HTTP/1.1 307 Temporary Redirect\"\nHTTP Request: HEAD https://huggingface.co/kernels/kernels-community/quantization-bitsandbytes/resolve/9e718f6135911f554c10ac3bbab6c563e21a117b/build/torch216-cpu-x86_64-linux/_ops.py \"HTTP/1.1 307 Temporary Redirect\"\nHTTP Request: HEAD https://huggingface.co/kernels/kernels-community/quantization-bitsandbytes/resolve/9e718f6135911f554c10ac3bbab6c563e21a117b/build/torch216-cpu-x86_64-linux/custom_ops.py \"HTTP/1.1 307 Temporary Redirect\"\nHTTP Request: GET https://huggingface.co/api/resolve-cache/kernels/kernels-community/quantization-bitsandbytes/9e718f6135911f554c10ac3bbab6c563e21a117b/build%2Ftorch216-cpu-x86_64-linux%2Fsymbols.json?%2Fkernels%2Fkernels-community%2Fquantization-bitsandbytes%2Fresolve%2F9e718f6135911f554c10ac3bbab6c563e21a117b%2Fbuild%2Ftorch216-cpu-x86_64-linux%2Fsymbols.json=&etag=%22949cc9ae7a69dcd5a9d35580237d42510958072e%22 \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://huggingface.co/api/kernels/kernels-community/quantization-bitsandbytes/xet-read-token/9e718f6135911f554c10ac3bbab6c563e21a117b \"HTTP/1.1 200 OK\"\nHTTP Request: HEAD https://huggingface.co/kernels/kernels-community/quantization-bitsandbytes/resolve/9e718f6135911f554c10ac3bbab6c563e21a117b/build/torch216-cpu-x86_64-linux/metadata.json.sigstore \"HTTP/1.1 307 Temporary Redirect\"\nHTTP Request: GET https://huggingface.co/api/resolve-cache/kernels/kernels-community/quantization-bitsandbytes/9e718f6135911f554c10ac3bbab6c563e21a117b/build%2Ftorch216-cpu-x86_64-linux%2F_ops.py?%2Fkernels%2Fkernels-community%2Fquantization-bitsandbytes%2Fresolve%2F9e718f6135911f554c10ac3bbab6c563e21a117b%2Fbuild%2Ftorch216-cpu-x86_64-linux%2F_ops.py=&etag=%2249772de45107c65b0d92e064b2d9c83e01a0cd9d%22 \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://huggingface.co/api/resolve-cache/kernels/kernels-community/quantization-bitsandbytes/9e718f6135911f554c10ac3bbab6c563e21a117b/build%2Ftorch216-cpu-x86_64-linux%2Fcustom_ops.py?%2Fkernels%2Fkernels-community%2Fquantization-bitsandbytes%2Fresolve%2F9e718f6135911f554c10ac3bbab6c563e21a117b%2Fbuild%2Ftorch216-cpu-x86_64-linux%2Fcustom_ops.py=&etag=%227e77afc593f88b986888f5453d8bf39c61e5bc61%22 \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://huggingface.co/api/resolve-cache/kernels/kernels-community/quantization-bitsandbytes/9e718f6135911f554c10ac3bbab6c563e21a117b/build%2Ftorch216-cpu-x86_64-linux%2Fmetadata.json.sigstore?%2Fkernels%2Fkernels-community%2Fquantization-bitsandbytes%2Fresolve%2F9e718f6135911f554c10ac3bbab6c563e21a117b%2Fbuild%2Ftorch216-cpu-x86_64-linux%2Fmetadata.json.sigstore=&etag=%2258b48162adc93abf62f7b23b328f1160167512f9%22 \"HTTP/1.1 200 OK\"\n",
+        "stderr": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n\rFetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]\rFetching 7 files:  43%|████▎     | 3/7 [00:00<00:00, 20.96it/s]\rFetching 7 files: 100%|██████████| 7/7 [00:00<00:00,  9.71it/s]\rFetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 10.43it/s]\nW1223 12:09:41.809000 376 torch/utils/_pytree.py:652] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.\nW1223 12:09:41.832000 376 torch/utils/_pytree.py:652] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.\nTraceback (most recent call last):\n  File \"/home/newcomer/.local/bin/ludwig\", line 6, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/newcomer/.local/lib/python3.13/site-packages/ludwig/cli.py\", line 197, in main\n    CLI()\n    ~~~^^\n  File \"/home/newcomer/.local/lib/python3.13/site-packages/ludwig/cli.py\", line 72, in __init__\n    getattr(self, args.command)()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/home/newcomer/.local/lib/python3.13/site-packages/ludwig/cli.py\", line 77, in train\n    train.cli(sys.argv[2:])\n    ~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/newcomer/.local/lib/python3.13/site-packages/ludwig/train.py\", line 336, in cli\n    args = parser.parse_args(sys_argv)\n  File \"/usr/local/lib/python3.13/argparse.py\", line 1926, in parse_args\n    args, argv = self.parse_known_args(args, namespace)\n                 ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/argparse.py\", line 1936, in parse_known_args\n    return self._parse_known_args2(args, namespace, intermixed=False)\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/argparse.py\", line 1965, in _parse_known_args2\n    namespace, args = self._parse_known_args(args, namespace, intermixed)\n                      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/argparse.py\", line 2216, in _parse_known_args\n    start_index = consume_optional(start_index)\n  File \"/usr/local/lib/python3.13/argparse.py\", line 2140, in consume_optional\n    take_action(action, args, option_string)\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/argparse.py\", line 2026, in take_action\n    argument_values = self._get_values(action, argument_strings)\n  File \"/usr/local/lib/python3.13/argparse.py\", line 2546, in _get_values\n    value = self._get_value(action, arg_string)\n  File \"/usr/local/lib/python3.13/argparse.py\", line 2579, in _get_value\n    result = type_func(arg_string)\n  File \"/home/newcomer/.local/lib/python3.13/site-packages/ludwig/utils/data_utils.py\", line 426, in load_yaml\n    with open_file(yaml_fp, \"r\") as f:\n         ~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"/home/newcomer/.local/lib/python3.13/site-packages/ludwig/utils/fs_utils.py\", line 329, in open_file\n    with fs.open(path, *args, **kwargs) as f:\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/newcomer/.local/lib/python3.13/site-packages/fsspec/spec.py\", line 1405, in open\n    self.open(\n    ~~~~~~~~~^\n        path,\n        ^^^^^\n    ...<4 lines>...\n        **kwargs,\n        ^^^^^^^^^\n    ),\n    ^\n  File \"/home/newcomer/.local/lib/python3.13/site-packages/fsspec/spec.py\", line 1417, in open\n    f = self._open(\n        path,\n    ...<4 lines>...\n        **kwargs,\n    )\n  File \"/home/newcomer/.local/lib/python3.13/site-packages/fsspec/implementations/local.py\", line 216, in _open\n    return LocalFileOpener(path, mode, fs=self, **kwargs)\n  File \"/home/newcomer/.local/lib/python3.13/site-packages/fsspec/implementations/local.py\", line 393, in __init__\n    self._open()\n    ~~~~~~~~~~^^\n  File \"/home/newcomer/.local/lib/python3.13/site-packages/fsspec/implementations/local.py\", line 398, in _open\n    self.f = open(self.path, mode=self.mode)\n             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/newcomer/ludwig/model.yaml'\n",
+        "pipe_codes": [
+         1
+        ]
+       }
+      ],
+      "failed_step": 6,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "ludwig",
+       "listing": "/home/newcomer/ludwig\n.\n..\n.actrc\n.claude\n.deepsource.toml\n.devcontainer\n.flake8\n.git\n.github\n.gitignore\n.nojekyll\n.plan\n.plan-lazy-preprocessing.md\n.pre-commit-config.yaml\n.protolint.yaml\n.vscode\nCODEOWNERS\nCODE_OF_CONDUCT.md\nCONTRIBUTING.md\nIMPROVEMENT_PLAN.md\nLICENSE\nNOTICE\nREADME.md\nREADME_KR.md\nRELEASES.md\nSECURITY.md\ndocker\ndocs\nexamples\nimages\nludwig\nnotebooks\npyproject.toml\npytest.ini\nschemastore\nscripts\ntests\n"
+      },
+      "commits": [
+       "1567bf9cac6210a9b4ec855425c44261c056c6e4"
+      ]
+     }
+    ]
+   },
+   "verdict": {
+    "verdict": "unclear",
+    "step": 6,
+    "why": "It needs model.yaml, which the guide seems to leave to the reader to write. We can't do that."
+   },
+   "fix": null
+  }
+ ],
+ "fix": null,
+ "proven": false,
+ "approval": null,
+ "claims": [
+  {
+   "text": "On machine a, step 7 failed and ended with exit code 1.",
+   "evidence": {
+    "round": 0,
+    "attempt": 0,
+    "step": 6,
+    "quote": "W1223 12:02:46.634000 456 torch/utils/_pytree.py:652] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.",
+    "exit_code": 1
+   }
+  },
+  {
+   "text": "On machine a, step 7 failed and ended with exit code 1.",
+   "evidence": {
+    "round": 0,
+    "attempt": 1,
+    "step": 6,
+    "quote": "W1223 12:06:20.537000 456 torch/utils/_pytree.py:652] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.",
+    "exit_code": 1
+   }
+  },
+  {
+   "text": "On machine b, step 7 failed and ended with exit code 1.",
+   "evidence": {
+    "round": 0,
+    "attempt": 2,
+    "step": 6,
+    "quote": "W1223 12:09:41.809000 376 torch/utils/_pytree.py:652] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.",
+    "exit_code": 1
+   }
+  }
+ ],
+ "usage": {
+  "model_calls": 3,
+  "input_tokens": 11739,
+  "output_tokens": 3105
+ },
+ "tried": [],
+ "ignored_text": [],
+ "notes": []
+}

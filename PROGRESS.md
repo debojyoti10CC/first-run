@@ -4,12 +4,15 @@
 | What | How it was checked |
 |---|---|
 | Whole agent, first pass over the 18: 9 right, 0 false alarms, 1 of 3 mistakes missed | `evals/score_agent.py evals/results/agent-first-pass` |
-| Whole agent, 8 fresh repos, code frozen at 79956d4: 3 right, 0 false alarms, 5 unclear | `evals/results/agent-fresh` |
+| Whole agent, 8 fresh repos, code frozen at 79956d4: 3 right, 5 unclear | `evals/results/agent-fresh` |
+| **First false alarm:** PyVista, blamed for its "or conda" option. Its frozen run had lost its connection, so the tables count this re-run: 3 right, 1 false alarm, 4 unclear | `evals/results/agent-after-review-3`. Cause fixed, with tests |
+| RL-ADN's one-line fix proven again on the stricter code. ludwig's network misread is gone, still unclear | Same folder |
+| vdo.ninja came out unclear when the model forgot to mark a server. Code now spots servers by port | Tests, live re-run pending |
 | 10 re-runs on the same frozen code: 1 right (memorix), diffusers lost to a brief GitHub 404 | `evals/results/agent-rerun` |
 | Third review: 2 critical, 8 important findings | Fixed, with tests from its attacks. Saved runs re-judged: no verdict changed |
 | Clean Windows install by the README | The reviewer did it: 394 passed, 3 skipped |
 | Dropped downloads and brief GitHub lookup failures are retried | Tests |
-| 477 tests pass on this PC | 454, plus 23 for the runner |
+| 494 tests pass on this PC | 471, plus 23 for the runner |
 
 ### Not proven yet
 - No fourth review has checked the fixes to the third one.

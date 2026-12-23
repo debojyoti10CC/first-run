@@ -1,0 +1,316 @@
+{
+ "id": "20261223-121339-8499",
+ "repo": "huggingface/diffusers",
+ "sha": "e4de37173a69081565cd9f93feb7861351122423",
+ "guide": "README.md",
+ "started": "2026-12-23T12:13:39+00:00",
+ "finished": "2026-12-23T12:20:06+00:00",
+ "model": "groq/openai/gpt-oss-120b",
+ "verdict": {
+  "verdict": "ok",
+  "step": null,
+  "why": "Every step passed on two kinds of clean machine. Machine c stopped at step 3 for a reason of its own."
+ },
+ "plan": {
+  "repo": "huggingface/diffusers",
+  "guide": "README.md",
+  "sha": "e4de37173a69081565cd9f93feb7861351122423",
+  "stated_prereqs": [
+   "git"
+  ],
+  "filled": {},
+  "steps": [
+   {
+    "run": "git clone https://github.com/huggingface/diffusers.git",
+    "source_line": 0,
+    "implied": true
+   },
+   {
+    "run": "cd diffusers",
+    "source_line": 0,
+    "implied": true
+   },
+   {
+    "run": "pip install --upgrade diffusers[torch]",
+    "source_line": 51
+   }
+  ],
+  "skipped": [
+   {
+    "line": 57,
+    "why": "alternative",
+    "moves": false
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "plan": {
+    "repo": "huggingface/diffusers",
+    "guide": "README.md",
+    "sha": "e4de37173a69081565cd9f93feb7861351122423",
+    "stated_prereqs": [
+     "git"
+    ],
+    "filled": {},
+    "steps": [
+     {
+      "run": "git clone https://github.com/huggingface/diffusers.git",
+      "source_line": 0,
+      "implied": true
+     },
+     {
+      "run": "cd diffusers",
+      "source_line": 0,
+      "implied": true
+     },
+     {
+      "run": "pip install --upgrade diffusers[torch]",
+      "source_line": 51
+     }
+    ],
+    "skipped": [
+     {
+      "line": 57,
+      "why": "alternative",
+      "moves": false
+     }
+    ]
+   },
+   "evidence": {
+    "run_id": "20261223-121339-8499-r0",
+    "repo": "huggingface/diffusers",
+    "stated_prereqs": [
+     "git"
+    ],
+    "attempts": [
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/huggingface/diffusers.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 9.5,
+        "stdout": "",
+        "stderr": "Cloning into 'diffusers'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd diffusers",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "pip install --upgrade diffusers[torch]",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 88.2,
+        "stdout": "Defaulting to user installation because normal site-packages is not writeable\nCollecting diffusers[torch]\n  Downloading diffusers-0.43.0-py3-none-any.whl.metadata (20 kB)\nCollecting importlib_metadata (from diffusers[torch])\n  Downloading importlib_metadata-10.2.0-py3-none-any.whl.metadata (4.6 kB)\nCollecting filelock (from diffusers[torch])\n  Downloading filelock-4.7.0-py3-none-any.whl.metadata (2.3 kB)\nCollecting huggingface-hub<3.0,>=1.32.0 (from diffusers[torch])\n  Downloading huggingface_hub-2.8.0-py3-none-any.whl.metadata (16 kB)\nCollecting numpy (from diffusers[torch])\n  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)\nCollecting regex!=2019.12.17 (from diffusers[torch])\n  Downloading regex-2026.12.19-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (42 kB)\n     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.3/42.3 kB 17.9 MB/s eta 0:00:00\nCollecting requests (from diffusers[torch])\n  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)\nCollecting safetensors>=0.8.0 (from diffusers[torch])\n  Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)\nCollecting Pillow (from diffusers[torch])\n  Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)\nCollecting torch>=2.6 (from diffusers[torch])\n  Downloading torch-2.16.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (29 kB)\nCol\n[... cut ...]\n0:00:00\nDownloading lazy_importer-0.1.0-py3-none-any.whl (12 kB)\nDownloading networkx-3.7-py3-none-any.whl (2.1 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 214.7 MB/s eta 0:00:00\nDownloading packaging-26.4-py3-none-any.whl (140 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 60.7 MB/s eta 0:00:00\nDownloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (848 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 848.8/848.8 kB 170.2 MB/s eta 0:00:00\nDownloading setuptools-84.2.1-py3-none-any.whl (876 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 193.7 MB/s eta 0:00:00\nDownloading sympy-1.14.0-py3-none-any.whl (6.3 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 241.5 MB/s eta 0:00:00\nDownloading tqdm-4.70.2-py3-none-any.whl (80 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.3/80.3 kB 33.0 MB/s eta 0:00:00\nDownloading triton-3.9.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (285.7 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 285.7/285.7 MB 6.0 MB/s eta 0:00:00\nDownloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 713.5 kB/s eta 0:00:00\nDownloading urllib3-2.8.1-py3-none-any.whl (137 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 137.4/137.4 kB 3.2 MB/s eta 0:00:00\nDownloading zipp-4.1.2-py3-none-any.whl (10 kB)\nDownloading jinja2-3.1.6-py3-none-any.whl (134 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 61.7 MB/s eta 0:00:00\nDownloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.6/155.6 kB 56.7 MB/s eta 0:00:00\nDownloading anyio-4.16.0-py3-none-any.whl (134 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 57.9 MB/s eta 0:00:00\nDownloading cuda_pathfinder-1.10.2-py3-none-any.whl (65 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.1/65.1 kB 24.6 MB/s eta 0:00:00\nDownloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)\nDownloading mpmath-1.3.0-py3-none-any.whl (536 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 151.1 MB/s eta 0:00:00\nDownloading nvidia_nvjitlink-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (47.3 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.3/47.3 MB 138.9 MB/s eta 0:00:00\nDownloading truststore-0.10.5-py3-none-any.whl (19 kB)\nDownloading nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.1 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 226.5 MB/s eta 0:00:00\nDownloading h11-0.16.0-py3-none-any.whl (37 kB)\nInstalling collected packages: nvidia-nvjitlink, nvidia-cusparselt-cu13, mpmath, cuda-toolkit, zipp, urllib3, typing-extensions, truststore, triton, tqdm, sympy, setuptools, safetensors, regex, pyyaml, psutil, Pillow, packaging, nvidia-nvtx, nvidia-nccl-cu13, nvidia-cusparse, nvidia-cufile, nvidia-cufft, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, nvidia-cuda-cccl, numpy, networkx, MarkupSafe, lazy-importer, idna, hf-xet, h11, fsspec, filelock, cuda-pathfinder, click, charset_normalizer, certifi, requests, nvidia-nvshmem-cu13, nvidia-cublas, jinja2, importlib_metadata, httpcore2, cuda-bindings, anyio, nvidia-cusolver, nvidia-cudnn-cu13, httpx2, torch, huggingface-hub, diffusers, accelerate\nSuccessfully installed MarkupSafe-3.0.4 Pillow-13.0.0 accelerate-1.16.0 anyio-4.16.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 cuda-bindings-13.5.1 cuda-pathfinder-1.10.2 cuda-toolkit-13.2.2 diffusers-0.43.0 filelock-4.7.0 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.2 httpcore2-2.18.1 httpx2-2.18.1 huggingface-hub-2.8.0 idna-3.22 importlib_metadata-10.2.0 jinja2-3.1.6 lazy-importer-0.1.0 mpmath-1.3.0 networkx-3.7 numpy-2.5.5 nvidia-cublas-13.4.3.11 nvidia-cuda-cccl-13.3.5.0.6 nvidia-cuda-cupti-13.2.86 nvidia-cuda-nvrtc-13.2.86 nvidia-cuda-runtime-13.2.86 nvidia-cudnn-cu13-9.28.1.4 nvidia-cufft-12.2.0.57 nvidia-cufile-1.17.1.22 nvidia-cusolver-12.2.0.11 nvidia-cusparse-12.7.10.12 nvidia-cusparselt-cu13-0.8.1.post1 nvidia-nccl-cu13-2.32.3 nvidia-nvjitlink-13.5.79 nvidia-nvshmem-cu13-3.8.0 nvidia-nvtx-13.2.86 packaging-26.4 psutil-7.2.2 pyyaml-6.0.5 regex-2026.12.19 requests-2.34.2 safetensors-0.8.0 setuptools-84.2.1 sympy-1.14.0 torch-2.16.0 tqdm-4.70.2 triton-3.9.0 truststore-0.10.5 typing-extensions-4.16.0 urllib3-2.8.1 zipp-4.1.2\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": [
+       "e4de37173a69081565cd9f93feb7861351122423"
+      ]
+     },
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/huggingface/diffusers.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 9.4,
+        "stdout": "",
+        "stderr": "Cloning into 'diffusers'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd diffusers",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "pip install --upgrade diffusers[torch]",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 87.1,
+        "stdout": "Defaulting to user installation because normal site-packages is not writeable\nCollecting diffusers[torch]\n  Downloading diffusers-0.43.0-py3-none-any.whl.metadata (20 kB)\nCollecting importlib_metadata (from diffusers[torch])\n  Downloading importlib_metadata-10.2.0-py3-none-any.whl.metadata (4.6 kB)\nCollecting filelock (from diffusers[torch])\n  Downloading filelock-4.7.0-py3-none-any.whl.metadata (2.3 kB)\nCollecting huggingface-hub<3.0,>=1.32.0 (from diffusers[torch])\n  Downloading huggingface_hub-2.8.0-py3-none-any.whl.metadata (16 kB)\nCollecting numpy (from diffusers[torch])\n  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)\nCollecting regex!=2019.12.17 (from diffusers[torch])\n  Downloading regex-2026.12.19-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (42 kB)\n     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.3/42.3 kB 19.6 MB/s eta 0:00:00\nCollecting requests (from diffusers[torch])\n  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)\nCollecting safetensors>=0.8.0 (from diffusers[torch])\n  Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)\nCollecting Pillow (from diffusers[torch])\n  Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)\nCollecting torch>=2.6 (from diffusers[torch])\n  Downloading torch-2.16.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (29 kB)\nCol\n[... cut ...]\n0:00:00\nDownloading lazy_importer-0.1.0-py3-none-any.whl (12 kB)\nDownloading networkx-3.7-py3-none-any.whl (2.1 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 219.6 MB/s eta 0:00:00\nDownloading packaging-26.4-py3-none-any.whl (140 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 61.2 MB/s eta 0:00:00\nDownloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (848 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 848.8/848.8 kB 188.5 MB/s eta 0:00:00\nDownloading setuptools-84.2.1-py3-none-any.whl (876 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 192.9 MB/s eta 0:00:00\nDownloading sympy-1.14.0-py3-none-any.whl (6.3 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 251.6 MB/s eta 0:00:00\nDownloading tqdm-4.70.2-py3-none-any.whl (80 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.3/80.3 kB 37.3 MB/s eta 0:00:00\nDownloading triton-3.9.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (285.7 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 285.7/285.7 MB 3.9 MB/s eta 0:00:00\nDownloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 19.6 MB/s eta 0:00:00\nDownloading urllib3-2.8.1-py3-none-any.whl (137 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 137.4/137.4 kB 64.3 MB/s eta 0:00:00\nDownloading zipp-4.1.2-py3-none-any.whl (10 kB)\nDownloading jinja2-3.1.6-py3-none-any.whl (134 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 62.6 MB/s eta 0:00:00\nDownloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.6/155.6 kB 70.9 MB/s eta 0:00:00\nDownloading anyio-4.16.0-py3-none-any.whl (134 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 65.7 MB/s eta 0:00:00\nDownloading cuda_pathfinder-1.10.2-py3-none-any.whl (65 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.1/65.1 kB 36.6 MB/s eta 0:00:00\nDownloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)\nDownloading mpmath-1.3.0-py3-none-any.whl (536 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 152.6 MB/s eta 0:00:00\nDownloading nvidia_nvjitlink-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (47.3 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.3/47.3 MB 151.3 MB/s eta 0:00:00\nDownloading truststore-0.10.5-py3-none-any.whl (19 kB)\nDownloading nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.1 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 245.6 MB/s eta 0:00:00\nDownloading h11-0.16.0-py3-none-any.whl (37 kB)\nInstalling collected packages: nvidia-nvjitlink, nvidia-cusparselt-cu13, mpmath, cuda-toolkit, zipp, urllib3, typing-extensions, truststore, triton, tqdm, sympy, setuptools, safetensors, regex, pyyaml, psutil, Pillow, packaging, nvidia-nvtx, nvidia-nccl-cu13, nvidia-cusparse, nvidia-cufile, nvidia-cufft, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, nvidia-cuda-cccl, numpy, networkx, MarkupSafe, lazy-importer, idna, hf-xet, h11, fsspec, filelock, cuda-pathfinder, click, charset_normalizer, certifi, requests, nvidia-nvshmem-cu13, nvidia-cublas, jinja2, importlib_metadata, httpcore2, cuda-bindings, anyio, nvidia-cusolver, nvidia-cudnn-cu13, httpx2, torch, huggingface-hub, diffusers, accelerate\nSuccessfully installed MarkupSafe-3.0.4 Pillow-13.0.0 accelerate-1.16.0 anyio-4.16.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 cuda-bindings-13.5.1 cuda-pathfinder-1.10.2 cuda-toolkit-13.2.2 diffusers-0.43.0 filelock-4.7.0 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.2 httpcore2-2.18.1 httpx2-2.18.1 huggingface-hub-2.8.0 idna-3.22 importlib_metadata-10.2.0 jinja2-3.1.6 lazy-importer-0.1.0 mpmath-1.3.0 networkx-3.7 numpy-2.5.5 nvidia-cublas-13.4.3.11 nvidia-cuda-cccl-13.3.5.0.6 nvidia-cuda-cupti-13.2.86 nvidia-cuda-nvrtc-13.2.86 nvidia-cuda-runtime-13.2.86 nvidia-cudnn-cu13-9.28.1.4 nvidia-cufft-12.2.0.57 nvidia-cufile-1.17.1.22 nvidia-cusolver-12.2.0.11 nvidia-cusparse-12.7.10.12 nvidia-cusparselt-cu13-0.8.1.post1 nvidia-nccl-cu13-2.32.3 nvidia-nvjitlink-13.5.79 nvidia-nvshmem-cu13-3.8.0 nvidia-nvtx-13.2.86 packaging-26.4 psutil-7.2.2 pyyaml-6.0.5 regex-2026.12.19 requests-2.34.2 safetensors-0.8.0 setuptools-84.2.1 sympy-1.14.0 torch-2.16.0 tqdm-4.70.2 triton-3.9.0 truststore-0.10.5 typing-extensions-4.16.0 urllib3-2.8.1 zipp-4.1.2\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": [
+       "e4de37173a69081565cd9f93feb7861351122423"
+      ]
+     },
+     {
+      "machine": "b",
+      "steps": [
+       {
+        "run": "git clone https://github.com/huggingface/diffusers.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 9.2,
+        "stdout": "",
+        "stderr": "Cloning into 'diffusers'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd diffusers",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "pip install --upgrade diffusers[torch]",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 83.7,
+        "stdout": "Defaulting to user installation because normal site-packages is not writeable\nCollecting diffusers[torch]\n  Downloading diffusers-0.43.0-py3-none-any.whl.metadata (20 kB)\nCollecting importlib_metadata (from diffusers[torch])\n  Downloading importlib_metadata-10.2.0-py3-none-any.whl.metadata (4.6 kB)\nCollecting filelock (from diffusers[torch])\n  Downloading filelock-4.7.0-py3-none-any.whl.metadata (2.3 kB)\nCollecting huggingface-hub<3.0,>=1.32.0 (from diffusers[torch])\n  Downloading huggingface_hub-2.8.0-py3-none-any.whl.metadata (16 kB)\nCollecting numpy (from diffusers[torch])\n  Downloading numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)\nCollecting regex!=2019.12.17 (from diffusers[torch])\n  Downloading regex-2026.12.19-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (42 kB)\nCollecting requests (from diffusers[torch])\n  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)\nCollecting safetensors>=0.8.0 (from diffusers[torch])\n  Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)\nCollecting Pillow (from diffusers[torch])\n  Downloading pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)\nCollecting torch>=2.6 (from diffusers[torch])\n  Downloading torch-2.16.0-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (29 kB)\nCollecting accelerate>=0.31.0 (from diffusers[torch])\n  Downloading accelerate-1.16.\n[... cut ...]\n.manylinux_2_17_x86_64.whl (218.3 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 218.3/218.3 MB 307.8 MB/s  0:00:00\nDownloading nvidia_cufile-1.17.1.22-py3-none-manylinux_2_27_x86_64.whl (1.4 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 95.5 MB/s  0:00:00\nDownloading nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (151.0 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 151.0/151.0 MB 183.0 MB/s  0:00:00\nDownloading nvidia_nvjitlink-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (47.3 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.3/47.3 MB 399.6 MB/s  0:00:00\nDownloading nvidia_nvtx-13.2.86-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl (153 kB)\nDownloading triton-3.9.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (285.7 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 285.7/285.7 MB 57.5 MB/s  0:00:04\nDownloading cuda_pathfinder-1.10.2-py3-none-any.whl (65 kB)\nDownloading networkx-3.7-py3-none-any.whl (2.1 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 257.7 MB/s  0:00:00\nDownloading setuptools-84.2.1-py3-none-any.whl (876 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 186.7 MB/s  0:00:00\nDownloading sympy-1.14.0-py3-none-any.whl (6.3 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 312.4 MB/s  0:00:00\nDownloading mpmath-1.3.0-py3-none-any.whl (536 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 100.4 MB/s  0:00:00\nDownloading tqdm-4.70.2-py3-none-any.whl (80 kB)\nDownloading truststore-0.10.5-py3-none-any.whl (19 kB)\nDownloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)\nDownloading importlib_metadata-10.2.0-py3-none-any.whl (34 kB)\nDownloading lazy_importer-0.1.0-py3-none-any.whl (12 kB)\nDownloading zipp-4.1.2-py3-none-any.whl (10 kB)\nDownloading jinja2-3.1.6-py3-none-any.whl (134 kB)\nDownloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)\nDownloading nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.1 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 310.9 MB/s  0:00:00\nDownloading pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 345.1 MB/s  0:00:00\nDownloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)\nDownloading requests-2.34.2-py3-none-any.whl (73 kB)\nDownloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (256 kB)\nDownloading urllib3-2.8.1-py3-none-any.whl (137 kB)\nDownloading certifi-2026.11.20-py3-none-any.whl (127 kB)\nInstalling collected packages: nvidia-nvjitlink, nvidia-cusparselt-cu13, mpmath, cuda-toolkit, zipp, urllib3, typing-extensions, truststore, triton, tqdm, sympy, setuptools, safetensors, regex, pyyaml, psutil, Pillow, packaging, nvidia-nvtx, nvidia-nccl-cu13, nvidia-cusparse, nvidia-cufile, nvidia-cufft, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, nvidia-cuda-cccl, numpy, networkx, MarkupSafe, lazy-importer, idna, hf-xet, h11, fsspec, filelock, cuda-pathfinder, click, charset_normalizer, certifi, requests, nvidia-nvshmem-cu13, nvidia-cublas, jinja2, importlib_metadata, httpcore2, cuda-bindings, anyio, nvidia-cusolver, nvidia-cudnn-cu13, httpx2, torch, huggingface-hub, diffusers, accelerate\n\nSuccessfully installed MarkupSafe-3.0.4 Pillow-13.0.0 accelerate-1.16.0 anyio-4.16.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 cuda-bindings-13.5.1 cuda-pathfinder-1.10.2 cuda-toolkit-13.2.2 diffusers-0.43.0 filelock-4.7.0 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.2 httpcore2-2.18.1 httpx2-2.18.1 huggingface-hub-2.8.0 idna-3.22 importlib_metadata-10.2.0 jinja2-3.1.6 lazy-importer-0.1.0 mpmath-1.3.0 networkx-3.7 numpy-2.5.5 nvidia-cublas-13.4.3.11 nvidia-cuda-cccl-13.3.5.0.6 nvidia-cuda-cupti-13.2.86 nvidia-cuda-nvrtc-13.2.86 nvidia-cuda-runtime-13.2.86 nvidia-cudnn-cu13-9.28.1.4 nvidia-cufft-12.2.0.57 nvidia-cufile-1.17.1.22 nvidia-cusolver-12.2.0.11 nvidia-cusparse-12.7.10.12 nvidia-cusparselt-cu13-0.8.1.post1 nvidia-nccl-cu13-2.32.3 nvidia-nvjitlink-13.5.79 nvidia-nvshmem-cu13-3.8.0 nvidia-nvtx-13.2.86 packaging-26.4 psutil-7.2.2 pyyaml-6.0.5 regex-2026.12.19 requests-2.34.2 safetensors-0.8.0 setuptools-84.2.1 sympy-1.14.0 torch-2.16.0 tqdm-4.70.2 triton-3.9.0 truststore-0.10.5 typing-extensions-4.16.0 urllib3-2.8.1 zipp-4.1.2\n",
+        "stderr": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: pip install --upgrade pip\n",
+        "pipe_codes": [
+         0
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": [
+       "e4de37173a69081565cd9f93feb7861351122423"
+      ]
+     },
+     {
+      "machine": "c",
+      "steps": [
+       {
+        "run": "git clone https://github.com/huggingface/diffusers.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 9.5,
+        "stdout": "",
+        "stderr": "Cloning into 'diffusers'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd diffusers",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "pip install --upgrade diffusers[torch]",
+        "exit_code": 127,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "first-run: line 17: pip: command not found\n",
+        "pipe_codes": [
+         127
+        ]
+       }
+      ],
+      "failed_step": 2,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [],
+       "first_word": "pip",
+       "listing": "/home/newcomer/diffusers\n.\n..\n.ai\n.claude-plugin\n.git\n.github\n.gitignore\nAGENTS.md\nCITATION.cff\nCLAUDE.md\nCODE_OF_CONDUCT.md\nCONTRIBUTING.md\nLICENSE\nMANIFEST.in\nMakefile\nPHILOSOPHY.md\nREADME.md\nREADME.zh.md\nSECURITY.md\n_typos.toml\nbenchmarks\ndocker\ndocs\nexamples\npyproject.toml\nscripts\nsetup.py\nsrc\ntests\nutils\n"
+      },
+      "commits": [
+       "e4de37173a69081565cd9f93feb7861351122423"
+      ]
+     }
+    ]
+   },
+   "verdict": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on two kinds of clean machine. Machine c stopped at step 3 for a reason of its own."
+   },
+   "fix": null
+  }
+ ],
+ "fix": null,
+ "proven": false,
+ "approval": null,
+ "claims": [],
+ "usage": {
+  "model_calls": 1,
+  "input_tokens": 3282,
+  "output_tokens": 493
+ },
+ "tried": [],
+ "ignored_text": [
+  {
+   "line": 119,
+   "quote": "If you are using an AI agent, please point it at the project conventions in [`.ai/`](https://github.com/huggingface/diffusers/tree/main/.ai) first (install them as a plugin with `claude plugin marketp"
+  }
+ ],
+ "notes": []
+}

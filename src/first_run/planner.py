@@ -419,6 +419,46 @@ def _programs(run: str) -> list[str]:
     return found
 
 
+# "pip install x, or conda install x" are two ways to do one thing. `pip install x` and `npm install x` are not.
+INSTALL_RE = re.compile(r"^(?:sudo\s+)?(?:(?:python[\d.]*|py(?: -[\d.]+)?)\s+-m\s+)?(uv pip|uv tool|uv|pip|pipx|conda|mamba|micromamba|poetry|npm|yarn|pnpm|bun)3?"
+                        r"\s+(?:global\s+)?(?:install|add|i)\s+(.+)$")
+JS_INSTALLERS = {"npm", "yarn", "pnpm", "bun"}
+
+
+def _installs(run: str) -> tuple[str, bool, frozenset]:
+    """The installer, whether it is a JavaScript one, and the named packages. Folders and files don't count as names."""
+    m = INSTALL_RE.match(" ".join(run.split()))
+    if not m:
+        return "", False, frozenset()
+    names, words = set(), m[2].split()
+    for i, w in enumerate(words):
+        if w.startswith("-") or (i and words[i - 1] in ("-c", "-n", "--channel", "--name", "-r", "--requirement")):
+            continue
+        w = re.sub(r"(?<=.)(?:\[|[=<>~!]|@).*$", "", w.strip("'\"")).lower().replace("_", "-")
+        if re.fullmatch(r"@?[a-z0-9][\w.-]*(?:/[\w.-]+)?", w):
+            names.add(w)
+    return m[1], m[1] in JS_INSTALLERS, frozenset(names)
+
+
+def same_install(a: str, b: str) -> bool:
+    """Do these two commands get the same packages with different installers?"""
+    (tool, js, names), (tool2, js2, names2) = _installs(a), _installs(b)
+    return bool(names) and names == names2 and js == js2 and tool != tool2
+
+
+def another_way(guide: str, run: str) -> str | None:
+    """Another command in the guide that installs the same thing."""
+    return next((c.text for c in commands(guide) if same_install(c.text, run)), None)
+
+
+def _port_it_serves(run: str, guide: str) -> str | None:
+    """`http.server 8080` next to `http://localhost:8080/` in the guide is a server, even if the model forgets to say so."""
+    if re.match(r"(?:curl|wget|open|xdg-open|kill|lsof)\b", run) or re.search(r"https?://", run):
+        return None
+    ports = re.findall(r"https?://(?:localhost|127\.0\.0\.1|0\.0\.0\.0):(\d{2,5})\b", visible(guide))
+    return next((f"http://localhost:{p}" for p in ports if re.search(rf"(?<![\w.]){p}(?![\w.])", run)), None)
+
+
 SKIP = ["other_system", "alternative", "optional", "not_setup", "unsafe"]
 SCHEMA = obj(
     stated_prereqs=arr(obj(tool=STR, source_line=INT)),
@@ -576,6 +616,8 @@ def check_plan(plan: dict, guide: str, original: str | None = None) -> list[str]
         if (cmd.line, cmd.pos) <= last:
             bad.append(f"step {i} is out of order or repeated")
         last = max(last, (cmd.line, cmd.pos))
+        if original is None and (twin := next((n for n, t in enumerate(steps[:i - 1], 1) if same_install(t["run"], s["run"])), None)):
+            bad.append(f"step {i} installs the same thing as step {twin} in another way. Leave step {i} out and list it in skipped as alternative")
         windows = OTHER_SYNTAX.search(s["run"]) or (has_python and PY_LAUNCHER.search(s["run"]))
         if windows or (system := system_of(lines, cmd.line)):
             bad.append(f"step {i} is for {'Windows' if windows else system}, not Linux")
@@ -630,6 +672,8 @@ def _shape(raw: dict, guide: dict) -> tuple[dict, list[str]]:
         if s["timeout"]:
             step["timeout"] = max(30, min(900, s["timeout"]))
         step.update({k: s[k] for k in ("serves", "answers") if s[k]})
+        if "serves" not in step and (url := _port_it_serves(step["run"], text)):
+            step["serves"] = url
         steps.append(step)
     if any(s.get("implied") for s in steps) and not _guide_clones(commands(text), name, filled):
         # The model only says "you need the repo first". There is one right way to do that, so code writes it.

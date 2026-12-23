@@ -38,15 +38,19 @@ from a clean start.
 **What is it bad at?** Steps that need Docker, a GPU or a screen, steps written only in words, and commands that succeed
 but do the wrong thing.
 
-**How often is it right?** The whole agent got 9 of 18, then 3 of 8 fresh repos. Every other answer was "unclear", except one where it
-blamed our own machine for lacking Docker. It never blamed a good guide, and it missed one of three real mistakes. The judging rules alone, with steps written by hand, got 11 of
-18 on the first try.
+**How often is it right?** The whole agent got 9 of 18, then 3 of 8 fresh repos. Most of the rest came out "unclear". It missed
+one of three real mistakes and wrongly blamed one good guide. The judging rules alone, with steps written by hand, got 11 of 18
+on the first try and blamed no good guide.
 
-**Isn't 3 of 8 bad?** It's low, and we say so. We expected all 8 guides to work, and the 5 misses were "I don't know", not false reports.
-Two had nothing to do with judging: our internet dropped, and one guide was too long for the free model.
+**Tell me about the false alarm.** PyVista's guide says `pip install`, "or via conda". The agent ran both, found no conda on
+our machines, and blamed the guide. A person would have caught it at the approval step. Now code refuses a plan that takes
+both options.
+
+**Isn't 3 of 8 bad?** It's low, and we say so. Four of the 5 misses were "I don't know", not a false report. One of those was a
+guide too long for the free model.
 
 **Wouldn't something simpler do better?** "Any failure means the guide is wrong" gets 14 of 18. It also blames 4 good
-projects, and we blamed none. We'd rather be unsure than send a maintainer a false report.
+projects. The same rules blamed none, and the whole agent blamed 1 across 26 repos. We'd rather be unsure than send a maintainer a false report.
 
 **Who wrote the code?** Claude wrote most of it, directed by a person. We say so in the README.
 

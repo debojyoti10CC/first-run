@@ -48,6 +48,8 @@ def judge(plan: dict, evidence: dict, guide: str = "") -> dict:
             return dict(verdict, verdict="unclear", why="It failed on a name we filled in for the reader, so the guide may be fine.")
         if verdict["why"].startswith("The guide points at") and (made := planner.reader_writes(guide, runs[verdict["step"]], line)):
             return dict(verdict, verdict="unclear", why=f"It needs {made}, which the guide seems to leave to the reader to write. We can't do that.")
+        if " without saying to install it" in verdict["why"] and (way := planner.another_way(guide, runs[verdict["step"]])):
+            return dict(verdict, verdict="unclear", why=f"The guide shows another way to do this step, `{way[:80]}`, so a missing tool here isn't a mistake.")
         if any(k["line"] < line and k["why"] in ("optional", "not_setup") and k.get("moves") for k in plan["skipped"]):
             return dict(verdict, verdict="unclear",
                         why="It failed, but our plan left out an earlier command that changes folder or fetches files.")

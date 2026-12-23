@@ -23,7 +23,7 @@ LOCAL_FILE_RE = re.compile(
 NOT_FOUND_RE = re.compile(r"([\w.+-]+): (?:command )?not found", re.I)
 BASE_TOOLS = {"sudo", "apt", "apt-get", "brew", "dnf", "yum", "pacman", "systemctl", "snap", "choco", "winget"}
 # `npm install` in a guide already tells the reader which language tools the project uses.
-PACKAGE_MANAGERS = {"npm", "npx", "pip", "pip3", "cargo", "go"}
+PACKAGE_MANAGERS = {"npm", "npx", "pip", "pip3", "cargo", "go", "conda", "mamba", "micromamba"}
 CAPABILITIES = {
     "docker_socket": re.compile(r"docker daemon|docker\.sock|docker api at", re.I),
     "display": re.compile(r"no display|cannot open display|no available video device|couldn't connect to display|\$DISPLAY", re.I),
