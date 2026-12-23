@@ -1,0 +1,18 @@
+{
+ "repo": "skulitom/Pixelbolt",
+ "guide": "README.md",
+ "sha": "8b45089b6a4474bebd8c2612343d7963aebe2bd3",
+ "stated_prereqs": [
+  "node"
+ ],
+ "steps": [
+  {
+   "run": "npx -y pixelbolt@latest render --preset campfire --embed-recipe --look --gif --out first",
+   "source_line": 13
+  },
+  {
+   "run": "npx -y pixelbolt@latest render --from-png first/campfire.png --changes '[{\"set\":\"frames[campfire-0].duration\",\"value\":120}]' --embed-recipe --look --gif --out second",
+   "source_line": 14
+  }
+ ]
+}

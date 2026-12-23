@@ -26,7 +26,7 @@ from first_run import tracing  # noqa: E402
 from first_run.classify import classify  # noqa: E402
 from first_run.llm import load_env  # noqa: E402
 
-GROUPS = ("natural", "spike-natural", "spike-injected")
+GROUPS = ("natural", "fresh", "spike-natural", "spike-injected")
 
 
 def read(path: Path):
@@ -36,7 +36,7 @@ def read(path: Path):
 def cases() -> dict[str, dict]:
     out = {}
     for cid, t in read(HERE / "truth.json").items():
-        out[cid] = {"group": "natural", "answer": t, "plan": read(HERE / "plans" / f"{cid}.json")}
+        out[cid] = {"group": t.get("set", "natural"), "answer": t, "plan": read(HERE / "plans" / f"{cid}.json")}
     spike = ROOT / "spike"
     for cid, t in read(spike / "truth.json").items():
         plan = read(spike / "cases" / f"{cid}.json")["plan"]

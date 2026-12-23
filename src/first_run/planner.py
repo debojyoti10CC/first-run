@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 import secrets
+import subprocess
 import unicodedata
 import urllib.error
 import urllib.parse
@@ -54,15 +55,30 @@ def fetch_text(url: str, cap: int = MAX_GUIDE, accept: str = "*/*") -> str:
     return data.decode("utf-8", "replace")
 
 
+def _github(path: str, cap: int, accept: str = "application/vnd.github+json") -> str:
+    """Read api.github.com. Without a sign-in it allows 60 reads an hour, so after that we go through `gh`."""
+    try:
+        return fetch_text(f"https://api.github.com/{path}", cap, accept)
+    except GuideError as e:
+        if not re.search(r"HTTP (403|429)", str(e)):
+            raise
+        try:
+            done = subprocess.run(["gh", "api", "--method", "GET", "-H", f"Accept: {accept}", path], capture_output=True, timeout=60)
+        except (OSError, subprocess.TimeoutExpired):
+            raise e from None
+        if done.returncode or len(done.stdout) > cap:
+            raise e from None
+        return done.stdout.decode("utf-8", "replace")
+
+
 def fetch_guide(repo: str, path: str | None = None) -> dict:
     """The guide at one exact commit, plus the list of files in the repo at that commit."""
     if not REPO_RE.fullmatch(repo) or (path and not PATH_RE.fullmatch(path)):
         raise GuideError("Expected owner/repo and a plain path to the guide.")
-    api = f"https://api.github.com/repos/{repo}"
-    sha = fetch_text(f"{api}/commits/HEAD", 200, "application/vnd.github.sha").strip()
+    sha = _github(f"repos/{repo}/commits/HEAD", 200, "application/vnd.github.sha").strip()
     if not re.fullmatch(r"[0-9a-f]{40}", sha):
         raise GuideError("GitHub did not give a commit id.")
-    tree = json.loads(fetch_text(f"{api}/git/trees/{sha}?recursive=1", 20_000_000))
+    tree = json.loads(_github(f"repos/{repo}/git/trees/{sha}?recursive=1", 20_000_000))
     files = [t["path"] for t in tree.get("tree", []) if t.get("type") == "blob"]
     if path is None:
         path = next((g for g in GUIDES if g in files), None)
@@ -323,14 +339,18 @@ def _locate(cmds: list[Command], guide_lines: list[str], run: str, line: int, fi
     return None, "is on more than one line, and the line given is not one of them" if same else "is not in the guide word for word"
 
 
+def _guide_clones(cmds: list[Command], name: str, filled: dict) -> bool:
+    clones = re.compile(rf"\bgit\s+clone\b.*[/:]{re.escape(name)}(?:\.git)?(?:/|\s|$)", re.I)
+    return any(clones.search(fill(c.text, filled)) for c in cmds)
+
+
 def check_plan(plan: dict, guide: str) -> list[str]:
     """Every rule a plan must meet. Corrects line numbers, and returns what is wrong."""
     bad: list[str] = []
     lines, cmds = visible(guide).split("\n"), commands(guide)
     owner, name = plan["repo"].split("/")
     filled, steps = plan["filled"], plan["steps"]
-    clones = re.compile(rf"\bgit\s+clone\b.*[/:]{re.escape(name)}(?:\.git)?(?:/|\s|$)", re.I)
-    guide_clones = any(clones.search(fill(c.text, filled)) for c in cmds)
+    guide_clones = _guide_clones(cmds, name, filled)
     if not steps:
         return ["there are no steps"]
     if len(steps) > MAX_STEPS:
@@ -413,6 +433,10 @@ def _shape(raw: dict, guide: dict) -> tuple[dict, list[str]]:
             step["timeout"] = max(30, min(900, s["timeout"]))
         step.update({k: s[k] for k in ("serves", "answers") if s[k]})
         steps.append(step)
+    if any(s.get("implied") for s in steps) and not _guide_clones(commands(text), name, filled):
+        # The model only says "you need the repo first". There is one right way to do that, so code writes it.
+        steps = [{"run": f"git clone https://github.com/{repo}.git", "source_line": 0, "implied": True},
+                 {"run": f"cd {name}", "source_line": 0, "implied": True}] + [s for s in steps if not s.get("implied")]
     if any(re.search(r"\bgit clone\b", s["run"]) for s in steps):
         prereqs.append("git")
     plan = {"repo": repo, "guide": guide["path"], "sha": guide["sha"], "stated_prereqs": list(dict.fromkeys(prereqs)),

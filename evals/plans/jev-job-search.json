@@ -1,0 +1,23 @@
+{
+ "repo": "qbeka/jev-job-search",
+ "guide": "README.md",
+ "sha": "d1e09d13d9faafbe38cfcfd6ce40f2b9ed925963",
+ "stated_prereqs": [
+  "node"
+ ],
+ "steps": [
+  {
+   "run": "git clone https://github.com/qbeka/jev-job-search",
+   "source_line": 83
+  },
+  {
+   "run": "cd jev-job-search",
+   "source_line": 84
+  },
+  {
+   "run": "npm install",
+   "source_line": 85,
+   "timeout": 600
+  }
+ ]
+}

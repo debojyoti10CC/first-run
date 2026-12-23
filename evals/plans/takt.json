@@ -1,0 +1,21 @@
+{
+ "repo": "nrslib/takt",
+ "guide": "README.md",
+ "sha": "069f8fa53cf59a9c7b435e82b01da6d8596a2520",
+ "stated_prereqs": [
+  "node",
+  "git"
+ ],
+ "steps": [
+  {
+   "run": "npm install -g takt",
+   "source_line": 92,
+   "timeout": 600
+  },
+  {
+   "run": "takt install claude-sdk",
+   "source_line": 95,
+   "timeout": 600
+  }
+ ]
+}

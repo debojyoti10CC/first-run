@@ -153,7 +153,8 @@ def test_evidence_from_another_plan_is_not_used(tmp_path):
 def test_the_data_set_is_whole():
     """Real files, not synthetic."""
     truth = json.loads((EVALS / "truth.json").read_text(encoding="utf-8"))
-    assert {p.stem for p in (EVALS / "plans").glob("*.json")} == set(truth) and len(truth) == 18
+    assert {p.stem for p in (EVALS / "plans").glob("*.json")} == set(truth)
+    assert sorted(t.get("set", "natural") for t in truth.values()) == ["fresh"] * 8 + ["natural"] * 18
     for cid, t in truth.items():
         p = check_plan(json.loads((EVALS / "plans" / f"{cid}.json").read_text(encoding="utf-8")))
         assert t["repo"] == p["repo"] and t["why"] and t["confidence"] in ("low", "medium", "high")

@@ -1,0 +1,33 @@
+{
+ "repo": "bilawalsidhu/gods-eye-view",
+ "guide": "README.md",
+ "sha": "9829eb50ff5cd3a64a3601f3f27ab185bb44d23d",
+ "stated_prereqs": [
+  "node",
+  "npm"
+ ],
+ "steps": [
+  {
+   "run": "git clone https://github.com/bilawalsidhu/gods-eye-view.git",
+   "source_line": 168
+  },
+  {
+   "run": "cd gods-eye-view",
+   "source_line": 169
+  },
+  {
+   "run": "npm ci",
+   "source_line": 170,
+   "timeout": 600
+  },
+  {
+   "run": "npm run doctor",
+   "source_line": 171
+  },
+  {
+   "run": "npm run dev",
+   "source_line": 172,
+   "serves": "http://localhost:4173"
+  }
+ ]
+}

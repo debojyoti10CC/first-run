@@ -1,0 +1,16 @@
+{
+ "repo": "ludwig-ai/ludwig",
+ "guide": "README.md",
+ "sha": "f6cc8f50a00db2f724436107e9a457c046965aa8",
+ "stated_prereqs": [
+  "python",
+  "pip"
+ ],
+ "steps": [
+  {
+   "run": "pip install ludwig",
+   "source_line": 90,
+   "timeout": 900
+  }
+ ]
+}

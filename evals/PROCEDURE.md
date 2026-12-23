@@ -61,3 +61,11 @@ Both fit the rule as written, so the code was fixed and run again on the same ca
 `machines.json` lists what our images lack. If a need is not met, the score expects `sandbox_difference` at that step.
 This means an image change edits one file and no answers. `machines.json` was read from the Dockerfiles, not measured.
 Because of this, an unmet need can hide a real docs bug at a later step. The hand check should look for that.
+
+## The fresh set, picked 23 Dec 2026 after the first 18 were run
+Two rules changed after reading those 18, so eight more repos were needed. They come from the same locked lists: three
+more unread READMEs per bucket, in order, and every one that passed was kept. No machine had run them.
+Passed over: hyperskills (needs a coding agent), skydex (needs a file you write), VoicEra and Platform (Docker),
+langchain-examples and mindroom (keys), KiroCrew (README over our size limit), Posnic and openwhispr (need a display),
+career-ops-ui (its main path sets up another project). None of the three in py-mid passed.
+All eight are expected to work, so this set can show false alarms and needless "unclear". It can't show missed mistakes.

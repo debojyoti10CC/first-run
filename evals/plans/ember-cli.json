@@ -1,0 +1,13 @@
+{
+ "repo": "ember-cli/ember-cli",
+ "guide": "README.md",
+ "sha": "def9c79c16b9766cbf40ab5944ed72d4bf318085",
+ "stated_prereqs": [],
+ "steps": [
+  {
+   "run": "npm install -g ember-cli",
+   "source_line": 34,
+   "timeout": 600
+  }
+ ]
+}

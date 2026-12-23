@@ -1,0 +1,15 @@
+{
+ "repo": "allstoalls/pcc",
+ "guide": "README.md",
+ "sha": "c0a8f0334dbfb48519674eed1172934183dcf6e0",
+ "stated_prereqs": [
+  "uv"
+ ],
+ "steps": [
+  {
+   "run": "uv tool install python-cc",
+   "source_line": 74,
+   "timeout": 600
+  }
+ ]
+}

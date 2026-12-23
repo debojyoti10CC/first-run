@@ -382,5 +382,93 @@
    "run": "test-1",
    "note": "Every failure or success in the logs is the one expected."
   }
+ },
+ "pcc": {
+  "repo": "allstoalls/pcc",
+  "bucket": "py-small",
+  "set": "fresh",
+  "verdict": "ok",
+  "step": null,
+  "needs": [],
+  "confidence": "high",
+  "why": "Released package, installed with the tool the guide names. Needs Python 3.13, which uv fetches itself.",
+  "confirmed": null
+ },
+ "ludwig": {
+  "repo": "ludwig-ai/ludwig",
+  "bucket": "py-large",
+  "set": "fresh",
+  "verdict": "ok",
+  "step": null,
+  "needs": [],
+  "confidence": "medium",
+  "why": "Released package. Needs Python 3.12, which machines a and b have. Big download, so it could hit the time limit.",
+  "confirmed": null
+ },
+ "pyvista": {
+  "repo": "pyvista/pyvista",
+  "bucket": "py-large",
+  "set": "fresh",
+  "verdict": "ok",
+  "step": null,
+  "needs": [],
+  "confidence": "high",
+  "why": "Released package with wheels.",
+  "confirmed": null
+ },
+ "pixelbolt": {
+  "repo": "skulitom/Pixelbolt",
+  "bucket": "js-small",
+  "set": "fresh",
+  "verdict": "ok",
+  "step": null,
+  "needs": [],
+  "confidence": "medium",
+  "why": "No dependencies. The second command reads what the first one made.",
+  "confirmed": null
+ },
+ "takt": {
+  "repo": "nrslib/takt",
+  "bucket": "ts-mid",
+  "set": "fresh",
+  "verdict": "ok",
+  "step": null,
+  "needs": [],
+  "confidence": "medium",
+  "why": "Node 22.22 or newer is stated. Later steps need an AI provider, so the plan stops here.",
+  "confirmed": null
+ },
+ "jev-job-search": {
+  "repo": "qbeka/jev-job-search",
+  "bucket": "ts-mid",
+  "set": "fresh",
+  "verdict": "ok",
+  "step": null,
+  "needs": [],
+  "confidence": "medium",
+  "why": "Later steps need a paid key and Chrome, so the plan stops at the install.",
+  "confirmed": null
+ },
+ "ember-cli": {
+  "repo": "ember-cli/ember-cli",
+  "bucket": "js-large",
+  "set": "fresh",
+  "verdict": "ok",
+  "step": null,
+  "needs": [],
+  "confidence": "high",
+  "why": "Released package. The guide never mentions Node, but npm says it.",
+  "confirmed": null
+ },
+ "gods-eye-view": {
+  "repo": "bilawalsidhu/gods-eye-view",
+  "bucket": "js-large",
+  "set": "fresh",
+  "verdict": "ok",
+  "step": null,
+  "needs": [],
+  "confidence": "medium",
+  "why": "Says it needs no keys. Node 24 is stated and machine b has 22, so b may stop at the doctor.",
+  "confirmed": null
  }
 }

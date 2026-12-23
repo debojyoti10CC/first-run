@@ -1,0 +1,16 @@
+{
+ "repo": "pyvista/pyvista",
+ "guide": "README.md",
+ "sha": "26704e5c23a6bc0ad56f39e64340ece866c0e526",
+ "stated_prereqs": [
+  "python",
+  "pip"
+ ],
+ "steps": [
+  {
+   "run": "pip install pyvista",
+   "source_line": 82,
+   "timeout": 600
+  }
+ ]
+}
