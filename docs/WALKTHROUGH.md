@@ -44,7 +44,7 @@ on the first try and blamed no good guide.
 
 **Tell me about the false alarm.** PyVista's guide says `pip install`, "or via conda". The agent ran both, found no conda on
 our machines, and blamed the guide. Nothing was sent, since a person has to approve first. Now code refuses a plan that takes
-both options.
+both options. We ran it once more after that and it got PyVista right, but the false alarm stays in our score.
 
 **Isn't 3 of 8 bad?** It's low, and we say so. Four of the 5 misses were "I don't know", not a false report. One of those was a
 guide too long for the free model.

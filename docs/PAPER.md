@@ -45,11 +45,13 @@ terminal, more memory, a newer Node, or a different start folder. One package fa
 - The false alarm is PyVista. Its guide offers pip "or" conda. The agent ran both and blamed the guide for not mentioning
   conda. The first run on frozen code died on our own connection, so we count the re-run, which used slightly newer code.
   The other 7 ran on code frozen beforehand. Plans that take both options are now refused.
+  One later run on the fixed code got PyVista right. The table keeps the false alarm.
 - One fresh "unclear" wasn't about judging: the guide was too long for the model.
 - We re-ran 10 of the 18 after fixing bugs from the first pass. One changed to right. One more was lost to a brief GitHub
   error, now retried.
 - The same guide can get a different plan each time. On a later run of vdo.ninja the model forgot to mark a step as a
   server, and the verdict went from a proven fix to "unclear". Code now works that out from the port in the guide.
+  The latest run proved a fix on all three machines again, on its second try.
 
 **Two runs in detail.** On Climate-Shield it found a missing file and suggested no fix, since nothing in the
 repo supported one. On vdo.ninja its first run marked a working fix as failed, because of our bug, and then published a

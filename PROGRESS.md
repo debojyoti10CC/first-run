@@ -8,6 +8,8 @@
 | **First false alarm:** PyVista, blamed for its "or conda" option. Its frozen run had lost its connection, so the tables count this re-run: 3 right, 1 false alarm, 4 unclear | `evals/results/agent-after-review-3`. Cause fixed, with tests |
 | RL-ADN's one-line fix proven again on the stricter code. ludwig's network misread is gone, still unclear | Same folder |
 | vdo.ninja came out unclear when the model forgot to mark a server. Code now spots servers by port. Live re-run: right verdict and step again. Its first fix failed on the bare machine, then the model's daily limit ended the run before a second try | `evals/results/agent-after-review-3/vdo.ninja-2.json` |
+| vdo.ninja again, current code: second fix proven from clean on machines a, b and c | Run 20261223-162515-64d8, `vdo.ninja-3.json` in the same folder |
+| PyVista again, current code: right this time (ok). The plan took pip only and skipped the conda option | Run 20261223-163439-6ef0, `pyvista-2.json`. One run, after the fix, so the score tables still count the false alarm |
 | 10 re-runs on the same frozen code: 1 right (memorix), diffusers lost to a brief GitHub 404 | `evals/results/agent-rerun` |
 | Third review: 2 critical, 8 important findings | Fixed, with tests from its attacks. Saved runs re-judged: no verdict changed |
 | Clean Windows install by the README | The reviewer did it: 394 passed, 3 skipped |
@@ -15,8 +17,7 @@
 | 494 tests pass on this PC | 471, plus 23 for the runner |
 
 ### Not proven yet
-- vdo.ninja's fix on the current code. It was proven on earlier code.
-- PyVista on the current code. The model's daily limit stopped the re-run.
+- That the PyVista false alarm can't come back in another form. It has one live re-run and tests behind it.
 - No fourth review has checked the fixes to the third one.
 - No person has checked the expected answers or the logs.
 - Nobody has been interviewed.

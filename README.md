@@ -41,7 +41,7 @@ Guides picked by a written rule, with expected answers published before any run.
 | 18 real repos, first pass | 9 | **0** | 1 of 3 | 9 |
 | 8 fresh repos | 3 | **1** | none in this set | 4 |
 
-**The one false alarm:** PyVista's guide says `pip install`, "or via conda". The agent ran both, found no conda on our machines and blamed the guide. That was wrong. Its first run had died on our own internet, so this comes from a re-run on [slightly newer code](evals/results/agent-after-review-3). Now code refuses a plan that takes both options. A person would still have had to approve a draft, and nothing was sent.
+**The one false alarm:** PyVista's guide says `pip install`, "or via conda". The agent ran both, found no conda on our machines and blamed the guide. That was wrong. Its first run had died on our own internet, so this comes from a re-run on [slightly newer code](evals/results/agent-after-review-3). Now code refuses a plan that takes both options, and a [later run](evals/results/agent-after-review-3/pyvista-2.json) got it right. We still count the false alarm. A person would still have had to approve a draft, and nothing was sent.
 
 It also gives up on about half the repos. The main reasons: a guide too long for the free model, a plan that didn't match the guide word for word, our machines, and our own bugs. One of the 9 is generous: on diffusers it only cloned the repo. And two of the 18, vdo.ninja and RL-ADN, had failed earlier runs that led to bug fixes, so those two aren't first tries. Re-running 10 of the 18 after more fixes turned only one more right. Reports: [first pass](evals/results/agent-first-pass), [fresh 8](evals/results/agent-fresh), [re-runs](evals/results/agent-rerun).
 
