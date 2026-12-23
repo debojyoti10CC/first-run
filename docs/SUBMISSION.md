@@ -26,6 +26,6 @@ groundedness and context adherence evals scored it 0. We tightened the check and
 ## Still needed
 - [ ] Video link
 - [x] Trace screenshot: docs/evidence/trace-vdo-ninja.jpg
-- [ ] Screenshot of the eval that scored 0 (Future AGI, Tracing, first-run, 13:3x on 23 Dec)
+- [x] Eval that scored 0: docs/evidence/eval-scored-0.jpg
 - [ ] Team names
 - [ ] What real people told us (INTERVIEWS.md)
