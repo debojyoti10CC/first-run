@@ -1,0 +1,299 @@
+{
+ "id": "20261223-102759-3e75",
+ "repo": "ember-cli/ember-cli",
+ "sha": "def9c79c16b9766cbf40ab5944ed72d4bf318085",
+ "guide": "README.md",
+ "started": "2026-12-23T10:27:59+00:00",
+ "finished": "2026-12-23T10:30:23+00:00",
+ "model": "groq/openai/gpt-oss-120b",
+ "verdict": {
+  "verdict": "ok",
+  "step": null,
+  "why": "Every step passed on two kinds of clean machine. Machine c stopped at step 3 for a reason of its own."
+ },
+ "plan": {
+  "repo": "ember-cli/ember-cli",
+  "guide": "README.md",
+  "sha": "def9c79c16b9766cbf40ab5944ed72d4bf318085",
+  "stated_prereqs": [
+   "git"
+  ],
+  "filled": {},
+  "steps": [
+   {
+    "run": "git clone https://github.com/ember-cli/ember-cli.git",
+    "source_line": 0,
+    "implied": true
+   },
+   {
+    "run": "cd ember-cli",
+    "source_line": 0,
+    "implied": true
+   },
+   {
+    "run": "npm install -g ember-cli",
+    "source_line": 34
+   }
+  ],
+  "skipped": []
+ },
+ "rounds": [
+  {
+   "plan": {
+    "repo": "ember-cli/ember-cli",
+    "guide": "README.md",
+    "sha": "def9c79c16b9766cbf40ab5944ed72d4bf318085",
+    "stated_prereqs": [
+     "git"
+    ],
+    "filled": {},
+    "steps": [
+     {
+      "run": "git clone https://github.com/ember-cli/ember-cli.git",
+      "source_line": 0,
+      "implied": true
+     },
+     {
+      "run": "cd ember-cli",
+      "source_line": 0,
+      "implied": true
+     },
+     {
+      "run": "npm install -g ember-cli",
+      "source_line": 34
+     }
+    ],
+    "skipped": []
+   },
+   "evidence": {
+    "run_id": "20261223-102759-3e75-r0",
+    "repo": "ember-cli/ember-cli",
+    "stated_prereqs": [
+     "git"
+    ],
+    "attempts": [
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/ember-cli/ember-cli.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 3.4,
+        "stdout": "",
+        "stderr": "Cloning into 'ember-cli'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd ember-cli",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm install -g ember-cli",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 15.1,
+        "stdout": "\nadded 753 packages in 15s\n",
+        "stderr": "npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated raw-body@1.1.7: No longer maintained. Please upgrade to a stable version.\nnpm warn deprecated charm@1.0.2: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated source-map-url@0.3.0: See https://github.com/lydell/source-map-url#deprecated\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [
+         0
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": [
+       "def9c79c16b9766cbf40ab5944ed72d4bf318085"
+      ]
+     },
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/ember-cli/ember-cli.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 3.1,
+        "stdout": "",
+        "stderr": "Cloning into 'ember-cli'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd ember-cli",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm install -g ember-cli",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 15.4,
+        "stdout": "\nadded 753 packages in 15s\n",
+        "stderr": "npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated raw-body@1.1.7: No longer maintained. Please upgrade to a stable version.\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated charm@1.0.2: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated source-map-url@0.3.0: See https://github.com/lydell/source-map-url#deprecated\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [
+         0
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": [
+       "def9c79c16b9766cbf40ab5944ed72d4bf318085"
+      ]
+     },
+     {
+      "machine": "b",
+      "steps": [
+       {
+        "run": "git clone https://github.com/ember-cli/ember-cli.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 2.8,
+        "stdout": "",
+        "stderr": "Cloning into 'ember-cli'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd ember-cli",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm install -g ember-cli",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 17.2,
+        "stdout": "\nadded 753 packages in 17s\n\n140 packages are looking for funding\n  run `npm fund` for details\n",
+        "stderr": "npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated raw-body@1.1.7: No longer maintained. Please upgrade to a stable version.\nnpm warn deprecated charm@1.0.2: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated source-map-url@0.3.0: See https://github.com/lydell/source-map-url#deprecated\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [
+         0
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": [
+       "def9c79c16b9766cbf40ab5944ed72d4bf318085"
+      ]
+     },
+     {
+      "machine": "c",
+      "steps": [
+       {
+        "run": "git clone https://github.com/ember-cli/ember-cli.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 3.3,
+        "stdout": "",
+        "stderr": "Cloning into 'ember-cli'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd ember-cli",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm install -g ember-cli",
+        "exit_code": 127,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "first-run: line 17: npm: command not found\n",
+        "pipe_codes": [
+         127
+        ]
+       }
+      ],
+      "failed_step": 2,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [],
+       "first_word": "npm",
+       "listing": "/home/newcomer/ember-cli\n.\n..\n.codeclimate.yml\n.editorconfig\n.eslintignore\n.eslintrc.js\n.git\n.gitattributes\n.github\n.gitignore\n.mocharc.js\n.npmignore\n.nycrc.json\n.prettierignore\n.prettierrc.js\n.release-plan.json\nCHANGELOG.md\nCODE_OF_CONDUCT.md\nCONTRIBUTING.md\nLICENSE\nREADME.md\nRELEASE.md\nbin\nblueprints\ndev\ndocs\nlib\npackage.json\npackages\npatches\npnpm-lock.yaml\npnpm-workspace.yaml\ntests\n"
+      },
+      "commits": [
+       "def9c79c16b9766cbf40ab5944ed72d4bf318085"
+      ]
+     }
+    ]
+   },
+   "verdict": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on two kinds of clean machine. Machine c stopped at step 3 for a reason of its own."
+   },
+   "fix": null
+  }
+ ],
+ "fix": null,
+ "proven": false,
+ "approval": null,
+ "claims": [],
+ "usage": {
+  "model_calls": 1,
+  "input_tokens": 1372,
+  "output_tokens": 326
+ },
+ "tried": [],
+ "ignored_text": [],
+ "notes": []
+}

@@ -1,0 +1,740 @@
+{
+ "id": "20261223-102312-7439",
+ "repo": "nrslib/takt",
+ "sha": "069f8fa53cf59a9c7b435e82b01da6d8596a2520",
+ "guide": "README.md",
+ "started": "2026-12-23T10:23:12+00:00",
+ "finished": "2026-12-23T10:25:55+00:00",
+ "model": "groq/openai/gpt-oss-120b",
+ "verdict": {
+  "verdict": "unclear",
+  "step": 1,
+  "why": "It fails, but the evidence does not show the guide is to blame."
+ },
+ "plan": {
+  "repo": "nrslib/takt",
+  "guide": "README.md",
+  "sha": "069f8fa53cf59a9c7b435e82b01da6d8596a2520",
+  "stated_prereqs": [
+   "node",
+   "git",
+   "npm",
+   "takt"
+  ],
+  "filled": {},
+  "steps": [
+   {
+    "run": "npm install -g takt",
+    "source_line": 176
+   },
+   {
+    "run": "takt install claude-sdk",
+    "source_line": 177
+   },
+   {
+    "run": "takt run",
+    "source_line": 226
+   }
+  ],
+  "skipped": [
+   {
+    "line": 92,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 94,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 95,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 97,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 100,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 101,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 104,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 183,
+    "why": "other_system",
+    "moves": false
+   },
+   {
+    "line": 184,
+    "why": "other_system",
+    "moves": false
+   },
+   {
+    "line": 191,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 229,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 230,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 241,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 242,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 371,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 372,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 373,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 374,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 375,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 376,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 419,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 420,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 421,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 459,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 460,
+    "why": "optional",
+    "moves": true
+   },
+   {
+    "line": 461,
+    "why": "optional",
+    "moves": true
+   },
+   {
+    "line": 462,
+    "why": "optional",
+    "moves": true
+   },
+   {
+    "line": 463,
+    "why": "optional",
+    "moves": true
+   },
+   {
+    "line": 464,
+    "why": "optional",
+    "moves": true
+   },
+   {
+    "line": 465,
+    "why": "optional",
+    "moves": true
+   },
+   {
+    "line": 466,
+    "why": "optional",
+    "moves": true
+   },
+   {
+    "line": 467,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 468,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 512,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 513,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 514,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 515,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 516,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 547,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 548,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 579,
+    "why": "optional",
+    "moves": false
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "plan": {
+    "repo": "nrslib/takt",
+    "guide": "README.md",
+    "sha": "069f8fa53cf59a9c7b435e82b01da6d8596a2520",
+    "stated_prereqs": [
+     "node",
+     "git",
+     "npm",
+     "takt"
+    ],
+    "filled": {},
+    "steps": [
+     {
+      "run": "npm install -g takt",
+      "source_line": 176
+     },
+     {
+      "run": "takt install claude-sdk",
+      "source_line": 177
+     },
+     {
+      "run": "takt run",
+      "source_line": 226
+     }
+    ],
+    "skipped": [
+     {
+      "line": 92,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 94,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 95,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 97,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 100,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 101,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 104,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 183,
+      "why": "other_system",
+      "moves": false
+     },
+     {
+      "line": 184,
+      "why": "other_system",
+      "moves": false
+     },
+     {
+      "line": 191,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 229,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 230,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 241,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 242,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 371,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 372,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 373,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 374,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 375,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 376,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 419,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 420,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 421,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 459,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 460,
+      "why": "optional",
+      "moves": true
+     },
+     {
+      "line": 461,
+      "why": "optional",
+      "moves": true
+     },
+     {
+      "line": 462,
+      "why": "optional",
+      "moves": true
+     },
+     {
+      "line": 463,
+      "why": "optional",
+      "moves": true
+     },
+     {
+      "line": 464,
+      "why": "optional",
+      "moves": true
+     },
+     {
+      "line": 465,
+      "why": "optional",
+      "moves": true
+     },
+     {
+      "line": 466,
+      "why": "optional",
+      "moves": true
+     },
+     {
+      "line": 467,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 468,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 512,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 513,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 514,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 515,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 516,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 547,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 548,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 579,
+      "why": "optional",
+      "moves": false
+     }
+    ]
+   },
+   "evidence": {
+    "run_id": "20261223-102312-7439-r0",
+    "repo": "nrslib/takt",
+    "stated_prereqs": [
+     "node",
+     "git",
+     "npm",
+     "takt"
+    ],
+    "attempts": [
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "npm install -g takt",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 15.2,
+        "stdout": "\nadded 82 packages in 15s\n",
+        "stderr": "npm warn deprecated @opentelemetry/sdk-trace-node@2.11.0: Use @opentelemetry/sdk-trace package\nnpm warn deprecated @opentelemetry/propagator-jaeger@2.11.0: Package no longer supported. See https://github.com/open-telemetry/opentelemetry-js/pull/7077\nnpm warn deprecated @opentelemetry/sdk-trace-base@2.11.0: Use @opentelemetry/sdk-trace package\nnpm warn deprecated @opentelemetry/sdk-trace-base@2.11.0: Use @opentelemetry/sdk-trace package\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   takt@0.82.0 (postinstall: node -e \"const fs = require('node:fs'); if (fs.existsSync('patches/ink+7.1.1.patch') && fs.existsSync('node_modules/patch-package/index.js')) require('node:child_process').execSync('npm run patch:dependencies', {stdio: 'inherit'});\")\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install -g --allow-scripts=takt` to allow these scripts once, or `npm config set allow-scripts=takt --location=user` to allow them for all global installs.\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "takt install claude-sdk",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 0.7,
+        "stdout": "[ERROR] Global and project configuration directories resolve to the same path: /home/newcomer/.takt. Set TAKT_CONFIG_DIR to a different directory. [takt 0.82.0]\n",
+        "stderr": "",
+        "pipe_codes": [
+         1
+        ]
+       }
+      ],
+      "failed_step": 1,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "takt",
+       "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.npm\n.npm-global\n.profile\n"
+      },
+      "commits": []
+     },
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "npm install -g takt",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 15.0,
+        "stdout": "\nadded 82 packages in 15s\n",
+        "stderr": "npm warn deprecated @opentelemetry/sdk-trace-node@2.11.0: Use @opentelemetry/sdk-trace package\nnpm warn deprecated @opentelemetry/propagator-jaeger@2.11.0: Package no longer supported. See https://github.com/open-telemetry/opentelemetry-js/pull/7077\nnpm warn deprecated @opentelemetry/sdk-trace-base@2.11.0: Use @opentelemetry/sdk-trace package\nnpm warn deprecated @opentelemetry/sdk-trace-base@2.11.0: Use @opentelemetry/sdk-trace package\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   takt@0.82.0 (postinstall: node -e \"const fs = require('node:fs'); if (fs.existsSync('patches/ink+7.1.1.patch') && fs.existsSync('node_modules/patch-package/index.js')) require('node:child_process').execSync('npm run patch:dependencies', {stdio: 'inherit'});\")\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install -g --allow-scripts=takt` to allow these scripts once, or `npm config set allow-scripts=takt --location=user` to allow them for all global installs.\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "takt install claude-sdk",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 0.8,
+        "stdout": "[ERROR] Global and project configuration directories resolve to the same path: /home/newcomer/.takt. Set TAKT_CONFIG_DIR to a different directory. [takt 0.82.0]\n",
+        "stderr": "",
+        "pipe_codes": [
+         1
+        ]
+       }
+      ],
+      "failed_step": 1,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "takt",
+       "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.npm\n.npm-global\n.profile\n"
+      },
+      "commits": []
+     },
+     {
+      "machine": "b",
+      "steps": [
+       {
+        "run": "npm install -g takt",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 15.6,
+        "stdout": "\nadded 82 packages in 15s\n\n71 packages are looking for funding\n  run `npm fund` for details\n",
+        "stderr": "npm warn deprecated @opentelemetry/sdk-trace-node@2.11.0: Use @opentelemetry/sdk-trace package\nnpm warn deprecated @opentelemetry/propagator-jaeger@2.11.0: Package no longer supported. See https://github.com/open-telemetry/opentelemetry-js/pull/7077\nnpm warn deprecated @opentelemetry/sdk-trace-base@2.11.0: Use @opentelemetry/sdk-trace package\nnpm warn deprecated @opentelemetry/sdk-trace-base@2.11.0: Use @opentelemetry/sdk-trace package\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "takt install claude-sdk",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 0.7,
+        "stdout": "[ERROR] Global and project configuration directories resolve to the same path: /home/newcomer/.takt. Set TAKT_CONFIG_DIR to a different directory. [takt 0.82.0]\n",
+        "stderr": "",
+        "pipe_codes": [
+         1
+        ]
+       }
+      ],
+      "failed_step": 1,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "takt",
+       "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.npm\n.npm-global\n.profile\n"
+      },
+      "commits": []
+     }
+    ]
+   },
+   "verdict": {
+    "verdict": "unclear",
+    "step": 1,
+    "why": "It fails, but the evidence does not show the guide is to blame."
+   },
+   "fix": null
+  }
+ ],
+ "fix": null,
+ "proven": false,
+ "approval": null,
+ "claims": [
+  {
+   "text": "On machine a, step 2 failed and ended with exit code 1.",
+   "evidence": {
+    "round": 0,
+    "attempt": 0,
+    "step": 1,
+    "quote": "[ERROR] Global and project configuration directories resolve to the same path: /home/newcomer/.takt. Set TAKT_CONFIG_DIR to a different directory. [takt 0.82.0]",
+    "exit_code": 1
+   }
+  },
+  {
+   "text": "On machine a, step 2 failed and ended with exit code 1.",
+   "evidence": {
+    "round": 0,
+    "attempt": 1,
+    "step": 1,
+    "quote": "[ERROR] Global and project configuration directories resolve to the same path: /home/newcomer/.takt. Set TAKT_CONFIG_DIR to a different directory. [takt 0.82.0]",
+    "exit_code": 1
+   }
+  },
+  {
+   "text": "On machine b, step 2 failed and ended with exit code 1.",
+   "evidence": {
+    "round": 0,
+    "attempt": 2,
+    "step": 1,
+    "quote": "[ERROR] Global and project configuration directories resolve to the same path: /home/newcomer/.takt. Set TAKT_CONFIG_DIR to a different directory. [takt 0.82.0]",
+    "exit_code": 1
+   }
+  }
+ ],
+ "usage": {
+  "model_calls": 1,
+  "input_tokens": 2329,
+  "output_tokens": 1190
+ },
+ "tried": [],
+ "ignored_text": [
+  {
+   "line": 47,
+   "quote": "TAKT is built primarily for AI coding workflows, but the same model applies beyond coding: any task where multiple AI agents need to coordinate, or where review, judgment, and feedback loops can impro"
+  },
+  {
+   "line": 53,
+   "quote": "AI coding agents do not automatically create a stable development process. In long-running work, they forget instructions, accumulate polluted context, blur implementation and review responsibilities,"
+  }
+ ],
+ "notes": []
+}

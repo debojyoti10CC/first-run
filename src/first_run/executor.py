@@ -20,6 +20,7 @@ RUNNER_REPO = "debojyoti10CC/first-run"
 WORKFLOW = "follow.yml"
 LANES = ("1", "2", "3", "4")
 LANE_EXPIRES = 75 * 60  # the job itself is stopped after 60 minutes
+LOOKUP_TRIES = 5
 MAX_PLAN = 60_000  # GitHub allows 65,535 characters for all inputs together.
 
 
@@ -106,8 +107,17 @@ class GitHubRunner:
         raise RunFailed("The run did not show up on GitHub.")
 
     def _wait(self, number: str, deadline: float) -> str:
+        misses = 0
         while time.monotonic() < deadline:
-            state = json.loads(_gh("run", "view", number, "-R", self.repo, "--json", "status,conclusion"))
+            try:
+                state = json.loads(_gh("run", "view", number, "-R", self.repo, "--json", "status,conclusion"))
+            except RunFailed:  # GitHub sometimes answers 404 for a run it has only just started
+                misses += 1
+                if misses == LOOKUP_TRIES:
+                    raise
+                time.sleep(self.poll)
+                continue
+            misses = 0
             if state["status"] == "completed":
                 return state["conclusion"]
             time.sleep(self.poll)

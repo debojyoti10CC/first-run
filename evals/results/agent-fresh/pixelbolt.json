@@ -1,0 +1,28 @@
+{
+ "id": "20261223-102305-8f41",
+ "repo": "skulitom/Pixelbolt",
+ "sha": "e05c536b39b64172fad7186e99ff55b605d8f190",
+ "guide": "README.md",
+ "started": "2026-12-23T10:23:05+00:00",
+ "finished": "2026-12-23T10:23:08+00:00",
+ "model": "groq/openai/gpt-oss-120b",
+ "verdict": {
+  "verdict": "unclear",
+  "step": null,
+  "why": "The guide is too long for this model. Use a provider with a bigger limit."
+ },
+ "plan": null,
+ "rounds": [],
+ "fix": null,
+ "proven": false,
+ "approval": null,
+ "claims": [],
+ "usage": {
+  "model_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "tried": [],
+ "ignored_text": [],
+ "notes": []
+}

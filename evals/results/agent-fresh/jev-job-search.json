@@ -1,0 +1,280 @@
+{
+ "id": "20261223-102601-52cb",
+ "repo": "qbeka/jev-job-search",
+ "sha": "d1e09d13d9faafbe38cfcfd6ce40f2b9ed925963",
+ "guide": "README.md",
+ "started": "2026-12-23T10:26:01+00:00",
+ "finished": "2026-12-23T10:27:54+00:00",
+ "model": "groq/openai/gpt-oss-120b",
+ "verdict": {
+  "verdict": "ok",
+  "step": null,
+  "why": "Every step passed on a clean machine."
+ },
+ "plan": {
+  "repo": "qbeka/jev-job-search",
+  "guide": "README.md",
+  "sha": "d1e09d13d9faafbe38cfcfd6ce40f2b9ed925963",
+  "stated_prereqs": [
+   "npm",
+   "git"
+  ],
+  "filled": {},
+  "steps": [
+   {
+    "run": "git clone https://github.com/qbeka/jev-job-search",
+    "source_line": 83
+   },
+   {
+    "run": "cd jev-job-search",
+    "source_line": 84
+   },
+   {
+    "run": "npm install",
+    "source_line": 85
+   }
+  ],
+  "skipped": [
+   {
+    "line": 91,
+    "why": "not_setup",
+    "moves": false
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "plan": {
+    "repo": "qbeka/jev-job-search",
+    "guide": "README.md",
+    "sha": "d1e09d13d9faafbe38cfcfd6ce40f2b9ed925963",
+    "stated_prereqs": [
+     "npm",
+     "git"
+    ],
+    "filled": {},
+    "steps": [
+     {
+      "run": "git clone https://github.com/qbeka/jev-job-search",
+      "source_line": 83
+     },
+     {
+      "run": "cd jev-job-search",
+      "source_line": 84
+     },
+     {
+      "run": "npm install",
+      "source_line": 85
+     }
+    ],
+    "skipped": [
+     {
+      "line": 91,
+      "why": "not_setup",
+      "moves": false
+     }
+    ]
+   },
+   "evidence": {
+    "run_id": "20261223-102601-52cb-r0",
+    "repo": "qbeka/jev-job-search",
+    "stated_prereqs": [
+     "npm",
+     "git"
+    ],
+    "attempts": [
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/qbeka/jev-job-search",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.7,
+        "stdout": "",
+        "stderr": "Cloning into 'jev-job-search'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd jev-job-search",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm install",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 2.0,
+        "stdout": "\nadded 45 packages, and audited 46 packages in 2s\n\nfound 0 vulnerabilities\n",
+        "stderr": "npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [
+         0
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": [
+       "d1e09d13d9faafbe38cfcfd6ce40f2b9ed925963"
+      ]
+     },
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/qbeka/jev-job-search",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.7,
+        "stdout": "",
+        "stderr": "Cloning into 'jev-job-search'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd jev-job-search",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm install",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 1.8,
+        "stdout": "\nadded 45 packages, and audited 46 packages in 2s\n\nfound 0 vulnerabilities\n",
+        "stderr": "npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [
+         0
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": [
+       "d1e09d13d9faafbe38cfcfd6ce40f2b9ed925963"
+      ]
+     },
+     {
+      "machine": "b",
+      "steps": [
+       {
+        "run": "git clone https://github.com/qbeka/jev-job-search",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.7,
+        "stdout": "",
+        "stderr": "Cloning into 'jev-job-search'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd jev-job-search",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm install",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 1.9,
+        "stdout": "\nadded 45 packages, and audited 46 packages in 2s\n\nfound 0 vulnerabilities\n",
+        "stderr": "npm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [
+         0
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": [
+       "d1e09d13d9faafbe38cfcfd6ce40f2b9ed925963"
+      ]
+     },
+     {
+      "machine": "c",
+      "steps": [
+       {
+        "run": "git clone https://github.com/qbeka/jev-job-search",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.7,
+        "stdout": "",
+        "stderr": "Cloning into 'jev-job-search'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd jev-job-search",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm install",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 1.8,
+        "stdout": "\nadded 45 packages, and audited 46 packages in 2s\n\nfound 0 vulnerabilities\n",
+        "stderr": "npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [
+         0
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": [
+       "d1e09d13d9faafbe38cfcfd6ce40f2b9ed925963"
+      ]
+     }
+    ]
+   },
+   "verdict": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on a clean machine."
+   },
+   "fix": null
+  }
+ ],
+ "fix": null,
+ "proven": false,
+ "approval": null,
+ "claims": [],
+ "usage": {
+  "model_calls": 1,
+  "input_tokens": 2605,
+  "output_tokens": 385
+ },
+ "tried": [],
+ "ignored_text": [],
+ "notes": []
+}

@@ -1,0 +1,741 @@
+{
+ "id": "20261223-104929-20f6",
+ "repo": "AVIDS2/memorix",
+ "sha": "7d5e6cb2d5d90047309b2de6e4fa73692bb4db7b",
+ "guide": "README.md",
+ "started": "2026-12-23T10:49:29+00:00",
+ "finished": "2026-12-23T11:11:25+00:00",
+ "model": "groq/openai/gpt-oss-120b",
+ "verdict": {
+  "verdict": "ok",
+  "step": null,
+  "why": "Every step passed on a clean machine."
+ },
+ "plan": {
+  "repo": "AVIDS2/memorix",
+  "guide": "README.md",
+  "sha": "7d5e6cb2d5d90047309b2de6e4fa73692bb4db7b",
+  "stated_prereqs": [
+   "node",
+   "git",
+   "npm"
+  ],
+  "filled": {},
+  "steps": [
+   {
+    "run": "git clone https://github.com/AVIDS2/memorix.git",
+    "source_line": 399
+   },
+   {
+    "run": "cd memorix",
+    "source_line": 400
+   },
+   {
+    "run": "npm install",
+    "source_line": 401
+   },
+   {
+    "run": "npm run build",
+    "source_line": 402
+   },
+   {
+    "run": "npm run lint",
+    "source_line": 403
+   },
+   {
+    "run": "npm test",
+    "source_line": 404
+   }
+  ],
+  "skipped": [
+   {
+    "line": 197,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 209,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 210,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 211,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 221,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 229,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 230,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 310,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 311,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 312,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 313,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 314,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 327,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 328,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 330,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 331,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 332,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 342,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 343,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 344,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 345,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 346,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 355,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 362,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 363,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 365,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 367,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 368,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 369,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 370,
+    "why": "optional",
+    "moves": false
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "plan": {
+    "repo": "AVIDS2/memorix",
+    "guide": "README.md",
+    "sha": "7d5e6cb2d5d90047309b2de6e4fa73692bb4db7b",
+    "stated_prereqs": [
+     "node",
+     "git",
+     "npm"
+    ],
+    "filled": {},
+    "steps": [
+     {
+      "run": "git clone https://github.com/AVIDS2/memorix.git",
+      "source_line": 399
+     },
+     {
+      "run": "cd memorix",
+      "source_line": 400
+     },
+     {
+      "run": "npm install",
+      "source_line": 401
+     },
+     {
+      "run": "npm run build",
+      "source_line": 402
+     },
+     {
+      "run": "npm run lint",
+      "source_line": 403
+     },
+     {
+      "run": "npm test",
+      "source_line": 404
+     }
+    ],
+    "skipped": [
+     {
+      "line": 197,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 209,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 210,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 211,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 221,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 229,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 230,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 310,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 311,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 312,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 313,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 314,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 327,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 328,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 330,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 331,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 332,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 342,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 343,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 344,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 345,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 346,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 355,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 362,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 363,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 365,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 367,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 368,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 369,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 370,
+      "why": "optional",
+      "moves": false
+     }
+    ]
+   },
+   "evidence": {
+    "run_id": "20261223-104929-20f6-r0",
+    "repo": "AVIDS2/memorix",
+    "stated_prereqs": [
+     "node",
+     "git",
+     "npm"
+    ],
+    "attempts": [
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/AVIDS2/memorix.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 1.9,
+        "stdout": "",
+        "stderr": "Cloning into 'memorix'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd memorix",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm install",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 24.0,
+        "stdout": "\nadded 548 packages, and audited 553 packages in 24s\n\n109 packages are looking for funding\n  run `npm fund` for details\n\n19 vulnerabilities (9 moderate, 8 high, 2 critical)\n\nTo address issues that do not require attention, run:\n  npm audit fix\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+        "stderr": "npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\nnpm warn deprecated glob@13.0.6: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn install-scripts 6 packages have install scripts not yet covered by allowScripts:\nnpm warn install-scripts   @google/genai@1.52.0 (preinstall: echo 'preinstall: no-op')\nnpm warn install-scripts   better-sqlite3@12.11.1 (install: prebuild-install || node-gyp rebuild --release)\nnpm warn install-scripts   canvas@3.2.3 (install: prebuild-install -r napi || node-gyp rebuild)\nnpm warn install-scripts   esbuild@0.28.1 (postinstall: node install.js)\nnpm warn install-scripts   onnxruntime-node@1.19.2 (postinstall: node ./script/install)\nnpm warn install-scripts   protobufjs@7.6.5 (postinstall: node scripts/postinstall)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm run build",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 75.1,
+        "stdout": "\n> memorix@2.4.0 build\n> node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && npm run build:runtime && npm run build:workspaces && npm run build:cli && npm run build:memcode\n\n\n> memorix@2.4.0 build:runtime\n> tsup --config tsup.runtime.config.ts\n\nCLI Building entry: {\"index\":\"src/index.ts\",\"types\":\"src/types.ts\",\"sdk\":\"src/sdk.ts\",\"agent\":\"src/runtime/agent-memory.ts\",\"native-memory\":\"src/runtime/native-memory.ts\",\"maintenance-runner\":\"src/runtime/maintenance-runner.ts\",\"vector-backfill-runner\":\"src/runtime/vector-backfill-runner.ts\",\"media-video-runner\":\"src/runtime/media-video-runner.ts\",\"media-audio-runner\":\"src/runtime/media-audio-runner.ts\"}\nCLI Using tsconfig: tsconfig.json\nCLI tsup v8.5.1\nCLI Using tsup config: /home/newcomer/memorix/tsup.runtime.config.ts\nCLI Target: node20\nESM Build start\nDTS Build start\nESM dist/types.js                      1016.00 B\nESM dist/maintenance-runner.js         933.66 KB\nESM dist/vector-backfill-runner.js     930.23 KB\nESM dist/media-video-runner.js         933.31 KB\nESM dist/media-audio-runner.js         933.28 KB\nESM dist/index.js                      1.97 MB\nESM dist/agent.js                      1.27 MB\nESM dist/native-memory.js              1.27 MB\nESM dist/sdk.js                        1.94 MB\nESM dist/types.js.map                  27.56 KB\nESM dist/maintenance-runner.js.map     1.82 MB\nESM dist/vector-backfill-runner.js.map 1.81 MB\nESM dist/media-video-runner.js.map     1.81 MB\nESM dist/media-audio-runner.js.map     1.81 MB\nESM dist/agent.js.map                  2.49 MB\nESM dist/native-memory.js.map          2.48 MB\nESM dist/index.js.map                  3.72 MB\nESM dist/sdk.js.map                    3.69 MB\nESM ⚡️ Build success in 1871ms\nDTS ⚡️ Build success in 15046ms\nDTS dist/native-memory.d.ts             84.00 B\nDTS dist/vector-backfill-runner.d.ts    1.67 KB\nDTS dist/maintenance-runner.d.ts        522.00 B\nDTS dist/media-audio-runner.d.ts        623.00 B\nDTS dist/media-video-runner.d.ts        758.00 B\nDTS dist/types.d.ts                     27.77 KB\nDTS dist/sdk.d.ts                       13.82 KB\nDTS dist/agent.d.ts                     29.22 KB\nDTS dist/index.d.ts                     20.09 KB\nDTS dist/maintenance-jobs-1nJfvo4Z.d.ts 1.67 KB\n\n> memorix@2.4.0 build:workspaces\n> npm --workspaces --if-present run build\n\n\n> @memorix/ai@1.1.12 build\n> tsc -p tsconfig.build.json\n\n\n> @memorix/agent-core@1.1.12 build\n> tsc -p tsconfig.build.json\n\n\n> @memorix/tui@1.1.12 build\n> tsc -p tsconfig.build.json\n\n\n> @memorix/memcode@1.1.12 build\n> tsc -p tsconfig.build.json && shx chmod +x dist/cli.js && npm run copy-assets\n\n\n> @memorix/memcode@1.1.12 copy-assets\n> shx mkdir -p dist/modes/interactive/theme && shx cp src/modes/interactive/theme/*.json dist/modes/interactive/theme/ && shx mkdir -p dist/modes/interactive/assets && shx mkdir -p dist/core/export-html/vendor && shx cp src/core/export-html/template.html src/core/export-html/template.css src/core/export-html/template.js dist/core/export-html/ && shx cp src/core/export-html/vendor/*.js dist/core/export-html/vendor/\n\n\n> memorix@2.4.0 build:cli\n> tsup --config tsup.cli.config.ts\n\nCLI Building entry: {\"cli/index\":\"src/cli/index.ts\",\"cli/memcode\":\"src/cli/memcode.ts\"}\nCLI Using tsconfig: tsconfig.json\nCLI Building entry: {\"cli/hook\":\"src/cli/hook-entry.ts\",\"cli/hook-runtime\":\"src/cli/hook-runtime-entry.ts\"}\nCLI Using tsconfig: tsconfig.json\nCLI tsup v8.5.1\nCLI Using tsup config: /home/newcomer/memorix/tsup.cli.config.ts\nCLI tsup v8.5.1\nCLI Using tsup config: /home/newcomer/memorix/tsup.cli.config.ts\nCLI Target: node20\nESM Build start\nCLI Target: node20\nESM Build start\nDTS Build start\nDTS Build start\nESM dist/cli/hook.js             10.94 KB\nESM dist/cli/hook.js.map         29.27 KB\nESM dist/cli/hook-runtime.js     2.71 MB\nESM dist/cli/hook-runtime.js.map 4.60 MB\nESM ⚡️ Build success in 2378ms\nESM dist/cli/memcode.js     4.34 KB\nESM dist/cli/memcode.js.map 6.31 KB\nESM dist/cli/index.js       8.36 MB\nESM dist/cli/index.js.map   13.58 MB\nESM ⚡️ Build success in 4666ms\n✓ Copied dashboard static files\n✓ Copied memcode runtime assets\nDTS ⚡️ Build success in 16757ms\nDTS dist/cli/hook.d.ts         13.00 B\nDTS dist/cli/hook-runtime.d.ts 13.00 B\nDTS ⚡️ Build success in 20884ms\nDTS dist/cli/index.d.ts   13.00 B\nDTS dist/cli/memcode.d.ts 13.00 B\n\n> memorix@2.4.0 build:memcode\n> tsup --config tsup.memcode.config.ts\n\nCLI Building entry: packages/memcode/src/index.ts\nCLI Using tsconfig: packages/memcode/tsconfig.build.json\nCLI tsup v8.5.1\nCLI Using tsup config: /home/newcomer/memorix/tsup.memcode.config.ts\nCLI Target: node22\nESM Build start\nDTS Build start\nESM dist/memcode/index.js     11.97 MB\nESM dist/memcode/index.js.map 23.41 MB\nESM ⚡️ Build success in 4980ms\nDTS ⚡️ Build success in 11549ms\nDTS dist/memcode/index.d.ts 240.00 KB\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm run lint",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 9.1,
+        "stdout": "\n> memorix@2.4.0 lint\n> tsc --noEmit\n\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm test",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 185.6,
+        "stdout": "\n> memorix@2.4.0 test\n> vitest run --maxWorkers=2\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.0.3 \u001b[39m\u001b[90m/home/newcomer/memorix\u001b[39m\n\n┌  Memorix Setup (dry run)\n│\n◇  claude ──────────────────────────────────────╮\n│                                               │\n│  Scope: current project only                  │\n│  MCP transport: stdio                         │\n│  Actions: mcp-stdio, project-guidance, hooks  │\n│  Hooks: included                              │\n│  Rules: included                              │\n│                                               │\n├───────────────────────────────────────────────╯\n│\n└  Dry run complete. No files, plugins, hooks, or agent settings were changed.\n\n┌  Memorix Setup (dry run)\n│\n◇  codex ──────────────────────────────╮\n│                                      │\n│  Scope: global user configuration    │\n│  MCP transport: stdio                │\n│  Actions: mcp-stdio, plugin-package  │\n│  Hooks: included                     │\n│  Rules: included                     │\n│                                      │\n├──────────────────────────────────────╯\n│\n└  Dry run complete. No files, plugins, hooks, or agent settings were changed.\n\n│\n●  codex: project setup leaves user-level plugins untouched. Run `memorix setup --agent codex --global` to install its plugin, skills, and lifecycle hooks.\n│\n●  codex: project-local .codex config is intentionally untouched. Run `memorix setup --agent codex --global` to install the user-level plugin.\n│\n●  codex: MCP se\n[... cut ...]\nterm returns no results\u001b[33m 1823\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m Git-missing prompt: CLI shows clear guidance \u001b[2m(2)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m memorix search in non-git dir shows unified git prompt\u001b[33m 1745\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m memorix recent in non-git dir shows unified git prompt\u001b[33m 1699\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/cli/operator-surface.test.ts \u001b[2m(\u001b[22m\u001b[2m14 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 883\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/hooks/opencode-compaction.test.ts \u001b[2m(\u001b[22m\u001b[2m32 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 407\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/sdk/memory-client.test.ts \u001b[2m(\u001b[22m\u001b[2m16 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 834\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/integration/http-embedding-fallback.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 898\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m HTTP embedding fallback regression \u001b[2m(1)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m keeps HTTP search alive when API quota fallback changes embedding dimensions mid-session\u001b[33m 450\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/cli/codegraph-command.test.ts \u001b[2m(\u001b[22m\u001b[2m12 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1171\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/hooks/install-uninstall.test.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 76\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/cli/operator-parity.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 454\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/cli/uninstall.test.ts \u001b[2m(\u001b[22m\u001b[2m17 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 29174\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall --dry-run \u001b[2m(4)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m does not mutate filesystem\u001b[33m 1723\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m output mentions dry run header\u001b[33m 1703\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m output lists MCP config section\u001b[33m 1721\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m output mentions npm uninstall as manual step\u001b[33m 1701\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall --purge-data \u001b[2m(3)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m --purge-data requires explicit flag (default does not delete ~/.memorix)\u001b[33m 1707\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m --dry-run --purge-data shows DELETE for data directory\u001b[33m 1712\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m actually deletes ~/.memorix when --purge-data --yes\u001b[33m 1754\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall hooks cleanup \u001b[2m(3)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m --dry-run --hooks detects and reports hooks section\u001b[33m 1710\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m without --hooks flag, output says to use --hooks\u001b[33m 1716\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m detects project and global hooks separately\u001b[33m 1724\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall MCP config detection \u001b[2m(4)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m detects MCP config paths for known agents\u001b[33m 1721\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m detects project-level .claude/settings.json with memorix entry\u001b[33m 1728\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m does not modify MCP config files\u001b[33m 1708\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m does not detect non-memorix MCP entries\u001b[33m 1716\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall default (no flags) \u001b[2m(1)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m shows interactive state and suggestions\u001b[33m 1696\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall non-interactive safety \u001b[2m(2)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m --yes skips confirmation even without TTY\u001b[33m 1710\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m --purge-data without --yes fails in non-TTY and does not delete data\u001b[33m 1713\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/hooks/copilot-paths.test.ts \u001b[2m(\u001b[22m\u001b[2m14 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 77\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/cli/receipt.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 273\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/hooks/copilot-windows-compat.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 41\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m395 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m2 skipped\u001b[39m\u001b[90m (397)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m3785 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m2 skipped\u001b[39m\u001b[90m (3787)\u001b[39m\n\u001b[2m   Start at \u001b[22m 10:52:23\n\u001b[2m   Duration \u001b[22m 184.77s\u001b[2m (tests 76%, import 19%, transform 3%, worker 1%)\u001b[22m\n\n",
+        "stderr": "\u001b[90mstderr\u001b[2m | tests/orchestrate/coordinator.test.ts\u001b[2m > \u001b[22m\u001b[2mCoordinator\u001b[2m > \u001b[22m\u001b[2mshould complete a single task with mock adapter\n\u001b[22m\u001b[39m[memorix] Embedding disabled (MEMORIX_EMBEDDING=off) — using BM25 fulltext search\n\nhint: Using 'master' as the name for the initial branch. This default branch name\nhint: is subject to change. To configure the initial branch name to use in all\nhint: of your new repositories, which will suppress this warning, call:\nhint: \nhint: \tgit config --global init.defaultBranch <name>\nhint: \nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint: \nhint: \tgit branch -m <name>\nhint: Using 'master' as the name for the initial branch. This default branch name\nhint: is subject to change. To configure the initial branch name to use in all\nhint: of your new repositories, which will suppress this warning, call:\nhint: \nhint: \tgit config --global init.defaultBranch <name>\nhint: \nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint: \nhint: \tgit branch -m <name>\nfatal: not a git repository (or any of the parent directories): .git\nfatal: not a git repository (or any of the parent directories): .git\nfatal: not a git repository (or any of the parent directories): .git\nhint: Using 'master' as the name for the initial branch. This default branch name\nhi\n[... cut ...]\nest.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould treat team_manage join as the current session identity source\n\u001b[22m\u001b[39m[memorix] Switching project: __unresolved__ → AVIDS2/http-project-a\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould treat team_manage join as the current session identity source\n\u001b[22m\u001b[39m[memorix] LLM mode: off (optional [memory.llm] in ~/.memorix/config.toml)\n[memorix] Tool profile: team (lite + coordination tools + dashboard + knowledge workspace, 29 tools)\n[memorix] Project: AVIDS2/http-project-a (http-project-a)\n[memorix] Data dir: /tmp/mx-test-nrOH0W/memorix-http-home-PO5NY5/.memorix/data\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould fail closed when already bound + bad projectRoot is given\n\u001b[22m\u001b[39m[memorix] ObservationStore backend: sqlite, generation: 5\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould fail closed when already bound + bad projectRoot is given\n\u001b[22m\u001b[39m[memorix] Switching project: __unresolved__ → AVIDS2/http-project-a\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould fail closed when already bound + bad projectRoot is given\n\u001b[22m\u001b[39m[memorix] LLM mode: off (optional [memory.llm] in ~/.memorix/config.toml)\n[memorix] Tool profile: team (lite + coordination tools + dashboard + knowledge workspace, 29 tools)\n[memorix] Project: AVIDS2/http-project-a (http-project-a)\n[memorix] Data dir: /tmp/mx-test-nrOH0W/memorix-http-home-PO5NY5/.memorix/data\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould fail closed when already bound + bad projectRoot is given\n\u001b[22m\u001b[39m[memorix] Project detection failed for \"/tmp/mx-test-nrOH0W/memorix-http-test-8ZRjxE/stale-path-no-git\": [no_git] No git repository found at \"/tmp/mx-test-nrOH0W/memorix-http-test-8ZRjxE/stale-path-no-git\" or any parent directory.\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould not override explicit projectRoot binding via roots notification\n\u001b[22m\u001b[39m[memorix] ObservationStore backend: sqlite, generation: 5\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould not override explicit projectRoot binding via roots notification\n\u001b[22m\u001b[39m[memorix] Switching project: __unresolved__ → AVIDS2/http-project-a\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould not override explicit projectRoot binding via roots notification\n\u001b[22m\u001b[39m[memorix] LLM mode: off (optional [memory.llm] in ~/.memorix/config.toml)\n[memorix] Tool profile: team (lite + coordination tools + dashboard + knowledge workspace, 29 tools)\n[memorix] Project: AVIDS2/http-project-a (http-project-a)\n[memorix] Data dir: /tmp/mx-test-nrOH0W/memorix-http-home-PO5NY5/.memorix/data\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould succeed when rebinding via alias path (same canonical project)\n\u001b[22m\u001b[39m[memorix] ObservationStore backend: sqlite, generation: 5\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould succeed when rebinding via alias path (same canonical project)\n\u001b[22m\u001b[39m[memorix] Switching project: __unresolved__ → AVIDS2/http-project-a\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould succeed when rebinding via alias path (same canonical project)\n\u001b[22m\u001b[39m[memorix] LLM mode: off (optional [memory.llm] in ~/.memorix/config.toml)\n[memorix] Tool profile: team (lite + coordination tools + dashboard + knowledge workspace, 29 tools)\n[memorix] Project: AVIDS2/http-project-a (http-project-a)\n[memorix] Data dir: /tmp/mx-test-nrOH0W/memorix-http-home-PO5NY5/.memorix/data\n\n\u001b[90mstderr\u001b[2m | tests/sdk/memory-client.test.ts\u001b[2m > \u001b[22m\u001b[2mMemoryClient (unit)\u001b[2m > \u001b[22m\u001b[2mshould resolve observations\n\u001b[22m\u001b[39m[memorix] Embedding disabled (MEMORIX_EMBEDDING=off) — using BM25 fulltext search\n\n\u001b[90mstderr\u001b[2m | tests/cli/codegraph-command.test.ts\u001b[2m > \u001b[22m\u001b[2mcodegraph CLI command\u001b[2m > \u001b[22m\u001b[2mbuilds a context pack from code-bound memories\n\u001b[22m\u001b[39m[memorix] Embedding disabled (MEMORIX_EMBEDDING=off) — using BM25 fulltext search\n\n",
+        "pipe_codes": [
+         0
+        ],
+        "notes": [
+         "left_running: MainThread"
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": [
+       "7d5e6cb2d5d90047309b2de6e4fa73692bb4db7b"
+      ]
+     },
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/AVIDS2/memorix.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 1.9,
+        "stdout": "",
+        "stderr": "Cloning into 'memorix'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd memorix",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm install",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 23.9,
+        "stdout": "\nadded 548 packages, and audited 553 packages in 24s\n\n109 packages are looking for funding\n  run `npm fund` for details\n\n19 vulnerabilities (9 moderate, 8 high, 2 critical)\n\nTo address issues that do not require attention, run:\n  npm audit fix\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+        "stderr": "npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\nnpm warn deprecated glob@13.0.6: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn install-scripts 6 packages have install scripts not yet covered by allowScripts:\nnpm warn install-scripts   @google/genai@1.52.0 (preinstall: echo 'preinstall: no-op')\nnpm warn install-scripts   better-sqlite3@12.11.1 (install: prebuild-install || node-gyp rebuild --release)\nnpm warn install-scripts   canvas@3.2.3 (install: prebuild-install -r napi || node-gyp rebuild)\nnpm warn install-scripts   esbuild@0.28.1 (postinstall: node install.js)\nnpm warn install-scripts   onnxruntime-node@1.19.2 (postinstall: node ./script/install)\nnpm warn install-scripts   protobufjs@7.6.5 (postinstall: node scripts/postinstall)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm run build",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 75.3,
+        "stdout": "\n> memorix@2.4.0 build\n> node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && npm run build:runtime && npm run build:workspaces && npm run build:cli && npm run build:memcode\n\n\n> memorix@2.4.0 build:runtime\n> tsup --config tsup.runtime.config.ts\n\nCLI Building entry: {\"index\":\"src/index.ts\",\"types\":\"src/types.ts\",\"sdk\":\"src/sdk.ts\",\"agent\":\"src/runtime/agent-memory.ts\",\"native-memory\":\"src/runtime/native-memory.ts\",\"maintenance-runner\":\"src/runtime/maintenance-runner.ts\",\"vector-backfill-runner\":\"src/runtime/vector-backfill-runner.ts\",\"media-video-runner\":\"src/runtime/media-video-runner.ts\",\"media-audio-runner\":\"src/runtime/media-audio-runner.ts\"}\nCLI Using tsconfig: tsconfig.json\nCLI tsup v8.5.1\nCLI Using tsup config: /home/newcomer/memorix/tsup.runtime.config.ts\nCLI Target: node20\nESM Build start\nDTS Build start\nESM dist/types.js                      1016.00 B\nESM dist/maintenance-runner.js         933.66 KB\nESM dist/vector-backfill-runner.js     930.23 KB\nESM dist/media-video-runner.js         933.31 KB\nESM dist/media-audio-runner.js         933.28 KB\nESM dist/agent.js                      1.27 MB\nESM dist/native-memory.js              1.27 MB\nESM dist/index.js                      1.97 MB\nESM dist/sdk.js                        1.94 MB\nESM dist/types.js.map                  27.56 KB\nESM dist/maintenance-runner.js.map     1.82 MB\nESM dist/media-video-runner.js.map     1.81 MB\nESM dist/vector-backfill-runner.js.map 1.81 MB\nESM dist/media-audio-runner.js.map     1.81 MB\nESM dist/agent.js.map                  2.49 MB\nESM dist/native-memory.js.map          2.48 MB\nESM dist/index.js.map                  3.72 MB\nESM dist/sdk.js.map                    3.69 MB\nESM ⚡️ Build success in 1854ms\nDTS ⚡️ Build success in 15421ms\nDTS dist/native-memory.d.ts             84.00 B\nDTS dist/vector-backfill-runner.d.ts    1.67 KB\nDTS dist/maintenance-runner.d.ts        522.00 B\nDTS dist/media-audio-runner.d.ts        623.00 B\nDTS dist/media-video-runner.d.ts        758.00 B\nDTS dist/types.d.ts                     27.77 KB\nDTS dist/sdk.d.ts                       13.82 KB\nDTS dist/agent.d.ts                     29.22 KB\nDTS dist/index.d.ts                     20.09 KB\nDTS dist/maintenance-jobs-1nJfvo4Z.d.ts 1.67 KB\n\n> memorix@2.4.0 build:workspaces\n> npm --workspaces --if-present run build\n\n\n> @memorix/ai@1.1.12 build\n> tsc -p tsconfig.build.json\n\n\n> @memorix/agent-core@1.1.12 build\n> tsc -p tsconfig.build.json\n\n\n> @memorix/tui@1.1.12 build\n> tsc -p tsconfig.build.json\n\n\n> @memorix/memcode@1.1.12 build\n> tsc -p tsconfig.build.json && shx chmod +x dist/cli.js && npm run copy-assets\n\n\n> @memorix/memcode@1.1.12 copy-assets\n> shx mkdir -p dist/modes/interactive/theme && shx cp src/modes/interactive/theme/*.json dist/modes/interactive/theme/ && shx mkdir -p dist/modes/interactive/assets && shx mkdir -p dist/core/export-html/vendor && shx cp src/core/export-html/template.html src/core/export-html/template.css src/core/export-html/template.js dist/core/export-html/ && shx cp src/core/export-html/vendor/*.js dist/core/export-html/vendor/\n\n\n> memorix@2.4.0 build:cli\n> tsup --config tsup.cli.config.ts\n\nCLI Building entry: {\"cli/index\":\"src/cli/index.ts\",\"cli/memcode\":\"src/cli/memcode.ts\"}\nCLI Using tsconfig: tsconfig.json\nCLI Building entry: {\"cli/hook\":\"src/cli/hook-entry.ts\",\"cli/hook-runtime\":\"src/cli/hook-runtime-entry.ts\"}\nCLI Using tsconfig: tsconfig.json\nCLI tsup v8.5.1\nCLI Using tsup config: /home/newcomer/memorix/tsup.cli.config.ts\nCLI tsup v8.5.1\nCLI Using tsup config: /home/newcomer/memorix/tsup.cli.config.ts\nCLI Target: node20\nESM Build start\nCLI Target: node20\nESM Build start\nDTS Build start\nDTS Build start\nESM dist/cli/hook.js             10.94 KB\nESM dist/cli/hook.js.map         29.27 KB\nESM dist/cli/hook-runtime.js     2.71 MB\nESM dist/cli/hook-runtime.js.map 4.60 MB\nESM ⚡️ Build success in 2485ms\nESM dist/cli/memcode.js     4.34 KB\nESM dist/cli/memcode.js.map 6.31 KB\nESM dist/cli/index.js       8.36 MB\nESM dist/cli/index.js.map   13.58 MB\nESM ⚡️ Build success in 5075ms\n✓ Copied dashboard static files\n✓ Copied memcode runtime assets\nDTS ⚡️ Build success in 16723ms\nDTS dist/cli/hook.d.ts         13.00 B\nDTS dist/cli/hook-runtime.d.ts 13.00 B\nDTS ⚡️ Build success in 20736ms\nDTS dist/cli/index.d.ts   13.00 B\nDTS dist/cli/memcode.d.ts 13.00 B\n\n> memorix@2.4.0 build:memcode\n> tsup --config tsup.memcode.config.ts\n\nCLI Building entry: packages/memcode/src/index.ts\nCLI Using tsconfig: packages/memcode/tsconfig.build.json\nCLI tsup v8.5.1\nCLI Using tsup config: /home/newcomer/memorix/tsup.memcode.config.ts\nCLI Target: node22\nESM Build start\nDTS Build start\nESM dist/memcode/index.js     11.97 MB\nESM dist/memcode/index.js.map 23.41 MB\nESM ⚡️ Build success in 5009ms\nDTS ⚡️ Build success in 11505ms\nDTS dist/memcode/index.d.ts 240.00 KB\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm run lint",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 9.2,
+        "stdout": "\n> memorix@2.4.0 lint\n> tsc --noEmit\n\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm test",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 185.2,
+        "stdout": "\n> memorix@2.4.0 test\n> vitest run --maxWorkers=2\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.0.3 \u001b[39m\u001b[90m/home/newcomer/memorix\u001b[39m\n\n┌  Memorix Setup (dry run)\n│\n◇  claude ──────────────────────────────────────╮\n│                                               │\n│  Scope: current project only                  │\n│  MCP transport: stdio                         │\n│  Actions: mcp-stdio, project-guidance, hooks  │\n│  Hooks: included                              │\n│  Rules: included                              │\n│                                               │\n├───────────────────────────────────────────────╯\n│\n└  Dry run complete. No files, plugins, hooks, or agent settings were changed.\n\n┌  Memorix Setup (dry run)\n│\n◇  codex ──────────────────────────────╮\n│                                      │\n│  Scope: global user configuration    │\n│  MCP transport: stdio                │\n│  Actions: mcp-stdio, plugin-package  │\n│  Hooks: included                     │\n│  Rules: included                     │\n│                                      │\n├──────────────────────────────────────╯\n│\n└  Dry run complete. No files, plugins, hooks, or agent settings were changed.\n\n│\n●  codex: project setup leaves user-level plugins untouched. Run `memorix setup --agent codex --global` to install its plugin, skills, and lifecycle hooks.\n│\n●  codex: project-local .codex config is intentionally untouched. Run `memorix setup --agent codex --global` to install the user-level plugin.\n│\n●  codex: MCP se\n[... cut ...]\nterm returns no results\u001b[33m 1800\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m Git-missing prompt: CLI shows clear guidance \u001b[2m(2)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m memorix search in non-git dir shows unified git prompt\u001b[33m 1729\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m memorix recent in non-git dir shows unified git prompt\u001b[33m 1693\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/cli/operator-surface.test.ts \u001b[2m(\u001b[22m\u001b[2m14 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 916\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/hooks/opencode-compaction.test.ts \u001b[2m(\u001b[22m\u001b[2m32 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 407\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/sdk/memory-client.test.ts \u001b[2m(\u001b[22m\u001b[2m16 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 879\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/integration/http-embedding-fallback.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 893\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m HTTP embedding fallback regression \u001b[2m(1)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m keeps HTTP search alive when API quota fallback changes embedding dimensions mid-session\u001b[33m 444\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/cli/codegraph-command.test.ts \u001b[2m(\u001b[22m\u001b[2m12 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1178\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/hooks/install-uninstall.test.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 66\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/cli/operator-parity.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 466\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/cli/uninstall.test.ts \u001b[2m(\u001b[22m\u001b[2m17 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 29229\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall --dry-run \u001b[2m(4)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m does not mutate filesystem\u001b[33m 1722\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m output mentions dry run header\u001b[33m 1732\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m output lists MCP config section\u001b[33m 1712\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m output mentions npm uninstall as manual step\u001b[33m 1707\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall --purge-data \u001b[2m(3)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m --purge-data requires explicit flag (default does not delete ~/.memorix)\u001b[33m 1725\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m --dry-run --purge-data shows DELETE for data directory\u001b[33m 1737\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m actually deletes ~/.memorix when --purge-data --yes\u001b[33m 1703\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall hooks cleanup \u001b[2m(3)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m --dry-run --hooks detects and reports hooks section\u001b[33m 1698\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m without --hooks flag, output says to use --hooks\u001b[33m 1723\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m detects project and global hooks separately\u001b[33m 1738\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall MCP config detection \u001b[2m(4)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m detects MCP config paths for known agents\u001b[33m 1704\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m detects project-level .claude/settings.json with memorix entry\u001b[33m 1740\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m does not modify MCP config files\u001b[33m 1716\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m does not detect non-memorix MCP entries\u001b[33m 1717\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall default (no flags) \u001b[2m(1)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m shows interactive state and suggestions\u001b[33m 1707\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall non-interactive safety \u001b[2m(2)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m --yes skips confirmation even without TTY\u001b[33m 1723\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m --purge-data without --yes fails in non-TTY and does not delete data\u001b[33m 1710\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/hooks/copilot-paths.test.ts \u001b[2m(\u001b[22m\u001b[2m14 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 83\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/cli/receipt.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 283\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/hooks/copilot-windows-compat.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 37\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m395 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m2 skipped\u001b[39m\u001b[90m (397)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m3785 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m2 skipped\u001b[39m\u001b[90m (3787)\u001b[39m\n\u001b[2m   Start at \u001b[22m 10:57:25\n\u001b[2m   Duration \u001b[22m 184.34s\u001b[2m (tests 76%, import 19%, transform 3%, worker 1%)\u001b[22m\n\n",
+        "stderr": "\u001b[90mstderr\u001b[2m | tests/orchestrate/coordinator.test.ts\u001b[2m > \u001b[22m\u001b[2mCoordinator\u001b[2m > \u001b[22m\u001b[2mshould complete a single task with mock adapter\n\u001b[22m\u001b[39m[memorix] Embedding disabled (MEMORIX_EMBEDDING=off) — using BM25 fulltext search\n\nhint: Using 'master' as the name for the initial branch. This default branch name\nhint: is subject to change. To configure the initial branch name to use in all\nhint: of your new repositories, which will suppress this warning, call:\nhint: \nhint: \tgit config --global init.defaultBranch <name>\nhint: \nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint: \nhint: \tgit branch -m <name>\nhint: Using 'master' as the name for the initial branch. This default branch name\nhint: is subject to change. To configure the initial branch name to use in all\nhint: of your new repositories, which will suppress this warning, call:\nhint: \nhint: \tgit config --global init.defaultBranch <name>\nhint: \nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint: \nhint: \tgit branch -m <name>\nfatal: not a git repository (or any of the parent directories): .git\nfatal: not a git repository (or any of the parent directories): .git\nfatal: not a git repository (or any of the parent directories): .git\nhint: Using 'master' as the name for the initial branch. This default branch name\nhi\n[... cut ...]\nest.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould treat team_manage join as the current session identity source\n\u001b[22m\u001b[39m[memorix] Switching project: __unresolved__ → AVIDS2/http-project-a\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould treat team_manage join as the current session identity source\n\u001b[22m\u001b[39m[memorix] LLM mode: off (optional [memory.llm] in ~/.memorix/config.toml)\n[memorix] Tool profile: team (lite + coordination tools + dashboard + knowledge workspace, 29 tools)\n[memorix] Project: AVIDS2/http-project-a (http-project-a)\n[memorix] Data dir: /tmp/mx-test-y4E0zd/memorix-http-home-ejPJhX/.memorix/data\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould fail closed when already bound + bad projectRoot is given\n\u001b[22m\u001b[39m[memorix] ObservationStore backend: sqlite, generation: 5\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould fail closed when already bound + bad projectRoot is given\n\u001b[22m\u001b[39m[memorix] Switching project: __unresolved__ → AVIDS2/http-project-a\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould fail closed when already bound + bad projectRoot is given\n\u001b[22m\u001b[39m[memorix] LLM mode: off (optional [memory.llm] in ~/.memorix/config.toml)\n[memorix] Tool profile: team (lite + coordination tools + dashboard + knowledge workspace, 29 tools)\n[memorix] Project: AVIDS2/http-project-a (http-project-a)\n[memorix] Data dir: /tmp/mx-test-y4E0zd/memorix-http-home-ejPJhX/.memorix/data\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould fail closed when already bound + bad projectRoot is given\n\u001b[22m\u001b[39m[memorix] Project detection failed for \"/tmp/mx-test-y4E0zd/memorix-http-test-I8noTC/stale-path-no-git\": [no_git] No git repository found at \"/tmp/mx-test-y4E0zd/memorix-http-test-I8noTC/stale-path-no-git\" or any parent directory.\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould not override explicit projectRoot binding via roots notification\n\u001b[22m\u001b[39m[memorix] ObservationStore backend: sqlite, generation: 5\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould not override explicit projectRoot binding via roots notification\n\u001b[22m\u001b[39m[memorix] Switching project: __unresolved__ → AVIDS2/http-project-a\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould not override explicit projectRoot binding via roots notification\n\u001b[22m\u001b[39m[memorix] LLM mode: off (optional [memory.llm] in ~/.memorix/config.toml)\n[memorix] Tool profile: team (lite + coordination tools + dashboard + knowledge workspace, 29 tools)\n[memorix] Project: AVIDS2/http-project-a (http-project-a)\n[memorix] Data dir: /tmp/mx-test-y4E0zd/memorix-http-home-ejPJhX/.memorix/data\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould succeed when rebinding via alias path (same canonical project)\n\u001b[22m\u001b[39m[memorix] ObservationStore backend: sqlite, generation: 5\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould succeed when rebinding via alias path (same canonical project)\n\u001b[22m\u001b[39m[memorix] Switching project: __unresolved__ → AVIDS2/http-project-a\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould succeed when rebinding via alias path (same canonical project)\n\u001b[22m\u001b[39m[memorix] LLM mode: off (optional [memory.llm] in ~/.memorix/config.toml)\n[memorix] Tool profile: team (lite + coordination tools + dashboard + knowledge workspace, 29 tools)\n[memorix] Project: AVIDS2/http-project-a (http-project-a)\n[memorix] Data dir: /tmp/mx-test-y4E0zd/memorix-http-home-ejPJhX/.memorix/data\n\n\u001b[90mstderr\u001b[2m | tests/sdk/memory-client.test.ts\u001b[2m > \u001b[22m\u001b[2mMemoryClient (unit)\u001b[2m > \u001b[22m\u001b[2mshould resolve observations\n\u001b[22m\u001b[39m[memorix] Embedding disabled (MEMORIX_EMBEDDING=off) — using BM25 fulltext search\n\n\u001b[90mstderr\u001b[2m | tests/cli/codegraph-command.test.ts\u001b[2m > \u001b[22m\u001b[2mcodegraph CLI command\u001b[2m > \u001b[22m\u001b[2mbuilds a context pack from code-bound memories\n\u001b[22m\u001b[39m[memorix] Embedding disabled (MEMORIX_EMBEDDING=off) — using BM25 fulltext search\n\n",
+        "pipe_codes": [
+         0
+        ],
+        "notes": [
+         "left_running: MainThread"
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": [
+       "7d5e6cb2d5d90047309b2de6e4fa73692bb4db7b"
+      ]
+     },
+     {
+      "machine": "b",
+      "steps": [
+       {
+        "run": "git clone https://github.com/AVIDS2/memorix.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 2.0,
+        "stdout": "",
+        "stderr": "Cloning into 'memorix'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd memorix",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm install",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 22.1,
+        "stdout": "\nadded 550 packages, and audited 555 packages in 22s\n\n109 packages are looking for funding\n  run `npm fund` for details\n\n19 vulnerabilities (9 moderate, 8 high, 2 critical)\n\nTo address issues that do not require attention, run:\n  npm audit fix\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+        "stderr": "npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\nnpm warn deprecated glob@13.0.6: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm run build",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 91.4,
+        "stdout": "\n> memorix@2.4.0 build\n> node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && npm run build:runtime && npm run build:workspaces && npm run build:cli && npm run build:memcode\n\n\n> memorix@2.4.0 build:runtime\n> tsup --config tsup.runtime.config.ts\n\nCLI Building entry: {\"index\":\"src/index.ts\",\"types\":\"src/types.ts\",\"sdk\":\"src/sdk.ts\",\"agent\":\"src/runtime/agent-memory.ts\",\"native-memory\":\"src/runtime/native-memory.ts\",\"maintenance-runner\":\"src/runtime/maintenance-runner.ts\",\"vector-backfill-runner\":\"src/runtime/vector-backfill-runner.ts\",\"media-video-runner\":\"src/runtime/media-video-runner.ts\",\"media-audio-runner\":\"src/runtime/media-audio-runner.ts\"}\nCLI Using tsconfig: tsconfig.json\nCLI tsup v8.5.1\nCLI Using tsup config: /home/newcomer/memorix/tsup.runtime.config.ts\nCLI Target: node20\nESM Build start\nDTS Build start\nESM dist/types.js                      1016.00 B\nESM dist/maintenance-runner.js         933.66 KB\nESM dist/vector-backfill-runner.js     930.23 KB\nESM dist/media-video-runner.js         933.31 KB\nESM dist/media-audio-runner.js         933.28 KB\nESM dist/index.js                      1.97 MB\nESM dist/agent.js                      1.27 MB\nESM dist/native-memory.js              1.27 MB\nESM dist/sdk.js                        1.94 MB\nESM dist/types.js.map                  27.56 KB\nESM dist/maintenance-runner.js.map     1.82 MB\nESM dist/vector-backfill-runner.js.map 1.81 MB\nESM dist/media-audio-runner.js.map     1.81 MB\nESM dist/media-video-runner.js.map     1.81 MB\nESM dist/native-memory.js.map          2.48 MB\nESM dist/agent.js.map                  2.49 MB\nESM dist/index.js.map                  3.72 MB\nESM dist/sdk.js.map                    3.69 MB\nESM ⚡️ Build success in 1921ms\nDTS ⚡️ Build success in 18562ms\nDTS dist/native-memory.d.ts             84.00 B\nDTS dist/vector-backfill-runner.d.ts    1.67 KB\nDTS dist/maintenance-runner.d.ts        522.00 B\nDTS dist/media-audio-runner.d.ts        623.00 B\nDTS dist/media-video-runner.d.ts        758.00 B\nDTS dist/types.d.ts                     27.77 KB\nDTS dist/sdk.d.ts                       13.82 KB\nDTS dist/agent.d.ts                     29.22 KB\nDTS dist/index.d.ts                     20.09 KB\nDTS dist/maintenance-jobs-1nJfvo4Z.d.ts 1.67 KB\n\n> memorix@2.4.0 build:workspaces\n> npm --workspaces --if-present run build\n\n\n> @memorix/ai@1.1.12 build\n> tsc -p tsconfig.build.json\n\n\n> @memorix/agent-core@1.1.12 build\n> tsc -p tsconfig.build.json\n\n\n> @memorix/tui@1.1.12 build\n> tsc -p tsconfig.build.json\n\n\n> @memorix/memcode@1.1.12 build\n> tsc -p tsconfig.build.json && shx chmod +x dist/cli.js && npm run copy-assets\n\n\n> @memorix/memcode@1.1.12 copy-assets\n> shx mkdir -p dist/modes/interactive/theme && shx cp src/modes/interactive/theme/*.json dist/modes/interactive/theme/ && shx mkdir -p dist/modes/interactive/assets && shx mkdir -p dist/core/export-html/vendor && shx cp src/core/export-html/template.html src/core/export-html/template.css src/core/export-html/template.js dist/core/export-html/ && shx cp src/core/export-html/vendor/*.js dist/core/export-html/vendor/\n\n\n> memorix@2.4.0 build:cli\n> tsup --config tsup.cli.config.ts\n\nCLI Building entry: {\"cli/index\":\"src/cli/index.ts\",\"cli/memcode\":\"src/cli/memcode.ts\"}\nCLI Using tsconfig: tsconfig.json\nCLI Building entry: {\"cli/hook\":\"src/cli/hook-entry.ts\",\"cli/hook-runtime\":\"src/cli/hook-runtime-entry.ts\"}\nCLI Using tsconfig: tsconfig.json\nCLI tsup v8.5.1\nCLI Using tsup config: /home/newcomer/memorix/tsup.cli.config.ts\nCLI tsup v8.5.1\nCLI Using tsup config: /home/newcomer/memorix/tsup.cli.config.ts\nCLI Target: node20\nESM Build start\nCLI Target: node20\nESM Build start\nDTS Build start\nDTS Build start\nESM dist/cli/hook.js             10.94 KB\nESM dist/cli/hook.js.map         29.27 KB\nESM dist/cli/hook-runtime.js     2.71 MB\nESM dist/cli/hook-runtime.js.map 4.60 MB\nESM ⚡️ Build success in 2865ms\nESM dist/cli/memcode.js     4.34 KB\nESM dist/cli/memcode.js.map 6.31 KB\nESM dist/cli/index.js       8.36 MB\nESM dist/cli/index.js.map   13.58 MB\nESM ⚡️ Build success in 5537ms\n✓ Copied dashboard static files\n✓ Copied memcode runtime assets\nDTS ⚡️ Build success in 21618ms\nDTS dist/cli/hook.d.ts         13.00 B\nDTS dist/cli/hook-runtime.d.ts 13.00 B\nDTS ⚡️ Build success in 26382ms\nDTS dist/cli/index.d.ts   13.00 B\nDTS dist/cli/memcode.d.ts 13.00 B\n\n> memorix@2.4.0 build:memcode\n> tsup --config tsup.memcode.config.ts\n\nCLI Building entry: packages/memcode/src/index.ts\nCLI Using tsconfig: packages/memcode/tsconfig.build.json\nCLI tsup v8.5.1\nCLI Using tsup config: /home/newcomer/memorix/tsup.memcode.config.ts\nCLI Target: node22\nESM Build start\nDTS Build start\nESM dist/memcode/index.js     11.97 MB\nESM dist/memcode/index.js.map 23.41 MB\nESM ⚡️ Build success in 5303ms\nDTS ⚡️ Build success in 13515ms\nDTS dist/memcode/index.d.ts 240.00 KB\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm run lint",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 11.0,
+        "stdout": "\n> memorix@2.4.0 lint\n> tsc --noEmit\n\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm test",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 201.1,
+        "stdout": "\n> memorix@2.4.0 test\n> vitest run --maxWorkers=2\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.0.3 \u001b[39m\u001b[90m/home/newcomer/memorix\u001b[39m\n\n┌  Memorix Setup (dry run)\n│\n◇  claude ──────────────────────────────────────╮\n│                                               │\n│  Scope: current project only                  │\n│  MCP transport: stdio                         │\n│  Actions: mcp-stdio, project-guidance, hooks  │\n│  Hooks: included                              │\n│  Rules: included                              │\n│                                               │\n├───────────────────────────────────────────────╯\n│\n└  Dry run complete. No files, plugins, hooks, or agent settings were changed.\n\n┌  Memorix Setup (dry run)\n│\n◇  codex ──────────────────────────────╮\n│                                      │\n│  Scope: global user configuration    │\n│  MCP transport: stdio                │\n│  Actions: mcp-stdio, plugin-package  │\n│  Hooks: included                     │\n│  Rules: included                     │\n│                                      │\n├──────────────────────────────────────╯\n│\n└  Dry run complete. No files, plugins, hooks, or agent settings were changed.\n\n│\n●  codex: project setup leaves user-level plugins untouched. Run `memorix setup --agent codex --global` to install its plugin, skills, and lifecycle hooks.\n│\n●  codex: project-local .codex config is intentionally untouched. Run `memorix setup --agent codex --global` to install the user-level plugin.\n│\n●  codex: MCP se\n[... cut ...]\nerm returns no results\u001b[33m 2163\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m Git-missing prompt: CLI shows clear guidance \u001b[2m(2)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m memorix search in non-git dir shows unified git prompt\u001b[33m 2062\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m memorix recent in non-git dir shows unified git prompt\u001b[33m 2043\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/cli/operator-surface.test.ts \u001b[2m(\u001b[22m\u001b[2m14 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 971\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/hooks/opencode-compaction.test.ts \u001b[2m(\u001b[22m\u001b[2m32 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 410\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/sdk/memory-client.test.ts \u001b[2m(\u001b[22m\u001b[2m16 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 846\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/integration/http-embedding-fallback.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1031\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m HTTP embedding fallback regression \u001b[2m(1)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m keeps HTTP search alive when API quota fallback changes embedding dimensions mid-session\u001b[33m 455\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/cli/codegraph-command.test.ts \u001b[2m(\u001b[22m\u001b[2m12 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1078\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/hooks/install-uninstall.test.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 67\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/cli/operator-parity.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 465\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/cli/uninstall.test.ts \u001b[2m(\u001b[22m\u001b[2m17 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 35204\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall --dry-run \u001b[2m(4)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m does not mutate filesystem\u001b[33m 2050\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m output mentions dry run header\u001b[33m 2035\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m output lists MCP config section\u001b[33m 2081\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m output mentions npm uninstall as manual step\u001b[33m 2094\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall --purge-data \u001b[2m(3)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m --purge-data requires explicit flag (default does not delete ~/.memorix)\u001b[33m 2107\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m --dry-run --purge-data shows DELETE for data directory\u001b[33m 2062\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m actually deletes ~/.memorix when --purge-data --yes\u001b[33m 2062\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall hooks cleanup \u001b[2m(3)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m --dry-run --hooks detects and reports hooks section\u001b[33m 2081\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m without --hooks flag, output says to use --hooks\u001b[33m 2088\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m detects project and global hooks separately\u001b[33m 2075\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall MCP config detection \u001b[2m(4)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m detects MCP config paths for known agents\u001b[33m 2075\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m detects project-level .claude/settings.json with memorix entry\u001b[33m 2092\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m does not modify MCP config files\u001b[33m 2067\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m does not detect non-memorix MCP entries\u001b[33m 2068\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall default (no flags) \u001b[2m(1)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m shows interactive state and suggestions\u001b[33m 2046\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall non-interactive safety \u001b[2m(2)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m --yes skips confirmation even without TTY\u001b[33m 2065\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m --purge-data without --yes fails in non-TTY and does not delete data\u001b[33m 2042\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/hooks/copilot-paths.test.ts \u001b[2m(\u001b[22m\u001b[2m14 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 75\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/cli/receipt.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 285\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/hooks/copilot-windows-compat.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 41\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m395 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m2 skipped\u001b[39m\u001b[90m (397)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m3785 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m2 skipped\u001b[39m\u001b[90m (3787)\u001b[39m\n\u001b[2m   Start at \u001b[22m 11:02:43\n\u001b[2m   Duration \u001b[22m 200.09s\u001b[2m (tests 74%, import 21%, transform 3%, worker 1%)\u001b[22m\n\n",
+        "stderr": "\u001b[90mstderr\u001b[2m | tests/orchestrate/coordinator.test.ts\u001b[2m > \u001b[22m\u001b[2mCoordinator\u001b[2m > \u001b[22m\u001b[2mshould complete a single task with mock adapter\n\u001b[22m\u001b[39m[memorix] Embedding disabled (MEMORIX_EMBEDDING=off) — using BM25 fulltext search\n\nhint: Using 'master' as the name for the initial branch. This default branch name\nhint: is subject to change. To configure the initial branch name to use in all\nhint: of your new repositories, which will suppress this warning, call:\nhint: \nhint: \tgit config --global init.defaultBranch <name>\nhint: \nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint: \nhint: \tgit branch -m <name>\nhint: Using 'master' as the name for the initial branch. This default branch name\nhint: is subject to change. To configure the initial branch name to use in all\nhint: of your new repositories, which will suppress this warning, call:\nhint: \nhint: \tgit config --global init.defaultBranch <name>\nhint: \nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint: \nhint: \tgit branch -m <name>\nfatal: not a git repository (or any of the parent directories): .git\nfatal: not a git repository (or any of the parent directories): .git\nfatal: not a git repository (or any of the parent directories): .git\nhint: Using 'master' as the name for the initial branch. This default branch name\nhi\n[... cut ...]\nest.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould treat team_manage join as the current session identity source\n\u001b[22m\u001b[39m[memorix] Switching project: __unresolved__ → AVIDS2/http-project-a\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould treat team_manage join as the current session identity source\n\u001b[22m\u001b[39m[memorix] LLM mode: off (optional [memory.llm] in ~/.memorix/config.toml)\n[memorix] Tool profile: team (lite + coordination tools + dashboard + knowledge workspace, 29 tools)\n[memorix] Project: AVIDS2/http-project-a (http-project-a)\n[memorix] Data dir: /tmp/mx-test-ztYTWV/memorix-http-home-lPZVOm/.memorix/data\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould fail closed when already bound + bad projectRoot is given\n\u001b[22m\u001b[39m[memorix] ObservationStore backend: sqlite, generation: 5\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould fail closed when already bound + bad projectRoot is given\n\u001b[22m\u001b[39m[memorix] Switching project: __unresolved__ → AVIDS2/http-project-a\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould fail closed when already bound + bad projectRoot is given\n\u001b[22m\u001b[39m[memorix] LLM mode: off (optional [memory.llm] in ~/.memorix/config.toml)\n[memorix] Tool profile: team (lite + coordination tools + dashboard + knowledge workspace, 29 tools)\n[memorix] Project: AVIDS2/http-project-a (http-project-a)\n[memorix] Data dir: /tmp/mx-test-ztYTWV/memorix-http-home-lPZVOm/.memorix/data\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould fail closed when already bound + bad projectRoot is given\n\u001b[22m\u001b[39m[memorix] Project detection failed for \"/tmp/mx-test-ztYTWV/memorix-http-test-yGaPTY/stale-path-no-git\": [no_git] No git repository found at \"/tmp/mx-test-ztYTWV/memorix-http-test-yGaPTY/stale-path-no-git\" or any parent directory.\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould not override explicit projectRoot binding via roots notification\n\u001b[22m\u001b[39m[memorix] ObservationStore backend: sqlite, generation: 5\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould not override explicit projectRoot binding via roots notification\n\u001b[22m\u001b[39m[memorix] Switching project: __unresolved__ → AVIDS2/http-project-a\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould not override explicit projectRoot binding via roots notification\n\u001b[22m\u001b[39m[memorix] LLM mode: off (optional [memory.llm] in ~/.memorix/config.toml)\n[memorix] Tool profile: team (lite + coordination tools + dashboard + knowledge workspace, 29 tools)\n[memorix] Project: AVIDS2/http-project-a (http-project-a)\n[memorix] Data dir: /tmp/mx-test-ztYTWV/memorix-http-home-lPZVOm/.memorix/data\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould succeed when rebinding via alias path (same canonical project)\n\u001b[22m\u001b[39m[memorix] ObservationStore backend: sqlite, generation: 5\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould succeed when rebinding via alias path (same canonical project)\n\u001b[22m\u001b[39m[memorix] Switching project: __unresolved__ → AVIDS2/http-project-a\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould succeed when rebinding via alias path (same canonical project)\n\u001b[22m\u001b[39m[memorix] LLM mode: off (optional [memory.llm] in ~/.memorix/config.toml)\n[memorix] Tool profile: team (lite + coordination tools + dashboard + knowledge workspace, 29 tools)\n[memorix] Project: AVIDS2/http-project-a (http-project-a)\n[memorix] Data dir: /tmp/mx-test-ztYTWV/memorix-http-home-lPZVOm/.memorix/data\n\n\u001b[90mstderr\u001b[2m | tests/sdk/memory-client.test.ts\u001b[2m > \u001b[22m\u001b[2mMemoryClient (unit)\u001b[2m > \u001b[22m\u001b[2mshould resolve observations\n\u001b[22m\u001b[39m[memorix] Embedding disabled (MEMORIX_EMBEDDING=off) — using BM25 fulltext search\n\n\u001b[90mstderr\u001b[2m | tests/cli/codegraph-command.test.ts\u001b[2m > \u001b[22m\u001b[2mcodegraph CLI command\u001b[2m > \u001b[22m\u001b[2mbuilds a context pack from code-bound memories\n\u001b[22m\u001b[39m[memorix] Embedding disabled (MEMORIX_EMBEDDING=off) — using BM25 fulltext search\n\n",
+        "pipe_codes": [
+         0
+        ],
+        "notes": [
+         "left_running: node"
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": [
+       "7d5e6cb2d5d90047309b2de6e4fa73692bb4db7b"
+      ]
+     },
+     {
+      "machine": "c",
+      "steps": [
+       {
+        "run": "git clone https://github.com/AVIDS2/memorix.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 1.9,
+        "stdout": "",
+        "stderr": "Cloning into 'memorix'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd memorix",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm install",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 23.8,
+        "stdout": "\nadded 548 packages, and audited 553 packages in 23s\n\n109 packages are looking for funding\n  run `npm fund` for details\n\n19 vulnerabilities (9 moderate, 8 high, 2 critical)\n\nTo address issues that do not require attention, run:\n  npm audit fix\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+        "stderr": "npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\nnpm warn deprecated glob@13.0.6: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn install-scripts 6 packages have install scripts not yet covered by allowScripts:\nnpm warn install-scripts   @google/genai@1.52.0 (preinstall: echo 'preinstall: no-op')\nnpm warn install-scripts   better-sqlite3@12.11.1 (install: prebuild-install || node-gyp rebuild --release)\nnpm warn install-scripts   canvas@3.2.3 (install: prebuild-install -r napi || node-gyp rebuild)\nnpm warn install-scripts   esbuild@0.28.1 (postinstall: node install.js)\nnpm warn install-scripts   onnxruntime-node@1.19.2 (postinstall: node ./script/install)\nnpm warn install-scripts   protobufjs@7.6.5 (postinstall: node scripts/postinstall)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm run build",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 75.7,
+        "stdout": "\n> memorix@2.4.0 build\n> node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && npm run build:runtime && npm run build:workspaces && npm run build:cli && npm run build:memcode\n\n\n> memorix@2.4.0 build:runtime\n> tsup --config tsup.runtime.config.ts\n\nCLI Building entry: {\"index\":\"src/index.ts\",\"types\":\"src/types.ts\",\"sdk\":\"src/sdk.ts\",\"agent\":\"src/runtime/agent-memory.ts\",\"native-memory\":\"src/runtime/native-memory.ts\",\"maintenance-runner\":\"src/runtime/maintenance-runner.ts\",\"vector-backfill-runner\":\"src/runtime/vector-backfill-runner.ts\",\"media-video-runner\":\"src/runtime/media-video-runner.ts\",\"media-audio-runner\":\"src/runtime/media-audio-runner.ts\"}\nCLI Using tsconfig: tsconfig.json\nCLI tsup v8.5.1\nCLI Using tsup config: /home/newcomer/memorix/tsup.runtime.config.ts\nCLI Target: node20\nESM Build start\nDTS Build start\nESM dist/types.js                      1016.00 B\nESM dist/maintenance-runner.js         933.66 KB\nESM dist/vector-backfill-runner.js     930.23 KB\nESM dist/media-video-runner.js         933.31 KB\nESM dist/media-audio-runner.js         933.28 KB\nESM dist/index.js                      1.97 MB\nESM dist/native-memory.js              1.27 MB\nESM dist/sdk.js                        1.94 MB\nESM dist/agent.js                      1.27 MB\nESM dist/types.js.map                  27.56 KB\nESM dist/vector-backfill-runner.js.map 1.81 MB\nESM dist/media-video-runner.js.map     1.81 MB\nESM dist/maintenance-runner.js.map     1.82 MB\nESM dist/media-audio-runner.js.map     1.81 MB\nESM dist/agent.js.map                  2.49 MB\nESM dist/index.js.map                  3.72 MB\nESM dist/native-memory.js.map          2.48 MB\nESM dist/sdk.js.map                    3.69 MB\nESM ⚡️ Build success in 1992ms\nDTS ⚡️ Build success in 15377ms\nDTS dist/native-memory.d.ts             84.00 B\nDTS dist/vector-backfill-runner.d.ts    1.67 KB\nDTS dist/maintenance-runner.d.ts        522.00 B\nDTS dist/media-audio-runner.d.ts        623.00 B\nDTS dist/media-video-runner.d.ts        758.00 B\nDTS dist/types.d.ts                     27.77 KB\nDTS dist/sdk.d.ts                       13.82 KB\nDTS dist/agent.d.ts                     29.22 KB\nDTS dist/index.d.ts                     20.09 KB\nDTS dist/maintenance-jobs-1nJfvo4Z.d.ts 1.67 KB\n\n> memorix@2.4.0 build:workspaces\n> npm --workspaces --if-present run build\n\n\n> @memorix/ai@1.1.12 build\n> tsc -p tsconfig.build.json\n\n\n> @memorix/agent-core@1.1.12 build\n> tsc -p tsconfig.build.json\n\n\n> @memorix/tui@1.1.12 build\n> tsc -p tsconfig.build.json\n\n\n> @memorix/memcode@1.1.12 build\n> tsc -p tsconfig.build.json && shx chmod +x dist/cli.js && npm run copy-assets\n\n\n> @memorix/memcode@1.1.12 copy-assets\n> shx mkdir -p dist/modes/interactive/theme && shx cp src/modes/interactive/theme/*.json dist/modes/interactive/theme/ && shx mkdir -p dist/modes/interactive/assets && shx mkdir -p dist/core/export-html/vendor && shx cp src/core/export-html/template.html src/core/export-html/template.css src/core/export-html/template.js dist/core/export-html/ && shx cp src/core/export-html/vendor/*.js dist/core/export-html/vendor/\n\n\n> memorix@2.4.0 build:cli\n> tsup --config tsup.cli.config.ts\n\nCLI Building entry: {\"cli/index\":\"src/cli/index.ts\",\"cli/memcode\":\"src/cli/memcode.ts\"}\nCLI Using tsconfig: tsconfig.json\nCLI Building entry: {\"cli/hook\":\"src/cli/hook-entry.ts\",\"cli/hook-runtime\":\"src/cli/hook-runtime-entry.ts\"}\nCLI Using tsconfig: tsconfig.json\nCLI tsup v8.5.1\nCLI Using tsup config: /home/newcomer/memorix/tsup.cli.config.ts\nCLI tsup v8.5.1\nCLI Using tsup config: /home/newcomer/memorix/tsup.cli.config.ts\nCLI Target: node20\nESM Build start\nCLI Target: node20\nESM Build start\nDTS Build start\nDTS Build start\nESM dist/cli/hook.js             10.94 KB\nESM dist/cli/hook.js.map         29.27 KB\nESM dist/cli/hook-runtime.js     2.71 MB\nESM dist/cli/hook-runtime.js.map 4.60 MB\nESM ⚡️ Build success in 2473ms\nESM dist/cli/memcode.js     4.34 KB\nESM dist/cli/memcode.js.map 6.31 KB\nESM dist/cli/index.js       8.36 MB\nESM dist/cli/index.js.map   13.58 MB\nESM ⚡️ Build success in 5170ms\n✓ Copied dashboard static files\n✓ Copied memcode runtime assets\nDTS ⚡️ Build success in 16773ms\nDTS dist/cli/hook.d.ts         13.00 B\nDTS dist/cli/hook-runtime.d.ts 13.00 B\nDTS ⚡️ Build success in 21032ms\nDTS dist/cli/index.d.ts   13.00 B\nDTS dist/cli/memcode.d.ts 13.00 B\n\n> memorix@2.4.0 build:memcode\n> tsup --config tsup.memcode.config.ts\n\nCLI Building entry: packages/memcode/src/index.ts\nCLI Using tsconfig: packages/memcode/tsconfig.build.json\nCLI tsup v8.5.1\nCLI Using tsup config: /home/newcomer/memorix/tsup.memcode.config.ts\nCLI Target: node22\nESM Build start\nDTS Build start\nESM dist/memcode/index.js     11.97 MB\nESM dist/memcode/index.js.map 23.41 MB\nESM ⚡️ Build success in 5286ms\nDTS ⚡️ Build success in 11636ms\nDTS dist/memcode/index.d.ts 240.00 KB\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm run lint",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 9.2,
+        "stdout": "\n> memorix@2.4.0 lint\n> tsc --noEmit\n\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm test",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 184.7,
+        "stdout": "\n> memorix@2.4.0 test\n> vitest run --maxWorkers=2\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.0.3 \u001b[39m\u001b[90m/home/newcomer/memorix\u001b[39m\n\n┌  Memorix Setup (dry run)\n│\n◇  claude ──────────────────────────────────────╮\n│                                               │\n│  Scope: current project only                  │\n│  MCP transport: stdio                         │\n│  Actions: mcp-stdio, project-guidance, hooks  │\n│  Hooks: included                              │\n│  Rules: included                              │\n│                                               │\n├───────────────────────────────────────────────╯\n│\n└  Dry run complete. No files, plugins, hooks, or agent settings were changed.\n\n┌  Memorix Setup (dry run)\n│\n◇  codex ──────────────────────────────╮\n│                                      │\n│  Scope: global user configuration    │\n│  MCP transport: stdio                │\n│  Actions: mcp-stdio, plugin-package  │\n│  Hooks: included                     │\n│  Rules: included                     │\n│                                      │\n├──────────────────────────────────────╯\n│\n└  Dry run complete. No files, plugins, hooks, or agent settings were changed.\n\n│\n●  codex: project setup leaves user-level plugins untouched. Run `memorix setup --agent codex --global` to install its plugin, skills, and lifecycle hooks.\n│\n●  codex: project-local .codex config is intentionally untouched. Run `memorix setup --agent codex --global` to install the user-level plugin.\n│\n●  codex: MCP se\n[... cut ...]\nterm returns no results\u001b[33m 1787\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m Git-missing prompt: CLI shows clear guidance \u001b[2m(2)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m memorix search in non-git dir shows unified git prompt\u001b[33m 1729\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m memorix recent in non-git dir shows unified git prompt\u001b[33m 1726\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/cli/operator-surface.test.ts \u001b[2m(\u001b[22m\u001b[2m14 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 893\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/hooks/opencode-compaction.test.ts \u001b[2m(\u001b[22m\u001b[2m32 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 420\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/sdk/memory-client.test.ts \u001b[2m(\u001b[22m\u001b[2m16 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 856\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/integration/http-embedding-fallback.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 886\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m HTTP embedding fallback regression \u001b[2m(1)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m keeps HTTP search alive when API quota fallback changes embedding dimensions mid-session\u001b[33m 435\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/cli/codegraph-command.test.ts \u001b[2m(\u001b[22m\u001b[2m12 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1152\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/hooks/install-uninstall.test.ts \u001b[2m(\u001b[22m\u001b[2m13 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 67\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/cli/operator-parity.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 463\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/cli/uninstall.test.ts \u001b[2m(\u001b[22m\u001b[2m17 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 29138\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall --dry-run \u001b[2m(4)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m does not mutate filesystem\u001b[33m 1718\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m output mentions dry run header\u001b[33m 1720\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m output lists MCP config section\u001b[33m 1708\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m output mentions npm uninstall as manual step\u001b[33m 1706\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall --purge-data \u001b[2m(3)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m --purge-data requires explicit flag (default does not delete ~/.memorix)\u001b[33m 1721\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m --dry-run --purge-data shows DELETE for data directory\u001b[33m 1710\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m actually deletes ~/.memorix when --purge-data --yes\u001b[33m 1722\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall hooks cleanup \u001b[2m(3)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m --dry-run --hooks detects and reports hooks section\u001b[33m 1727\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m without --hooks flag, output says to use --hooks\u001b[33m 1704\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m detects project and global hooks separately\u001b[33m 1700\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall MCP config detection \u001b[2m(4)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m detects MCP config paths for known agents\u001b[33m 1698\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m detects project-level .claude/settings.json with memorix entry\u001b[33m 1738\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m does not modify MCP config files\u001b[33m 1699\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m does not detect non-memorix MCP entries\u001b[33m 1713\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall default (no flags) \u001b[2m(1)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m shows interactive state and suggestions\u001b[33m 1728\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[32m✓\u001b[39m memorix uninstall non-interactive safety \u001b[2m(2)\u001b[22m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m --yes skips confirmation even without TTY\u001b[33m 1719\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m --purge-data without --yes fails in non-TTY and does not delete data\u001b[33m 1696\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/hooks/copilot-paths.test.ts \u001b[2m(\u001b[22m\u001b[2m14 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 78\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/cli/receipt.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 275\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m \u001b[30m\u001b[43m sequential \u001b[49m\u001b[39m tests/hooks/copilot-windows-compat.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 37\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m395 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m2 skipped\u001b[39m\u001b[90m (397)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m3785 passed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[33m2 skipped\u001b[39m\u001b[90m (3787)\u001b[39m\n\u001b[2m   Start at \u001b[22m 11:08:00\n\u001b[2m   Duration \u001b[22m 183.89s\u001b[2m (tests 76%, import 19%, transform 3%, worker 1%)\u001b[22m\n\n",
+        "stderr": "\u001b[90mstderr\u001b[2m | tests/orchestrate/coordinator.test.ts\u001b[2m > \u001b[22m\u001b[2mCoordinator\u001b[2m > \u001b[22m\u001b[2mshould complete a single task with mock adapter\n\u001b[22m\u001b[39m[memorix] Embedding disabled (MEMORIX_EMBEDDING=off) — using BM25 fulltext search\n\nhint: Using 'master' as the name for the initial branch. This default branch name\nhint: is subject to change. To configure the initial branch name to use in all\nhint: of your new repositories, which will suppress this warning, call:\nhint: \nhint: \tgit config --global init.defaultBranch <name>\nhint: \nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint: \nhint: \tgit branch -m <name>\nhint: Using 'master' as the name for the initial branch. This default branch name\nhint: is subject to change. To configure the initial branch name to use in all\nhint: of your new repositories, which will suppress this warning, call:\nhint: \nhint: \tgit config --global init.defaultBranch <name>\nhint: \nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint: \nhint: \tgit branch -m <name>\nfatal: not a git repository (or any of the parent directories): .git\nfatal: not a git repository (or any of the parent directories): .git\nfatal: not a git repository (or any of the parent directories): .git\nhint: Using 'master' as the name for the initial branch. This default branch name\nhi\n[... cut ...]\nest.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould treat team_manage join as the current session identity source\n\u001b[22m\u001b[39m[memorix] Switching project: __unresolved__ → AVIDS2/http-project-a\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould treat team_manage join as the current session identity source\n\u001b[22m\u001b[39m[memorix] LLM mode: off (optional [memory.llm] in ~/.memorix/config.toml)\n[memorix] Tool profile: team (lite + coordination tools + dashboard + knowledge workspace, 29 tools)\n[memorix] Project: AVIDS2/http-project-a (http-project-a)\n[memorix] Data dir: /tmp/mx-test-oQIzPL/memorix-http-home-QzMm24/.memorix/data\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould fail closed when already bound + bad projectRoot is given\n\u001b[22m\u001b[39m[memorix] ObservationStore backend: sqlite, generation: 5\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould fail closed when already bound + bad projectRoot is given\n\u001b[22m\u001b[39m[memorix] Switching project: __unresolved__ → AVIDS2/http-project-a\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould fail closed when already bound + bad projectRoot is given\n\u001b[22m\u001b[39m[memorix] LLM mode: off (optional [memory.llm] in ~/.memorix/config.toml)\n[memorix] Tool profile: team (lite + coordination tools + dashboard + knowledge workspace, 29 tools)\n[memorix] Project: AVIDS2/http-project-a (http-project-a)\n[memorix] Data dir: /tmp/mx-test-oQIzPL/memorix-http-home-QzMm24/.memorix/data\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould fail closed when already bound + bad projectRoot is given\n\u001b[22m\u001b[39m[memorix] Project detection failed for \"/tmp/mx-test-oQIzPL/memorix-http-test-WAvaOY/stale-path-no-git\": [no_git] No git repository found at \"/tmp/mx-test-oQIzPL/memorix-http-test-WAvaOY/stale-path-no-git\" or any parent directory.\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould not override explicit projectRoot binding via roots notification\n\u001b[22m\u001b[39m[memorix] ObservationStore backend: sqlite, generation: 5\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould not override explicit projectRoot binding via roots notification\n\u001b[22m\u001b[39m[memorix] Switching project: __unresolved__ → AVIDS2/http-project-a\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould not override explicit projectRoot binding via roots notification\n\u001b[22m\u001b[39m[memorix] LLM mode: off (optional [memory.llm] in ~/.memorix/config.toml)\n[memorix] Tool profile: team (lite + coordination tools + dashboard + knowledge workspace, 29 tools)\n[memorix] Project: AVIDS2/http-project-a (http-project-a)\n[memorix] Data dir: /tmp/mx-test-oQIzPL/memorix-http-home-QzMm24/.memorix/data\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould succeed when rebinding via alias path (same canonical project)\n\u001b[22m\u001b[39m[memorix] ObservationStore backend: sqlite, generation: 5\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould succeed when rebinding via alias path (same canonical project)\n\u001b[22m\u001b[39m[memorix] Switching project: __unresolved__ → AVIDS2/http-project-a\n\n\u001b[90mstderr\u001b[2m | tests/integration/serve-http.test.ts\u001b[2m > \u001b[22m\u001b[2mHTTP Transport\u001b[2m > \u001b[22m\u001b[2mshould succeed when rebinding via alias path (same canonical project)\n\u001b[22m\u001b[39m[memorix] LLM mode: off (optional [memory.llm] in ~/.memorix/config.toml)\n[memorix] Tool profile: team (lite + coordination tools + dashboard + knowledge workspace, 29 tools)\n[memorix] Project: AVIDS2/http-project-a (http-project-a)\n[memorix] Data dir: /tmp/mx-test-oQIzPL/memorix-http-home-QzMm24/.memorix/data\n\n\u001b[90mstderr\u001b[2m | tests/sdk/memory-client.test.ts\u001b[2m > \u001b[22m\u001b[2mMemoryClient (unit)\u001b[2m > \u001b[22m\u001b[2mshould resolve observations\n\u001b[22m\u001b[39m[memorix] Embedding disabled (MEMORIX_EMBEDDING=off) — using BM25 fulltext search\n\n\u001b[90mstderr\u001b[2m | tests/cli/codegraph-command.test.ts\u001b[2m > \u001b[22m\u001b[2mcodegraph CLI command\u001b[2m > \u001b[22m\u001b[2mbuilds a context pack from code-bound memories\n\u001b[22m\u001b[39m[memorix] Embedding disabled (MEMORIX_EMBEDDING=off) — using BM25 fulltext search\n\n",
+        "pipe_codes": [
+         0
+        ],
+        "notes": [
+         "left_running: MainThread"
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": [
+       "7d5e6cb2d5d90047309b2de6e4fa73692bb4db7b"
+      ]
+     }
+    ]
+   },
+   "verdict": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on a clean machine."
+   },
+   "fix": null
+  }
+ ],
+ "fix": null,
+ "proven": false,
+ "approval": null,
+ "claims": [],
+ "usage": {
+  "model_calls": 1,
+  "input_tokens": 4549,
+  "output_tokens": 1267
+ },
+ "tried": [],
+ "ignored_text": [],
+ "notes": []
+}

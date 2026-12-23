@@ -231,3 +231,24 @@ def test_bare_machine_gap_needs_proof_on_the_bare_machine(tmp_path):
 
 def test_files_used_in_tests_are_consistent():
     assert SHA and "docker/start.sh" in FILES
+
+
+@pytest.mark.parametrize("misses, works", [(2, True), (99, False)])
+def test_a_brief_404_from_github_does_not_end_the_run(tmp_path, monkeypatch, misses, works):
+    p = plan()
+    gh, calls = fake_gh(tmp_path, json.dumps(pack(passes(p))).encode())
+    left = [misses]
+
+    def flaky(*a, **kw):
+        if a[:2] == ("run", "view") and left[0]:
+            left[0] -= 1
+            raise executor.RunFailed("HTTP 404")
+        return gh(*a, **kw)
+    monkeypatch.setattr(executor, "_gh", flaky)
+    r = executor.GitHubRunner(tmp_path, poll=0)
+    if works:
+        assert r.run(p, "r1")["attempts"]
+    else:
+        with pytest.raises(executor.RunFailed, match="404"):
+            r.run(p, "r1")
+        assert misses - left[0] == executor.LOOKUP_TRIES

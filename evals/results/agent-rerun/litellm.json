@@ -1,0 +1,37 @@
+{
+ "id": "20261223-103806-db29",
+ "repo": "BerriAI/litellm",
+ "sha": "046d8651909403265516dbcf3d7ae2708ddccb28",
+ "guide": "README.md",
+ "started": "2026-12-23T10:38:06+00:00",
+ "finished": "2026-12-23T10:38:52+00:00",
+ "model": "groq/openai/gpt-oss-120b",
+ "verdict": {
+  "verdict": "unclear",
+  "step": null,
+  "why": "We could not make a plan that matches the guide word for word."
+ },
+ "plan": null,
+ "rounds": [],
+ "fix": null,
+ "proven": false,
+ "approval": null,
+ "claims": [],
+ "usage": {
+  "model_calls": 3,
+  "input_tokens": 6925,
+  "output_tokens": 5355
+ },
+ "tried": [],
+ "ignored_text": [],
+ "notes": [
+  "step 7 is not something a newcomer should run: it may send data or credentials. Leave it out and list it in skipped as unsafe",
+  "step 11 is not something a newcomer should run: it deploys or touches a cloud account. Leave it out and list it in skipped as unsafe",
+  "step 12 is not something a newcomer should run: it deploys or touches a cloud account. Leave it out and list it in skipped as unsafe",
+  "step 13 is not something a newcomer should run: it deploys or touches a cloud account. Leave it out and list it in skipped as unsafe",
+  "step 14 is not something a newcomer should run: it deploys or touches a cloud account. Leave it out and list it in skipped as unsafe",
+  "step 15 is not something a newcomer should run: it deploys or touches a cloud account. Leave it out and list it in skipped as unsafe",
+  "step 16 is not something a newcomer should run: it deploys or touches a cloud account. Leave it out and list it in skipped as unsafe",
+  "step 21 still has a placeholder that nobody filled in"
+ ]
+}

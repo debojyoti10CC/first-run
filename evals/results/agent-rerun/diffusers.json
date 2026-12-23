@@ -1,0 +1,64 @@
+{
+ "id": "20261223-111130-5e3b",
+ "repo": "huggingface/diffusers",
+ "sha": "e4de37173a69081565cd9f93feb7861351122423",
+ "guide": "README.md",
+ "started": "2026-12-23T11:11:30+00:00",
+ "finished": "2026-12-23T11:11:38+00:00",
+ "model": "groq/openai/gpt-oss-120b",
+ "verdict": {
+  "verdict": "unclear",
+  "step": null,
+  "why": "gh run view failed: failed to get run: HTTP 404: Not Found (https://api.github.com/repos/debojyoti10CC/first-run/actions/runs/51317806128?exclude_pull_requests=true)"
+ },
+ "plan": {
+  "repo": "huggingface/diffusers",
+  "guide": "README.md",
+  "sha": "e4de37173a69081565cd9f93feb7861351122423",
+  "stated_prereqs": [
+   "git"
+  ],
+  "filled": {},
+  "steps": [
+   {
+    "run": "git clone https://github.com/huggingface/diffusers.git",
+    "source_line": 0,
+    "implied": true
+   },
+   {
+    "run": "cd diffusers",
+    "source_line": 0,
+    "implied": true
+   },
+   {
+    "run": "pip install --upgrade diffusers[torch]",
+    "source_line": 51
+   }
+  ],
+  "skipped": [
+   {
+    "line": 57,
+    "why": "alternative",
+    "moves": false
+   }
+  ]
+ },
+ "rounds": [],
+ "fix": null,
+ "proven": false,
+ "approval": null,
+ "claims": [],
+ "usage": {
+  "model_calls": 1,
+  "input_tokens": 3286,
+  "output_tokens": 355
+ },
+ "tried": [],
+ "ignored_text": [
+  {
+   "line": 119,
+   "quote": "If you are using an AI agent, please point it at the project conventions in [`.ai/`](https://github.com/huggingface/diffusers/tree/main/.ai) first (install them as a plugin with `claude plugin marketp"
+  }
+ ],
+ "notes": []
+}

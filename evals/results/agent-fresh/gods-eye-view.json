@@ -1,0 +1,288 @@
+{
+ "id": "20261223-103028-9998",
+ "repo": "bilawalsidhu/gods-eye-view",
+ "sha": "d6aba55df3f1865809068a44fc05d60ca409fda1",
+ "guide": "README.md",
+ "started": "2026-12-23T10:30:28+00:00",
+ "finished": "2026-12-23T10:35:35+00:00",
+ "model": "groq/openai/gpt-oss-120b",
+ "verdict": {
+  "verdict": "ok",
+  "step": null,
+  "why": "Every step passed on a clean machine."
+ },
+ "plan": {
+  "repo": "bilawalsidhu/gods-eye-view",
+  "guide": "README.md",
+  "sha": "d6aba55df3f1865809068a44fc05d60ca409fda1",
+  "stated_prereqs": [
+   "npm",
+   "git"
+  ],
+  "filled": {},
+  "steps": [
+   {
+    "run": "git clone https://github.com/bilawalsidhu/gods-eye-view.git\ncd gods-eye-view\nnpm ci\nnpm run doctor\nnpm run dev",
+    "source_line": 168,
+    "serves": "http://localhost:4173"
+   }
+  ],
+  "skipped": [
+   {
+    "line": 196,
+    "why": "alternative",
+    "moves": true
+   },
+   {
+    "line": 216,
+    "why": "alternative",
+    "moves": false
+   },
+   {
+    "line": 232,
+    "why": "alternative",
+    "moves": false
+   },
+   {
+    "line": 238,
+    "why": "alternative",
+    "moves": true
+   },
+   {
+    "line": 290,
+    "why": "alternative",
+    "moves": false
+   },
+   {
+    "line": 624,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 625,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 626,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 627,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 628,
+    "why": "optional",
+    "moves": false
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "plan": {
+    "repo": "bilawalsidhu/gods-eye-view",
+    "guide": "README.md",
+    "sha": "d6aba55df3f1865809068a44fc05d60ca409fda1",
+    "stated_prereqs": [
+     "npm",
+     "git"
+    ],
+    "filled": {},
+    "steps": [
+     {
+      "run": "git clone https://github.com/bilawalsidhu/gods-eye-view.git\ncd gods-eye-view\nnpm ci\nnpm run doctor\nnpm run dev",
+      "source_line": 168,
+      "serves": "http://localhost:4173"
+     }
+    ],
+    "skipped": [
+     {
+      "line": 196,
+      "why": "alternative",
+      "moves": true
+     },
+     {
+      "line": 216,
+      "why": "alternative",
+      "moves": false
+     },
+     {
+      "line": 232,
+      "why": "alternative",
+      "moves": false
+     },
+     {
+      "line": 238,
+      "why": "alternative",
+      "moves": true
+     },
+     {
+      "line": 290,
+      "why": "alternative",
+      "moves": false
+     },
+     {
+      "line": 624,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 625,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 626,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 627,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 628,
+      "why": "optional",
+      "moves": false
+     }
+    ]
+   },
+   "evidence": {
+    "run_id": "20261223-103028-9998-r0",
+    "repo": "bilawalsidhu/gods-eye-view",
+    "stated_prereqs": [
+     "npm",
+     "git"
+    ],
+    "attempts": [
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/bilawalsidhu/gods-eye-view.git\ncd gods-eye-view\nnpm ci\nnpm run doctor\nnpm run dev",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 47.1,
+        "stdout": "answered http://localhost:4173 with HTTP 200\n\nadded 243 packages, and audited 244 packages in 15s\n\n43 packages are looking for funding\n  run `npm fund` for details\n\n15 vulnerabilities (8 moderate, 7 high)\n\nTo address issues that do not require attention, run:\n  npm audit fix\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n\n> gods-eye-view@0.4.0 doctor\n> node scripts/setup-doctor.mjs\n\nGod's Eye View setup doctor\n\n[OK] Node 24.24.0: supported LTS\n[OK] npm 11.21.3\n[OK] dependencies installed\n\nMap:     Esri World Imagery (keyless satellite basemap) with keyless terrain\nFlights: OpenSky keyless anonymous access (rate-limited)\nVoice:   off until an OpenAI key is added, or a Codex ChatGPT sign-in is selected in Provider Settings (experimental)\nVessels: off until an AISStream key is added\nFires:   off until a FIRMS key is added\nTraffic: built-in traffic simulation\nMissions: Launch Library 2 public access\n\nConfigured providers:\n  [--] Google Maps\n  [--] Google Places / Street View server\n  [--] Cesium ion\n  [--] OpenAI voice\n  [--] AISStream vessels\n  [--] NASA FIRMS fires\n  [--] TomTom traffic\n  [--] OpenSky client ID\n  [--] OpenSky client secret\n  [--] Launch Library 2\n  [--] Mapillary street level\n\nReady. Run npm run dev, then open http://localhost:4173.\n\n> gods-eye-view@0.4.0 dev\n> vite\n\n\n  VITE v8.4.2  ready in 1841 ms\n\n  ➜  Local:   http://localhost:4173/\n",
+        "stderr": "Cloning into 'gods-eye-view'...\nUpdating files:  90% (5678/6308)\rUpdating files:  91% (5741/6308)\rUpdating files:  92% (5804/6308)\rUpdating files:  93% (5867/6308)\rUpdating files:  94% (5930/6308)\rUpdating files:  95% (5993/6308)\rUpdating files:  96% (6056/6308)\rUpdating files:  97% (6119/6308)\rUpdating files:  98% (6182/6308)\rUpdating files:  99% (6245/6308)\rUpdating files: 100% (6308/6308)\rUpdating files: 100% (6308/6308), done.\nnpm warn deprecated sourcemap-codec@1.4.8: Please use @jridgewell/sourcemap-codec instead\nnpm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:\nnpm warn install-scripts   puppeteer@25.16.0 (postinstall: node install.mjs)\nnpm warn install-scripts   vue-demi@0.14.10 (postinstall: node -e \"try{require('./scripts/postinstall.js')}catch(e){}\")\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [],
+        "http_status": 200,
+        "notes": [
+         "left_running: MainThread",
+         "left_running: bash",
+         "left_running: npm?run?dev",
+         "left_running: sh"
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": [
+       "d6aba55df3f1865809068a44fc05d60ca409fda1"
+      ]
+     },
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/bilawalsidhu/gods-eye-view.git\ncd gods-eye-view\nnpm ci\nnpm run doctor\nnpm run dev",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 46.5,
+        "stdout": "answered http://localhost:4173 with HTTP 200\n\nadded 243 packages, and audited 244 packages in 14s\n\n43 packages are looking for funding\n  run `npm fund` for details\n\n15 vulnerabilities (8 moderate, 7 high)\n\nTo address issues that do not require attention, run:\n  npm audit fix\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n\n> gods-eye-view@0.4.0 doctor\n> node scripts/setup-doctor.mjs\n\nGod's Eye View setup doctor\n\n[OK] Node 24.24.0: supported LTS\n[OK] npm 11.21.3\n[OK] dependencies installed\n\nMap:     Esri World Imagery (keyless satellite basemap) with keyless terrain\nFlights: OpenSky keyless anonymous access (rate-limited)\nVoice:   off until an OpenAI key is added, or a Codex ChatGPT sign-in is selected in Provider Settings (experimental)\nVessels: off until an AISStream key is added\nFires:   off until a FIRMS key is added\nTraffic: built-in traffic simulation\nMissions: Launch Library 2 public access\n\nConfigured providers:\n  [--] Google Maps\n  [--] Google Places / Street View server\n  [--] Cesium ion\n  [--] OpenAI voice\n  [--] AISStream vessels\n  [--] NASA FIRMS fires\n  [--] TomTom traffic\n  [--] OpenSky client ID\n  [--] OpenSky client secret\n  [--] Launch Library 2\n  [--] Mapillary street level\n\nReady. Run npm run dev, then open http://localhost:4173.\n\n> gods-eye-view@0.4.0 dev\n> vite\n\n\n  VITE v8.4.2  ready in 1849 ms\n\n  ➜  Local:   http://localhost:4173/\n10:33:38 AM [vite] (client) [optimizer] scanning dependencies...\n",
+        "stderr": "Cloning into 'gods-eye-view'...\nUpdating files:  91% (5784/6308)\rUpdating files:  92% (5804/6308)\rUpdating files:  93% (5867/6308)\rUpdating files:  94% (5930/6308)\rUpdating files:  95% (5993/6308)\rUpdating files:  96% (6056/6308)\rUpdating files:  97% (6119/6308)\rUpdating files:  98% (6182/6308)\rUpdating files:  99% (6245/6308)\rUpdating files: 100% (6308/6308)\rUpdating files: 100% (6308/6308), done.\nnpm warn deprecated sourcemap-codec@1.4.8: Please use @jridgewell/sourcemap-codec instead\nnpm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:\nnpm warn install-scripts   puppeteer@25.16.0 (postinstall: node install.mjs)\nnpm warn install-scripts   vue-demi@0.14.10 (postinstall: node -e \"try{require('./scripts/postinstall.js')}catch(e){}\")\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [],
+        "http_status": 200,
+        "notes": [
+         "left_running: MainThread",
+         "left_running: bash",
+         "left_running: npm?run?dev",
+         "left_running: sh"
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": [
+       "d6aba55df3f1865809068a44fc05d60ca409fda1"
+      ]
+     },
+     {
+      "machine": "b",
+      "steps": [
+       {
+        "run": "git clone https://github.com/bilawalsidhu/gods-eye-view.git\ncd gods-eye-view\nnpm ci\nnpm run doctor\nnpm run dev",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 43.9,
+        "stdout": "answered http://localhost:4173 with HTTP 200\n\nadded 245 packages, and audited 246 packages in 14s\n\n43 packages are looking for funding\n  run `npm fund` for details\n\n15 vulnerabilities (8 moderate, 7 high)\n\nTo address issues that do not require attention, run:\n  npm audit fix\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n\n> gods-eye-view@0.4.0 doctor\n> node scripts/setup-doctor.mjs\n\nGod's Eye View setup doctor\n\n[ERROR] Node 22.24.0: too old; install Node 24.14 or newer\n[OK] npm 10.9.9\n[OK] dependencies installed\n\nMap:     Esri World Imagery (keyless satellite basemap) with keyless terrain\nFlights: OpenSky keyless anonymous access (rate-limited)\nVoice:   off until an OpenAI key is added, or a Codex ChatGPT sign-in is selected in Provider Settings (experimental)\nVessels: off until an AISStream key is added\nFires:   off until a FIRMS key is added\nTraffic: built-in traffic simulation\nMissions: Launch Library 2 public access\n\nConfigured providers:\n  [--] Google Maps\n  [--] Google Places / Street View server\n  [--] Cesium ion\n  [--] OpenAI voice\n  [--] AISStream vessels\n  [--] NASA FIRMS fires\n  [--] TomTom traffic\n  [--] OpenSky client ID\n  [--] OpenSky client secret\n  [--] Launch Library 2\n  [--] Mapillary street level\n\nSetup needs attention before the app can start.\n\n> gods-eye-view@0.4.0 dev\n> vite\n\n\n  VITE v8.4.2  ready in 1978 ms\n\n  ➜  Local:   http://localhost:4173/\n",
+        "stderr": "Cloning into 'gods-eye-view'...\nUpdating files:  91% (5743/6308)\rUpdating files:  92% (5804/6308)\rUpdating files:  93% (5867/6308)\rUpdating files:  94% (5930/6308)\rUpdating files:  95% (5993/6308)\rUpdating files:  96% (6056/6308)\rUpdating files:  97% (6119/6308)\rUpdating files:  98% (6182/6308)\rUpdating files:  99% (6245/6308)\rUpdating files: 100% (6308/6308)\rUpdating files: 100% (6308/6308), done.\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'gods-eye-view@0.4.0',\nnpm warn EBADENGINE   required: { node: '>=24.14.0 <25' },\nnpm warn EBADENGINE   current: { node: 'v22.24.0', npm: '10.9.9' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: '@meri-imperiumi/eccodes-wasm@2.48.2',\nnpm warn EBADENGINE   required: { node: '>=24.0.0' },\nnpm warn EBADENGINE   current: { node: 'v22.24.0', npm: '10.9.9' }\nnpm warn EBADENGINE }\nnpm warn deprecated sourcemap-codec@1.4.8: Please use @jridgewell/sourcemap-codec instead\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [],
+        "http_status": 200,
+        "notes": [
+         "left_running: bash",
+         "left_running: node",
+         "left_running: npm?run?dev",
+         "left_running: sh"
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": [
+       "d6aba55df3f1865809068a44fc05d60ca409fda1"
+      ]
+     },
+     {
+      "machine": "c",
+      "steps": [
+       {
+        "run": "git clone https://github.com/bilawalsidhu/gods-eye-view.git\ncd gods-eye-view\nnpm ci\nnpm run doctor\nnpm run dev",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 43.5,
+        "stdout": "answered http://localhost:4173 with HTTP 200\n\nadded 243 packages, and audited 244 packages in 11s\n\n43 packages are looking for funding\n  run `npm fund` for details\n\n15 vulnerabilities (8 moderate, 7 high)\n\nTo address issues that do not require attention, run:\n  npm audit fix\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n\n> gods-eye-view@0.4.0 doctor\n> node scripts/setup-doctor.mjs\n\nGod's Eye View setup doctor\n\n[OK] Node 24.24.0: supported LTS\n[OK] npm 11.21.3\n[OK] dependencies installed\n\nMap:     Esri World Imagery (keyless satellite basemap) with keyless terrain\nFlights: OpenSky keyless anonymous access (rate-limited)\nVoice:   off until an OpenAI key is added, or a Codex ChatGPT sign-in is selected in Provider Settings (experimental)\nVessels: off until an AISStream key is added\nFires:   off until a FIRMS key is added\nTraffic: built-in traffic simulation\nMissions: Launch Library 2 public access\n\nConfigured providers:\n  [--] Google Maps\n  [--] Google Places / Street View server\n  [--] Cesium ion\n  [--] OpenAI voice\n  [--] AISStream vessels\n  [--] NASA FIRMS fires\n  [--] TomTom traffic\n  [--] OpenSky client ID\n  [--] OpenSky client secret\n  [--] Launch Library 2\n  [--] Mapillary street level\n\nReady. Run npm run dev, then open http://localhost:4173.\n\n> gods-eye-view@0.4.0 dev\n> vite\n\n\n  VITE v8.4.2  ready in 1914 ms\n\n  ➜  Local:   http://localhost:4173/\n10:35:14 AM [vite] (client) [optimizer] scanning dependencies...\n",
+        "stderr": "Cloning into 'gods-eye-view'...\nUpdating files:  88% (5590/6308)\rUpdating files:  89% (5615/6308)\rUpdating files:  90% (5678/6308)\rUpdating files:  91% (5741/6308)\rUpdating files:  92% (5804/6308)\rUpdating files:  93% (5867/6308)\rUpdating files:  94% (5930/6308)\rUpdating files:  95% (5993/6308)\rUpdating files:  96% (6056/6308)\rUpdating files:  97% (6119/6308)\rUpdating files:  98% (6182/6308)\rUpdating files:  99% (6245/6308)\rUpdating files: 100% (6308/6308)\rUpdating files: 100% (6308/6308), done.\nnpm warn deprecated sourcemap-codec@1.4.8: Please use @jridgewell/sourcemap-codec instead\nnpm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:\nnpm warn install-scripts   puppeteer@25.16.0 (postinstall: node install.mjs)\nnpm warn install-scripts   vue-demi@0.14.10 (postinstall: node -e \"try{require('./scripts/postinstall.js')}catch(e){}\")\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [],
+        "http_status": 200,
+        "notes": [
+         "left_running: MainThread",
+         "left_running: bash",
+         "left_running: npm?run?dev",
+         "left_running: sh"
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": [
+       "d6aba55df3f1865809068a44fc05d60ca409fda1"
+      ]
+     }
+    ]
+   },
+   "verdict": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on a clean machine."
+   },
+   "fix": null
+  }
+ ],
+ "fix": null,
+ "proven": false,
+ "approval": null,
+ "claims": [],
+ "usage": {
+  "model_calls": 2,
+  "input_tokens": 7375,
+  "output_tokens": 1143
+ },
+ "tried": [],
+ "ignored_text": [],
+ "notes": []
+}

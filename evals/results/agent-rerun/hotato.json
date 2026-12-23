@@ -1,0 +1,602 @@
+{
+ "id": "20261223-111143-d581",
+ "repo": "attenlabs/hotato",
+ "sha": "27085cbea28b5795522f438c4d65b080932afb00",
+ "guide": "README.md",
+ "started": "2026-12-23T11:11:43+00:00",
+ "finished": "2026-12-23T11:13:56+00:00",
+ "model": "groq/openai/gpt-oss-120b",
+ "verdict": {
+  "verdict": "unclear",
+  "step": 7,
+  "why": "It fails, but the evidence does not show the guide is to blame."
+ },
+ "plan": {
+  "repo": "attenlabs/hotato",
+  "guide": "README.md",
+  "sha": "27085cbea28b5795522f438c4d65b080932afb00",
+  "stated_prereqs": [
+   "python3",
+   "hotato",
+   "git"
+  ],
+  "filled": {},
+  "steps": [
+   {
+    "run": "git clone https://github.com/attenlabs/hotato.git",
+    "source_line": 0,
+    "implied": true
+   },
+   {
+    "run": "cd hotato",
+    "source_line": 0,
+    "implied": true
+   },
+   {
+    "run": "uvx hotato check --demo --brief",
+    "source_line": 17
+   },
+   {
+    "run": "uv tool install hotato",
+    "source_line": 65
+   },
+   {
+    "run": "hotato check --demo --platform vapi",
+    "source_line": 74
+   },
+   {
+    "run": "hotato pin apx-6b6440627a76",
+    "source_line": 102
+   },
+   {
+    "run": "hotato prove --contracts contracts --replay-agent demo",
+    "source_line": 118
+   },
+   {
+    "run": "hotato prove --contracts contracts",
+    "source_line": 133
+   },
+   {
+    "run": "PYTHONPATH=src python3 -m hotato.benchmark --scenarios corpus/real/scenarios --audio corpus/real/audio",
+    "source_line": 186
+   },
+   {
+    "run": "claude mcp add hotato -- uvx hotato-mcp",
+    "source_line": 272
+   }
+  ],
+  "skipped": [
+   {
+    "line": 88,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 89,
+    "why": "optional",
+    "moves": false
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "plan": {
+    "repo": "attenlabs/hotato",
+    "guide": "README.md",
+    "sha": "27085cbea28b5795522f438c4d65b080932afb00",
+    "stated_prereqs": [
+     "python3",
+     "hotato",
+     "git"
+    ],
+    "filled": {},
+    "steps": [
+     {
+      "run": "git clone https://github.com/attenlabs/hotato.git",
+      "source_line": 0,
+      "implied": true
+     },
+     {
+      "run": "cd hotato",
+      "source_line": 0,
+      "implied": true
+     },
+     {
+      "run": "uvx hotato check --demo --brief",
+      "source_line": 17
+     },
+     {
+      "run": "uv tool install hotato",
+      "source_line": 65
+     },
+     {
+      "run": "hotato check --demo --platform vapi",
+      "source_line": 74
+     },
+     {
+      "run": "hotato pin apx-6b6440627a76",
+      "source_line": 102
+     },
+     {
+      "run": "hotato prove --contracts contracts --replay-agent demo",
+      "source_line": 118
+     },
+     {
+      "run": "hotato prove --contracts contracts",
+      "source_line": 133
+     },
+     {
+      "run": "PYTHONPATH=src python3 -m hotato.benchmark --scenarios corpus/real/scenarios --audio corpus/real/audio",
+      "source_line": 186
+     },
+     {
+      "run": "claude mcp add hotato -- uvx hotato-mcp",
+      "source_line": 272
+     }
+    ],
+    "skipped": [
+     {
+      "line": 88,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 89,
+      "why": "optional",
+      "moves": false
+     }
+    ]
+   },
+   "evidence": {
+    "run_id": "20261223-111143-d581-r0",
+    "repo": "attenlabs/hotato",
+    "stated_prereqs": [
+     "python3",
+     "hotato",
+     "git"
+    ],
+    "attempts": [
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/attenlabs/hotato.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 5.1,
+        "stdout": "",
+        "stderr": "Cloning into 'hotato'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd hotato",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "uvx hotato check --demo --brief",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.9,
+        "stdout": "[CRITICAL] Did not stop when interrupted  t=2.00s  overlap=2.48s\n  first setting to check (vapi): lower stopSpeakingPlan.voiceSeconds to 0.1 s\nreport: hotato-output/local/listen-apx-6b6440627a76.html\npin: apx-6b6440627a76\n",
+        "stderr": "Downloading hotato (6.7MiB)\n Downloaded hotato\nInstalled 1 package in 16ms\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "uv tool install hotato",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "Resolved 1 package in 1ms\nInstalled 1 package in 16ms\n + hotato==2.10.0\nInstalled 2 executables: hotato, hotato-mcp\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "hotato check --demo --platform vapi",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.6,
+        "stdout": "hotato check: fd-01-missed-interruption.example.wav  (6.5s, 2 channels, stereo)\n  [CRITICAL] Did not stop when interrupted (barge-in)  t=2.00s  overlap=2.48s  agent did not go silent within 3.0s\n      the caller took the floor and the agent kept talking over them for 2.48 s without going quiet within 3.0 s\n      first setting to check (vapi): lower stopSpeakingPlan.voiceSeconds to 0.1 s; talked over the caller for 2.48 s without stopping; the audio shows that it kept going, not why, so this is the first setting to check\n  1 incident: 1 critical, 0 warning\n  report: hotato-output/local/listen-apx-6b6440627a76.html\n  pin: apx-6b6440627a76  (incidents apx-6b6440627a76#1..#1)\n  local view: contains audio, not for sharing\n  to send this call to engineering: hotato check call.wav --handoff\n",
+        "stderr": "check --demo: the call bundled in this install\n  /home/newcomer/.local/share/uv/tools/hotato/lib/python3.12/site-packages/hotato/data/demo/failing/audio/fd-01-missed-interruption.example.wav\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "hotato pin apx-6b6440627a76",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.9,
+        "stdout": "hotato pin: apx-6b6440627a76#1 -> Did not stop when interrupted (barge-in) at t=2.00s in fd-01-missed-interruption.example.wav\n  expect: yield (from the incident kind; pass --expect yield|hold to decide yourself)\n  limits:   yield within 1.5 s, talk-over at most 1.5 s (--max-time-to-yield / --max-talk-over to change)\ncreated hotato contract: pin-6b6440627a76-1-barge-in\n  dir:      contracts/pin-6b6440627a76-1-barge-in.hotato\n  expect:   yield\n  scorable: yes\n  stored clip within limits: False\n  measured: did_yield=False seconds_to_yield=n/a talk_over=2.50s\n\nTo test your agent, replay: hotato prove --contracts contracts --replay-agent 'cmd:<your agent>'\n(plain `hotato prove --contracts ...` only re-scores this stored clip; it does not run your agent)\ntry it with the bundled stand-in agent (it yields):\n  hotato prove --contracts contracts --replay-agent 'cmd:/home/newcomer/.local/share/uv/tools/hotato/bin/python -m hotato.demo_agent --fixed'\nfor your own agent, replace the cmd: part with the command that runs it (docs/REPLAY.md).\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "hotato prove --contracts contracts --replay-agent demo",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.6,
+        "stdout": "PASS: pinned caller replayed against the agent.\n  lane       verdict  counts\n  contracts  pass     contracts=1 passed=1 failed=0 tampered=0 refused=0 assertions_failed=0\n  Pinned call: agent yielded after 0.06s; talk-over 0.06s\nproof: .hotato/proofs/proof/proof.json\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "hotato prove --contracts contracts",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 0.4,
+        "stdout": "FAIL (FROZEN CLIP): this re-scored the frozen clip; it did not test your agent.\n  lane       verdict  counts\n  contracts  fail     contracts=1 passed=0 failed=1 tampered=0 refused=0 assertions_failed=0\nproof: .hotato/proofs/proof/proof.json\nTo test your agent, add --replay-agent (docs/REPLAY.md)\n",
+        "stderr": "",
+        "pipe_codes": [
+         1
+        ]
+       }
+      ],
+      "failed_step": 7,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "hotato",
+       "listing": "/home/newcomer/hotato\n.\n..\n.claude-plugin\n.dockerignore\n.editorconfig\n.git\n.gitattributes\n.github\n.gitignore\n.hotato\n.mcp.json\n.pre-commit-config.yaml\nAGENTS.md\nCHANGELOG.md\nCITATION.cff\nCLAUDE.md\nCODE_OF_CONDUCT.md\nCONTRIBUTING.md\nDockerfile\nLICENSE\nLICENSES\nMANIFEST.in\nMETHODOLOGY.md\nMakefile\nNOTICE\nREADME.md\nREADME.pypi.md\nSECURITY.md\nSUPPORT.md\nTHIRD-PARTY-NOTICES.md\naction.yml\nci\nconstraints\ncontext7.json\ncontracts\ncorpus\ndocs\nexamples\nglama.json\nhotato-output\nhotato-replay\nllms-full.txt\nllms-install.md\nllms.txt\npackages\nplugins\npyproject.toml\nscripts\nsdk\nserver.json\nskills\nspec\nsrc\ntests\n"
+      },
+      "commits": [
+       "27085cbea28b5795522f438c4d65b080932afb00"
+      ]
+     },
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/attenlabs/hotato.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 5.2,
+        "stdout": "",
+        "stderr": "Cloning into 'hotato'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd hotato",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "uvx hotato check --demo --brief",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.9,
+        "stdout": "[CRITICAL] Did not stop when interrupted  t=2.00s  overlap=2.48s\n  first setting to check (vapi): lower stopSpeakingPlan.voiceSeconds to 0.1 s\nreport: hotato-output/local/listen-apx-6b6440627a76.html\npin: apx-6b6440627a76\n",
+        "stderr": "Downloading hotato (6.7MiB)\n Downloaded hotato\nInstalled 1 package in 16ms\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "uv tool install hotato",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "Resolved 1 package in 1ms\nInstalled 1 package in 17ms\n + hotato==2.10.0\nInstalled 2 executables: hotato, hotato-mcp\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "hotato check --demo --platform vapi",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.6,
+        "stdout": "hotato check: fd-01-missed-interruption.example.wav  (6.5s, 2 channels, stereo)\n  [CRITICAL] Did not stop when interrupted (barge-in)  t=2.00s  overlap=2.48s  agent did not go silent within 3.0s\n      the caller took the floor and the agent kept talking over them for 2.48 s without going quiet within 3.0 s\n      first setting to check (vapi): lower stopSpeakingPlan.voiceSeconds to 0.1 s; talked over the caller for 2.48 s without stopping; the audio shows that it kept going, not why, so this is the first setting to check\n  1 incident: 1 critical, 0 warning\n  report: hotato-output/local/listen-apx-6b6440627a76.html\n  pin: apx-6b6440627a76  (incidents apx-6b6440627a76#1..#1)\n  local view: contains audio, not for sharing\n  to send this call to engineering: hotato check call.wav --handoff\n",
+        "stderr": "check --demo: the call bundled in this install\n  /home/newcomer/.local/share/uv/tools/hotato/lib/python3.12/site-packages/hotato/data/demo/failing/audio/fd-01-missed-interruption.example.wav\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "hotato pin apx-6b6440627a76",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.9,
+        "stdout": "hotato pin: apx-6b6440627a76#1 -> Did not stop when interrupted (barge-in) at t=2.00s in fd-01-missed-interruption.example.wav\n  expect: yield (from the incident kind; pass --expect yield|hold to decide yourself)\n  limits:   yield within 1.5 s, talk-over at most 1.5 s (--max-time-to-yield / --max-talk-over to change)\ncreated hotato contract: pin-6b6440627a76-1-barge-in\n  dir:      contracts/pin-6b6440627a76-1-barge-in.hotato\n  expect:   yield\n  scorable: yes\n  stored clip within limits: False\n  measured: did_yield=False seconds_to_yield=n/a talk_over=2.50s\n\nTo test your agent, replay: hotato prove --contracts contracts --replay-agent 'cmd:<your agent>'\n(plain `hotato prove --contracts ...` only re-scores this stored clip; it does not run your agent)\ntry it with the bundled stand-in agent (it yields):\n  hotato prove --contracts contracts --replay-agent 'cmd:/home/newcomer/.local/share/uv/tools/hotato/bin/python -m hotato.demo_agent --fixed'\nfor your own agent, replace the cmd: part with the command that runs it (docs/REPLAY.md).\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "hotato prove --contracts contracts --replay-agent demo",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.6,
+        "stdout": "PASS: pinned caller replayed against the agent.\n  lane       verdict  counts\n  contracts  pass     contracts=1 passed=1 failed=0 tampered=0 refused=0 assertions_failed=0\n  Pinned call: agent yielded after 0.06s; talk-over 0.06s\nproof: .hotato/proofs/proof/proof.json\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "hotato prove --contracts contracts",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 0.4,
+        "stdout": "FAIL (FROZEN CLIP): this re-scored the frozen clip; it did not test your agent.\n  lane       verdict  counts\n  contracts  fail     contracts=1 passed=0 failed=1 tampered=0 refused=0 assertions_failed=0\nproof: .hotato/proofs/proof/proof.json\nTo test your agent, add --replay-agent (docs/REPLAY.md)\n",
+        "stderr": "",
+        "pipe_codes": [
+         1
+        ]
+       }
+      ],
+      "failed_step": 7,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "hotato",
+       "listing": "/home/newcomer/hotato\n.\n..\n.claude-plugin\n.dockerignore\n.editorconfig\n.git\n.gitattributes\n.github\n.gitignore\n.hotato\n.mcp.json\n.pre-commit-config.yaml\nAGENTS.md\nCHANGELOG.md\nCITATION.cff\nCLAUDE.md\nCODE_OF_CONDUCT.md\nCONTRIBUTING.md\nDockerfile\nLICENSE\nLICENSES\nMANIFEST.in\nMETHODOLOGY.md\nMakefile\nNOTICE\nREADME.md\nREADME.pypi.md\nSECURITY.md\nSUPPORT.md\nTHIRD-PARTY-NOTICES.md\naction.yml\nci\nconstraints\ncontext7.json\ncontracts\ncorpus\ndocs\nexamples\nglama.json\nhotato-output\nhotato-replay\nllms-full.txt\nllms-install.md\nllms.txt\npackages\nplugins\npyproject.toml\nscripts\nsdk\nserver.json\nskills\nspec\nsrc\ntests\n"
+      },
+      "commits": [
+       "27085cbea28b5795522f438c4d65b080932afb00"
+      ]
+     },
+     {
+      "machine": "b",
+      "steps": [
+       {
+        "run": "git clone https://github.com/attenlabs/hotato.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 4.9,
+        "stdout": "",
+        "stderr": "Cloning into 'hotato'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd hotato",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "uvx hotato check --demo --brief",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 1.5,
+        "stdout": "[CRITICAL] Did not stop when interrupted  t=2.00s  overlap=2.48s\n  first setting to check (vapi): lower stopSpeakingPlan.voiceSeconds to 0.1 s\nreport: hotato-output/local/listen-apx-6b6440627a76.html\npin: apx-6b6440627a76\n",
+        "stderr": "Downloading hotato (6.7MiB)\n Downloaded hotato\nInstalled 1 package in 16ms\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "uv tool install hotato",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "Resolved 1 package in 1ms\nInstalled 1 package in 16ms\n + hotato==2.10.0\nInstalled 2 executables: hotato, hotato-mcp\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "hotato check --demo --platform vapi",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.9,
+        "stdout": "hotato check: fd-01-missed-interruption.example.wav  (6.5s, 2 channels, stereo)\n  [CRITICAL] Did not stop when interrupted (barge-in)  t=2.00s  overlap=2.48s  agent did not go silent within 3.0s\n      the caller took the floor and the agent kept talking over them for 2.48 s without going quiet within 3.0 s\n      first setting to check (vapi): lower stopSpeakingPlan.voiceSeconds to 0.1 s; talked over the caller for 2.48 s without stopping; the audio shows that it kept going, not why, so this is the first setting to check\n  1 incident: 1 critical, 0 warning\n  report: hotato-output/local/listen-apx-6b6440627a76.html\n  pin: apx-6b6440627a76  (incidents apx-6b6440627a76#1..#1)\n  local view: contains audio, not for sharing\n  to send this call to engineering: hotato check call.wav --handoff\n",
+        "stderr": "check --demo: the call bundled in this install\n  /home/newcomer/.local/share/uv/tools/hotato/lib/python3.13/site-packages/hotato/data/demo/failing/audio/fd-01-missed-interruption.example.wav\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "hotato pin apx-6b6440627a76",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 1.5,
+        "stdout": "hotato pin: apx-6b6440627a76#1 -> Did not stop when interrupted (barge-in) at t=2.00s in fd-01-missed-interruption.example.wav\n  expect: yield (from the incident kind; pass --expect yield|hold to decide yourself)\n  limits:   yield within 1.5 s, talk-over at most 1.5 s (--max-time-to-yield / --max-talk-over to change)\ncreated hotato contract: pin-6b6440627a76-1-barge-in\n  dir:      contracts/pin-6b6440627a76-1-barge-in.hotato\n  expect:   yield\n  scorable: yes\n  stored clip within limits: False\n  measured: did_yield=False seconds_to_yield=n/a talk_over=2.50s\n\nTo test your agent, replay: hotato prove --contracts contracts --replay-agent 'cmd:<your agent>'\n(plain `hotato prove --contracts ...` only re-scores this stored clip; it does not run your agent)\ntry it with the bundled stand-in agent (it yields):\n  hotato prove --contracts contracts --replay-agent 'cmd:/home/newcomer/.local/share/uv/tools/hotato/bin/python -m hotato.demo_agent --fixed'\nfor your own agent, replace the cmd: part with the command that runs it (docs/REPLAY.md).\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "hotato prove --contracts contracts --replay-agent demo",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 1.2,
+        "stdout": "PASS: pinned caller replayed against the agent.\n  lane       verdict  counts\n  contracts  pass     contracts=1 passed=1 failed=0 tampered=0 refused=0 assertions_failed=0\n  Pinned call: agent yielded after 0.06s; talk-over 0.06s\nproof: .hotato/proofs/proof/proof.json\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "hotato prove --contracts contracts",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 0.8,
+        "stdout": "FAIL (FROZEN CLIP): this re-scored the frozen clip; it did not test your agent.\n  lane       verdict  counts\n  contracts  fail     contracts=1 passed=0 failed=1 tampered=0 refused=0 assertions_failed=0\nproof: .hotato/proofs/proof/proof.json\nTo test your agent, add --replay-agent (docs/REPLAY.md)\n",
+        "stderr": "",
+        "pipe_codes": [
+         1
+        ]
+       }
+      ],
+      "failed_step": 7,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "hotato",
+       "listing": "/home/newcomer/hotato\n.\n..\n.claude-plugin\n.dockerignore\n.editorconfig\n.git\n.gitattributes\n.github\n.gitignore\n.hotato\n.mcp.json\n.pre-commit-config.yaml\nAGENTS.md\nCHANGELOG.md\nCITATION.cff\nCLAUDE.md\nCODE_OF_CONDUCT.md\nCONTRIBUTING.md\nDockerfile\nLICENSE\nLICENSES\nMANIFEST.in\nMETHODOLOGY.md\nMakefile\nNOTICE\nREADME.md\nREADME.pypi.md\nSECURITY.md\nSUPPORT.md\nTHIRD-PARTY-NOTICES.md\naction.yml\nci\nconstraints\ncontext7.json\ncontracts\ncorpus\ndocs\nexamples\nglama.json\nhotato-output\nhotato-replay\nllms-full.txt\nllms-install.md\nllms.txt\npackages\nplugins\npyproject.toml\nscripts\nsdk\nserver.json\nskills\nspec\nsrc\ntests\n"
+      },
+      "commits": [
+       "27085cbea28b5795522f438c4d65b080932afb00"
+      ]
+     }
+    ]
+   },
+   "verdict": {
+    "verdict": "unclear",
+    "step": 7,
+    "why": "It fails, but the evidence does not show the guide is to blame."
+   },
+   "fix": null
+  }
+ ],
+ "fix": null,
+ "proven": false,
+ "approval": null,
+ "claims": [
+  {
+   "text": "On machine a, step 8 failed and ended with exit code 1.",
+   "evidence": {
+    "round": 0,
+    "attempt": 0,
+    "step": 7,
+    "quote": "FAIL (FROZEN CLIP): this re-scored the frozen clip; it did not test your agent.",
+    "exit_code": 1
+   }
+  },
+  {
+   "text": "On machine a, step 8 failed and ended with exit code 1.",
+   "evidence": {
+    "round": 0,
+    "attempt": 1,
+    "step": 7,
+    "quote": "FAIL (FROZEN CLIP): this re-scored the frozen clip; it did not test your agent.",
+    "exit_code": 1
+   }
+  },
+  {
+   "text": "On machine b, step 8 failed and ended with exit code 1.",
+   "evidence": {
+    "round": 0,
+    "attempt": 2,
+    "step": 7,
+    "quote": "FAIL (FROZEN CLIP): this re-scored the frozen clip; it did not test your agent.",
+    "exit_code": 1
+   }
+  }
+ ],
+ "usage": {
+  "model_calls": 2,
+  "input_tokens": 7275,
+  "output_tokens": 2459
+ },
+ "tried": [],
+ "ignored_text": [],
+ "notes": []
+}

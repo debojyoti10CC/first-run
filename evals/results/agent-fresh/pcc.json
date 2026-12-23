@@ -1,0 +1,501 @@
+{
+ "id": "20261223-100710-fb5e",
+ "repo": "allstoalls/pcc",
+ "sha": "63672eb734cfdaa046a662d405d56a9e8fb64974",
+ "guide": "README.md",
+ "started": "2026-12-23T10:07:10+00:00",
+ "finished": "2026-12-23T10:13:02+00:00",
+ "model": "groq/openai/gpt-oss-120b",
+ "verdict": {
+  "verdict": "unclear",
+  "step": 2,
+  "why": "It fails, but the evidence does not show the guide is to blame."
+ },
+ "plan": {
+  "repo": "allstoalls/pcc",
+  "guide": "README.md",
+  "sha": "63672eb734cfdaa046a662d405d56a9e8fb64974",
+  "stated_prereqs": [
+   "git",
+   "uv"
+  ],
+  "filled": {},
+  "steps": [
+   {
+    "run": "uv tool install python-cc",
+    "source_line": 74
+   },
+   {
+    "run": "git clone https://github.com/allstoalls/pcc.git\ncd pcc",
+    "source_line": 88
+   },
+   {
+    "run": "uv sync --locked",
+    "source_line": 90
+   },
+   {
+    "run": "uv run pcc --help",
+    "source_line": 91
+   },
+   {
+    "run": "uv run python scripts/install_pcc1_toolchain.py --from-source .",
+    "source_line": 102
+   },
+   {
+    "run": "uv run python scripts/install_pcc1_toolchain.py --from-source . --stage-only\nuv run python scripts/install_pcc1_toolchain.py --activate INSTALLATION",
+    "source_line": 111
+   },
+   {
+    "run": "uv run pcc square.py -o square",
+    "source_line": 138
+   },
+   {
+    "run": "./square",
+    "source_line": 139
+   },
+   {
+    "run": "uv run pcc hello.c -o hello_c",
+    "source_line": 166
+   },
+   {
+    "run": "./hello_c",
+    "source_line": 167
+   },
+   {
+    "run": "uv run pcc lifetime.py -o lifetime",
+    "source_line": 200
+   },
+   {
+    "run": "./lifetime",
+    "source_line": 201
+   },
+   {
+    "run": "uv run pcc env info --json",
+    "source_line": 270
+   },
+   {
+    "run": "uv run python scripts/bootstrap.py --stage 1 --out-dir build/bootstrap",
+    "source_line": 298
+   },
+   {
+    "run": "uv run pcc sleepers.py -o sleepers",
+    "source_line": 344
+   },
+   {
+    "run": "./sleepers",
+    "source_line": 345
+   },
+   {
+    "run": "uv run python -m pcc.proof check addition.py",
+    "source_line": 398
+   }
+  ],
+  "skipped": []
+ },
+ "rounds": [
+  {
+   "plan": {
+    "repo": "allstoalls/pcc",
+    "guide": "README.md",
+    "sha": "63672eb734cfdaa046a662d405d56a9e8fb64974",
+    "stated_prereqs": [
+     "git",
+     "uv"
+    ],
+    "filled": {},
+    "steps": [
+     {
+      "run": "uv tool install python-cc",
+      "source_line": 74
+     },
+     {
+      "run": "git clone https://github.com/allstoalls/pcc.git\ncd pcc",
+      "source_line": 88
+     },
+     {
+      "run": "uv sync --locked",
+      "source_line": 90
+     },
+     {
+      "run": "uv run pcc --help",
+      "source_line": 91
+     },
+     {
+      "run": "uv run python scripts/install_pcc1_toolchain.py --from-source .",
+      "source_line": 102
+     },
+     {
+      "run": "uv run python scripts/install_pcc1_toolchain.py --from-source . --stage-only\nuv run python scripts/install_pcc1_toolchain.py --activate INSTALLATION",
+      "source_line": 111
+     },
+     {
+      "run": "uv run pcc square.py -o square",
+      "source_line": 138
+     },
+     {
+      "run": "./square",
+      "source_line": 139
+     },
+     {
+      "run": "uv run pcc hello.c -o hello_c",
+      "source_line": 166
+     },
+     {
+      "run": "./hello_c",
+      "source_line": 167
+     },
+     {
+      "run": "uv run pcc lifetime.py -o lifetime",
+      "source_line": 200
+     },
+     {
+      "run": "./lifetime",
+      "source_line": 201
+     },
+     {
+      "run": "uv run pcc env info --json",
+      "source_line": 270
+     },
+     {
+      "run": "uv run python scripts/bootstrap.py --stage 1 --out-dir build/bootstrap",
+      "source_line": 298
+     },
+     {
+      "run": "uv run pcc sleepers.py -o sleepers",
+      "source_line": 344
+     },
+     {
+      "run": "./sleepers",
+      "source_line": 345
+     },
+     {
+      "run": "uv run python -m pcc.proof check addition.py",
+      "source_line": 398
+     }
+    ],
+    "skipped": []
+   },
+   "evidence": {
+    "run_id": "20261223-100710-fb5e-r0",
+    "repo": "allstoalls/pcc",
+    "stated_prereqs": [
+     "git",
+     "uv"
+    ],
+    "attempts": [
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "uv tool install python-cc",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.7,
+        "stdout": "",
+        "stderr": "Resolved 3 packages in 82ms\nDownloading llvmlite (53.7MiB)\n Downloaded llvmlite\nPrepared 3 packages in 478ms\nInstalled 3 packages in 4ms\n + click==8.5.1\n + llvmlite==0.46.0\n + python-cc==0.0.3\nInstalled 1 executable: pcc\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "git clone https://github.com/allstoalls/pcc.git\ncd pcc",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 9.7,
+        "stdout": "",
+        "stderr": "Cloning into 'pcc'...\nUpdating files:  46% (17110/36826)\rUpdating files:  47% (17309/36826)\rUpdating files:  48% (17677/36826)\rUpdating files:  49% (18045/36826)\rUpdating files:  50% (18413/36826)\rUpdating files:  51% (18782/36826)\rUpdating files:  52% (19150/36826)\rUpdating files:  53% (19518/36826)\rUpdating files:  54% (19887/36826)\rUpdating files:  55% (20255/36826)\rUpdating files:  56% (20623/36826)\rUpdating files:  57% (20991/36826)\rUpdating files:  58% (21360/36826)\rUpdating files:  59% (21728/36826)\rUpdating files:  60% (22096/36826)\rUpdating files:  61% (22464/36826)\rUpdating files:  62% (22833/36826)\rUpdating files:  63% (23201/36826)\rUpdating files:  64% (23569/36826)\rUpdating files:  65% (23937/36826)\rUpdating files:  66% (24306/36826)\rUpdating files:  67% (24674/36826)\rUpdating files:  68% (25042/36826)\rUpdating files:  69% (25410/36826)\rUpdating files:  70% (25779/36826)\rUpdating files:  71% (26147/36826)\rUpdating files:  72% (26515/36826)\rUpdating files:  73% (26883/36826)\rUpdating files:  74% (27252/36826)\rUpdating files:  75% (27620/36826)\rUpdating files:  76% (27988/36826)\rUpdating files:  77% (28357/36826)\rUpdating files:  78% (28725/36826)\rUpdating files:  79% (29093/36826)\rUpdating files:  79% (29343/36826)\rUpdating files:  80% (29461/36826)\rUpdating files:  81% (29830/36826)\rUpdating files:  82% (30198/36826)\rUpdating files:  83% (30566/36826)\rUpdating files:  84% (30934/36826)\rUpdating files:  85% (31303/36826)\rUpdating files:  86% (31671/36826)\rUpdating files:  87% (32039/36826)\rUpdating files:  88% (32407/36826)\rUpdating files:  89% (32776/36826)\rUpdating files:  90% (33144/36826)\rUpdating files:  91% (33512/36826)\rUpdating files:  92% (33880/36826)\rUpdating files:  93% (34249/36826)\rUpdating files:  94% (34617/36826)\rUpdating files:  95% (34985/36826)\rUpdating files:  96% (35353/36826)\rUpdating files:  97% (35722/36826)\rUpdating files:  98% (36090/36826)\rUpdating files:  99% (36458/36826)\rUpdating files: 100% (36826/36826)\rUpdating files: 100% (36826/36826), done.\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "uv sync --locked",
+        "exit_code": 2,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "error: No interpreter found for Python 3.15.0 in managed installations or search path\n\nhint: uv embeds available Python downloads and may require an update to install new versions. Consider retrying on a newer version of uv.\n",
+        "pipe_codes": [
+         2
+        ]
+       }
+      ],
+      "failed_step": 2,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "uv",
+       "listing": "/home/newcomer/pcc\n.\n..\n.git\n.gitattributes\n.github\n.gitignore\n.python-version\nAGENTS.md\nCONTEXT.md\nLICENSE\nREADME.md\nbenchmarks\nbooks\nconftest.py\ndocker\ndocs\nexperimental\nhatch_build.py\npcc\nprojects\npyproject.toml\nrun.py\nscripts\nspecs\ntests\nutils\nuv.lock\n"
+      },
+      "commits": [
+       "63672eb734cfdaa046a662d405d56a9e8fb64974"
+      ]
+     },
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "uv tool install python-cc",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.7,
+        "stdout": "",
+        "stderr": "Resolved 3 packages in 73ms\nDownloading llvmlite (53.7MiB)\n Downloaded llvmlite\nPrepared 3 packages in 526ms\nInstalled 3 packages in 4ms\n + click==8.5.1\n + llvmlite==0.46.0\n + python-cc==0.0.3\nInstalled 1 executable: pcc\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "git clone https://github.com/allstoalls/pcc.git\ncd pcc",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 9.7,
+        "stdout": "",
+        "stderr": "Cloning into 'pcc'...\nUpdating files:  46% (17204/36826)\rUpdating files:  47% (17309/36826)\rUpdating files:  48% (17677/36826)\rUpdating files:  49% (18045/36826)\rUpdating files:  50% (18413/36826)\rUpdating files:  51% (18782/36826)\rUpdating files:  52% (19150/36826)\rUpdating files:  53% (19518/36826)\rUpdating files:  54% (19887/36826)\rUpdating files:  55% (20255/36826)\rUpdating files:  56% (20623/36826)\rUpdating files:  57% (20991/36826)\rUpdating files:  58% (21360/36826)\rUpdating files:  59% (21728/36826)\rUpdating files:  60% (22096/36826)\rUpdating files:  61% (22464/36826)\rUpdating files:  62% (22833/36826)\rUpdating files:  63% (23201/36826)\rUpdating files:  64% (23569/36826)\rUpdating files:  65% (23937/36826)\rUpdating files:  66% (24306/36826)\rUpdating files:  67% (24674/36826)\rUpdating files:  68% (25042/36826)\rUpdating files:  69% (25410/36826)\rUpdating files:  70% (25779/36826)\rUpdating files:  71% (26147/36826)\rUpdating files:  72% (26515/36826)\rUpdating files:  73% (26883/36826)\rUpdating files:  74% (27252/36826)\rUpdating files:  75% (27620/36826)\rUpdating files:  76% (27988/36826)\rUpdating files:  77% (28357/36826)\rUpdating files:  78% (28725/36826)\rUpdating files:  78% (29052/36826)\rUpdating files:  79% (29093/36826)\rUpdating files:  80% (29461/36826)\rUpdating files:  81% (29830/36826)\rUpdating files:  82% (30198/36826)\rUpdating files:  83% (30566/36826)\rUpdating files:  84% (30934/36826)\rUpdating files:  85% (31303/36826)\rUpdating files:  86% (31671/36826)\rUpdating files:  87% (32039/36826)\rUpdating files:  88% (32407/36826)\rUpdating files:  89% (32776/36826)\rUpdating files:  90% (33144/36826)\rUpdating files:  91% (33512/36826)\rUpdating files:  92% (33880/36826)\rUpdating files:  93% (34249/36826)\rUpdating files:  94% (34617/36826)\rUpdating files:  95% (34985/36826)\rUpdating files:  96% (35353/36826)\rUpdating files:  97% (35722/36826)\rUpdating files:  98% (36090/36826)\rUpdating files:  99% (36458/36826)\rUpdating files: 100% (36826/36826)\rUpdating files: 100% (36826/36826), done.\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "uv sync --locked",
+        "exit_code": 2,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "error: No interpreter found for Python 3.15.0 in managed installations or search path\n\nhint: uv embeds available Python downloads and may require an update to install new versions. Consider retrying on a newer version of uv.\n",
+        "pipe_codes": [
+         2
+        ]
+       }
+      ],
+      "failed_step": 2,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "uv",
+       "listing": "/home/newcomer/pcc\n.\n..\n.git\n.gitattributes\n.github\n.gitignore\n.python-version\nAGENTS.md\nCONTEXT.md\nLICENSE\nREADME.md\nbenchmarks\nbooks\nconftest.py\ndocker\ndocs\nexperimental\nhatch_build.py\npcc\nprojects\npyproject.toml\nrun.py\nscripts\nspecs\ntests\nutils\nuv.lock\n"
+      },
+      "commits": [
+       "63672eb734cfdaa046a662d405d56a9e8fb64974"
+      ]
+     },
+     {
+      "machine": "b",
+      "steps": [
+       {
+        "run": "uv tool install python-cc",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 191.1,
+        "stdout": "",
+        "stderr": "Resolved 10 packages in 479ms\n   Building python-cc==0.1.7\nDownloading black (1.9MiB)\nDownloading llvmlite (53.7MiB)\n Downloaded black\n Downloaded llvmlite\n  × Failed to build `python-cc==0.1.7`\n  ├─▶ The build backend returned an error\n  ╰─▶ Call to `hatchling.build.build_wheel` failed (exit status: 1)\n\n      [stderr]\n      bundled runtime archive: pcc/py_runtime/libpy_runtime_pcc_py.a\n      bundled native pcc1 binary at .data/scripts/pcc1\n      Traceback (most recent call last):\n        File \"<string>\", line 11, in <module>\n          wheel_filename =\n      backend.build_wheel(__import__(\"os\").fsdecode(b\"/home/newcomer/.cache/uv/builds-v0/.tmpQLlvrh\"),\n      {}, None)\n        File\n      \"/home/newcomer/.cache/uv/builds-v0/.tmp8eUQPW/lib/python3.13/site-packages/hatchling/build.py\",\n      line 58, in build_wheel\n          return os.path.basename(next(builder.build(directory=wheel_directory,\n      versions=[\"standard\"])))\n      \n      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        File\n      \"/home/newcomer/.cache/uv/builds-v0/.tmp8eUQPW/lib/python3.13/site-packages/hatchling/builders/plugin/interface.py\",\n      line 166, in build\n          artifact = version_api[version](directory, **build_data)\n        File\n      \"/home/newcomer/.cache/uv/builds-v0/.tmp8eUQPW/lib/python3.13/site-packages/hatchling/builders/wheel.py\",\n      line 529, in build_standard\n          record = archive.add_file(included_file)\n        File\n      \"/home/newcomer/.cache/uv/builds-v0/.tmp8eUQPW/lib/python3.13/site-packages/hatchling/builders/wheel.py\",\n      line 135, in add_file\n          with open(included_file.path, \"rb\") as in_file,\n      self.zf.open(zip_info, \"w\") as out_file:\n      \n      ~~~~~~~~~~~~^^^^^^^^^^^^^^^\n        File\n      \"/home/newcomer/.cache/uv/builds-v0/.tmp8eUQPW/lib/python3.13/site-packages/hatchling/builders/wheel.py\",\n      line 82, in open\n          raise ValueError(message)\n      ValueError: A second file is being added to the wheel archive at the\n      same path: `pcc/py_runtime/libpy_runtime_pcc_py.a.wheel`.\n\n      The most likely cause of this is an entry in the\n      `tool.hatch.build.targets.wheel.force-include` table. See:\n      https://hatch.pypa.io/1.8/config/build/#forced-inclusion\n\n\n\n\nhint: Build failures usually indicate a problem with the package or the build environment\n",
+        "pipe_codes": [
+         1
+        ]
+       }
+      ],
+      "failed_step": 0,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "uv",
+       "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.cache\n.local\n.profile\n"
+      },
+      "commits": []
+     },
+     {
+      "machine": "c",
+      "steps": [
+       {
+        "run": "uv tool install python-cc",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 2.6,
+        "stdout": "",
+        "stderr": "Downloading cpython-3.14.7-linux-x86_64-gnu (download) (34.2MiB)\n Downloaded cpython-3.14.7-linux-x86_64-gnu (download)\nResolved 10 packages in 395ms\n   Building python-cc==0.1.7\nDownloading llvmlite (53.7MiB)\nDownloading black (1.9MiB)\n Downloaded llvmlite\n Downloaded black\n  × Failed to build `python-cc==0.1.7`\n  ├─▶ The build backend returned an error\n  ╰─▶ Call to `hatchling.build.build_wheel` failed (exit status: 1)\n\n      [stderr]\n      discarding libpy_runtime_pcc_py.a: target stamp\n      linux:x86_64:x86_64-linux-gnu != linux:x86_64:x86_64-unknown-linux-gnu\n      make is not on PATH; cannot pre-build runtime\n      pcc runtime build with --backend=self failed; retrying with\n      --backend=llvm (clang will be invoked)\n      make is not on PATH; cannot pre-build runtime\n      Traceback (most recent call last):\n        File \"<string>\", line 11, in <module>\n          wheel_filename =\n      backend.build_wheel(__import__(\"os\").fsdecode(b\"/home/newcomer/.cache/uv/builds-v0/.tmp6p1sQV\"),\n      {}, None)\n        File\n      \"/home/newcomer/.cache/uv/builds-v0/.tmpZ53PpI/lib/python3.14/site-packages/hatchling/build.py\",\n      line 58, in build_wheel\n          return os.path.basename(next(builder.build(directory=wheel_directory,\n      versions=[\"standard\"])))\n      \n      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        File\n      \"/home/newcomer/.cache/uv/builds-v0/.tmpZ53PpI/lib/python3.14/site-packages/hatchling/builders/plugin/interface.py\",\n      line 158, in build\n          build_hook.initialize(version, build_data)\n          ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n        File\n      \"/home/newcomer/.cache/uv/sdists-v9/pypi/python-cc/0.1.7/62m42quIBCHq169e/src/hatch_build.py\",\n      line 118, in initialize\n          raise RuntimeError(\n          ...<2 lines>...\n          )\n      RuntimeError: pcc runtime archive build failed; refusing to publish a\n      wheel without pcc/py_runtime/libpy_runtime_pcc_py.a\n\n\nhint: Build failures usually indicate a problem with the package or the build environment\n",
+        "pipe_codes": [
+         1
+        ]
+       }
+      ],
+      "failed_step": 0,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "uv",
+       "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.cache\n.local\n.profile\n"
+      },
+      "commits": []
+     }
+    ]
+   },
+   "verdict": {
+    "verdict": "unclear",
+    "step": 2,
+    "why": "It fails, but the evidence does not show the guide is to blame."
+   },
+   "fix": null
+  }
+ ],
+ "fix": null,
+ "proven": false,
+ "approval": null,
+ "claims": [
+  {
+   "text": "On machine a, step 3 failed and ended with exit code 2.",
+   "evidence": {
+    "round": 0,
+    "attempt": 0,
+    "step": 2,
+    "quote": "error: No interpreter found for Python 3.15.0 in managed installations or search path",
+    "exit_code": 2
+   }
+  },
+  {
+   "text": "On machine a, step 3 failed and ended with exit code 2.",
+   "evidence": {
+    "round": 0,
+    "attempt": 1,
+    "step": 2,
+    "quote": "error: No interpreter found for Python 3.15.0 in managed installations or search path",
+    "exit_code": 2
+   }
+  },
+  {
+   "text": "On machine b, step 1 failed and ended with exit code 1.",
+   "evidence": {
+    "round": 0,
+    "attempt": 2,
+    "step": 0,
+    "quote": "  × Failed to build `python-cc==0.1.7`",
+    "exit_code": 1
+   }
+  },
+  {
+   "text": "On machine c, step 1 failed and ended with exit code 1.",
+   "evidence": {
+    "round": 0,
+    "attempt": 3,
+    "step": 0,
+    "quote": "  × Failed to build `python-cc==0.1.7`",
+    "exit_code": 1
+   }
+  }
+ ],
+ "usage": {
+  "model_calls": 2,
+  "input_tokens": 4024,
+  "output_tokens": 2687
+ },
+ "tried": [],
+ "ignored_text": [],
+ "notes": []
+}
