@@ -1,0 +1,271 @@
+{
+ "run_id": "test-1-fundlix",
+ "repo": "hpoenixf/fundlix",
+ "stated_prereqs": [
+  "node",
+  "npm",
+  "git"
+ ],
+ "attempts": [
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "git clone https://github.com/hpoenixf/fundlix.git",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 2.7,
+     "stdout": "",
+     "stderr": "Cloning into 'fundlix'...\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "cd fundlix",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "npm ci --ignore-scripts --no-audit --no-fund",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 10.8,
+     "stdout": "\nadded 201 packages in 11s\n",
+     "stderr": "npm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "npm run build",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 2.1,
+     "stdout": "\n> open-etf-agent@2.1.2 build\n> node scripts/build.mjs\n\n{\"build\":\"syntax-checked native ESM copy\",\"directory\":\"/home/newcomer/fundlix/dist\",\"typescript\":\"native type stripping\"}\n",
+     "stderr": "(node:138) ExperimentalWarning: VM Modules is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:138) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "npm run agent -- --case document-compare",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.6,
+     "stdout": "\n> open-etf-agent@2.1.2 agent\n> node src/agent/cli.mjs --case document-compare\n\n{\n  \"mode\": \"fixture\",\n  \"denominator\": 4,\n  \"cases\": [\n    {\n      \"caseId\": \"T1\",\n      \"question\": \"Compare free-edition export formats between versions A and B, retain their common limit, cite both pages, and save the report.\",\n      \"expected\": {\n        \"a\": [\n          \"CSV\"\n        ],\n        \"b\": [\n          \"CSV\",\n          \"Markdown\"\n        ],\n        \"commonCondition\": \"online\",\n        \"sources\": [\n          \"atlas-a:1\",\n          \"atlas-b:1\"\n        ]\n      },\n      \"mode\": \"fixture\",\n      \"runId\": \"run-jMfZSK\",\n      \"rootId\": \"5652702d-41d1-456a-8d10-edc2866770dd\",\n      \"directory\": \"/home/newcomer/fundlix/runs/run-jMfZSK\",\n      \"status\": \"completed\",\n      \"code\": null,\n      \"gatewayOutcome\": \"settled\",\n      \"answer\": \"Synthetic T1 report saved with receipt sha256:67243fa3c98c7d9015cb7f8148f6d11504a542994a541e279a24b12e50ade2c5. Semantic quality remains unreviewed.\",\n      \"receipt\": {\n        \"operationId\": \"T1-step-3\",\n        \"fileId\": \"sha256:67243fa3c98c7d9015cb7f8148f6d11504a542994a541e279a24b12e50ade2c5\",\n        \"path\": \"report.md\",\n        \"sha256\": \"67243fa3c98c7d9015cb7f8148f6d11504a542994a541e279a24b12e50ade2c5\",\n        \"bytes\": 933,\n        \"mediaType\": \"text/markdown; charset=utf-8\",\n        \"artifactId\": \"artifact:sha256:855d3143bd39da091d835557851703807c29266805e3e79b8aa94c50992c414e\",\n        \"revisionId\": \"revision:sha256:5eeb5c527a84365e4769a0df709b0589d3\n[... cut ...]\nsha256:291fad0455325edf90fc627fff039f667a8e5740a378ff30d09f0db214f97258. Semantic quality remains unreviewed.\",\n      \"receipt\": {\n        \"operationId\": \"T2-step-3\",\n        \"fileId\": \"sha256:291fad0455325edf90fc627fff039f667a8e5740a378ff30d09f0db214f97258\",\n        \"path\": \"report.md\",\n        \"sha256\": \"291fad0455325edf90fc627fff039f667a8e5740a378ff30d09f0db214f97258\",\n        \"bytes\": 937,\n        \"mediaType\": \"text/markdown; charset=utf-8\",\n        \"artifactId\": \"artifact:sha256:a28e55b20f5596b2b9dfb93d3ad2e008d0a6a7f44bbb44c713986feeedb62766\",\n        \"revisionId\": \"revision:sha256:c6236dab849bf9606c7122b476cc3f8474f47045cf6683501576b0ea7619784d\",\n        \"attachmentIds\": []\n      },\n      \"toolsDispatched\": 3,\n      \"rounds\": 4,\n      \"logErrors\": [],\n      \"unknownEffects\": [],\n      \"partialEffects\": [],\n      \"hookErrors\": [],\n      \"rootUsage\": {\n        \"model\": 4,\n        \"tool\": 3\n      },\n      \"taskId\": null,\n      \"semanticStatus\": \"unreviewed\",\n      \"elapsedMs\": 19,\n      \"httpDownload\": \"not-applicable\"\n    },\n    {\n      \"caseId\": \"T3\",\n      \"question\": \"Compare the free export caps: retain inputs and units, calculate B minus A, B divided by A, and the increase divided by A. Save a cited report.\",\n      \"expected\": {\n        \"baseline\": 120,\n        \"current\": 300,\n        \"unit\": \"rows/export\",\n        \"difference\": 180,\n        \"ratio\": 2.5,\n        \"increaseRatio\": 1.5,\n        \"sources\": [\n          \"atlas-a:1\",\n          \"atlas-b:1\"\n        ]\n      },\n      \"mode\": \"fixture\",\n      \"runId\": \"run-sVeANK\",\n      \"rootId\": \"26b4f4d6-8a1e-4d8f-a25e-8ae202c2228a\",\n      \"directory\": \"/home/newcomer/fundlix/runs/run-sVeANK\",\n      \"status\": \"completed\",\n      \"code\": null,\n      \"gatewayOutcome\": \"settled\",\n      \"answer\": \"Synthetic T3 report saved with receipt sha256:3162819a5e8eda1656bbcf089546719796253e2bc3de5a0d240d33355bf65171. Semantic quality remains unreviewed.\",\n      \"receipt\": {\n        \"operationId\": \"T3-step-4\",\n        \"fileId\": \"sha256:3162819a5e8eda1656bbcf089546719796253e2bc3de5a0d240d33355bf65171\",\n        \"path\": \"report.md\",\n        \"sha256\": \"3162819a5e8eda1656bbcf089546719796253e2bc3de5a0d240d33355bf65171\",\n        \"bytes\": 1578,\n        \"mediaType\": \"text/markdown; charset=utf-8\",\n        \"artifactId\": \"artifact:sha256:b60211f5ad67b050bdbf8201a8907478c7a446da4d4cbe46cf5894aaec0c3f63\",\n        \"revisionId\": \"revision:sha256:c461fd4638db19f9c04650c7b8d390e98d33fcdab4183a5a3fdf7af39e981723\",\n        \"attachmentIds\": []\n      },\n      \"toolsDispatched\": 4,\n      \"rounds\": 5,\n      \"logErrors\": [],\n      \"unknownEffects\": [],\n      \"partialEffects\": [],\n      \"hookErrors\": [],\n      \"rootUsage\": {\n        \"model\": 5,\n        \"tool\": 4\n      },\n      \"taskId\": null,\n      \"semanticStatus\": \"unreviewed\",\n      \"elapsedMs\": 23,\n      \"httpDownload\": \"not-applicable\"\n    },\n    {\n      \"caseId\": \"T4\",\n      \"question\": \"Save a comparison report with both source versions and page snapshots, then reopen its exact bytes without another model call.\",\n      \"expected\": {\n        \"localReadback\": true,\n        \"httpDownload\": \"not-applicable\"\n      },\n      \"mode\": \"fixture\",\n      \"runId\": \"run-cA16tA\",\n      \"rootId\": \"8721c279-8b8b-47d4-9f92-5eef9d1f217a\",\n      \"directory\": \"/home/newcomer/fundlix/runs/run-cA16tA\",\n      \"status\": \"completed\",\n      \"code\": null,\n      \"gatewayOutcome\": \"settled\",\n      \"answer\": \"Synthetic T4 report saved with receipt sha256:ca0d119ce116be1e13780fd145a9e6f252dfe450a006ce8ce085c474b0f4ea35. Semantic quality remains unreviewed.\",\n      \"receipt\": {\n        \"operationId\": \"T4-step-3\",\n        \"fileId\": \"sha256:ca0d119ce116be1e13780fd145a9e6f252dfe450a006ce8ce085c474b0f4ea35\",\n        \"path\": \"report.md\",\n        \"sha256\": \"ca0d119ce116be1e13780fd145a9e6f252dfe450a006ce8ce085c474b0f4ea35\",\n        \"bytes\": 933,\n        \"mediaType\": \"text/markdown; charset=utf-8\",\n        \"artifactId\": \"artifact:sha256:9e80fe8af478b3b0ab48e2796f7019e6db87c02d5b4dbaa2a748280761eb7c56\",\n        \"revisionId\": \"revision:sha256:3a6c480cb87f14b6a2f827721c99ed875e70b4538b50b8d337e0119fb53604e5\",\n        \"attachmentIds\": []\n      },\n      \"toolsDispatched\": 3,\n      \"rounds\": 4,\n      \"logErrors\": [],\n      \"unknownEffects\": [],\n      \"partialEffects\": [],\n      \"hookErrors\": [],\n      \"rootUsage\": {\n        \"model\": 4,\n        \"tool\": 3\n      },\n      \"taskId\": null,\n      \"semanticStatus\": \"unreviewed\",\n      \"elapsedMs\": 17,\n      \"httpDownload\": \"not-applicable\"\n    }\n  ]\n}\n",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    }
+   ],
+   "failed_step": null,
+   "probes": null,
+   "commits": [
+    "819aeda5f485342225d531dbadd70aed340e7fd6"
+   ]
+  },
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "git clone https://github.com/hpoenixf/fundlix.git",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 2.7,
+     "stdout": "",
+     "stderr": "Cloning into 'fundlix'...\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "cd fundlix",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "npm ci --ignore-scripts --no-audit --no-fund",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 10.9,
+     "stdout": "\nadded 201 packages in 11s\n",
+     "stderr": "npm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "npm run build",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 2.1,
+     "stdout": "\n> open-etf-agent@2.1.2 build\n> node scripts/build.mjs\n\n{\"build\":\"syntax-checked native ESM copy\",\"directory\":\"/home/newcomer/fundlix/dist\",\"typescript\":\"native type stripping\"}\n",
+     "stderr": "(node:138) ExperimentalWarning: VM Modules is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:138) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "npm run agent -- --case document-compare",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.6,
+     "stdout": "\n> open-etf-agent@2.1.2 agent\n> node src/agent/cli.mjs --case document-compare\n\n{\n  \"mode\": \"fixture\",\n  \"denominator\": 4,\n  \"cases\": [\n    {\n      \"caseId\": \"T1\",\n      \"question\": \"Compare free-edition export formats between versions A and B, retain their common limit, cite both pages, and save the report.\",\n      \"expected\": {\n        \"a\": [\n          \"CSV\"\n        ],\n        \"b\": [\n          \"CSV\",\n          \"Markdown\"\n        ],\n        \"commonCondition\": \"online\",\n        \"sources\": [\n          \"atlas-a:1\",\n          \"atlas-b:1\"\n        ]\n      },\n      \"mode\": \"fixture\",\n      \"runId\": \"run-ZANdb1\",\n      \"rootId\": \"32c2bba1-6d95-4a6e-a220-14079bf02f7a\",\n      \"directory\": \"/home/newcomer/fundlix/runs/run-ZANdb1\",\n      \"status\": \"completed\",\n      \"code\": null,\n      \"gatewayOutcome\": \"settled\",\n      \"answer\": \"Synthetic T1 report saved with receipt sha256:67243fa3c98c7d9015cb7f8148f6d11504a542994a541e279a24b12e50ade2c5. Semantic quality remains unreviewed.\",\n      \"receipt\": {\n        \"operationId\": \"T1-step-3\",\n        \"fileId\": \"sha256:67243fa3c98c7d9015cb7f8148f6d11504a542994a541e279a24b12e50ade2c5\",\n        \"path\": \"report.md\",\n        \"sha256\": \"67243fa3c98c7d9015cb7f8148f6d11504a542994a541e279a24b12e50ade2c5\",\n        \"bytes\": 933,\n        \"mediaType\": \"text/markdown; charset=utf-8\",\n        \"artifactId\": \"artifact:sha256:855d3143bd39da091d835557851703807c29266805e3e79b8aa94c50992c414e\",\n        \"revisionId\": \"revision:sha256:5eeb5c527a84365e4769a0df709b0589d3\n[... cut ...]\nsha256:291fad0455325edf90fc627fff039f667a8e5740a378ff30d09f0db214f97258. Semantic quality remains unreviewed.\",\n      \"receipt\": {\n        \"operationId\": \"T2-step-3\",\n        \"fileId\": \"sha256:291fad0455325edf90fc627fff039f667a8e5740a378ff30d09f0db214f97258\",\n        \"path\": \"report.md\",\n        \"sha256\": \"291fad0455325edf90fc627fff039f667a8e5740a378ff30d09f0db214f97258\",\n        \"bytes\": 937,\n        \"mediaType\": \"text/markdown; charset=utf-8\",\n        \"artifactId\": \"artifact:sha256:a28e55b20f5596b2b9dfb93d3ad2e008d0a6a7f44bbb44c713986feeedb62766\",\n        \"revisionId\": \"revision:sha256:c6236dab849bf9606c7122b476cc3f8474f47045cf6683501576b0ea7619784d\",\n        \"attachmentIds\": []\n      },\n      \"toolsDispatched\": 3,\n      \"rounds\": 4,\n      \"logErrors\": [],\n      \"unknownEffects\": [],\n      \"partialEffects\": [],\n      \"hookErrors\": [],\n      \"rootUsage\": {\n        \"model\": 4,\n        \"tool\": 3\n      },\n      \"taskId\": null,\n      \"semanticStatus\": \"unreviewed\",\n      \"elapsedMs\": 24,\n      \"httpDownload\": \"not-applicable\"\n    },\n    {\n      \"caseId\": \"T3\",\n      \"question\": \"Compare the free export caps: retain inputs and units, calculate B minus A, B divided by A, and the increase divided by A. Save a cited report.\",\n      \"expected\": {\n        \"baseline\": 120,\n        \"current\": 300,\n        \"unit\": \"rows/export\",\n        \"difference\": 180,\n        \"ratio\": 2.5,\n        \"increaseRatio\": 1.5,\n        \"sources\": [\n          \"atlas-a:1\",\n          \"atlas-b:1\"\n        ]\n      },\n      \"mode\": \"fixture\",\n      \"runId\": \"run-762DIj\",\n      \"rootId\": \"41568df6-06af-41aa-a56b-21f84cf3cdac\",\n      \"directory\": \"/home/newcomer/fundlix/runs/run-762DIj\",\n      \"status\": \"completed\",\n      \"code\": null,\n      \"gatewayOutcome\": \"settled\",\n      \"answer\": \"Synthetic T3 report saved with receipt sha256:3162819a5e8eda1656bbcf089546719796253e2bc3de5a0d240d33355bf65171. Semantic quality remains unreviewed.\",\n      \"receipt\": {\n        \"operationId\": \"T3-step-4\",\n        \"fileId\": \"sha256:3162819a5e8eda1656bbcf089546719796253e2bc3de5a0d240d33355bf65171\",\n        \"path\": \"report.md\",\n        \"sha256\": \"3162819a5e8eda1656bbcf089546719796253e2bc3de5a0d240d33355bf65171\",\n        \"bytes\": 1578,\n        \"mediaType\": \"text/markdown; charset=utf-8\",\n        \"artifactId\": \"artifact:sha256:b60211f5ad67b050bdbf8201a8907478c7a446da4d4cbe46cf5894aaec0c3f63\",\n        \"revisionId\": \"revision:sha256:c461fd4638db19f9c04650c7b8d390e98d33fcdab4183a5a3fdf7af39e981723\",\n        \"attachmentIds\": []\n      },\n      \"toolsDispatched\": 4,\n      \"rounds\": 5,\n      \"logErrors\": [],\n      \"unknownEffects\": [],\n      \"partialEffects\": [],\n      \"hookErrors\": [],\n      \"rootUsage\": {\n        \"model\": 5,\n        \"tool\": 4\n      },\n      \"taskId\": null,\n      \"semanticStatus\": \"unreviewed\",\n      \"elapsedMs\": 22,\n      \"httpDownload\": \"not-applicable\"\n    },\n    {\n      \"caseId\": \"T4\",\n      \"question\": \"Save a comparison report with both source versions and page snapshots, then reopen its exact bytes without another model call.\",\n      \"expected\": {\n        \"localReadback\": true,\n        \"httpDownload\": \"not-applicable\"\n      },\n      \"mode\": \"fixture\",\n      \"runId\": \"run-onxxLL\",\n      \"rootId\": \"e9710d5b-785c-4c3e-a509-ed8723bd4204\",\n      \"directory\": \"/home/newcomer/fundlix/runs/run-onxxLL\",\n      \"status\": \"completed\",\n      \"code\": null,\n      \"gatewayOutcome\": \"settled\",\n      \"answer\": \"Synthetic T4 report saved with receipt sha256:ca0d119ce116be1e13780fd145a9e6f252dfe450a006ce8ce085c474b0f4ea35. Semantic quality remains unreviewed.\",\n      \"receipt\": {\n        \"operationId\": \"T4-step-3\",\n        \"fileId\": \"sha256:ca0d119ce116be1e13780fd145a9e6f252dfe450a006ce8ce085c474b0f4ea35\",\n        \"path\": \"report.md\",\n        \"sha256\": \"ca0d119ce116be1e13780fd145a9e6f252dfe450a006ce8ce085c474b0f4ea35\",\n        \"bytes\": 933,\n        \"mediaType\": \"text/markdown; charset=utf-8\",\n        \"artifactId\": \"artifact:sha256:9e80fe8af478b3b0ab48e2796f7019e6db87c02d5b4dbaa2a748280761eb7c56\",\n        \"revisionId\": \"revision:sha256:3a6c480cb87f14b6a2f827721c99ed875e70b4538b50b8d337e0119fb53604e5\",\n        \"attachmentIds\": []\n      },\n      \"toolsDispatched\": 3,\n      \"rounds\": 4,\n      \"logErrors\": [],\n      \"unknownEffects\": [],\n      \"partialEffects\": [],\n      \"hookErrors\": [],\n      \"rootUsage\": {\n        \"model\": 4,\n        \"tool\": 3\n      },\n      \"taskId\": null,\n      \"semanticStatus\": \"unreviewed\",\n      \"elapsedMs\": 22,\n      \"httpDownload\": \"not-applicable\"\n    }\n  ]\n}\n",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    }
+   ],
+   "failed_step": null,
+   "probes": null,
+   "commits": [
+    "9cd43ccd158c55c3b24f1b7f820af97624ca848d"
+   ]
+  },
+  {
+   "machine": "b",
+   "steps": [
+    {
+     "run": "git clone https://github.com/hpoenixf/fundlix.git",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 2.7,
+     "stdout": "",
+     "stderr": "Cloning into 'fundlix'...\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "cd fundlix",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "npm ci --ignore-scripts --no-audit --no-fund",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 10.8,
+     "stdout": "\nadded 201 packages in 11s\n",
+     "stderr": "npm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "npm run build",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 2.4,
+     "stdout": "\n> open-etf-agent@2.1.2 build\n> node scripts/build.mjs\n\n{\"build\":\"syntax-checked native ESM copy\",\"directory\":\"/home/newcomer/fundlix/dist\",\"typescript\":\"native type stripping\"}\n",
+     "stderr": "(node:150) ExperimentalWarning: VM Modules is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:150) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "npm run agent -- --case document-compare",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.6,
+     "stdout": "\n> open-etf-agent@2.1.2 agent\n> node src/agent/cli.mjs --case document-compare\n\n{\n  \"mode\": \"fixture\",\n  \"denominator\": 4,\n  \"cases\": [\n    {\n      \"caseId\": \"T1\",\n      \"question\": \"Compare free-edition export formats between versions A and B, retain their common limit, cite both pages, and save the report.\",\n      \"expected\": {\n        \"a\": [\n          \"CSV\"\n        ],\n        \"b\": [\n          \"CSV\",\n          \"Markdown\"\n        ],\n        \"commonCondition\": \"online\",\n        \"sources\": [\n          \"atlas-a:1\",\n          \"atlas-b:1\"\n        ]\n      },\n      \"mode\": \"fixture\",\n      \"runId\": \"run-0WcTCz\",\n      \"rootId\": \"d8d440a4-b17a-4ca9-9754-c126fea316d7\",\n      \"directory\": \"/home/newcomer/fundlix/runs/run-0WcTCz\",\n      \"status\": \"completed\",\n      \"code\": null,\n      \"gatewayOutcome\": \"settled\",\n      \"answer\": \"Synthetic T1 report saved with receipt sha256:67243fa3c98c7d9015cb7f8148f6d11504a542994a541e279a24b12e50ade2c5. Semantic quality remains unreviewed.\",\n      \"receipt\": {\n        \"operationId\": \"T1-step-3\",\n        \"fileId\": \"sha256:67243fa3c98c7d9015cb7f8148f6d11504a542994a541e279a24b12e50ade2c5\",\n        \"path\": \"report.md\",\n        \"sha256\": \"67243fa3c98c7d9015cb7f8148f6d11504a542994a541e279a24b12e50ade2c5\",\n        \"bytes\": 933,\n        \"mediaType\": \"text/markdown; charset=utf-8\",\n        \"artifactId\": \"artifact:sha256:855d3143bd39da091d835557851703807c29266805e3e79b8aa94c50992c414e\",\n        \"revisionId\": \"revision:sha256:5eeb5c527a84365e4769a0df709b0589d3\n[... cut ...]\nsha256:291fad0455325edf90fc627fff039f667a8e5740a378ff30d09f0db214f97258. Semantic quality remains unreviewed.\",\n      \"receipt\": {\n        \"operationId\": \"T2-step-3\",\n        \"fileId\": \"sha256:291fad0455325edf90fc627fff039f667a8e5740a378ff30d09f0db214f97258\",\n        \"path\": \"report.md\",\n        \"sha256\": \"291fad0455325edf90fc627fff039f667a8e5740a378ff30d09f0db214f97258\",\n        \"bytes\": 937,\n        \"mediaType\": \"text/markdown; charset=utf-8\",\n        \"artifactId\": \"artifact:sha256:a28e55b20f5596b2b9dfb93d3ad2e008d0a6a7f44bbb44c713986feeedb62766\",\n        \"revisionId\": \"revision:sha256:c6236dab849bf9606c7122b476cc3f8474f47045cf6683501576b0ea7619784d\",\n        \"attachmentIds\": []\n      },\n      \"toolsDispatched\": 3,\n      \"rounds\": 4,\n      \"logErrors\": [],\n      \"unknownEffects\": [],\n      \"partialEffects\": [],\n      \"hookErrors\": [],\n      \"rootUsage\": {\n        \"model\": 4,\n        \"tool\": 3\n      },\n      \"taskId\": null,\n      \"semanticStatus\": \"unreviewed\",\n      \"elapsedMs\": 20,\n      \"httpDownload\": \"not-applicable\"\n    },\n    {\n      \"caseId\": \"T3\",\n      \"question\": \"Compare the free export caps: retain inputs and units, calculate B minus A, B divided by A, and the increase divided by A. Save a cited report.\",\n      \"expected\": {\n        \"baseline\": 120,\n        \"current\": 300,\n        \"unit\": \"rows/export\",\n        \"difference\": 180,\n        \"ratio\": 2.5,\n        \"increaseRatio\": 1.5,\n        \"sources\": [\n          \"atlas-a:1\",\n          \"atlas-b:1\"\n        ]\n      },\n      \"mode\": \"fixture\",\n      \"runId\": \"run-gVoWvo\",\n      \"rootId\": \"f33a3114-cd9f-4d69-9ad2-a1efcdb2bb9a\",\n      \"directory\": \"/home/newcomer/fundlix/runs/run-gVoWvo\",\n      \"status\": \"completed\",\n      \"code\": null,\n      \"gatewayOutcome\": \"settled\",\n      \"answer\": \"Synthetic T3 report saved with receipt sha256:3162819a5e8eda1656bbcf089546719796253e2bc3de5a0d240d33355bf65171. Semantic quality remains unreviewed.\",\n      \"receipt\": {\n        \"operationId\": \"T3-step-4\",\n        \"fileId\": \"sha256:3162819a5e8eda1656bbcf089546719796253e2bc3de5a0d240d33355bf65171\",\n        \"path\": \"report.md\",\n        \"sha256\": \"3162819a5e8eda1656bbcf089546719796253e2bc3de5a0d240d33355bf65171\",\n        \"bytes\": 1578,\n        \"mediaType\": \"text/markdown; charset=utf-8\",\n        \"artifactId\": \"artifact:sha256:b60211f5ad67b050bdbf8201a8907478c7a446da4d4cbe46cf5894aaec0c3f63\",\n        \"revisionId\": \"revision:sha256:c461fd4638db19f9c04650c7b8d390e98d33fcdab4183a5a3fdf7af39e981723\",\n        \"attachmentIds\": []\n      },\n      \"toolsDispatched\": 4,\n      \"rounds\": 5,\n      \"logErrors\": [],\n      \"unknownEffects\": [],\n      \"partialEffects\": [],\n      \"hookErrors\": [],\n      \"rootUsage\": {\n        \"model\": 5,\n        \"tool\": 4\n      },\n      \"taskId\": null,\n      \"semanticStatus\": \"unreviewed\",\n      \"elapsedMs\": 24,\n      \"httpDownload\": \"not-applicable\"\n    },\n    {\n      \"caseId\": \"T4\",\n      \"question\": \"Save a comparison report with both source versions and page snapshots, then reopen its exact bytes without another model call.\",\n      \"expected\": {\n        \"localReadback\": true,\n        \"httpDownload\": \"not-applicable\"\n      },\n      \"mode\": \"fixture\",\n      \"runId\": \"run-TzVuuq\",\n      \"rootId\": \"b5453c1d-6966-41ba-a647-268f548f42a8\",\n      \"directory\": \"/home/newcomer/fundlix/runs/run-TzVuuq\",\n      \"status\": \"completed\",\n      \"code\": null,\n      \"gatewayOutcome\": \"settled\",\n      \"answer\": \"Synthetic T4 report saved with receipt sha256:ca0d119ce116be1e13780fd145a9e6f252dfe450a006ce8ce085c474b0f4ea35. Semantic quality remains unreviewed.\",\n      \"receipt\": {\n        \"operationId\": \"T4-step-3\",\n        \"fileId\": \"sha256:ca0d119ce116be1e13780fd145a9e6f252dfe450a006ce8ce085c474b0f4ea35\",\n        \"path\": \"report.md\",\n        \"sha256\": \"ca0d119ce116be1e13780fd145a9e6f252dfe450a006ce8ce085c474b0f4ea35\",\n        \"bytes\": 933,\n        \"mediaType\": \"text/markdown; charset=utf-8\",\n        \"artifactId\": \"artifact:sha256:9e80fe8af478b3b0ab48e2796f7019e6db87c02d5b4dbaa2a748280761eb7c56\",\n        \"revisionId\": \"revision:sha256:3a6c480cb87f14b6a2f827721c99ed875e70b4538b50b8d337e0119fb53604e5\",\n        \"attachmentIds\": []\n      },\n      \"toolsDispatched\": 3,\n      \"rounds\": 4,\n      \"logErrors\": [],\n      \"unknownEffects\": [],\n      \"partialEffects\": [],\n      \"hookErrors\": [],\n      \"rootUsage\": {\n        \"model\": 4,\n        \"tool\": 3\n      },\n      \"taskId\": null,\n      \"semanticStatus\": \"unreviewed\",\n      \"elapsedMs\": 18,\n      \"httpDownload\": \"not-applicable\"\n    }\n  ]\n}\n",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    }
+   ],
+   "failed_step": null,
+   "probes": null,
+   "commits": [
+    "9cd43ccd158c55c3b24f1b7f820af97624ca848d"
+   ]
+  },
+  {
+   "machine": "c",
+   "steps": [
+    {
+     "run": "git clone https://github.com/hpoenixf/fundlix.git",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 2.7,
+     "stdout": "",
+     "stderr": "Cloning into 'fundlix'...\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "cd fundlix",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "npm ci --ignore-scripts --no-audit --no-fund",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 6.9,
+     "stdout": "\nadded 201 packages in 7s\n",
+     "stderr": "npm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "npm run build",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 2.1,
+     "stdout": "\n> open-etf-agent@2.1.2 build\n> node scripts/build.mjs\n\n{\"build\":\"syntax-checked native ESM copy\",\"directory\":\"/home/newcomer/fundlix/dist\",\"typescript\":\"native type stripping\"}\n",
+     "stderr": "(node:138) ExperimentalWarning: VM Modules is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:138) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "npm run agent -- --case document-compare",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.6,
+     "stdout": "\n> open-etf-agent@2.1.2 agent\n> node src/agent/cli.mjs --case document-compare\n\n{\n  \"mode\": \"fixture\",\n  \"denominator\": 4,\n  \"cases\": [\n    {\n      \"caseId\": \"T1\",\n      \"question\": \"Compare free-edition export formats between versions A and B, retain their common limit, cite both pages, and save the report.\",\n      \"expected\": {\n        \"a\": [\n          \"CSV\"\n        ],\n        \"b\": [\n          \"CSV\",\n          \"Markdown\"\n        ],\n        \"commonCondition\": \"online\",\n        \"sources\": [\n          \"atlas-a:1\",\n          \"atlas-b:1\"\n        ]\n      },\n      \"mode\": \"fixture\",\n      \"runId\": \"run-V1sWoe\",\n      \"rootId\": \"49e214f5-c3b4-4534-bef5-3c96815886e6\",\n      \"directory\": \"/home/newcomer/fundlix/runs/run-V1sWoe\",\n      \"status\": \"completed\",\n      \"code\": null,\n      \"gatewayOutcome\": \"settled\",\n      \"answer\": \"Synthetic T1 report saved with receipt sha256:67243fa3c98c7d9015cb7f8148f6d11504a542994a541e279a24b12e50ade2c5. Semantic quality remains unreviewed.\",\n      \"receipt\": {\n        \"operationId\": \"T1-step-3\",\n        \"fileId\": \"sha256:67243fa3c98c7d9015cb7f8148f6d11504a542994a541e279a24b12e50ade2c5\",\n        \"path\": \"report.md\",\n        \"sha256\": \"67243fa3c98c7d9015cb7f8148f6d11504a542994a541e279a24b12e50ade2c5\",\n        \"bytes\": 933,\n        \"mediaType\": \"text/markdown; charset=utf-8\",\n        \"artifactId\": \"artifact:sha256:855d3143bd39da091d835557851703807c29266805e3e79b8aa94c50992c414e\",\n        \"revisionId\": \"revision:sha256:5eeb5c527a84365e4769a0df709b0589d3\n[... cut ...]\nsha256:291fad0455325edf90fc627fff039f667a8e5740a378ff30d09f0db214f97258. Semantic quality remains unreviewed.\",\n      \"receipt\": {\n        \"operationId\": \"T2-step-3\",\n        \"fileId\": \"sha256:291fad0455325edf90fc627fff039f667a8e5740a378ff30d09f0db214f97258\",\n        \"path\": \"report.md\",\n        \"sha256\": \"291fad0455325edf90fc627fff039f667a8e5740a378ff30d09f0db214f97258\",\n        \"bytes\": 937,\n        \"mediaType\": \"text/markdown; charset=utf-8\",\n        \"artifactId\": \"artifact:sha256:a28e55b20f5596b2b9dfb93d3ad2e008d0a6a7f44bbb44c713986feeedb62766\",\n        \"revisionId\": \"revision:sha256:c6236dab849bf9606c7122b476cc3f8474f47045cf6683501576b0ea7619784d\",\n        \"attachmentIds\": []\n      },\n      \"toolsDispatched\": 3,\n      \"rounds\": 4,\n      \"logErrors\": [],\n      \"unknownEffects\": [],\n      \"partialEffects\": [],\n      \"hookErrors\": [],\n      \"rootUsage\": {\n        \"model\": 4,\n        \"tool\": 3\n      },\n      \"taskId\": null,\n      \"semanticStatus\": \"unreviewed\",\n      \"elapsedMs\": 18,\n      \"httpDownload\": \"not-applicable\"\n    },\n    {\n      \"caseId\": \"T3\",\n      \"question\": \"Compare the free export caps: retain inputs and units, calculate B minus A, B divided by A, and the increase divided by A. Save a cited report.\",\n      \"expected\": {\n        \"baseline\": 120,\n        \"current\": 300,\n        \"unit\": \"rows/export\",\n        \"difference\": 180,\n        \"ratio\": 2.5,\n        \"increaseRatio\": 1.5,\n        \"sources\": [\n          \"atlas-a:1\",\n          \"atlas-b:1\"\n        ]\n      },\n      \"mode\": \"fixture\",\n      \"runId\": \"run-vVOvL5\",\n      \"rootId\": \"bd91e942-1756-48b7-a70b-506429130f64\",\n      \"directory\": \"/home/newcomer/fundlix/runs/run-vVOvL5\",\n      \"status\": \"completed\",\n      \"code\": null,\n      \"gatewayOutcome\": \"settled\",\n      \"answer\": \"Synthetic T3 report saved with receipt sha256:3162819a5e8eda1656bbcf089546719796253e2bc3de5a0d240d33355bf65171. Semantic quality remains unreviewed.\",\n      \"receipt\": {\n        \"operationId\": \"T3-step-4\",\n        \"fileId\": \"sha256:3162819a5e8eda1656bbcf089546719796253e2bc3de5a0d240d33355bf65171\",\n        \"path\": \"report.md\",\n        \"sha256\": \"3162819a5e8eda1656bbcf089546719796253e2bc3de5a0d240d33355bf65171\",\n        \"bytes\": 1578,\n        \"mediaType\": \"text/markdown; charset=utf-8\",\n        \"artifactId\": \"artifact:sha256:b60211f5ad67b050bdbf8201a8907478c7a446da4d4cbe46cf5894aaec0c3f63\",\n        \"revisionId\": \"revision:sha256:c461fd4638db19f9c04650c7b8d390e98d33fcdab4183a5a3fdf7af39e981723\",\n        \"attachmentIds\": []\n      },\n      \"toolsDispatched\": 4,\n      \"rounds\": 5,\n      \"logErrors\": [],\n      \"unknownEffects\": [],\n      \"partialEffects\": [],\n      \"hookErrors\": [],\n      \"rootUsage\": {\n        \"model\": 5,\n        \"tool\": 4\n      },\n      \"taskId\": null,\n      \"semanticStatus\": \"unreviewed\",\n      \"elapsedMs\": 22,\n      \"httpDownload\": \"not-applicable\"\n    },\n    {\n      \"caseId\": \"T4\",\n      \"question\": \"Save a comparison report with both source versions and page snapshots, then reopen its exact bytes without another model call.\",\n      \"expected\": {\n        \"localReadback\": true,\n        \"httpDownload\": \"not-applicable\"\n      },\n      \"mode\": \"fixture\",\n      \"runId\": \"run-QkNnGv\",\n      \"rootId\": \"e8781111-95ff-4cf7-a019-23ad98bb2e06\",\n      \"directory\": \"/home/newcomer/fundlix/runs/run-QkNnGv\",\n      \"status\": \"completed\",\n      \"code\": null,\n      \"gatewayOutcome\": \"settled\",\n      \"answer\": \"Synthetic T4 report saved with receipt sha256:ca0d119ce116be1e13780fd145a9e6f252dfe450a006ce8ce085c474b0f4ea35. Semantic quality remains unreviewed.\",\n      \"receipt\": {\n        \"operationId\": \"T4-step-3\",\n        \"fileId\": \"sha256:ca0d119ce116be1e13780fd145a9e6f252dfe450a006ce8ce085c474b0f4ea35\",\n        \"path\": \"report.md\",\n        \"sha256\": \"ca0d119ce116be1e13780fd145a9e6f252dfe450a006ce8ce085c474b0f4ea35\",\n        \"bytes\": 933,\n        \"mediaType\": \"text/markdown; charset=utf-8\",\n        \"artifactId\": \"artifact:sha256:9e80fe8af478b3b0ab48e2796f7019e6db87c02d5b4dbaa2a748280761eb7c56\",\n        \"revisionId\": \"revision:sha256:3a6c480cb87f14b6a2f827721c99ed875e70b4538b50b8d337e0119fb53604e5\",\n        \"attachmentIds\": []\n      },\n      \"toolsDispatched\": 3,\n      \"rounds\": 4,\n      \"logErrors\": [],\n      \"unknownEffects\": [],\n      \"partialEffects\": [],\n      \"hookErrors\": [],\n      \"rootUsage\": {\n        \"model\": 4,\n        \"tool\": 3\n      },\n      \"taskId\": null,\n      \"semanticStatus\": \"unreviewed\",\n      \"elapsedMs\": 16,\n      \"httpDownload\": \"not-applicable\"\n    }\n  ]\n}\n",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    }
+   ],
+   "failed_step": null,
+   "probes": null,
+   "commits": [
+    "9cd43ccd158c55c3b24f1b7f820af97624ca848d"
+   ]
+  }
+ ]
+}

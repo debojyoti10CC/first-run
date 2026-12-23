@@ -1,0 +1,157 @@
+{
+ "run_id": "test-1-tt-bio",
+ "repo": "moritztng/tt-bio",
+ "stated_prereqs": [
+  "python",
+  "python3.10"
+ ],
+ "attempts": [
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "python3.10 -m venv env",
+     "exit_code": 127,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "first-run: line 17: python3.10: command not found\n",
+     "pipe_codes": [
+      127
+     ]
+    }
+   ],
+   "failed_step": 0,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [],
+    "first_word": "python3.10",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.profile\n"
+   },
+   "commits": []
+  },
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "python3.10 -m venv env",
+     "exit_code": 127,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "first-run: line 17: python3.10: command not found\n",
+     "pipe_codes": [
+      127
+     ]
+    }
+   ],
+   "failed_step": 0,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [],
+    "first_word": "python3.10",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.profile\n"
+   },
+   "commits": []
+  },
+  {
+   "machine": "b",
+   "steps": [
+    {
+     "run": "python3.10 -m venv env",
+     "exit_code": 127,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "first-run: line 17: python3.10: command not found\n",
+     "pipe_codes": [
+      127
+     ]
+    }
+   ],
+   "failed_step": 0,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [],
+    "first_word": "python3.10",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.profile\n"
+   },
+   "commits": []
+  }
+ ]
+}

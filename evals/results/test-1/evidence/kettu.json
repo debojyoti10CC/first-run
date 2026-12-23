@@ -1,0 +1,205 @@
+{
+ "run_id": "test-1-kettu",
+ "repo": "KettuAI/Kettu",
+ "stated_prereqs": [],
+ "attempts": [
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "curl -fsSL https://kettu.sh/install | sh",
+     "exit_code": 1,
+     "timed_out": false,
+     "seconds": 5.5,
+     "stdout": "Downloading kettu-daemon-linux-x64.tar.gz from https://download.kettu.sh\nInstalled the Kettu daemon 0.1.97 in /home/newcomer/.local/share/kettu/versions/0.1.97\n",
+     "stderr": "kettu: systemctl --user daemon-reload failed with 127: spawn systemctl ENOENT\nkettu install: The daemon is installed, but its service is not set up; run kettu service install again, or kettu run in the foreground\n",
+     "pipe_codes": [
+      0,
+      1
+     ]
+    }
+   ],
+   "failed_step": 0,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [
+      {
+       "url": "https://kettu.sh/install",
+       "http": 200,
+       "curl_exit": 0,
+       "source": "guide"
+      }
+     ],
+     [
+      {
+       "url": "https://kettu.sh/install",
+       "http": 200,
+       "curl_exit": 0,
+       "source": "guide"
+      }
+     ]
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "curl",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.config\n.local\n.profile\n"
+   },
+   "commits": []
+  },
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "curl -fsSL https://kettu.sh/install | sh",
+     "exit_code": 1,
+     "timed_out": false,
+     "seconds": 5.1,
+     "stdout": "Downloading kettu-daemon-linux-x64.tar.gz from https://download.kettu.sh\nInstalled the Kettu daemon 0.1.97 in /home/newcomer/.local/share/kettu/versions/0.1.97\n",
+     "stderr": "kettu: systemctl --user daemon-reload failed with 127: spawn systemctl ENOENT\nkettu install: The daemon is installed, but its service is not set up; run kettu service install again, or kettu run in the foreground\n",
+     "pipe_codes": [
+      0,
+      1
+     ]
+    }
+   ],
+   "failed_step": 0,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [
+      {
+       "url": "https://kettu.sh/install",
+       "http": 200,
+       "curl_exit": 0,
+       "source": "guide"
+      }
+     ],
+     [
+      {
+       "url": "https://kettu.sh/install",
+       "http": 200,
+       "curl_exit": 0,
+       "source": "guide"
+      }
+     ]
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "curl",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.config\n.local\n.profile\n"
+   },
+   "commits": []
+  },
+  {
+   "machine": "b",
+   "steps": [
+    {
+     "run": "curl -fsSL https://kettu.sh/install | sh",
+     "exit_code": 1,
+     "timed_out": false,
+     "seconds": 5.5,
+     "stdout": "Downloading kettu-daemon-linux-x64.tar.gz from https://download.kettu.sh\nInstalled the Kettu daemon 0.1.97 in /home/newcomer/.local/share/kettu/versions/0.1.97\n",
+     "stderr": "kettu: systemctl --user daemon-reload failed with 127: spawn systemctl ENOENT\nkettu install: The daemon is installed, but its service is not set up; run kettu service install again, or kettu run in the foreground\n",
+     "pipe_codes": [
+      0,
+      1
+     ]
+    }
+   ],
+   "failed_step": 0,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [
+      {
+       "url": "https://kettu.sh/install",
+       "http": 200,
+       "curl_exit": 0,
+       "source": "guide"
+      }
+     ],
+     [
+      {
+       "url": "https://kettu.sh/install",
+       "http": 200,
+       "curl_exit": 0,
+       "source": "guide"
+      }
+     ]
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "curl",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.config\n.local\n.profile\n"
+   },
+   "commits": []
+  }
+ ]
+}

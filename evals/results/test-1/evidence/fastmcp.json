@@ -1,0 +1,162 @@
+{
+ "run_id": "test-1-fastmcp",
+ "repo": "PrefectHQ/fastmcp",
+ "stated_prereqs": [
+  "uv"
+ ],
+ "attempts": [
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "uv add fastmcp",
+     "exit_code": 2,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "error: No `pyproject.toml` found in current directory or any parent directory\n",
+     "pipe_codes": [
+      2
+     ]
+    }
+   ],
+   "failed_step": 0,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "uv",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.cache\n.profile\n"
+   },
+   "commits": []
+  },
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "uv add fastmcp",
+     "exit_code": 2,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "error: No `pyproject.toml` found in current directory or any parent directory\n",
+     "pipe_codes": [
+      2
+     ]
+    }
+   ],
+   "failed_step": 0,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "uv",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.cache\n.profile\n"
+   },
+   "commits": []
+  },
+  {
+   "machine": "b",
+   "steps": [
+    {
+     "run": "uv add fastmcp",
+     "exit_code": 2,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "error: No `pyproject.toml` found in current directory or any parent directory\n",
+     "pipe_codes": [
+      2
+     ]
+    }
+   ],
+   "failed_step": 0,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "uv",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.cache\n.profile\n"
+   },
+   "commits": []
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "run_id": "test-1-webpack",
+ "repo": "webpack/webpack",
+ "stated_prereqs": [
+  "node",
+  "npm"
+ ],
+ "attempts": [
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "npm install --save-dev webpack webpack-cli",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 3.3,
+     "stdout": "\nadded 76 packages in 3s\n\n12 packages are looking for funding\n  run `npm fund` for details\n",
+     "stderr": "npm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+     "pipe_codes": [
+      0
+     ]
+    }
+   ],
+   "failed_step": null,
+   "probes": null,
+   "commits": []
+  },
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "npm install --save-dev webpack webpack-cli",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 3.4,
+     "stdout": "\nadded 76 packages in 3s\n\n12 packages are looking for funding\n  run `npm fund` for details\n",
+     "stderr": "npm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+     "pipe_codes": [
+      0
+     ]
+    }
+   ],
+   "failed_step": null,
+   "probes": null,
+   "commits": []
+  },
+  {
+   "machine": "b",
+   "steps": [
+    {
+     "run": "npm install --save-dev webpack webpack-cli",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 3.5,
+     "stdout": "\nadded 76 packages in 3s\n\n12 packages are looking for funding\n  run `npm fund` for details\n",
+     "stderr": "npm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+     "pipe_codes": [
+      0
+     ]
+    }
+   ],
+   "failed_step": null,
+   "probes": null,
+   "commits": []
+  },
+  {
+   "machine": "c",
+   "steps": [
+    {
+     "run": "npm install --save-dev webpack webpack-cli",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 3.1,
+     "stdout": "\nadded 76 packages in 3s\n\n12 packages are looking for funding\n  run `npm fund` for details\n",
+     "stderr": "npm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+     "pipe_codes": [
+      0
+     ]
+    }
+   ],
+   "failed_step": null,
+   "probes": null,
+   "commits": []
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "run_id": "test-1-hotato",
+ "repo": "attenlabs/hotato",
+ "stated_prereqs": [
+  "python",
+  "uv"
+ ],
+ "attempts": [
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "uv tool install hotato",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.6,
+     "stdout": "",
+     "stderr": "Resolved 1 package in 97ms\nDownloading hotato (6.7MiB)\n Downloaded hotato\nPrepared 1 package in 375ms\nInstalled 1 package in 6ms\n + hotato==2.10.0\nInstalled 2 executables: hotato, hotato-mcp\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "hotato check --demo --platform vapi",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.5,
+     "stdout": "hotato check: fd-01-missed-interruption.example.wav  (6.5s, 2 channels, stereo)\n  [CRITICAL] Did not stop when interrupted (barge-in)  t=2.00s  overlap=2.48s  agent did not go silent within 3.0s\n      the caller took the floor and the agent kept talking over them for 2.48 s without going quiet within 3.0 s\n      first setting to check (vapi): lower stopSpeakingPlan.voiceSeconds to 0.1 s; talked over the caller for 2.48 s without stopping; the audio shows that it kept going, not why, so this is the first setting to check\n  1 incident: 1 critical, 0 warning\n  report: hotato-output/local/listen-apx-6b6440627a76.html\n  pin: apx-6b6440627a76  (incidents apx-6b6440627a76#1..#1)\n  local view: contains audio, not for sharing\n  to send this call to engineering: hotato check call.wav --handoff\n",
+     "stderr": "check --demo: the call bundled in this install\n  /home/newcomer/.local/share/uv/tools/hotato/lib/python3.12/site-packages/hotato/data/demo/failing/audio/fd-01-missed-interruption.example.wav\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "hotato pin apx-6b6440627a76",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.6,
+     "stdout": "hotato pin: apx-6b6440627a76#1 -> Did not stop when interrupted (barge-in) at t=2.00s in fd-01-missed-interruption.example.wav\n  expect: yield (from the incident kind; pass --expect yield|hold to decide yourself)\n  limits:   yield within 1.5 s, talk-over at most 1.5 s (--max-time-to-yield / --max-talk-over to change)\ncreated hotato contract: pin-6b6440627a76-1-barge-in\n  dir:      contracts/pin-6b6440627a76-1-barge-in.hotato\n  expect:   yield\n  scorable: yes\n  stored clip within limits: False\n  measured: did_yield=False seconds_to_yield=n/a talk_over=2.50s\n\nTo test your agent, replay: hotato prove --contracts contracts --replay-agent 'cmd:<your agent>'\n(plain `hotato prove --contracts ...` only re-scores this stored clip; it does not run your agent)\ntry it with the bundled stand-in agent (it yields):\n  hotato prove --contracts contracts --replay-agent 'cmd:/home/newcomer/.local/share/uv/tools/hotato/bin/python -m hotato.demo_agent --fixed'\nfor your own agent, replace the cmd: part with the command that runs it (docs/REPLAY.md).\n",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "hotato prove --contracts contracts --replay-agent demo",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.4,
+     "stdout": "PASS: pinned caller replayed against the agent.\n  lane       verdict  counts\n  contracts  pass     contracts=1 passed=1 failed=0 tampered=0 refused=0 assertions_failed=0\n  Pinned call: agent yielded after 0.06s; talk-over 0.06s\nproof: .hotato/proofs/proof/proof.json\n",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    }
+   ],
+   "failed_step": null,
+   "probes": null,
+   "commits": []
+  },
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "uv tool install hotato",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.4,
+     "stdout": "",
+     "stderr": "Resolved 1 package in 94ms\nDownloading hotato (6.7MiB)\n Downloaded hotato\nPrepared 1 package in 175ms\nInstalled 1 package in 6ms\n + hotato==2.10.0\nInstalled 2 executables: hotato, hotato-mcp\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "hotato check --demo --platform vapi",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.5,
+     "stdout": "hotato check: fd-01-missed-interruption.example.wav  (6.5s, 2 channels, stereo)\n  [CRITICAL] Did not stop when interrupted (barge-in)  t=2.00s  overlap=2.48s  agent did not go silent within 3.0s\n      the caller took the floor and the agent kept talking over them for 2.48 s without going quiet within 3.0 s\n      first setting to check (vapi): lower stopSpeakingPlan.voiceSeconds to 0.1 s; talked over the caller for 2.48 s without stopping; the audio shows that it kept going, not why, so this is the first setting to check\n  1 incident: 1 critical, 0 warning\n  report: hotato-output/local/listen-apx-6b6440627a76.html\n  pin: apx-6b6440627a76  (incidents apx-6b6440627a76#1..#1)\n  local view: contains audio, not for sharing\n  to send this call to engineering: hotato check call.wav --handoff\n",
+     "stderr": "check --demo: the call bundled in this install\n  /home/newcomer/.local/share/uv/tools/hotato/lib/python3.12/site-packages/hotato/data/demo/failing/audio/fd-01-missed-interruption.example.wav\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "hotato pin apx-6b6440627a76",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.6,
+     "stdout": "hotato pin: apx-6b6440627a76#1 -> Did not stop when interrupted (barge-in) at t=2.00s in fd-01-missed-interruption.example.wav\n  expect: yield (from the incident kind; pass --expect yield|hold to decide yourself)\n  limits:   yield within 1.5 s, talk-over at most 1.5 s (--max-time-to-yield / --max-talk-over to change)\ncreated hotato contract: pin-6b6440627a76-1-barge-in\n  dir:      contracts/pin-6b6440627a76-1-barge-in.hotato\n  expect:   yield\n  scorable: yes\n  stored clip within limits: False\n  measured: did_yield=False seconds_to_yield=n/a talk_over=2.50s\n\nTo test your agent, replay: hotato prove --contracts contracts --replay-agent 'cmd:<your agent>'\n(plain `hotato prove --contracts ...` only re-scores this stored clip; it does not run your agent)\ntry it with the bundled stand-in agent (it yields):\n  hotato prove --contracts contracts --replay-agent 'cmd:/home/newcomer/.local/share/uv/tools/hotato/bin/python -m hotato.demo_agent --fixed'\nfor your own agent, replace the cmd: part with the command that runs it (docs/REPLAY.md).\n",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "hotato prove --contracts contracts --replay-agent demo",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.4,
+     "stdout": "PASS: pinned caller replayed against the agent.\n  lane       verdict  counts\n  contracts  pass     contracts=1 passed=1 failed=0 tampered=0 refused=0 assertions_failed=0\n  Pinned call: agent yielded after 0.06s; talk-over 0.06s\nproof: .hotato/proofs/proof/proof.json\n",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    }
+   ],
+   "failed_step": null,
+   "probes": null,
+   "commits": []
+  },
+  {
+   "machine": "b",
+   "steps": [
+    {
+     "run": "uv tool install hotato",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.5,
+     "stdout": "",
+     "stderr": "Resolved 1 package in 104ms\nDownloading hotato (6.7MiB)\n Downloaded hotato\nPrepared 1 package in 128ms\nInstalled 1 package in 6ms\n + hotato==2.10.0\nInstalled 2 executables: hotato, hotato-mcp\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "hotato check --demo --platform vapi",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.7,
+     "stdout": "hotato check: fd-01-missed-interruption.example.wav  (6.5s, 2 channels, stereo)\n  [CRITICAL] Did not stop when interrupted (barge-in)  t=2.00s  overlap=2.48s  agent did not go silent within 3.0s\n      the caller took the floor and the agent kept talking over them for 2.48 s without going quiet within 3.0 s\n      first setting to check (vapi): lower stopSpeakingPlan.voiceSeconds to 0.1 s; talked over the caller for 2.48 s without stopping; the audio shows that it kept going, not why, so this is the first setting to check\n  1 incident: 1 critical, 0 warning\n  report: hotato-output/local/listen-apx-6b6440627a76.html\n  pin: apx-6b6440627a76  (incidents apx-6b6440627a76#1..#1)\n  local view: contains audio, not for sharing\n  to send this call to engineering: hotato check call.wav --handoff\n",
+     "stderr": "check --demo: the call bundled in this install\n  /home/newcomer/.local/share/uv/tools/hotato/lib/python3.13/site-packages/hotato/data/demo/failing/audio/fd-01-missed-interruption.example.wav\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "hotato pin apx-6b6440627a76",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.9,
+     "stdout": "hotato pin: apx-6b6440627a76#1 -> Did not stop when interrupted (barge-in) at t=2.00s in fd-01-missed-interruption.example.wav\n  expect: yield (from the incident kind; pass --expect yield|hold to decide yourself)\n  limits:   yield within 1.5 s, talk-over at most 1.5 s (--max-time-to-yield / --max-talk-over to change)\ncreated hotato contract: pin-6b6440627a76-1-barge-in\n  dir:      contracts/pin-6b6440627a76-1-barge-in.hotato\n  expect:   yield\n  scorable: yes\n  stored clip within limits: False\n  measured: did_yield=False seconds_to_yield=n/a talk_over=2.50s\n\nTo test your agent, replay: hotato prove --contracts contracts --replay-agent 'cmd:<your agent>'\n(plain `hotato prove --contracts ...` only re-scores this stored clip; it does not run your agent)\ntry it with the bundled stand-in agent (it yields):\n  hotato prove --contracts contracts --replay-agent 'cmd:/home/newcomer/.local/share/uv/tools/hotato/bin/python -m hotato.demo_agent --fixed'\nfor your own agent, replace the cmd: part with the command that runs it (docs/REPLAY.md).\n",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "hotato prove --contracts contracts --replay-agent demo",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.9,
+     "stdout": "PASS: pinned caller replayed against the agent.\n  lane       verdict  counts\n  contracts  pass     contracts=1 passed=1 failed=0 tampered=0 refused=0 assertions_failed=0\n  Pinned call: agent yielded after 0.06s; talk-over 0.06s\nproof: .hotato/proofs/proof/proof.json\n",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    }
+   ],
+   "failed_step": null,
+   "probes": null,
+   "commits": []
+  },
+  {
+   "machine": "c",
+   "steps": [
+    {
+     "run": "uv tool install hotato",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.4,
+     "stdout": "",
+     "stderr": "Resolved 1 package in 116ms\nDownloading hotato (6.7MiB)\n Downloaded hotato\nPrepared 1 package in 132ms\nInstalled 1 package in 6ms\n + hotato==2.10.0\nInstalled 2 executables: hotato, hotato-mcp\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "hotato check --demo --platform vapi",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.5,
+     "stdout": "hotato check: fd-01-missed-interruption.example.wav  (6.5s, 2 channels, stereo)\n  [CRITICAL] Did not stop when interrupted (barge-in)  t=2.00s  overlap=2.48s  agent did not go silent within 3.0s\n      the caller took the floor and the agent kept talking over them for 2.48 s without going quiet within 3.0 s\n      first setting to check (vapi): lower stopSpeakingPlan.voiceSeconds to 0.1 s; talked over the caller for 2.48 s without stopping; the audio shows that it kept going, not why, so this is the first setting to check\n  1 incident: 1 critical, 0 warning\n  report: hotato-output/local/listen-apx-6b6440627a76.html\n  pin: apx-6b6440627a76  (incidents apx-6b6440627a76#1..#1)\n  local view: contains audio, not for sharing\n  to send this call to engineering: hotato check call.wav --handoff\n",
+     "stderr": "check --demo: the call bundled in this install\n  /home/newcomer/.local/share/uv/tools/hotato/lib/python3.12/site-packages/hotato/data/demo/failing/audio/fd-01-missed-interruption.example.wav\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "hotato pin apx-6b6440627a76",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.6,
+     "stdout": "hotato pin: apx-6b6440627a76#1 -> Did not stop when interrupted (barge-in) at t=2.00s in fd-01-missed-interruption.example.wav\n  expect: yield (from the incident kind; pass --expect yield|hold to decide yourself)\n  limits:   yield within 1.5 s, talk-over at most 1.5 s (--max-time-to-yield / --max-talk-over to change)\ncreated hotato contract: pin-6b6440627a76-1-barge-in\n  dir:      contracts/pin-6b6440627a76-1-barge-in.hotato\n  expect:   yield\n  scorable: yes\n  stored clip within limits: False\n  measured: did_yield=False seconds_to_yield=n/a talk_over=2.50s\n\nTo test your agent, replay: hotato prove --contracts contracts --replay-agent 'cmd:<your agent>'\n(plain `hotato prove --contracts ...` only re-scores this stored clip; it does not run your agent)\ntry it with the bundled stand-in agent (it yields):\n  hotato prove --contracts contracts --replay-agent 'cmd:/home/newcomer/.local/share/uv/tools/hotato/bin/python -m hotato.demo_agent --fixed'\nfor your own agent, replace the cmd: part with the command that runs it (docs/REPLAY.md).\n",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "hotato prove --contracts contracts --replay-agent demo",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.4,
+     "stdout": "PASS: pinned caller replayed against the agent.\n  lane       verdict  counts\n  contracts  pass     contracts=1 passed=1 failed=0 tampered=0 refused=0 assertions_failed=0\n  Pinned call: agent yielded after 0.06s; talk-over 0.06s\nproof: .hotato/proofs/proof/proof.json\n",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    }
+   ],
+   "failed_step": null,
+   "probes": null,
+   "commits": []
+  }
+ ]
+}

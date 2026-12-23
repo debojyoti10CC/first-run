@@ -181,3 +181,13 @@ def test_package_manager_missing_on_the_bare_machine_is_not_a_docs_mistake():
     for tool, want in (("npm", "ok"), ("pip", "ok"), ("python", "docs_wrong")):
         bare = fail(f"bash: line 1: {tool}: command not found", 127, machine="c")
         assert verdict(*passed, bare) == want
+
+
+def test_pip_refused_only_on_stock_ubuntu_is_not_a_docs_mistake():
+    passed = [dict(good(), machine=m) for m in "aab"]
+    assert verdict(*passed, fail("error: externally-managed-environment", machine="c")) == "ok"
+
+
+def test_installer_that_needs_systemd_is_ours():
+    err = "systemctl --user daemon-reload failed with 127: spawn systemctl ENOENT"
+    assert verdict(fail(err), fail(err), fail(err, machine="b")) == "sandbox_difference"

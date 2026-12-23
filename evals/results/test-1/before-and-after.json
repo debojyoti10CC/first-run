@@ -1,0 +1,279 @@
+{
+ "note": "rules_before = classify.py at commit 76c5cac, fixed before any run. rules_after was changed after reading these failures, so it is not an independent score.",
+ "cases": {
+  "brave-shields-full-engine": {
+   "expected": {
+    "verdict": "ok",
+    "step": null
+   },
+   "rules_before": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on a clean machine."
+   },
+   "rules_after": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on a clean machine."
+   }
+  },
+  "diffusers": {
+   "expected": {
+    "verdict": "ok",
+    "step": null
+   },
+   "rules_before": {
+    "verdict": "unclear",
+    "step": 0,
+    "why": "It passed on two kinds of machine and failed once on machine c."
+   },
+   "rules_after": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on two kinds of clean machine. Machine c stopped at step 1 for a reason of its own."
+   }
+  },
+  "drawio-mcp": {
+   "expected": {
+    "verdict": "ok",
+    "step": null
+   },
+   "rules_before": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on a clean machine."
+   },
+   "rules_after": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on a clean machine."
+   }
+  },
+  "fastmcp": {
+   "expected": {
+    "verdict": "unclear",
+    "step": 0
+   },
+   "rules_before": {
+    "verdict": "unclear",
+    "step": 0,
+    "why": "It fails, but the evidence does not show the guide is to blame."
+   },
+   "rules_after": {
+    "verdict": "unclear",
+    "step": 0,
+    "why": "It fails, but the evidence does not show the guide is to blame."
+   }
+  },
+  "functionalscript": {
+   "expected": {
+    "verdict": "ok",
+    "step": null
+   },
+   "rules_before": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on a clean machine."
+   },
+   "rules_after": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on a clean machine."
+   }
+  },
+  "fundlix": {
+   "expected": {
+    "verdict": "ok",
+    "step": null
+   },
+   "rules_before": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on a clean machine."
+   },
+   "rules_after": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on a clean machine."
+   }
+  },
+  "google-trends-for-agent": {
+   "expected": {
+    "verdict": "ok",
+    "step": null
+   },
+   "rules_before": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on a clean machine."
+   },
+   "rules_after": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on a clean machine."
+   }
+  },
+  "hotato": {
+   "expected": {
+    "verdict": "ok",
+    "step": null
+   },
+   "rules_before": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on a clean machine."
+   },
+   "rules_after": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on a clean machine."
+   }
+  },
+  "kettu": {
+   "expected": {
+    "verdict": "sandbox_difference",
+    "step": 0
+   },
+   "rules_before": {
+    "verdict": "unclear",
+    "step": 0,
+    "why": "It fails, but the evidence does not show the guide is to blame."
+   },
+   "rules_after": {
+    "verdict": "sandbox_difference",
+    "step": 0,
+    "why": "Needs systemd, which our sandbox does not have."
+   }
+  },
+  "memorix": {
+   "expected": {
+    "verdict": "ok",
+    "step": null
+   },
+   "rules_before": {
+    "verdict": "unclear",
+    "step": 1,
+    "why": "It fails, but the evidence does not show the guide is to blame."
+   },
+   "rules_after": {
+    "verdict": "unclear",
+    "step": 1,
+    "why": "It fails, but the evidence does not show the guide is to blame."
+   }
+  },
+  "optiland": {
+   "expected": {
+    "verdict": "ok",
+    "step": null
+   },
+   "rules_before": {
+    "verdict": "unclear",
+    "step": 0,
+    "why": "It passed on two kinds of machine and failed once on machine c."
+   },
+   "rules_after": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on two kinds of clean machine. Machine c stopped at step 1 for a reason of its own."
+   }
+  },
+  "rl-adn": {
+   "expected": {
+    "verdict": "docs_wrong",
+    "step": 2
+   },
+   "rules_before": {
+    "verdict": "docs_wrong",
+    "step": 2,
+    "why": "The guide uses py without saying to install it. It is missing on 2 kinds of clean machine."
+   },
+   "rules_after": {
+    "verdict": "docs_wrong",
+    "step": 2,
+    "why": "The guide uses py without saying to install it. It is missing on 2 kinds of clean machine."
+   }
+  },
+  "sportsdataverse-py": {
+   "expected": {
+    "verdict": "ok",
+    "step": null
+   },
+   "rules_before": {
+    "verdict": "unclear",
+    "step": 0,
+    "why": "It passed on two kinds of machine and failed once on machine c."
+   },
+   "rules_after": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on two kinds of clean machine. Machine c stopped at step 1 for a reason of its own."
+   }
+  },
+  "sqllineage": {
+   "expected": {
+    "verdict": "ok",
+    "step": null
+   },
+   "rules_before": {
+    "verdict": "unclear",
+    "step": 0,
+    "why": "It passed on two kinds of machine and failed once on machine c."
+   },
+   "rules_after": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on two kinds of clean machine. Machine c stopped at step 1 for a reason of its own."
+   }
+  },
+  "tt-bio": {
+   "expected": {
+    "verdict": "sandbox_difference",
+    "step": 0
+   },
+   "rules_before": {
+    "verdict": "sandbox_difference",
+    "step": 0,
+    "why": "The guide expects python3.10 to be there already. Our machine lacks it."
+   },
+   "rules_after": {
+    "verdict": "sandbox_difference",
+    "step": 0,
+    "why": "The guide expects python3.10 to be there already. Our machine lacks it."
+   }
+  },
+  "vdo-ninja": {
+   "expected": {
+    "verdict": "docs_wrong",
+    "step": 2
+   },
+   "rules_before": {
+    "verdict": "docs_wrong",
+    "step": 2,
+    "why": "The guide uses python without saying to install it. It is missing on 2 kinds of clean machine."
+   },
+   "rules_after": {
+    "verdict": "docs_wrong",
+    "step": 2,
+    "why": "The guide uses python without saying to install it. It is missing on 2 kinds of clean machine."
+   }
+  },
+  "webpack": {
+   "expected": {
+    "verdict": "ok",
+    "step": null
+   },
+   "rules_before": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on a clean machine."
+   },
+   "rules_after": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on a clean machine."
+   }
+  }
+ },
+ "rules_before_right": "11 of 17",
+ "rules_after_right": "16 of 17"
+}

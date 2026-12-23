@@ -1,0 +1,226 @@
+{
+ "run_id": "test-1-rl-adn",
+ "repo": "ShengrenHOU/RL-ADN",
+ "stated_prereqs": [],
+ "attempts": [
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "git clone https://github.com/ShengrenHOU/RL-ADN.git",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 1.8,
+     "stdout": "",
+     "stderr": "Cloning into 'RL-ADN'...\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "cd RL-ADN",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "py -3 -m pip install .",
+     "exit_code": 127,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "first-run: line 17: py: command not found\n",
+     "pipe_codes": [
+      127
+     ]
+    }
+   ],
+   "failed_step": 2,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [],
+    "first_word": "py",
+    "listing": "/home/newcomer/RL-ADN\n.\n..\n.git\n.github\n.gitignore\nLICENSE\nREADME.md\n__init__.py\ndocs\nexamples\npyproject.toml\nrequirements-ci.txt\nrequirements-dev.txt\nrequirements.txt\nrl_adn\ntests\n"
+   },
+   "commits": [
+    "77e35b68ef1f5c40e990dac9e901c02255767cc2"
+   ]
+  },
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "git clone https://github.com/ShengrenHOU/RL-ADN.git",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 1.6,
+     "stdout": "",
+     "stderr": "Cloning into 'RL-ADN'...\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "cd RL-ADN",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "py -3 -m pip install .",
+     "exit_code": 127,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "first-run: line 17: py: command not found\n",
+     "pipe_codes": [
+      127
+     ]
+    }
+   ],
+   "failed_step": 2,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [],
+    "first_word": "py",
+    "listing": "/home/newcomer/RL-ADN\n.\n..\n.git\n.github\n.gitignore\nLICENSE\nREADME.md\n__init__.py\ndocs\nexamples\npyproject.toml\nrequirements-ci.txt\nrequirements-dev.txt\nrequirements.txt\nrl_adn\ntests\n"
+   },
+   "commits": [
+    "77e35b68ef1f5c40e990dac9e901c02255767cc2"
+   ]
+  },
+  {
+   "machine": "b",
+   "steps": [
+    {
+     "run": "git clone https://github.com/ShengrenHOU/RL-ADN.git",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 1.7,
+     "stdout": "",
+     "stderr": "Cloning into 'RL-ADN'...\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "cd RL-ADN",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "py -3 -m pip install .",
+     "exit_code": 127,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "first-run: line 17: py: command not found\n",
+     "pipe_codes": [
+      127
+     ]
+    }
+   ],
+   "failed_step": 2,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [],
+    "first_word": "py",
+    "listing": "/home/newcomer/RL-ADN\n.\n..\n.git\n.github\n.gitignore\nLICENSE\nREADME.md\n__init__.py\ndocs\nexamples\npyproject.toml\nrequirements-ci.txt\nrequirements-dev.txt\nrequirements.txt\nrl_adn\ntests\n"
+   },
+   "commits": [
+    "77e35b68ef1f5c40e990dac9e901c02255767cc2"
+   ]
+  }
+ ]
+}

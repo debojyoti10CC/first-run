@@ -1,0 +1,290 @@
+{
+ "run_id": "test-1-drawio-mcp",
+ "repo": "jgraph/drawio-mcp",
+ "stated_prereqs": [
+  "node",
+  "npm"
+ ],
+ "attempts": [
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "git clone https://github.com/jgraph/drawio-mcp.git",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 2.3,
+     "stdout": "",
+     "stderr": "Cloning into 'drawio-mcp'...\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "cd drawio-mcp",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "cd mcp-app-server",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "npm install",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 8.2,
+     "stdout": "\nadded 153 packages, and audited 154 packages in 8s\n\n31 packages are looking for funding\n  run `npm fund` for details\n\n3 high severity vulnerabilities\n\nTo address all issues, run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+     "stderr": "npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\nnpm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts   workerd@1.20261129.1 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "npm start",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 1.1,
+     "stdout": "answered http://localhost:3001/health with HTTP 200\n\n> @drawio/mcp-app@1.16.0 start\n> node src/index.js\n\nMCP App server listening on http://127.0.0.1:3001/mcp\n  Bind address:     127.0.0.1 (loopback: only this machine can connect)\n  Authentication:   off: anyone who can connect can call the tools (set AUTH_TOKEN or AUTH_TOKEN_FILE)\n  Allowed hosts:    any Host header (set ALLOWED_HOSTS to restrict)\n  Allowed origins:  http(s)://localhost, 127.0.0.1 and [::1], any port (set ALLOWED_ORIGINS to change); requests without an Origin header (MCP clients outside a browser) pass\n  Shared machine:   NOT SAFE: the bind address is no auth boundary, any user or process on this machine can call it; set AUTH_TOKEN\n",
+     "stderr": "Shape index: 10807 shapes\nSemantic diagram types: flowchart, swimlane\nConverted on the server: mermaid, plantuml, csv\n",
+     "pipe_codes": [],
+     "http_status": 200,
+     "notes": [
+      "left_running: MainThread",
+      "left_running: bash",
+      "left_running: npm?start",
+      "left_running: sh"
+     ]
+    }
+   ],
+   "failed_step": null,
+   "probes": null,
+   "commits": [
+    "9b61d04f3231c13e53e6e418215d957a768a9794"
+   ]
+  },
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "git clone https://github.com/jgraph/drawio-mcp.git",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 1.5,
+     "stdout": "",
+     "stderr": "Cloning into 'drawio-mcp'...\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "cd drawio-mcp",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "cd mcp-app-server",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "npm install",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 8.1,
+     "stdout": "\nadded 153 packages, and audited 154 packages in 8s\n\n31 packages are looking for funding\n  run `npm fund` for details\n\n3 high severity vulnerabilities\n\nTo address all issues, run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+     "stderr": "npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\nnpm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts   workerd@1.20261129.1 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "npm start",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 1.1,
+     "stdout": "answered http://localhost:3001/health with HTTP 200\n\n> @drawio/mcp-app@1.16.0 start\n> node src/index.js\n\nMCP App server listening on http://127.0.0.1:3001/mcp\n  Bind address:     127.0.0.1 (loopback: only this machine can connect)\n  Authentication:   off: anyone who can connect can call the tools (set AUTH_TOKEN or AUTH_TOKEN_FILE)\n  Allowed hosts:    any Host header (set ALLOWED_HOSTS to restrict)\n  Allowed origins:  http(s)://localhost, 127.0.0.1 and [::1], any port (set ALLOWED_ORIGINS to change); requests without an Origin header (MCP clients outside a browser) pass\n  Shared machine:   NOT SAFE: the bind address is no auth boundary, any user or process on this machine can call it; set AUTH_TOKEN\n",
+     "stderr": "Shape index: 10807 shapes\nSemantic diagram types: flowchart, swimlane\nConverted on the server: mermaid, plantuml, csv\n",
+     "pipe_codes": [],
+     "http_status": 200,
+     "notes": [
+      "left_running: MainThread",
+      "left_running: bash",
+      "left_running: npm?start",
+      "left_running: sh"
+     ]
+    }
+   ],
+   "failed_step": null,
+   "probes": null,
+   "commits": [
+    "9b61d04f3231c13e53e6e418215d957a768a9794"
+   ]
+  },
+  {
+   "machine": "b",
+   "steps": [
+    {
+     "run": "git clone https://github.com/jgraph/drawio-mcp.git",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 1.7,
+     "stdout": "",
+     "stderr": "Cloning into 'drawio-mcp'...\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "cd drawio-mcp",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "cd mcp-app-server",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "npm install",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 7.4,
+     "stdout": "\nadded 156 packages, and audited 157 packages in 7s\n\n31 packages are looking for funding\n  run `npm fund` for details\n\n3 high severity vulnerabilities\n\nTo address all issues, run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+     "stderr": "npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "npm start",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 1.1,
+     "stdout": "answered http://localhost:3001/health with HTTP 200\n\n> @drawio/mcp-app@1.16.0 start\n> node src/index.js\n\nMCP App server listening on http://127.0.0.1:3001/mcp\n  Bind address:     127.0.0.1 (loopback: only this machine can connect)\n  Authentication:   off: anyone who can connect can call the tools (set AUTH_TOKEN or AUTH_TOKEN_FILE)\n  Allowed hosts:    any Host header (set ALLOWED_HOSTS to restrict)\n  Allowed origins:  http(s)://localhost, 127.0.0.1 and [::1], any port (set ALLOWED_ORIGINS to change); requests without an Origin header (MCP clients outside a browser) pass\n  Shared machine:   NOT SAFE: the bind address is no auth boundary, any user or process on this machine can call it; set AUTH_TOKEN\n",
+     "stderr": "Shape index: 10807 shapes\nSemantic diagram types: flowchart, swimlane\nConverted on the server: mermaid, plantuml, csv\n",
+     "pipe_codes": [],
+     "http_status": 200,
+     "notes": [
+      "left_running: bash",
+      "left_running: node",
+      "left_running: npm?start",
+      "left_running: sh"
+     ]
+    }
+   ],
+   "failed_step": null,
+   "probes": null,
+   "commits": [
+    "9b61d04f3231c13e53e6e418215d957a768a9794"
+   ]
+  },
+  {
+   "machine": "c",
+   "steps": [
+    {
+     "run": "git clone https://github.com/jgraph/drawio-mcp.git",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 1.2,
+     "stdout": "",
+     "stderr": "Cloning into 'drawio-mcp'...\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "cd drawio-mcp",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "cd mcp-app-server",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "npm install",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 8.0,
+     "stdout": "\nadded 153 packages, and audited 154 packages in 8s\n\n31 packages are looking for funding\n  run `npm fund` for details\n\n3 high severity vulnerabilities\n\nTo address all issues, run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+     "stderr": "npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\nnpm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts   workerd@1.20261129.1 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "npm start",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 1.1,
+     "stdout": "answered http://localhost:3001/health with HTTP 200\n\n> @drawio/mcp-app@1.16.0 start\n> node src/index.js\n\nMCP App server listening on http://127.0.0.1:3001/mcp\n  Bind address:     127.0.0.1 (loopback: only this machine can connect)\n  Authentication:   off: anyone who can connect can call the tools (set AUTH_TOKEN or AUTH_TOKEN_FILE)\n  Allowed hosts:    any Host header (set ALLOWED_HOSTS to restrict)\n  Allowed origins:  http(s)://localhost, 127.0.0.1 and [::1], any port (set ALLOWED_ORIGINS to change); requests without an Origin header (MCP clients outside a browser) pass\n  Shared machine:   NOT SAFE: the bind address is no auth boundary, any user or process on this machine can call it; set AUTH_TOKEN\n",
+     "stderr": "Shape index: 10807 shapes\nSemantic diagram types: flowchart, swimlane\nConverted on the server: mermaid, plantuml, csv\n",
+     "pipe_codes": [],
+     "http_status": 200,
+     "notes": [
+      "left_running: MainThread",
+      "left_running: bash",
+      "left_running: npm?start",
+      "left_running: sh"
+     ]
+    }
+   ],
+   "failed_step": null,
+   "probes": null,
+   "commits": [
+    "9b61d04f3231c13e53e6e418215d957a768a9794"
+   ]
+  }
+ ]
+}

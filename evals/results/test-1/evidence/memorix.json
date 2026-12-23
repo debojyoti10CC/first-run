@@ -1,0 +1,197 @@
+{
+ "run_id": "test-1-memorix",
+ "repo": "AVIDS2/memorix",
+ "stated_prereqs": [
+  "node",
+  "npm",
+  "git"
+ ],
+ "attempts": [
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "npm install -g memorix",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 25.8,
+     "stdout": "\nadded 318 packages in 26s\n",
+     "stderr": "npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.\nnpm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\nnpm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:\nnpm warn install-scripts   better-sqlite3@12.11.1 (install: prebuild-install || node-gyp rebuild --release)\nnpm warn install-scripts   onnxruntime-node@1.19.2 (postinstall: node ./script/install)\nnpm warn install-scripts   sharp@0.33.5 (install: node install/check)\nnpm warn install-scripts   protobufjs@7.6.6 (postinstall: node scripts/postinstall)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install -g --allow-scripts=better-sqlite3,onnxruntime-node,sharp,protobufjs` to allow these scripts once, or `npm config set allow-scripts=better-sqlite3,onnxruntime-node,sharp,protobufjs --location=user` to allow them for all global installs.\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "memorix init --global",
+     "exit_code": 1,
+     "timed_out": false,
+     "seconds": 2.0,
+     "stdout": "\u250c  Initialize Memorix Configuration\n\u2502\n\u25cf  Global defaults for all projects on this machine\n",
+     "stderr": "\n ERROR  TTY initialization failed: uv_tty_init returned EINVAL (invalid argument)\n\n    at new WriteStream (node:tty:120:11)\n    at .npm-global/lib/node_modules/memorix/dist/cli/index.js:2852:22\n    at new Promise (<anonymous>)\n    at jD2.prompt (.npm-global/lib/node_modules/memorix/dist/cli/index.js:2845:16)\n    at de (.npm-global/lib/node_modules/memorix/dist/cli/index.js:3138:12)\n    at Object.run (.npm-global/lib/node_modules/memorix/dist/cli/index.js:50828:35)\n    at runCommand (.npm-global/lib/node_modules/memorix/dist/cli/index.js:2284:26)\n    at async runCommand (.npm-global/lib/node_modules/memorix/dist/cli/index.js:2275:11)\n    at async runMain (.npm-global/lib/node_modules/memorix/dist/cli/index.js:2411:7) \n\n\n\n ERROR  TTY initialization failed: uv_tty_init returned EINVAL (invalid argument)\n\n",
+     "pipe_codes": [
+      1
+     ]
+    }
+   ],
+   "failed_step": 1,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "memorix",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.npm\n.npm-global\n.profile\n"
+   },
+   "commits": []
+  },
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "npm install -g memorix",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 23.3,
+     "stdout": "\nadded 318 packages in 23s\n",
+     "stderr": "npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.\nnpm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\nnpm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:\nnpm warn install-scripts   better-sqlite3@12.11.1 (install: prebuild-install || node-gyp rebuild --release)\nnpm warn install-scripts   onnxruntime-node@1.19.2 (postinstall: node ./script/install)\nnpm warn install-scripts   sharp@0.33.5 (install: node install/check)\nnpm warn install-scripts   protobufjs@7.6.6 (postinstall: node scripts/postinstall)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install -g --allow-scripts=better-sqlite3,onnxruntime-node,sharp,protobufjs` to allow these scripts once, or `npm config set allow-scripts=better-sqlite3,onnxruntime-node,sharp,protobufjs --location=user` to allow them for all global installs.\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "memorix init --global",
+     "exit_code": 1,
+     "timed_out": false,
+     "seconds": 1.9,
+     "stdout": "\u250c  Initialize Memorix Configuration\n\u2502\n\u25cf  Global defaults for all projects on this machine\n",
+     "stderr": "\n ERROR  TTY initialization failed: uv_tty_init returned EINVAL (invalid argument)\n\n    at new WriteStream (node:tty:120:11)\n    at .npm-global/lib/node_modules/memorix/dist/cli/index.js:2852:22\n    at new Promise (<anonymous>)\n    at jD2.prompt (.npm-global/lib/node_modules/memorix/dist/cli/index.js:2845:16)\n    at de (.npm-global/lib/node_modules/memorix/dist/cli/index.js:3138:12)\n    at Object.run (.npm-global/lib/node_modules/memorix/dist/cli/index.js:50828:35)\n    at runCommand (.npm-global/lib/node_modules/memorix/dist/cli/index.js:2284:26)\n    at async runCommand (.npm-global/lib/node_modules/memorix/dist/cli/index.js:2275:11)\n    at async runMain (.npm-global/lib/node_modules/memorix/dist/cli/index.js:2411:7) \n\n\n\n ERROR  TTY initialization failed: uv_tty_init returned EINVAL (invalid argument)\n\n",
+     "pipe_codes": [
+      1
+     ]
+    }
+   ],
+   "failed_step": 1,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "memorix",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.npm\n.npm-global\n.profile\n"
+   },
+   "commits": []
+  },
+  {
+   "machine": "b",
+   "steps": [
+    {
+     "run": "npm install -g memorix",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 26.5,
+     "stdout": "\nadded 316 packages in 26s\n\n86 packages are looking for funding\n  run `npm fund` for details\n",
+     "stderr": "npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.\nnpm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "memorix init --global",
+     "exit_code": 1,
+     "timed_out": false,
+     "seconds": 2.3,
+     "stdout": "\u250c  Initialize Memorix Configuration\n\u2502\n\u25cf  Global defaults for all projects on this machine\n",
+     "stderr": "\n ERROR  TTY initialization failed: uv_tty_init returned EINVAL (invalid argument)\n\n    at new WriteStream (node:tty:97:11)\n    at .npm-global/lib/node_modules/memorix/dist/cli/index.js:2852:22\n    at new Promise (<anonymous>)\n    at jD2.prompt (.npm-global/lib/node_modules/memorix/dist/cli/index.js:2845:16)\n    at de (.npm-global/lib/node_modules/memorix/dist/cli/index.js:3138:12)\n    at Object.run (.npm-global/lib/node_modules/memorix/dist/cli/index.js:50828:35)\n    at runCommand (.npm-global/lib/node_modules/memorix/dist/cli/index.js:2284:26)\n    at async runCommand (.npm-global/lib/node_modules/memorix/dist/cli/index.js:2275:11)\n    at async runMain (.npm-global/lib/node_modules/memorix/dist/cli/index.js:2411:7) \n\n\n\n ERROR  TTY initialization failed: uv_tty_init returned EINVAL (invalid argument)\n\n",
+     "pipe_codes": [
+      1
+     ]
+    }
+   ],
+   "failed_step": 1,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "memorix",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.npm\n.npm-global\n.profile\n"
+   },
+   "commits": []
+  }
+ ]
+}

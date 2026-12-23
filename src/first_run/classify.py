@@ -27,9 +27,11 @@ CAPABILITIES = {
     "docker_socket": re.compile(r"docker daemon|docker\.sock|docker api at", re.I),
     "display": re.compile(r"no display|cannot open display|no available video device|couldn't connect to display|\$DISPLAY", re.I),
     "gpu": re.compile(r"no nvidia|nvidia driver|cuda.*(not available|no device)", re.I),
-    "systemd": re.compile(r"not been booted with systemd|failed to connect to bus", re.I),
+    "systemd": re.compile(r"not been booted with systemd|failed to connect to bus|systemctl\b.*(?:ENOENT|not found|failed)", re.I),
     "kvm": re.compile(r"/dev/kvm", re.I),
 }
+# Stock Ubuntu and Debian refuse `pip install` outside a virtual environment. Other Pythons allow it.
+PIP_REFUSED_RE = re.compile(r"externally[- ]managed[- ]environment|See PEP 668", re.I)
 LOCAL_ADDRESS_RE = re.compile(r"localhost|127\.0\.0\.1|0\.0\.0\.0|\[?::1\]?", re.I)
 STOPPED = {"disk_limit": "The machine ran out of disk.", "output_limit": "The step printed more than we allow.",
            "machine_died": "The machine died during the step."}
@@ -107,6 +109,7 @@ def _one_odd_machine(attempts: list[dict], bad: dict, stated_prereqs: list[str])
     notes = bad["steps"][step].get("notes", [])
     ours = (kind[0] in ("timeout", "network_text") or any(n.split(":")[0] in {*STOPPED, "not_started"} for n in notes)
             or "oom_killed" in bad["probes"]["machine_has"]
+            or PIP_REFUSED_RE.search(_text(bad["steps"][step]))
             or (kind[0] == "command_missing" and (kind[1] in BASE_TOOLS | PACKAGE_MANAGERS or kind[1] in stated_prereqs))
             or any(rx.search(_text(bad["steps"][step])) and c not in bad["probes"]["machine_has"] for c, rx in CAPABILITIES.items()))
     if ours:

@@ -55,7 +55,7 @@ def as_text(r: dict) -> str:
             for i, s in enumerate(a["steps"]):
                 mark = "FAILED" if i == a["failed_step"] else "ok"
                 code = "timed out" if s["timed_out"] else f"exit {s['exit_code']}"
-                out.append(f"    {i + 1:2} {mark:6} {code:9} {s['run'].splitlines()[0][:90]}")
+                out.append(f"    {i + 1:2} {mark:6} {code:9} {' ; '.join(s['run'].splitlines())[:120]}")
     if r["claims"]:
         out += ["", "What the output shows:"]
         out += [f"  {c['text']}\n      > {c['evidence']['quote'].strip()}" for c in r["claims"]]

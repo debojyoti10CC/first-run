@@ -1,0 +1,275 @@
+{
+ "run_id": "test-1-vdo-ninja",
+ "repo": "steveseguin/vdo.ninja",
+ "stated_prereqs": [],
+ "attempts": [
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "git clone https://github.com/steveseguin/vdo.ninja.git",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 11.9,
+     "stdout": "",
+     "stderr": "Cloning into 'vdo.ninja'...\nUpdating files:  88% (605/684)\rUpdating files:  89% (609/684)\rUpdating files:  90% (616/684)\rUpdating files:  91% (623/684)\rUpdating files:  92% (630/684)\rUpdating files:  93% (637/684)\rUpdating files:  94% (643/684)\rUpdating files:  95% (650/684)\rUpdating files:  96% (657/684)\rUpdating files:  97% (664/684)\rUpdating files:  98% (671/684)\rUpdating files:  99% (678/684)\rUpdating files: 100% (684/684)\rUpdating files: 100% (684/684), done.\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "cd vdo.ninja",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "python -m http.server 8080 --bind 127.0.0.1",
+     "exit_code": 127,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "first-run: line 17: python: command not found\n",
+     "pipe_codes": [
+      127
+     ],
+     "http_status": 0
+    }
+   ],
+   "failed_step": 2,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [],
+    "first_word": "python",
+    "listing": "/home/newcomer/vdo.ninja\n.\n..\n.git\n.gitattributes\n.github\n.gitignore\n.prettierrc\n360.html\nAGENTS.md\nAGPLv3.md\nCONTRIBUTING.md\nIFRAME.md\nLICENCE.md\nLICENSE\nREADME.md\nSECURITY.md\naudiofx\nauth-client.js\nauth-styles.css\nbase64.html\nbrowser.html\nbrowsercheck.html\ncallin.js\ncamera-test.js\nchangepassword.html\ncheck.css\ncheck.html\nchunked-audio-worklet.js\nclipboard.html\ncloud.html\ncloudflare.html\ncodeccomparison.html\ncodecs.html\ncomms.html\nconfirm.html\ncontrol.html\ncore\ndevices.css\ndevices.html\ndevices.json.html\ndirector-messenger.html\ndock.html\ndocs.html\ndrop.html\ndropbox-auth.html\nelectron.html\nelectroncapture.html\nexamples\nfilters\nfonts.html\nh265.html\nhash.html\nicecast.html\niframe-examples.js\niframe.css\niframe.html\nimages\nindex.html\ninsertableStreamWorker.js\ninstall.md\n"
+   },
+   "commits": [
+    "0218592f9be8ddb6f8cef039dce7de4f49acb7c4"
+   ]
+  },
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "git clone https://github.com/steveseguin/vdo.ninja.git",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 11.8,
+     "stdout": "",
+     "stderr": "Cloning into 'vdo.ninja'...\nUpdating files:  88% (605/684)\rUpdating files:  89% (609/684)\rUpdating files:  90% (616/684)\rUpdating files:  91% (623/684)\rUpdating files:  92% (630/684)\rUpdating files:  93% (637/684)\rUpdating files:  94% (643/684)\rUpdating files:  95% (650/684)\rUpdating files:  96% (657/684)\rUpdating files:  97% (664/684)\rUpdating files:  98% (671/684)\rUpdating files:  99% (678/684)\rUpdating files: 100% (684/684)\rUpdating files: 100% (684/684), done.\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "cd vdo.ninja",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "python -m http.server 8080 --bind 127.0.0.1",
+     "exit_code": 127,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "first-run: line 17: python: command not found\n",
+     "pipe_codes": [
+      127
+     ],
+     "http_status": 0
+    }
+   ],
+   "failed_step": 2,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [],
+    "first_word": "python",
+    "listing": "/home/newcomer/vdo.ninja\n.\n..\n.git\n.gitattributes\n.github\n.gitignore\n.prettierrc\n360.html\nAGENTS.md\nAGPLv3.md\nCONTRIBUTING.md\nIFRAME.md\nLICENCE.md\nLICENSE\nREADME.md\nSECURITY.md\naudiofx\nauth-client.js\nauth-styles.css\nbase64.html\nbrowser.html\nbrowsercheck.html\ncallin.js\ncamera-test.js\nchangepassword.html\ncheck.css\ncheck.html\nchunked-audio-worklet.js\nclipboard.html\ncloud.html\ncloudflare.html\ncodeccomparison.html\ncodecs.html\ncomms.html\nconfirm.html\ncontrol.html\ncore\ndevices.css\ndevices.html\ndevices.json.html\ndirector-messenger.html\ndock.html\ndocs.html\ndrop.html\ndropbox-auth.html\nelectron.html\nelectroncapture.html\nexamples\nfilters\nfonts.html\nh265.html\nhash.html\nicecast.html\niframe-examples.js\niframe.css\niframe.html\nimages\nindex.html\ninsertableStreamWorker.js\ninstall.md\n"
+   },
+   "commits": [
+    "0218592f9be8ddb6f8cef039dce7de4f49acb7c4"
+   ]
+  },
+  {
+   "machine": "b",
+   "steps": [
+    {
+     "run": "git clone https://github.com/steveseguin/vdo.ninja.git",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 12.1,
+     "stdout": "",
+     "stderr": "Cloning into 'vdo.ninja'...\nUpdating files:  88% (605/684)\rUpdating files:  89% (609/684)\rUpdating files:  90% (616/684)\rUpdating files:  91% (623/684)\rUpdating files:  92% (630/684)\rUpdating files:  93% (637/684)\rUpdating files:  94% (643/684)\rUpdating files:  95% (650/684)\rUpdating files:  96% (657/684)\rUpdating files:  97% (664/684)\rUpdating files:  98% (671/684)\rUpdating files:  99% (678/684)\rUpdating files: 100% (684/684)\rUpdating files: 100% (684/684), done.\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "cd vdo.ninja",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "python -m http.server 8080 --bind 127.0.0.1",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 1.1,
+     "stdout": "answered http://localhost:8080/ with HTTP 200\n",
+     "stderr": "127.0.0.1 - - [23/Dec/2026 06:24:41] \"GET / HTTP/1.1\" 200 -\n",
+     "pipe_codes": [],
+     "http_status": 200,
+     "notes": [
+      "left_running: bash",
+      "left_running: python"
+     ]
+    }
+   ],
+   "failed_step": null,
+   "probes": null,
+   "commits": [
+    "0218592f9be8ddb6f8cef039dce7de4f49acb7c4"
+   ]
+  },
+  {
+   "machine": "c",
+   "steps": [
+    {
+     "run": "git clone https://github.com/steveseguin/vdo.ninja.git",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 11.7,
+     "stdout": "",
+     "stderr": "Cloning into 'vdo.ninja'...\nUpdating files:  88% (605/684)\rUpdating files:  89% (609/684)\rUpdating files:  90% (616/684)\rUpdating files:  91% (623/684)\rUpdating files:  92% (630/684)\rUpdating files:  93% (637/684)\rUpdating files:  94% (643/684)\rUpdating files:  95% (650/684)\rUpdating files:  96% (657/684)\rUpdating files:  97% (664/684)\rUpdating files:  98% (671/684)\rUpdating files:  99% (678/684)\rUpdating files: 100% (684/684)\rUpdating files: 100% (684/684), done.\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "cd vdo.ninja",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "python -m http.server 8080 --bind 127.0.0.1",
+     "exit_code": 127,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "first-run: line 17: python: command not found\n",
+     "pipe_codes": [
+      127
+     ],
+     "http_status": 0
+    }
+   ],
+   "failed_step": 2,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [],
+    "first_word": "python",
+    "listing": "/home/newcomer/vdo.ninja\n.\n..\n.git\n.gitattributes\n.github\n.gitignore\n.prettierrc\n360.html\nAGENTS.md\nAGPLv3.md\nCONTRIBUTING.md\nIFRAME.md\nLICENCE.md\nLICENSE\nREADME.md\nSECURITY.md\naudiofx\nauth-client.js\nauth-styles.css\nbase64.html\nbrowser.html\nbrowsercheck.html\ncallin.js\ncamera-test.js\nchangepassword.html\ncheck.css\ncheck.html\nchunked-audio-worklet.js\nclipboard.html\ncloud.html\ncloudflare.html\ncodeccomparison.html\ncodecs.html\ncomms.html\nconfirm.html\ncontrol.html\ncore\ndevices.css\ndevices.html\ndevices.json.html\ndirector-messenger.html\ndock.html\ndocs.html\ndrop.html\ndropbox-auth.html\nelectron.html\nelectroncapture.html\nexamples\nfilters\nfonts.html\nh265.html\nhash.html\nicecast.html\niframe-examples.js\niframe.css\niframe.html\nimages\nindex.html\ninsertableStreamWorker.js\ninstall.md\n"
+   },
+   "commits": [
+    "0218592f9be8ddb6f8cef039dce7de4f49acb7c4"
+   ]
+  }
+ ]
+}
