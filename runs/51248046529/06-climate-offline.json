@@ -1,0 +1,230 @@
+{
+ "case": "06-climate-offline",
+ "repo": "thetechguardians/Climate-Shield",
+ "stated_prereqs": [
+  "python3",
+  "pip",
+  "git"
+ ],
+ "attempts": [
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "exit_code": 128,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "Cloning into 'Climate-Shield'...\nfatal: unable to access 'https://github.com/thetechguardians/Climate-Shield.git/': Could not resolve host: github.com\n",
+     "pipe_codes": [
+      128
+     ],
+     "run": "git clone https://github.com/thetechguardians/Climate-Shield.git"
+    }
+   ],
+   "failed_step": 0,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 0,
+      "curl_exit": 6
+     }
+    ],
+    "targets": [
+     [
+      {
+       "url": "https://github.com/thetechguardians/Climate-Shield.git",
+       "http": 0,
+       "curl_exit": 6
+      },
+      {
+       "url": "https://github.com/",
+       "http": 0,
+       "curl_exit": 6
+      }
+     ],
+     [
+      {
+       "url": "https://github.com/thetechguardians/Climate-Shield.git",
+       "http": 0,
+       "curl_exit": 6
+      },
+      {
+       "url": "https://github.com/",
+       "http": 0,
+       "curl_exit": 6
+      }
+     ]
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "git",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.profile\n"
+   },
+   "commits": []
+  },
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "exit_code": 128,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "Cloning into 'Climate-Shield'...\nfatal: unable to access 'https://github.com/thetechguardians/Climate-Shield.git/': Could not resolve host: github.com\n",
+     "pipe_codes": [
+      128
+     ],
+     "run": "git clone https://github.com/thetechguardians/Climate-Shield.git"
+    }
+   ],
+   "failed_step": 0,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 0,
+      "curl_exit": 6
+     }
+    ],
+    "targets": [
+     [
+      {
+       "url": "https://github.com/thetechguardians/Climate-Shield.git",
+       "http": 0,
+       "curl_exit": 6
+      },
+      {
+       "url": "https://github.com/",
+       "http": 0,
+       "curl_exit": 6
+      }
+     ],
+     [
+      {
+       "url": "https://github.com/thetechguardians/Climate-Shield.git",
+       "http": 0,
+       "curl_exit": 6
+      },
+      {
+       "url": "https://github.com/",
+       "http": 0,
+       "curl_exit": 6
+      }
+     ]
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "git",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.profile\n"
+   },
+   "commits": []
+  },
+  {
+   "machine": "b",
+   "steps": [
+    {
+     "exit_code": 128,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "Cloning into 'Climate-Shield'...\nfatal: unable to access 'https://github.com/thetechguardians/Climate-Shield.git/': Could not resolve host: github.com\n",
+     "pipe_codes": [
+      128
+     ],
+     "run": "git clone https://github.com/thetechguardians/Climate-Shield.git"
+    }
+   ],
+   "failed_step": 0,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 0,
+      "curl_exit": 6
+     }
+    ],
+    "targets": [
+     [
+      {
+       "url": "https://github.com/thetechguardians/Climate-Shield.git",
+       "http": 0,
+       "curl_exit": 6
+      },
+      {
+       "url": "https://github.com/",
+       "http": 0,
+       "curl_exit": 6
+      }
+     ],
+     [
+      {
+       "url": "https://github.com/thetechguardians/Climate-Shield.git",
+       "http": 0,
+       "curl_exit": 6
+      },
+      {
+       "url": "https://github.com/",
+       "http": 0,
+       "curl_exit": 6
+      }
+     ]
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "git",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.profile\n"
+   },
+   "commits": []
+  }
+ ]
+}

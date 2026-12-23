@@ -1,0 +1,231 @@
+{
+ "case": "12-trn-offline",
+ "repo": "cloudsteak/trn-ai-mcp",
+ "stated_prereqs": [
+  "python3"
+ ],
+ "attempts": [
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "curl: (6) Could not resolve host: install.uv.io\n",
+     "pipe_codes": [
+      6,
+      0
+     ],
+     "run": "curl -sSL https://install.uv.io | sh"
+    }
+   ],
+   "failed_step": 0,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 0,
+      "curl_exit": 6
+     }
+    ],
+    "targets": [
+     [
+      {
+       "url": "https://install.uv.io",
+       "http": 0,
+       "curl_exit": 6
+      },
+      {
+       "url": "https://install.uv.io/",
+       "http": 0,
+       "curl_exit": 6
+      }
+     ],
+     [
+      {
+       "url": "https://install.uv.io",
+       "http": 0,
+       "curl_exit": 6
+      },
+      {
+       "url": "https://install.uv.io/",
+       "http": 0,
+       "curl_exit": 6
+      }
+     ]
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "curl",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.profile\n"
+   },
+   "commits": []
+  },
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "curl: (6) Could not resolve host: install.uv.io\n",
+     "pipe_codes": [
+      6,
+      0
+     ],
+     "run": "curl -sSL https://install.uv.io | sh"
+    }
+   ],
+   "failed_step": 0,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 0,
+      "curl_exit": 6
+     }
+    ],
+    "targets": [
+     [
+      {
+       "url": "https://install.uv.io",
+       "http": 0,
+       "curl_exit": 6
+      },
+      {
+       "url": "https://install.uv.io/",
+       "http": 0,
+       "curl_exit": 6
+      }
+     ],
+     [
+      {
+       "url": "https://install.uv.io",
+       "http": 0,
+       "curl_exit": 6
+      },
+      {
+       "url": "https://install.uv.io/",
+       "http": 0,
+       "curl_exit": 6
+      }
+     ]
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "curl",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.profile\n"
+   },
+   "commits": []
+  },
+  {
+   "machine": "b",
+   "steps": [
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "curl: (6) Could not resolve host: install.uv.io\n",
+     "pipe_codes": [
+      6,
+      0
+     ],
+     "run": "curl -sSL https://install.uv.io | sh"
+    }
+   ],
+   "failed_step": 0,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 0,
+      "curl_exit": 6
+     }
+    ],
+    "targets": [
+     [
+      {
+       "url": "https://install.uv.io",
+       "http": 0,
+       "curl_exit": 6
+      },
+      {
+       "url": "https://install.uv.io/",
+       "http": 0,
+       "curl_exit": 6
+      }
+     ],
+     [
+      {
+       "url": "https://install.uv.io",
+       "http": 0,
+       "curl_exit": 6
+      },
+      {
+       "url": "https://install.uv.io/",
+       "http": 0,
+       "curl_exit": 6
+      }
+     ]
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "curl",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.profile\n"
+   },
+   "commits": []
+  }
+ ]
+}

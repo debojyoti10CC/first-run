@@ -1,0 +1,163 @@
+{
+ "case": "03-healthchecks-natural",
+ "repo": "healthchecks/healthchecks",
+ "stated_prereqs": [
+  "git",
+  "sudo"
+ ],
+ "attempts": [
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 1.1,
+     "stdout": "Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease\nHit:2 http://security.ubuntu.com/ubuntu noble-security InRelease\nHit:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease\nHit:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease\nReading package lists...\nBuilding dependency tree...\nReading state information...\n3 packages can be upgraded. Run 'apt list --upgradable' to see them.\n",
+     "stderr": "\nWARNING: apt does not have a stable CLI interface. Use with caution in scripts.\n\n",
+     "pipe_codes": [
+      0
+     ],
+     "run": "sudo apt update"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 1.0,
+     "stdout": "Reading package lists...\nBuilding dependency tree...\nReading state information...\npython3-venv is already the newest version (3.12.3-0ubuntu2.1).\n0 upgraded, 0 newly installed, 0 to remove and 3 not upgraded.\n",
+     "stderr": "\nWARNING: apt does not have a stable CLI interface. Use with caution in scripts.\n\n",
+     "pipe_codes": [
+      0
+     ],
+     "run": "sudo apt install -y python3-venv"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ],
+     "run": "mkdir -p ~/webapps"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ],
+     "run": "cd ~/webapps"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 2.2,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ],
+     "run": "python3 -m venv .venv"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ],
+     "run": "source .venv/bin/activate"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 1.9,
+     "stdout": "",
+     "stderr": "Cloning into 'healthchecks'...\n",
+     "pipe_codes": [
+      0
+     ],
+     "run": "git clone https://github.com/healthchecks/healthchecks.git"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 11.6,
+     "stdout": "Collecting cronsim==2.9 (from -r healthchecks/requirements.txt (line 1))\n  Downloading cronsim-2.9-py3-none-any.whl.metadata (6.9 kB)\nCollecting Django==6.1.4 (from Django[argon2]==6.1.4->-r healthchecks/requirements.txt (line 2))\n  Downloading django-6.1.4-py3-none-any.whl.metadata (3.9 kB)\nCollecting django-compressor==4.7 (from -r healthchecks/requirements.txt (line 3))\n  Downloading django_compressor-4.7.0-py3-none-any.whl.metadata (5.1 kB)\nCollecting django-stubs-ext==6.1.3 (from -r healthchecks/requirements.txt (line 4))\n  Downloading django_stubs_ext-6.1.3-py3-none-any.whl.metadata (3.7 kB)\nCollecting fido2==2.3.0 (from -r healthchecks/requirements.txt (line 5))\n  Downloading fido2-2.3.0-py3-none-any.whl.metadata (7.3 kB)\nCollecting minismtpd==0.5 (from -r healthchecks/requirements.txt (line 6))\n  Downloading minismtpd-0.5-py3-none-any.whl.metadata (2.3 kB)\nCollecting oncalendar==1.2 (from -r healthchecks/requirements.txt (line 7))\n  Downloading oncalendar-1.2-py3-none-any.whl.metadata (3.2 kB)\nCollecting psycopg==3.3.10 (from -r healthchecks/requirements.txt (line 8))\n  Downloading psycopg-3.3.10-py3-none-any.whl.metadata (4.3 kB)\nCollecting pycurl==7.49.1 (from -r healthchecks/requirements.txt (line 9))\n  Downloading pycurl-7.49.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (8.9 kB)\nCollecting pydantic==2.14.4 (from -r healthchecks/requirements.txt (line 10))\n  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)\n     \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n[... cut ...]\n (4.9 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 4.9/4.9 MB 133.7 MB/s eta 0:00:00\nDownloading django_appconf-1.2.0-py3-none-any.whl (6.5 kB)\nDownloading librt-0.17.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (623 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 623.6/623.6 kB 108.6 MB/s eta 0:00:00\nDownloading mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)\nDownloading pathspec-1.1.1-py3-none-any.whl (57 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 57.3/57.3 kB 27.6 MB/s eta 0:00:00\nDownloading rcssmin-1.3.0-cp312-cp312-manylinux1_x86_64.whl (49 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 49.2/49.2 kB 22.7 MB/s eta 0:00:00\nDownloading rjsmin-1.3.0-cp312-cp312-manylinux1_x86_64.whl (31 kB)\nDownloading sqlparse-0.6.1-py3-none-any.whl (51 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 51.2/51.2 kB 24.7 MB/s eta 0:00:00\nDownloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 45.6/45.6 kB 19.6 MB/s eta 0:00:00\nDownloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)\nDownloading certifi-2026.11.20-py3-none-any.whl (127 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 127.9/127.9 kB 61.5 MB/s eta 0:00:00\nDownloading pycryptodome-4.8.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.6 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 3.6/3.6 MB 106.1 MB/s eta 0:00:00\nDownloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (848 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 848.8/848.8 kB 114.4 MB/s eta 0:00:00\nDownloading requests-2.34.2-py3-none-any.whl (73 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 73.1/73.1 kB 35.3 MB/s eta 0:00:00\nDownloading urllib3-2.8.1-py3-none-any.whl (137 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 137.4/137.4 kB 58.7 MB/s eta 0:00:00\nDownloading requests_oauthlib-2.0.0-py2.py3-none-any.whl (24 kB)\nDownloading types_pyyaml-6.0.12.20261220-py3-none-any.whl (21 kB)\nDownloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 221.8/221.8 kB 79.4 MB/s eta 0:00:00\nDownloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 257.1/257.1 kB 95.7 MB/s eta 0:00:00\nDownloading idna-3.22-py3-none-any.whl (70 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 70.7/70.7 kB 34.7 MB/s eta 0:00:00\nDownloading oauthlib-4.0.1-py3-none-any.whl (161 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 161.9/161.9 kB 62.7 MB/s eta 0:00:00\nDownloading argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (26 kB)\nDownloading pycparser-3.12-py3-none-any.whl (62 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 62.6/62.6 kB 32.8 MB/s eta 0:00:00\nInstalling collected packages: statsd, rjsmin, rcssmin, whitenoise, urllib3, typing-extensions, types-pyyaml, types-pygments, types-pycurl, types-Markdown, time-machine, sqlparse, segno, PyYAML, pyotp, PyJWT, Pygments, pycurl, pycryptodome, pycparser, pathspec, oncalendar, oauthlib, mypy_extensions, minismtpd, Markdown, idna, cronsim, click, charset_normalizer, certifi, ast-serialize, asgiref, annotated-types, typing-inspection, requests, pydantic-core, psycopg, librt, Django, cffi, requests-oauthlib, pydantic, mypy, django-stubs-ext, django-appconf, cryptography, argon2-cffi-bindings, fido2, django-stubs, django-compressor, argon2-cffi, apprise, minio\nSuccessfully installed Django-6.1.4 Markdown-3.10.2 PyJWT-2.15.1 PyYAML-6.0.5 Pygments-2.21.0 annotated-types-0.8.0 apprise-2.2.0 argon2-cffi-25.1.0 argon2-cffi-bindings-26.2.0 asgiref-3.14.0 ast-serialize-0.13.1 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 cronsim-2.9 cryptography-51.0.1 django-appconf-1.2.0 django-compressor-4.7.0 django-stubs-6.1.3 django-stubs-ext-6.1.3 fido2-2.3.0 idna-3.22 librt-0.17.0 minio-7.2.20 minismtpd-0.5 mypy-2.4.1 mypy_extensions-1.2.0 oauthlib-4.0.1 oncalendar-1.2 pathspec-1.1.1 psycopg-3.3.10 pycparser-3.12 pycryptodome-4.8.0 pycurl-7.49.1 pydantic-2.14.4 pydantic-core-2.50.5 pyotp-2.12.5 rcssmin-1.3.0 requests-2.34.2 requests-oauthlib-2.0.0 rjsmin-1.3.0 segno-1.6.6 sqlparse-0.6.1 statsd-4.0.1 time-machine-3.6.0 types-Markdown-3.11.4.20261217 types-pycurl-7.49.1.20261216 types-pygments-2.21.0.20261216 types-pyyaml-6.0.12.20261220 typing-extensions-4.16.0 typing-inspection-0.4.5 urllib3-2.8.1 whitenoise-6.12.0\n",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ],
+     "run": "pip install -r healthchecks/requirements.txt -r healthchecks/requirements-dev.txt"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ],
+     "run": "cd ~/webapps/healthchecks"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 3.3,
+     "stdout": "Operations to perform:\n  Apply all migrations: accounts, admin, api, auth, contenttypes, logs, payments, sessions\nRunning migrations:\n  Applying contenttypes.0001_initial... OK\n  Applying auth.0001_initial... OK\n  Applying accounts.0001_initial... OK\n  Applying accounts.0002_profile_ping_log_limit... OK\n  Applying accounts.0003_profile_token... OK\n  Applying accounts.0004_profile_api_key... OK\n  Applying accounts.0005_auto_20160509_0801... OK\n  Applying accounts.0006_profile_current_team... OK\n  Applying accounts.0007_profile_check_limit... OK\n  Applying accounts.0008_profile_bill_to... OK\n  Applying accounts.0009_auto_20170714_1734... OK\n  Applying accounts.0010_profile_team_limit... OK\n  Applying accounts.0011_profile_sort... OK\n  Applying accounts.0012_auto_20171014_1002... OK\n  Applying accounts.0013_remove_profile_team_access_allowed... OK\n  Applying accounts.0014_auto_20171227_1530... OK\n  Applying accounts.0015_auto_20181029_1858... OK\n  Applying accounts.0016_remove_profile_bill_to... OK\n  Applying accounts.0017_auto_20190112_1426... OK\n  Applying accounts.0018_auto_20190112_1426... OK\n  Applying accounts.0019_project_badge_key... OK\n  Applying accounts.0020_auto_20190112_1950... OK\n  Applying accounts.0021_auto_20190112_2005... OK\n  Applying accounts.0022_auto_20190114_0857... OK\n  Applying accounts.0023_auto_20190117_1419... OK\n  Applying accounts.0024_auto_20190119_1540... OK\n  Applying accounts.0025_remove_member_team... OK\n  Applying accounts.0026_auto_20190204_2\n[... cut ...]\n0190118_1319... OK\n  Applying api.0058_auto_20190312_1716... OK\n  Applying api.0059_auto_20190314_1744... OK\n  Applying api.0060_tokenbucket... OK\n  Applying api.0061_webhook_values... OK\n  Applying api.0062_auto_20190720_1350... OK\n  Applying api.0063_auto_20190903_0901... OK\n  Applying api.0064_auto_20191119_1346... OK\n  Applying api.0065_auto_20191127_1240... OK\n  Applying api.0066_channel_last_error... OK\n  Applying api.0067_last_error_values... OK\n  Applying api.0068_auto_20200117_1023... OK\n  Applying api.0069_auto_20200117_1227... OK\n  Applying api.0070_auto_20200411_1310... OK\n  Applying api.0071_check_manual_resume... OK\n  Applying api.0072_auto_20200701_1007... OK\n  Applying api.0073_auto_20200721_1000... OK\n  Applying api.0074_auto_20200803_1411... OK\n  Applying api.0075_auto_20200805_1004... OK\n  Applying api.0076_auto_20201128_0951... OK\n  Applying api.0077_auto_20210506_0755... OK\n  Applying api.0078_sms_values... OK\n  Applying api.0079_auto_20210907_0918... OK\n  Applying api.0080_fill_slug... OK\n  Applying api.0081_channel_last_notify... OK\n  Applying api.0082_fill_last_notify... OK\n  Applying api.0083_channel_disabled... OK\n  Applying api.0084_ping_body_raw... OK\n  Applying api.0085_ping_object_size... OK\n  Applying api.0086_remove_check_last_ping_was_fail_and_more... OK\n  Applying api.0087_check_failure_kw_check_filter_body_and_more... OK\n  Applying api.0088_fill_kw... OK\n  Applying api.0089_remove_check_subject_remove_check_subject_fail... OK\n  Applying api.0090_alter_check_filter_subject... OK\n  Applying api.0091_alter_check_filter_body... OK\n  Applying api.0092_alter_check_success_kw... OK\n  Applying api.0093_alter_check_failure_kw... OK\n  Applying api.0094_ping_rid_alter_channel_kind... OK\n  Applying api.0095_check_last_start_rid... OK\n  Applying api.0096_check_start_kw_alter_channel_kind... OK\n  Applying api.0097_alter_channel_kind... OK\n  Applying api.0098_channel_last_notify_duration... OK\n  Applying api.0099_alter_channel_disabled... OK\n  Applying api.0100_opsgenie_values... OK\n  Applying api.0101_alter_channel_kind... OK\n  Applying api.0102_alter_check_kind... OK\n  Applying api.0103_check_badge_key... OK\n  Applying api.0104_fill_notification_code... OK\n  Applying api.0105_alter_notification_code... OK\n  Applying api.0106_fix_tz_kiev_kyiv... OK\n  Applying api.0107_fix_legacy_timezones... OK\n  Applying api.0108_move_body_to_body_raw... OK\n  Applying api.0109_remove_ping_body... OK\n  Applying api.0110_delete_hipchat_pagerteam_zendesk... OK\n  Applying api.0111_alter_channel_kind... OK\n  Applying api.0112_alter_channel_kind... OK\n  Applying api.0113_alter_channel_kind... OK\n  Applying api.0114_flip_reason... OK\n  Applying api.0115_flip_api_flip_owner_created... OK\n  Applying api.0116_alter_check_badge_key... OK\n  Applying api.0117_fill_badge_key... OK\n  Applying api.0118_alter_check_badge_key... OK\n  Applying api.0119_check_filter_default_fail_check_filter_http_body_and_more... OK\n  Applying api.0120_fix_ping_kind... OK\n  Applying api.0121_fix_legacy_timezones_ii... OK\n  Applying api.0122_delete_msteams_linenotify... OK\n  Applying api.0123_alter_channel_kind... OK\n  Applying api.0124_alter_flip_id... OK\n  Applying api.0125_alter_notification_id... OK\n  Applying contenttypes.0002_remove_content_type_name... OK\n  Applying auth.0002_alter_permission_name_max_length... OK\n  Applying auth.0003_alter_user_email_max_length... OK\n  Applying auth.0004_alter_user_username_opts... OK\n  Applying auth.0005_alter_user_last_login_null... OK\n  Applying auth.0006_require_contenttypes_0002... OK\n  Applying auth.0007_alter_validators_add_error_messages... OK\n  Applying auth.0008_alter_user_username_max_length... OK\n  Applying auth.0009_alter_user_last_name_max_length... OK\n  Applying auth.0010_alter_group_name_max_length... OK\n  Applying auth.0011_update_proxy_permissions... OK\n  Applying auth.0012_alter_user_first_name_max_length... OK\n  Applying logs.0001_initial... OK\n  Applying logs.0002_record_host... OK\n  Applying payments.0001_initial... OK\n  Applying payments.0002_subscription_plan_id... OK\n  Applying payments.0003_subscription_address_id... OK\n  Applying payments.0004_subscription_send_invoices... OK\n  Applying payments.0005_subscription_plan_name... OK\n  Applying payments.0006_subscription_invoice_email... OK\n  Applying payments.0007_auto_20200727_1430... OK\n  Applying payments.0008_subscription_setup_date... OK\n  Applying payments.0009_alter_subscription_user... OK\n  Applying sessions.0001_initial... OK\n",
+     "stderr": "System check identified some issues:\n\nWARNINGS:\n?: (hc.api.W002) No SMTP configuration, cannot send email\n\tHINT: See https://github.com/healthchecks/healthchecks#sending-emails\n?: (mail.W001) Your MAILERS setting has no 'default' entry. Sending email without a valid mailer will fail.\n\tHINT: Add a 'default' entry to MAILERS.\n",
+     "pipe_codes": [
+      0
+     ],
+     "run": "./manage.py migrate"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 12.1,
+     "stdout": "System check identified some issues:\r\n\r\nWARNINGS:\r\n\u001b[33;1m?: (hc.api.W002) No SMTP configuration, cannot send email\r\n\tHINT: See https://github.com/healthchecks/healthchecks#sending-emails\u001b[0m\r\n\u001b[33;1m?: (mail.W001) Your MAILERS setting has no 'default' entry. Sending email without a valid mailer will fail.\r\n\tHINT: Add a 'default' entry to MAILERS.\u001b[0m\r\nEmail address:newcomer@example.org\r\nPassword: \r\nPassword (again):\r\nSuperuser created successfully.\r\n",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ],
+     "run": "./manage.py createsuperuser"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 15.7,
+     "stdout": "Found 1806 test(s).\nSystem check identified no issues (0 silenced).\n",
+     "stderr": "Creating test database for alias 'default'...\n/home/newcomer/webapps/.venv/lib/python3.12/site-packages/django/core/handlers/base.py:63: UserWarning: No directory at: /home/newcomer/webapps/healthchecks/static-collected/\n  mw_instance = middleware(adapted_handler)\n..............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................\n----------------------------------------------------------------------\nRan 1806 tests in 12.670s\n\nOK\nDestroying test database for alias 'default'...\n",
+     "pipe_codes": [
+      0
+     ],
+     "run": "./manage.py test"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 1.1,
+     "stdout": "answered http://localhost:8000\n",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ],
+     "run": "./manage.py runserver"
+    }
+   ],
+   "failed_step": null,
+   "probes": null,
+   "commits": [
+    "54c16e9243a4e43a695ca24b1d547f266aa7fe17"
+   ]
+  }
+ ]
+}

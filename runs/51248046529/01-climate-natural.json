@@ -1,0 +1,335 @@
+{
+ "case": "01-climate-natural",
+ "repo": "thetechguardians/Climate-Shield",
+ "stated_prereqs": [
+  "python3",
+  "pip",
+  "git"
+ ],
+ "attempts": [
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.5,
+     "stdout": "",
+     "stderr": "Cloning into 'Climate-Shield'...\n",
+     "pipe_codes": [
+      0
+     ],
+     "run": "git clone https://github.com/thetechguardians/Climate-Shield.git"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ],
+     "run": "cd Climate-Shield"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 2.7,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ],
+     "run": "python3 -m venv venv"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ],
+     "run": "source venv/bin/activate"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 1.6,
+     "stdout": "Requirement already satisfied: pip in ./venv/lib/python3.12/site-packages (24.0)\nCollecting pip\n  Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)\nDownloading pip-26.3.1-py3-none-any.whl (2.0 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 2.0/2.0 MB 16.3 MB/s eta 0:00:00\nInstalling collected packages: pip\n  Attempting uninstall: pip\n    Found existing installation: pip 24.0\n    Uninstalling pip-24.0:\n      Successfully uninstalled pip-24.0\nSuccessfully installed pip-26.3.1\n",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ],
+     "run": "python -m pip install --upgrade pip"
+    },
+    {
+     "exit_code": 1,
+     "timed_out": false,
+     "seconds": 0.4,
+     "stdout": "",
+     "stderr": "ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirements.txt'\n",
+     "pipe_codes": [
+      1
+     ],
+     "run": "pip install -r requirements.txt"
+    }
+   ],
+   "failed_step": 5,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "pip",
+    "listing": "/home/newcomer/Climate-Shield\n.\n..\n.env.example\n.git\n.github\n.gitignore\nAI-chatbot\nCODE_OF_CONDUCT.md\nCONTRIBUTING.md\nFrontend\nLICENSE\nREADME.md\napply_css_fixes.py\nbackend\nfavicon.png\nfix_css.py\nmy_ui_changes.patch\npackage-lock.json\npackage.json\nrender.yaml\ntest_clicks.py\ntest_clicks_analysis.py\ntest_overlap.py\nvenv\n"
+   },
+   "commits": [
+    "8c974a18e4bbcb86b6155f48cd4a6e26147a69e5"
+   ]
+  },
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.4,
+     "stdout": "",
+     "stderr": "Cloning into 'Climate-Shield'...\n",
+     "pipe_codes": [
+      0
+     ],
+     "run": "git clone https://github.com/thetechguardians/Climate-Shield.git"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ],
+     "run": "cd Climate-Shield"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 2.7,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ],
+     "run": "python3 -m venv venv"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ],
+     "run": "source venv/bin/activate"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 1.6,
+     "stdout": "Requirement already satisfied: pip in ./venv/lib/python3.12/site-packages (24.0)\nCollecting pip\n  Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)\nDownloading pip-26.3.1-py3-none-any.whl (2.0 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 2.0/2.0 MB 25.3 MB/s eta 0:00:00\nInstalling collected packages: pip\n  Attempting uninstall: pip\n    Found existing installation: pip 24.0\n    Uninstalling pip-24.0:\n      Successfully uninstalled pip-24.0\nSuccessfully installed pip-26.3.1\n",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ],
+     "run": "python -m pip install --upgrade pip"
+    },
+    {
+     "exit_code": 1,
+     "timed_out": false,
+     "seconds": 0.4,
+     "stdout": "",
+     "stderr": "ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirements.txt'\n",
+     "pipe_codes": [
+      1
+     ],
+     "run": "pip install -r requirements.txt"
+    }
+   ],
+   "failed_step": 5,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "pip",
+    "listing": "/home/newcomer/Climate-Shield\n.\n..\n.env.example\n.git\n.github\n.gitignore\nAI-chatbot\nCODE_OF_CONDUCT.md\nCONTRIBUTING.md\nFrontend\nLICENSE\nREADME.md\napply_css_fixes.py\nbackend\nfavicon.png\nfix_css.py\nmy_ui_changes.patch\npackage-lock.json\npackage.json\nrender.yaml\ntest_clicks.py\ntest_clicks_analysis.py\ntest_overlap.py\nvenv\n"
+   },
+   "commits": [
+    "8c974a18e4bbcb86b6155f48cd4a6e26147a69e5"
+   ]
+  },
+  {
+   "machine": "b",
+   "steps": [
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.4,
+     "stdout": "",
+     "stderr": "Cloning into 'Climate-Shield'...\n",
+     "pipe_codes": [
+      0
+     ],
+     "run": "git clone https://github.com/thetechguardians/Climate-Shield.git"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ],
+     "run": "cd Climate-Shield"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 3.0,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ],
+     "run": "python3 -m venv venv"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ],
+     "run": "source venv/bin/activate"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 2.2,
+     "stdout": "Requirement already satisfied: pip in ./venv/lib/python3.13/site-packages (26.2.2)\nCollecting pip\n  Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)\nDownloading pip-26.3.1-py3-none-any.whl (2.0 MB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 2.0/2.0 MB 15.8 MB/s  0:00:00\nInstalling collected packages: pip\n  Attempting uninstall: pip\n    Found existing installation: pip 26.2.2\n    Uninstalling pip-26.2.2:\n      Successfully uninstalled pip-26.2.2\nSuccessfully installed pip-26.3.1\n",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ],
+     "run": "python -m pip install --upgrade pip"
+    },
+    {
+     "exit_code": 1,
+     "timed_out": false,
+     "seconds": 0.9,
+     "stdout": "",
+     "stderr": "ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirements.txt'\n",
+     "pipe_codes": [
+      1
+     ],
+     "run": "pip install -r requirements.txt"
+    }
+   ],
+   "failed_step": 5,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "pip",
+    "listing": "/home/newcomer/Climate-Shield\n.\n..\n.env.example\n.git\n.github\n.gitignore\nAI-chatbot\nCODE_OF_CONDUCT.md\nCONTRIBUTING.md\nFrontend\nLICENSE\nREADME.md\napply_css_fixes.py\nbackend\nfavicon.png\nfix_css.py\nmy_ui_changes.patch\npackage-lock.json\npackage.json\nrender.yaml\ntest_clicks.py\ntest_clicks_analysis.py\ntest_overlap.py\nvenv\n"
+   },
+   "commits": [
+    "8c974a18e4bbcb86b6155f48cd4a6e26147a69e5"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+ "case": "11-helicone-offline-late",
+ "repo": "Helicone/helicone",
+ "stated_prereqs": [
+  "docker",
+  "git"
+ ],
+ "attempts": [
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 25.1,
+     "stdout": "",
+     "stderr": "Cloning into 'helicone'...\nUpdating files:  91% (4373/4760)\rUpdating files:  92% (4380/4760)\rUpdating files:  93% (4427/4760)\rUpdating files:  94% (4475/4760)\rUpdating files:  95% (4522/4760)\rUpdating files:  96% (4570/4760)\rUpdating files:  97% (4618/4760)\rUpdating files:  98% (4665/4760)\rUpdating files:  99% (4713/4760)\rUpdating files: 100% (4760/4760)\rUpdating files: 100% (4760/4760), done.\n",
+     "pipe_codes": [
+      0
+     ],
+     "run": "git clone https://github.com/Helicone/helicone.git"
+    },
+    {
+     "exit_code": 1,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "/tmp/.fr/step.sh: line 1: cd: docker: No such file or directory\n",
+     "pipe_codes": [
+      1
+     ],
+     "run": "cd docker"
+    }
+   ],
+   "failed_step": 1,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 0,
+      "curl_exit": 6
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "cd",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.profile\nhelicone\n"
+   },
+   "commits": [
+    "e50da43d7689a41fb3f51998591656d2b9fd3577"
+   ]
+  },
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 27.7,
+     "stdout": "",
+     "stderr": "Cloning into 'helicone'...\nUpdating files:  91% (4364/4760)\rUpdating files:  92% (4380/4760)\rUpdating files:  93% (4427/4760)\rUpdating files:  94% (4475/4760)\rUpdating files:  95% (4522/4760)\rUpdating files:  96% (4570/4760)\rUpdating files:  97% (4618/4760)\rUpdating files:  98% (4665/4760)\rUpdating files:  99% (4713/4760)\rUpdating files: 100% (4760/4760)\rUpdating files: 100% (4760/4760), done.\n",
+     "pipe_codes": [
+      0
+     ],
+     "run": "git clone https://github.com/Helicone/helicone.git"
+    },
+    {
+     "exit_code": 1,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "/tmp/.fr/step.sh: line 1: cd: docker: No such file or directory\n",
+     "pipe_codes": [
+      1
+     ],
+     "run": "cd docker"
+    }
+   ],
+   "failed_step": 1,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 0,
+      "curl_exit": 6
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "cd",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.profile\nhelicone\n"
+   },
+   "commits": [
+    "e50da43d7689a41fb3f51998591656d2b9fd3577"
+   ]
+  },
+  {
+   "machine": "b",
+   "steps": [
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 21.5,
+     "stdout": "",
+     "stderr": "Cloning into 'helicone'...\nUpdating files:  91% (4360/4760)\rUpdating files:  92% (4380/4760)\rUpdating files:  93% (4427/4760)\rUpdating files:  94% (4475/4760)\rUpdating files:  95% (4522/4760)\rUpdating files:  96% (4570/4760)\rUpdating files:  97% (4618/4760)\rUpdating files:  98% (4665/4760)\rUpdating files:  99% (4713/4760)\rUpdating files: 100% (4760/4760)\rUpdating files: 100% (4760/4760), done.\n",
+     "pipe_codes": [
+      0
+     ],
+     "run": "git clone https://github.com/Helicone/helicone.git"
+    },
+    {
+     "exit_code": 1,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "/tmp/.fr/step.sh: line 1: cd: docker: No such file or directory\n",
+     "pipe_codes": [
+      1
+     ],
+     "run": "cd docker"
+    }
+   ],
+   "failed_step": 1,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 0,
+      "curl_exit": 6
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 0,
+      "curl_exit": 6
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "cd",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.profile\nhelicone\n"
+   },
+   "commits": [
+    "e50da43d7689a41fb3f51998591656d2b9fd3577"
+   ]
+  }
+ ]
+}
