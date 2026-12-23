@@ -316,7 +316,12 @@ class Box:
 def probe_targets(step: dict) -> list[dict]:
     """Addresses worth checking. `guide` ones come from the command, `output` ones from what it printed."""
     text = step["stdout"] + "\n" + step["stderr"]
-    urls = [(u.rstrip(".,;:"), "guide") for u in URL_RE.findall(step["run"])]
+    urls = []
+    for m in URL_RE.finditer(step["run"]):
+        u = m.group().rstrip(".,;:")
+        if step["run"][:m.start()].endswith("git+"):  # pip's `git+https://host/repo.git@branch#egg=x`
+            u = re.sub(r"(?:@[^/]*)?(?:#.*)?$", "", u)
+        urls.append((u, "guide"))
     for rx in HOST_RES:
         urls += [(f"https://{h}/", "output") for h in rx.findall(text)]
     seen: dict[str, str] = {}

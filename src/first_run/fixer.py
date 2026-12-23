@@ -5,6 +5,7 @@ import json
 import re
 import secrets
 import shlex
+import unicodedata
 import urllib.parse
 
 from .llm import INT, STR, arr, maybe, obj
@@ -29,6 +30,15 @@ ORDINARY = SETUP_WORDS | set("""install run build start test dev ci sync add ini
 clone submodule mod download -m pip compose pull fetch use enable create get vendor requirements migrate && | bash sh .. ~""".split())
 HIDES_FAILURE = re.compile(r"\|\||;|`|\$\(|(?<!&)&(?!&)|[<>]|(?:^|&&\s*)(?:true|:|echo|exit|printf)\b|--dry-run|--help|--version|--ignore|--force|--no-verify|--insecure|\s-k\b|trusted-host")
 URL_RE = re.compile(r"(?:https?|git|ssh)://[^\s'\"<>|)\\`]+|git@[\w.-]+:[\w./-]+")
+
+
+# These run fine and fix nothing, or make the missing thing up.
+EMPTY = re.compile(r"(?:cd|pushd)(?:\s+-\w+)*(?:\s+\.?/?)?$|(?:mkdir|touch|ls|pwd|which|type|command|test|\[|sleep|cat|head|tail|printf|echo|true|:)(?:\s|$)"
+                   r"|\S+(?:\s+\S+)?\s+-(?:V|v|h)$|make\b.*\s-[a-zA-Z]*[nikqt]|\S.*\s-h(?:\s|$)")
+SAFE_FLAGS = set("-r -e -m -g -y -p -D -U -q -C -b -L -f -s -S -o -O -fsSL -LsSf -sSL -sSfL -fsS --save-dev --dev --global --yes --upgrade --user --locked --frozen-lockfile --recursive "
+                 "--recurse-submodules --editable --requirement --bind --port --host --no-install-recommends --prefix --workspace --all".split())
+SAME_TOOL = {"python3": "python", "pip3": "pip", "nodejs": "node", "pushd": "cd"}
+TO_SHELL = re.compile(r"\|\s*(?:sudo\s+)?(?:\S*/)?(?:ba|z|da|k)?sh\b|\|\s*(?:python|node|perl|ruby)")
 
 
 class FixRejected(Exception):
@@ -109,10 +119,43 @@ def _words_ok(run: str, guide: str, repo: str, files: list[str], outputs: str) -
         return bool(re.search(rf"(?<![\w./-]){re.escape(w)}(?![\w/-])", seen))
 
     for w in words:
+        if w.startswith("-"):
+            flag = w.split("=", 1)[0]
+            if flag not in SAFE_FLAGS and not re.search(rf"(?<![\w-]){re.escape(flag)}(?![\w-])", seen):
+                raise FixRejected(f"Nothing in the guide or the output supports the option {flag[:60]!r}.")
         parts = [w] if not w.startswith("-") else w.split("=", 1)[1:]
         for part in parts:
             if not known(part):
                 raise FixRejected(f"Nothing in the guide, the output or the repo supports {part[:60]!r}.")
+
+
+def _parts(run: str) -> list[list[str]]:
+    out = []
+    for part in re.split(r"\n|&&|\|\|?|;", run):
+        words = [w for w in part.split() if w != "sudo" and not re.match(r"\w+=", w)]
+        if words[:2] in (["python", "-m"], ["python3", "-m"]) and len(words) > 2:
+            words = words[2:]
+        if words:
+            out.append([SAME_TOOL.get(words[0], words[0]), *words[1:]])
+    return out
+
+
+def _same_job(broken: str, runs: list[str], files: list[str]) -> bool:
+    """The step that failed must still be attempted. Passing something easier in its place proves nothing."""
+    if broken in runs:
+        return True
+    old, new = _parts(broken), [p for r in runs for p in _parts(r)]
+    if not {p[0] for p in old} <= {p[0] for p in new}:
+        return False
+    base = lambda w: w.rstrip("/").rsplit("/", 1)[-1]  # noqa: E731
+    for o in old:
+        if len(o) > 1 and o[1] in ("install", "add", "i", "ci", "sync"):
+            mine = [n for n in new if n[0] == o[0] and len(n) > 1 and n[1] in ("install", "add", "i", "ci", "sync")]
+            had = {base(w) for w in o[2:] if not w.startswith("-")}
+            if not mine or (had and not any({base(w) for w in n[2:]} & had or
+                                            any(w == "." or w.removeprefix("./") in files for w in n[2:]) for n in mine)):
+                return False
+    return True
 
 
 def check_fix(fix: dict, guide: dict, plan: dict, step: int, evidence: dict, read) -> tuple[str, dict, int]:
@@ -123,7 +166,7 @@ def check_fix(fix: dict, guide: dict, plan: dict, step: int, evidence: dict, rea
     if old.count(find) != 1 or visible(old).count(find) != 1:
         raise FixRejected(f"The text to replace must appear exactly once in the guide. It appears {old.count(find)} times.")
     new = old.replace(find, new_part)
-    if any(ord(ch) < 32 and ch not in "\n\t" for ch in new_part) or "<!--" in new_part:
+    if any(unicodedata.category(ch) in ("Cc", "Cf", "Co", "Cn") and ch not in "\n\t" for ch in new_part) or "<!--" in new_part:
         raise FixRejected("The new text has hidden content.")
     first, old_end, new_end = changed_lines(old, new)
     size = max(old_end, new_end) - first + 1
@@ -159,7 +202,16 @@ def check_fix(fix: dict, guide: dict, plan: dict, step: int, evidence: dict, rea
         if hidden - {m.group().strip() for r in before for m in HIDES_FAILURE.finditer(r)} or \
                 (hidden and re.match(r"(?:true|:|echo|exit|printf)\b", run)):
             raise FixRejected("The new command could hide a failure instead of fixing it.")
+        if any(EMPTY.match(" ".join(p)) for p in _parts(run)):
+            raise FixRejected("The new command does nothing useful, or makes up the thing that was missing.")
+        if TO_SHELL.search(run) and not URL_RE.search(run) and not any(TO_SHELL.search(r) for r in before):
+            raise FixRejected("The new command feeds something to a shell, which the guide never did.")
         _words_ok(run, old, plan["repo"], guide["files"], outputs)
+    if not _same_job(broken["run"], [s["run"] for s in new_plan["steps"]], guide["files"]):
+        raise FixRejected("The edited guide no longer does what the failing step was for.")
+    for loose in re.findall(r"(?<![\w:/.])//[\w.-]+\S*|(?<![\w/.@-])(?:[\w-]+\.)+[a-z]{2,}/[^\s)`]*", re.sub(URL_RE, " ", new_part), re.I):
+        if loose not in visible(old) and loose.split("/")[0] not in {f.split("/")[0] for f in guide["files"]}:
+            raise FixRejected(f"The new text points to {loose[:80]!r}, which is not in the guide.")
     for url in URL_RE.findall(new_part):
         url = url.rstrip(".,;:")
         if url not in visible(old):

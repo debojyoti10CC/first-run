@@ -35,7 +35,7 @@ A allows `pip install` outside a virtual environment, which stock Ubuntu refuses
 3. Does it need Docker, a screen, a GPU or systemd? Our sandbox.
 4. Is a command missing? Ours if the guide told you to have it. The guide's if it never mentions it and two kinds of machine, or the bare one, lack it. `npm`, `pip`, `cargo` and `go` don't count, since using them already says what you need.
 5. Is it a network error? If well-known sites are down too, network. If they are up and the guide's own address is dead every time, the guide.
-6. Is a file missing on every machine? The guide.
+6. Is a file missing on every machine? The guide, but only if its own command names that file, and memory, rate limits and outages are ruled out.
 7. Anything else is unclear.
 
 The rules are in `src/first_run/classify.py`. No model is called there.

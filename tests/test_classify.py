@@ -34,7 +34,8 @@ def tgt(http, exit_, n=2):
     return [[{"url": "https://x.example", "http": http, "curl_exit": exit_}]] * n
 
 
-MISSING = "ERROR: Could not open requirements file: [Errno 2] No such file or directory"
+MISSING = "ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirements.txt'"
+PIP = "pip install -r requirements.txt"
 
 
 def test_clean_pass():
@@ -42,11 +43,11 @@ def test_clean_pass():
 
 
 def test_missing_file_everywhere_is_docs():
-    assert verdict(*[fail(MISSING)] * 3) == "docs_wrong"
+    assert verdict(*[fail(MISSING, run=PIP)] * 3) == "docs_wrong"
 
 
 def test_missing_file_while_offline_is_still_docs():
-    assert verdict(*[fail(MISSING, canaries=DOWN)] * 3) == "docs_wrong"
+    assert verdict(*[fail(MISSING, run=PIP, canaries=DOWN)] * 3) == "docs_wrong"
 
 
 def test_missing_file_on_one_machine_is_not_docs():
@@ -191,3 +192,21 @@ def test_pip_refused_only_on_stock_ubuntu_is_not_a_docs_mistake():
 def test_installer_that_needs_systemd_is_ours():
     err = "systemctl --user daemon-reload failed with 127: spawn systemctl ENOENT"
     assert verdict(fail(err), fail(err), fail(err, machine="b")) == "sandbox_difference"
+
+
+# From the independent review: each of these used to blame the guide.
+DEAD_REF = [[{"url": "https://github.com/o/r.git@main", "http": 404, "curl_exit": 0, "source": "guide"}]] * 2
+
+
+@pytest.mark.parametrize("run, err, more", [
+    ("pip install git+https://github.com/o/r.git@main", "error: command 'gcc' failed", {"targets": DEAD_REF}),
+    ("wget -q https://x.example/a.tgz ; tar xf a.tgz", "tar: a.tgz: Cannot open: No such file or directory", {"targets": tgt(503, 0)}),
+    ("npm run build", "warn: .env: No such file or directory\nReached heap limit JavaScript heap out of memory", {}),
+    ("npm install", "npm error 429 Too Many Requests\nls: cannot access x: No such file or directory", {}),
+    ("npm test", "Error: Cannot find module './generated/x'", {}),
+    ("./run", "libcuda.so.1: cannot open shared object file: No such file or directory", {}),
+    ("make", "make: cc: No such file or directory\nKilled signal terminated program cc1plus", {}),
+    ("./setup.sh", "downloaded.bin: No such file or directory", {"canaries": DOWN}),
+])
+def test_other_causes_are_not_blamed_on_the_guide(run, err, more):
+    assert verdict(*[fail(err, run=run, **more)] * 3) != "docs_wrong"

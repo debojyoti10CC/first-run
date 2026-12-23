@@ -1,37 +1,27 @@
 # Progress
 
-## Milestone 2 (23 Dec 2026): it runs for real
+## Milestone 3 (23 Dec 2026): fresh repos, first proven fix, first review
 | What | How it was checked |
 |---|---|
-| 18 repos, answers fixed before any run: 11 right, 1 of 3 docs mistakes missed, 0 false alarms | Claude read every failing log. No person has checked them yet |
-| Same 18 after two rule changes: 16 right | Not a fair test, the changes came from these logs |
-| Sandbox on the new machines: 20 of 20 | Tests run 51262584021 |
-| Whole agent with a real model (Groq gpt-oss-120b) on Climate-Shield: docs_wrong, and it refused to invent a fix | The missing requirements.txt is nowhere in that repo |
-| Future AGI tracing | The run shows in the dashboard under project first-run |
-| Future AGI hosted evals | 2 real scores on one claim, both passed. Far too few to mean anything |
-
-Changed because of these runs: pip's refusal on stock Ubuntu no longer counts as unclear, installers that need systemd
-are called ours, memory limit 4 GB to 8 GB (litellm ran out), reports show every line of a step.
+| 8 fresh repos, rules and answers fixed first: 5 right, 0 false alarms, 3 unclear | Claude read the logs, no person yet |
+| First 18, first try: 11 right, 0 false alarms, 1 of 3 mistakes missed | Same |
+| Simple check on the same sets: 14 of 18 with 4 false alarms, 7 of 8 with 1 | Recomputed from the same evidence |
+| Whole agent on vdo.ninja: fix proven on machines a, b and c | Run 20261223-080459-7ea2, report committed |
+| Future AGI evals caught an invented cause, then the check was fixed | evals/results/agent-vdo-ninja-before and -after |
+| Independent review: 3 critical, 8 important findings | Fixed in code, with tests from its attacks |
 
 ### Not proven yet
-- The new rules and the 8 GB limit on repos we haven't seen.
-- The whole agent across the test set, and enough hosted evals to report.
-- An independent review.
-
-### Stopped here (usage limit, 23 Dec 2026, about 12:25 IST)
-Agent run 20261223-064614-f670 on vdo-ninja suggested a fix and was proving it from clean (cloud run ...-r1). The result
-was not seen. Read `runs/20261223-064614-f670/report.json`, or run `python -m first_run show 20261223-064614-f670`.
-`out/classify_v1.py` is the old rules file, same as commit 76c5cac.
+- The whole agent across the test set.
+- A second review of the fixes.
+- The sandbox self-test since the memory limit went to 8 GB.
+- No person has checked the expected answers.
 
 ### Next
-1. Fresh repos picked by the same rule, answers fixed first.
-2. Whole agent over the test set, inside Groq's free limits.
-3. Independent reviewer, fix, review again.
-4. Paper, submission text, video script, walkthrough.
-5. For the user: register by 31 Dec 11:59 PM IST, say who the entrants are, pick the Cloudflare subdomain.
+1. Second review. 2. Whole agent over more repos. 3. Trace screenshots.
+4. For the user: register by 31 Dec 11:59 PM IST, entrant names, licence, Cloudflare subdomain, interviews, video.
 
-
-Read this first if a session stopped early.
+## Milestone 2 (23 Dec 2026): first real model run
+Climate-Shield: right verdict, and it refused to invent a fix. Tracing and hosted evals switched on.
 
 ## Milestone 1 (23 Dec 2026): risk test
 **Milestone 1, the risk test, has run once on 5 real repos.** Waiting for the user's go-ahead before building the rest.

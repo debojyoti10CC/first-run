@@ -1,0 +1,149 @@
+{
+ "run_id": "fresh-1-pcc",
+ "repo": "allstoalls/pcc",
+ "stated_prereqs": [
+  "uv"
+ ],
+ "attempts": [
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "uv tool install python-cc",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 1.0,
+     "stdout": "",
+     "stderr": "Resolved 3 packages in 182ms\nDownloading llvmlite (53.7MiB)\n Downloaded llvmlite\nPrepared 3 packages in 674ms\nInstalled 3 packages in 3ms\n + click==8.5.1\n + llvmlite==0.46.0\n + python-cc==0.0.3\nInstalled 1 executable: pcc\n",
+     "pipe_codes": [
+      0
+     ]
+    }
+   ],
+   "failed_step": null,
+   "probes": null,
+   "commits": []
+  },
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "uv tool install python-cc",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.7,
+     "stdout": "",
+     "stderr": "Resolved 3 packages in 120ms\nDownloading llvmlite (53.7MiB)\n Downloaded llvmlite\nPrepared 3 packages in 481ms\nInstalled 3 packages in 3ms\n + click==8.5.1\n + llvmlite==0.46.0\n + python-cc==0.0.3\nInstalled 1 executable: pcc\n",
+     "pipe_codes": [
+      0
+     ]
+    }
+   ],
+   "failed_step": null,
+   "probes": null,
+   "commits": []
+  },
+  {
+   "machine": "b",
+   "steps": [
+    {
+     "run": "uv tool install python-cc",
+     "exit_code": 1,
+     "timed_out": false,
+     "seconds": 182.1,
+     "stdout": "",
+     "stderr": "Resolved 10 packages in 1.21s\n   Building python-cc==0.1.7\nDownloading black (1.9MiB)\nDownloading llvmlite (53.7MiB)\n Downloaded black\n Downloaded llvmlite\n  \u00d7 Failed to build `python-cc==0.1.7`\n  \u251c\u2500\u25b6 The build backend returned an error\n  \u2570\u2500\u25b6 Call to `hatchling.build.build_wheel` failed (exit status: 1)\n\n      [stderr]\n      bundled runtime archive: pcc/py_runtime/libpy_runtime_pcc_py.a\n      bundled native pcc1 binary at .data/scripts/pcc1\n      Traceback (most recent call last):\n        File \"<string>\", line 11, in <module>\n          wheel_filename =\n      backend.build_wheel(__import__(\"os\").fsdecode(b\"/home/newcomer/.cache/uv/builds-v0/.tmp63fnTB\"),\n      {}, None)\n        File\n      \"/home/newcomer/.cache/uv/builds-v0/.tmp56MLiC/lib/python3.13/site-packages/hatchling/build.py\",\n      line 58, in build_wheel\n          return os.path.basename(next(builder.build(directory=wheel_directory,\n      versions=[\"standard\"])))\n      \n      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        File\n      \"/home/newcomer/.cache/uv/builds-v0/.tmp56MLiC/lib/python3.13/site-packages/hatchling/builders/plugin/interface.py\",\n      line 166, in build\n          artifact = version_api[version](directory, **build_data)\n        File\n      \"/home/newcomer/.cache/uv/builds-v0/.tmp56MLiC/lib/python3.13/site-packages/hatchling/builders/wheel.py\",\n      line 529, in build_standard\n          record = archive.add_file(included_file)\n        File\n      \"/home/newcomer/.cache/uv/builds-v0/.tmp56MLiC/lib/python3.13/site-packages/hatchling/builders/wheel.py\",\n      line 135, in add_file\n          with open(included_file.path, \"rb\") as in_file,\n      self.zf.open(zip_info, \"w\") as out_file:\n      \n      ~~~~~~~~~~~~^^^^^^^^^^^^^^^\n        File\n      \"/home/newcomer/.cache/uv/builds-v0/.tmp56MLiC/lib/python3.13/site-packages/hatchling/builders/wheel.py\",\n      line 82, in open\n          raise ValueError(message)\n      ValueError: A second file is being added to the wheel archive at the\n      same path: `pcc/py_runtime/libpy_runtime_pcc_py.a.wheel`.\n\n      The most likely cause of this is an entry in the\n      `tool.hatch.build.targets.wheel.force-include` table. See:\n      https://hatch.pypa.io/1.8/config/build/#forced-inclusion\n\n\n\n\nhint: Build failures usually indicate a problem with the package or the build environment\n",
+     "pipe_codes": [
+      1
+     ]
+    }
+   ],
+   "failed_step": 0,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "uv",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.cache\n.local\n.profile\n"
+   },
+   "commits": []
+  },
+  {
+   "machine": "c",
+   "steps": [
+    {
+     "run": "uv tool install python-cc",
+     "exit_code": 1,
+     "timed_out": false,
+     "seconds": 2.5,
+     "stdout": "",
+     "stderr": "Downloading cpython-3.14.7-linux-x86_64-gnu (download) (34.2MiB)\n Downloaded cpython-3.14.7-linux-x86_64-gnu (download)\nResolved 10 packages in 423ms\n   Building python-cc==0.1.7\nDownloading black (1.9MiB)\nDownloading llvmlite (53.7MiB)\n Downloaded black\n Downloaded llvmlite\n  \u00d7 Failed to build `python-cc==0.1.7`\n  \u251c\u2500\u25b6 The build backend returned an error\n  \u2570\u2500\u25b6 Call to `hatchling.build.build_wheel` failed (exit status: 1)\n\n      [stderr]\n      discarding libpy_runtime_pcc_py.a: target stamp\n      linux:x86_64:x86_64-linux-gnu != linux:x86_64:x86_64-unknown-linux-gnu\n      make is not on PATH; cannot pre-build runtime\n      pcc runtime build with --backend=self failed; retrying with\n      --backend=llvm (clang will be invoked)\n      make is not on PATH; cannot pre-build runtime\n      Traceback (most recent call last):\n        File \"<string>\", line 11, in <module>\n          wheel_filename =\n      backend.build_wheel(__import__(\"os\").fsdecode(b\"/home/newcomer/.cache/uv/builds-v0/.tmpKRGfVS\"),\n      {}, None)\n        File\n      \"/home/newcomer/.cache/uv/builds-v0/.tmpPxJQdQ/lib/python3.14/site-packages/hatchling/build.py\",\n      line 58, in build_wheel\n          return os.path.basename(next(builder.build(directory=wheel_directory,\n      versions=[\"standard\"])))\n      \n      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        File\n      \"/home/newcomer/.cache/uv/builds-v0/.tmpPxJQdQ/lib/python3.14/site-packages/hatchling/builders/plugin/interface.py\",\n      line 158, in build\n          build_hook.initialize(version, build_data)\n          ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n        File\n      \"/home/newcomer/.cache/uv/sdists-v9/pypi/python-cc/0.1.7/D9qaQuulIlhYrqpj/src/hatch_build.py\",\n      line 118, in initialize\n          raise RuntimeError(\n          ...<2 lines>...\n          )\n      RuntimeError: pcc runtime archive build failed; refusing to publish a\n      wheel without pcc/py_runtime/libpy_runtime_pcc_py.a\n\n\nhint: Build failures usually indicate a problem with the package or the build environment\n",
+     "pipe_codes": [
+      1
+     ]
+    }
+   ],
+   "failed_step": 0,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "uv",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.cache\n.local\n.profile\n"
+   },
+   "commits": []
+  }
+ ]
+}

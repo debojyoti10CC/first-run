@@ -26,12 +26,19 @@ PACKAGE_MANAGERS = {"npm", "npx", "pip", "pip3", "cargo", "go"}
 CAPABILITIES = {
     "docker_socket": re.compile(r"docker daemon|docker\.sock|docker api at", re.I),
     "display": re.compile(r"no display|cannot open display|no available video device|couldn't connect to display|\$DISPLAY", re.I),
-    "gpu": re.compile(r"no nvidia|nvidia driver|cuda.*(not available|no device)", re.I),
+    "gpu": re.compile(r"no nvidia|nvidia driver|cuda.*(not available|no device)|lib(?:cuda|nvidia)[\w.-]*\.so", re.I),
     "systemd": re.compile(r"not been booted with systemd|failed to connect to bus|systemctl\b.*(?:ENOENT|not found|failed)", re.I),
     "kvm": re.compile(r"/dev/kvm", re.I),
 }
 # Stock Ubuntu and Debian refuse `pip install` outside a virtual environment. Other Pythons allow it.
 PIP_REFUSED_RE = re.compile(r"externally[- ]managed[- ]environment|See PEP 668", re.I)
+NO_MEMORY_RE = re.compile(r"heap out of memory|reached heap limit|cannot allocate memory|killed signal terminated|MemoryError", re.I)
+BUSY_RE = re.compile(r"too many requests|rate limit(?:ed| exceeded)|\b(?:HTTP|error|code|status)\W{0,3}(?:E?429|E?50[234])\b", re.I)
+# What the output says is missing. The guide is only to blame when its own command names that thing.
+MISSING_RES = [re.compile(p, re.I) for p in (
+    r"no such file or directory: '([^']+)'", r"([^\s:'\"]+)'?: (?:cannot open: )?no such file or directory",
+    r"can't open file '([^']+)'", r"missing script:? \"?([\w:.-]+)", r"no rule to make target [`']([^']+)'",
+    r"cannot find module '([^']+)'")]
 LOCAL_ADDRESS_RE = re.compile(r"localhost|127\.0\.0\.1|0\.0\.0\.0|\[?::1\]?", re.I)
 STOPPED = {"disk_limit": "The machine ran out of disk.", "output_limit": "The step printed more than we allow.",
            "machine_died": "The machine died during the step."}
@@ -59,6 +66,17 @@ def _kind(a: dict) -> tuple:
     return ("other", s["exit_code"])
 
 
+def _guide_names_it(step: dict) -> bool:
+    """Does the guide's own command name the thing that is missing? A file some script wanted is another matter."""
+    text, run = _text(step), step["run"]
+    if re.search(r"enoent.*package\.json", text, re.I) and re.search(r"\b(?:npm|npx|yarn|pnpm|bun)\b", run):
+        return True
+    if re.search(r"does not appear to be a python project", text, re.I) and re.search(r"\bpip3? install\b", run):
+        return True
+    names = {m.rstrip("/").rsplit("/", 1)[-1] for rx in MISSING_RES for m in rx.findall(text)}
+    return any(n and re.search(rf"(?<![\w.-]){re.escape(n)}(?![\w-])", run) for n in names)
+
+
 def _canaries_up(p: dict) -> int:
     return sum(c["curl_exit"] == 0 and c["http"] < 500 for c in p["canaries"])
 
@@ -70,7 +88,10 @@ def _target_state(a: dict) -> str:
     """
     p, run = a["probes"], a["steps"][a["failed_step"]]["run"]
     states = []
-    for rnd in p["targets"]:
+    # `git+https://host/repo.git@main` is not a web address. Early recordings probed it as one.
+    rounds = [[t for t in rnd if not re.search(r"git\+" + re.escape(t["url"]), run) or not re.search(r"@[^/]*$|#", t["url"])]
+              for rnd in p["targets"]]
+    for rnd in rounds:
         for t in rnd:
             # The first recorded runs have no source.
             ours = t["source"] == "guide" if t.get("source") else t["url"] in run
@@ -83,8 +104,8 @@ def _target_state(a: dict) -> str:
     if not states:
         return "none"
     # A mixed answer between the two rounds is not proof of a dead link.
-    n = len(p["targets"][0])
-    if any(all(states[r * n + i] == "dead" for r in range(len(p["targets"]))) for i in range(n)):
+    n = len(rounds[0])
+    if any(all(states[r * n + i] == "dead" for r in range(len(rounds))) for i in range(n)):
         return "dead"
     return "unreachable" if "unreachable" in states or "dead" in states else "alive"
 
@@ -185,10 +206,24 @@ def classify(attempts: list[dict], stated_prereqs: list[str]) -> dict:
             return say("network", "One needed site did not answer. That could be an outage.")
         return say("unclear", "Network-looking error, but every address we checked was fine.")
 
-    # 6. The same local error on two different machines.
+    # 6. The same local error on two different machines, once other causes are out of the way.
     if any(map(got_past, others)):
         return say("sandbox_difference", "Passed on another kind of machine, so it depends on the setup.")
+    here = [a for a in attempts if a["failed_step"] == step]
+    if any(NO_MEMORY_RE.search(_text(a["steps"][step])) for a in here):
+        return say("sandbox_difference", "The output says it ran out of memory.")
+    if any(BUSY_RE.search(_text(a["steps"][step])) for a in here):
+        return say("network", "A site it needed was busy or refused to answer.")
+    named = all(_guide_names_it(a["steps"][step]) for a in here)
+    # `cd services` fails the same way with or without a network. A command with an address in it may not.
+    local = kind[0] == "file_missing" and named and not re.search(r"https?://", here[0]["steps"][step]["run"])
+    if not local and any(_canaries_up(a["probes"]) <= len(a["probes"]["canaries"]) // 2 for a in here):
+        return say("network", "Well-known sites were unreachable at that moment, so we can't judge the guide.")
+    if not local and any(_target_state(a) == "unreachable" for a in here):
+        return say("network", "One needed site did not answer. That could be an outage.")
     if kind[0] == "file_missing" and all(a["failed_step"] == step and _kind(a) == kind for a in others):
+        if not named:
+            return say("unclear", "A file is missing on every machine, but the guide's command doesn't name it. It could be a bug in the project.")
         return say("docs_wrong", "The guide points at something that is not there, on every machine we tried.")
     if all(a["failed_step"] == step and _target_state(a) == "dead" for a in attempts):
         # `curl dead-link | sh` without -f feeds a 404 page to the shell, so no network text appears.

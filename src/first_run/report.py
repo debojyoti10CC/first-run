@@ -87,7 +87,7 @@ def issue_draft(r: dict) -> str:
     if claim:
         out += ["", "Output:", "", _fence(claim["evidence"]["quote"])]
     if r["fix"] and r["proven"]:
-        out += ["", "This change made it work. I ran the edited guide again from clean on two kinds of machine:", "",
+        out += ["", "With this change, the edited step and everything before it ran without errors, from clean, on two kinds of machine:", "",
                 _fence(diff(r["fix"]), "diff")]
         if r["fix"].get("source"):
             out += ["", f"Source for the new address: {plain(r['fix']['source'])}"]

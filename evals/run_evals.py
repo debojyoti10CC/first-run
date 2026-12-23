@@ -131,7 +131,7 @@ def table(result: dict) -> str:
         return f"{part} of {whole}" if whole else "none to score"
 
     who_is = {"hand_plan": "First Run rules, hand-made plan", "baseline": "Baseline, any non-zero exit", "agent": "Whole agent, its own plan"}
-    out = ["| Group | What | Cases | Missing | Right verdict | Missed docs bugs | False alarms | Said unclear | Right step | Answers hand-checked |",
+    out = ["| Group | What | Cases | Missing | Right verdict | Missed docs bugs | False alarms | Said unclear | Right step | Logs checked by Claude, not a person |",
            "|---|---|---|---|---|---|---|---|---|---|"]
     for g, by in result["by_group"].items():
         for who, s in by.items():

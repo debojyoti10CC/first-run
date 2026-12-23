@@ -20,7 +20,8 @@ KEYS = ("id", "repo", "sha", "guide", "started", "finished", "model", "verdict",
 SUMMARY = ("id", "repo", "guide", "started", "verdict", "proven", "test_data")
 VERDICTS = {"ok", "docs_wrong", "sandbox_difference", "network", "unclear"}
 MAX_BYTES = 10_000_000
-SECRET_RE = re.compile(r"gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|sk-[A-Za-z0-9_-]{20,}|AIza[\w-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY")
+SECRET_RE = re.compile(r"gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|sk-[A-Za-z0-9_-]{20,}|AIza[\w-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY"
+                       r"|gsk_\w{16,}|hf_[A-Za-z0-9]{20,}|npm_[A-Za-z0-9]{20,}|AKIA[A-Z0-9]{16}")
 
 
 def read_report(runs: Path, run_id: str, test_data: bool = False) -> dict:

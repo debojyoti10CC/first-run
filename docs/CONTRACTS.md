@@ -60,3 +60,10 @@ Code drops any claim whose quote is not in the cited output, or whose exit code 
 with `.set(key, value)`. Kinds: AGENT, CHAIN, TOOL, LLM, GUARDRAIL, EVALUATOR.
 The `follow` workflow is a `workflow_dispatch` with inputs `run_id` (letters, digits, dashes) and `plan_b64`,
 and uploads an artifact named `evidence-<run_id>` holding `evidence.json`.
+
+## Fields added while building
+- Plan: `skipped`, a list of `{"line", "why"}` for commands left out on purpose. `run` may hold several lines.
+- Report: `tried` (each fix with `result`: refused, failed, unclear or worked), `ignored_text` (text in the guide that
+  talks to an AI), `notes`.
+- Claim evidence: `exit_code`. Fix: optional `source`, where a new address was found.
+- `rounds[i].fix` is the fix tested in that round. It is null for the first round.

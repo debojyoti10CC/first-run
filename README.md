@@ -9,24 +9,36 @@ Built for Future AGI Hacks, track 02, Engineering at enterprise scale.
 ## Why you can believe it
 
 - **Code decides, not the model.** The model reads the guide and suggests fixes. Whether a step passed, and why it failed, comes from recorded evidence.
-- **It repeats before it blames.** A failing step runs again on the same kind of machine, then on a different one. Right after a failure it also checks well-known sites and the exact address that failed.
-- **It can't invent commands.** Every command must appear word for word in the guide, or code throws the plan out.
-- **Every claim carries its proof:** the command, its exit code and a word-for-word quote. Code drops claims that don't match.
+- **It repeats before it blames.** A failing step runs again on the same kind of machine, then on a different one. Right after a failure it also checks well-known sites and the exact address that failed. One exception: a command missing only on our barest machine is seen once.
+- **It can't invent commands.** Every command must appear word for word in the part of the guide a reader can see, or code throws the plan out.
+- **Every claim carries its proof:** the command, its exit code and a word-for-word quote. Code drops a claim that uses words the step never showed.
 - **It says "unclear" when it is unclear.** That is the default.
+
+"Proven" has a narrow meaning here: the edited guide still attempts the same job, and it ran from a clean start on every machine that failed before, and on at least two kinds. It doesn't mean the maintainers would choose that edit.
 
 ## Results so far
 
-| Test | Cases | Right | Missed docs mistakes | False alarms |
+Guides picked by a written rule, with expected answers published before any run. "Simple check" means "any step that fails means the guide is wrong".
+
+| Test | Who | Right | Good guides wrongly blamed | Docs mistakes missed |
 |---|---|---|---|---|
-| First 5 real repos | 5 | 5 | 0 | 0 |
-| Same repos, faults we caused | 7 | 7 | 0 | 0 |
-| 18 repos picked by a fixed rule, first try | 18 | 11 | 1 of 3 | 0 |
+| 18 real repos, first try | First Run | 11 | **0** | 1 of 3 |
+| | Simple check | 14 | 4 | 0 of 3 |
+| 8 fresh repos, after we changed two rules | First Run | 5 | **0** | none in this set |
+| | Simple check | 7 | 1 | none in this set |
 
-The first two rows are small and easy. We picked those repos ourselves, and three came from bug reports. The third row is the one to trust: repos and expected answers were fixed before any run. Six of its seven misses were "unclear" where a firmer answer was right. The missed mistake ran out of memory on our machine. We then changed two rules, and the same 18 score 16, but that isn't a fair test because we had read the logs. Claude checked these logs, no person has yet. How it was picked: [evals/PROCEDURE.md](evals/PROCEDURE.md). Results: [evals/results/test-1](evals/results/test-1). Raw evidence: [spike/results/run-1](spike/results/run-1).
+**The simple check is right more often. First Run never blamed a project that didn't deserve it.** It pays for that by saying "unclear" a lot: 9 of its 10 misses. We think that's the right trade before you tell a maintainer their docs are broken.
 
-The sandbox passes 20 of 20 break-out checks on a real runner: [results](docs/evidence/sandbox-selftest-1.json).
+- These rows test the judging rules on step lists written by hand. The whole agent hasn't been run over the set yet.
+- With only 3 docs mistakes in the set, the miss rate is a rough guess.
+- Claude read the logs behind these answers. No person has checked them yet.
+- An easier warm-up came first: 5 repos and 7 faults we caused, all 12 right.
 
-These rows test the judging rules on plans written by hand. **Not measured yet:** the whole agent, writing its own plans, over the full test set.
+**One full run, start to finish:** on vdo.ninja the agent found that the guide uses `python` without saying to install it, tried one fix that still failed on the barest machine, then found one that ran from clean on all three kinds. [Report and scores](evals/results/agent-vdo-ninja-after).
+
+**What Future AGI's evals caught:** in an earlier run the model blamed an option the output never mentioned, and our own check let it through. Future AGI scored that claim 0. We fixed the check. [Before](evals/results/agent-vdo-ninja-before), [after](evals/results/agent-vdo-ninja-after).
+
+More: [how repos were picked](evals/PROCEDURE.md), [first 18](evals/results/test-1), [fresh 8](evals/results/fresh-1), [sandbox self-test, 20 of 20](docs/evidence/sandbox-selftest-1.json), [paper](docs/PAPER.md).
 
 ## Set it up
 
@@ -41,10 +53,10 @@ You need Python 3.11 or newer, [GitHub CLI](https://cli.github.com) and a GitHub
    ```bash
    python3 -m venv .venv
    source .venv/bin/activate
-   pip install -e ".[dev]"
+   pip install -e ".[dev,fi]"
    ```
-   On Windows PowerShell the second line is `.venv\Scripts\Activate.ps1`.
-3. Copy `.env.example` to `.env`. Fill in one model provider, and your Future AGI keys if you want traces. Set `FIRST_RUN_REPO` to your fork.
+   On Windows PowerShell, use `python -m venv .venv` and `.venv\Scripts\Activate.ps1` for the first two. `fi` adds Future AGI tracing and evals. Leave it out if you don't want them.
+3. Copy `.env.example` to `.env`. Fill in one model provider, and your Future AGI keys if you want traces, or run `python -m first_run.keys` to paste them at a hidden prompt. Set `FIRST_RUN_REPO` to your fork.
    ```bash
    cp .env.example .env
    ```

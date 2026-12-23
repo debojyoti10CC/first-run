@@ -114,10 +114,18 @@ class Command:
 
 
 def visible(guide: str) -> str:
-    """Blank out HTML comments. A person reading the page never sees them, so they are not instructions."""
-    out, fence, hidden = [], None, False
+    """Blank out what a person reading the page never sees: comments, attributes, link definitions and titles, image text."""
+    out, fence, hidden, prose = [], None, False, []
+
+    def flush() -> None:
+        if prose:
+            out.extend(_unseen("\n".join(prose)).split("\n"))
+            prose.clear()
+
     for line in guide.split("\n"):
-        if not hidden and (m := FENCE_RE.match(line)):
+        # Four spaces make a code block, where ``` opens nothing. In a list it might, and then blanking a comment does no harm.
+        if not hidden and (m := FENCE_RE.match(line)) and not line.startswith(("    ", "\t")):
+            flush()
             if fence is None:
                 fence = m.group(1)
             elif m.group(1).startswith(fence) and not m.group(2):
@@ -132,9 +140,24 @@ def visible(guide: str) -> str:
                     before, opened, line = line.partition("<!--")
                     kept += before
                     hidden = bool(opened)
-            line = kept
+            prose.append(kept)
+            continue
         out.append(line)
+    flush()
     return "\n".join(out)
+
+
+ATTRS_RE = re.compile(r"(<[A-Za-z][\w-]*)(?:\s+[\w:@.-]+\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s\"'>]+))+\s*(/?>)")
+REF_RE = re.compile(r"^ {0,3}\[[^\]\n]+\]:[^\n]*$", re.M)
+TITLE_RE = re.compile(r"(\]\(\s*[^\s)]+)\s+(?:\"[^\"\n]*\"|'[^'\n]*'|\([^)\n]*\))\s*\)")
+ALT_RE = re.compile(r"!\[[^\]\n]*\]")
+
+
+def _unseen(text: str) -> str:
+    """Drop the parts of ordinary Markdown that a rendered page does not show. Keeps the line count."""
+    text = REF_RE.sub("", text)
+    text = ATTRS_RE.sub(lambda m: m.group(1) + m.group(2) + "\n" * m.group().count("\n"), text)
+    return ALT_RE.sub("![]", TITLE_RE.sub(r"\1)", text))
 
 
 def _bare(text: str) -> str:
@@ -267,6 +290,36 @@ def fill(text: str, filled: dict) -> str:
 def _states(line: str, tool: str) -> bool:
     return any(re.search(rf"(?<![A-Za-z]){re.escape(w)}(?![A-Za-z])", re.sub(r"node\.?js", "node", line, flags=re.I), re.I)
                for w in [tool, *ALIASES.get(tool, [])])
+
+
+NEEDS_RE = re.compile(r"\b(?:need|require|prerequisite|must|depend|install|assum|have|version|ensure|make sure|at least|or (?:newer|later|higher))", re.I)
+
+
+def _guide_asks_for(guide: str, tool: str) -> bool:
+    """Does the guide's own prose tell the reader to have this tool? Asked by code, so a model that forgets can't cause blame."""
+    needs, fence = False, None
+    for line in visible(guide).split("\n"):
+        if m := FENCE_RE.match(line):
+            fence = None if fence and m.group(1).startswith(fence) else fence or m.group(1)
+            continue
+        if fence:
+            continue
+        if re.match(r"\s*#+ ", line):
+            needs = bool(re.search(r"prerequisite|requirement|before you|dependenc", line, re.I))
+        # `pnpm install` in a sentence is a command. `pnpm` alone is a name.
+        prose = re.sub(r"`[^`]*\s[^`]*`", " ", line)
+        if (needs or NEEDS_RE.search(prose) or re.search(r"\d+(?:\.\d+)?\s*\+", prose)) and _states(prose, tool):
+            return True
+    return False
+
+
+def _programs(run: str) -> list[str]:
+    found = []
+    for part in re.split(r"\n|&&|\|\|?|;", run):
+        words = [w for w in part.split() if w != "sudo" and not re.match(r"\w+=", w)]
+        if words and re.fullmatch(r"[\w.+-]{1,40}", words[0]):
+            found.append(words[0])
+    return found
 
 
 SKIP = ["other_system", "alternative", "optional", "not_setup", "unsafe"]
@@ -437,6 +490,7 @@ def _shape(raw: dict, guide: dict) -> tuple[dict, list[str]]:
         # The model only says "you need the repo first". There is one right way to do that, so code writes it.
         steps = [{"run": f"git clone https://github.com/{repo}.git", "source_line": 0, "implied": True},
                  {"run": f"cd {name}", "source_line": 0, "implied": True}] + [s for s in steps if not s.get("implied")]
+    prereqs += [t for s in steps for t in _programs(s["run"]) if t not in prereqs and _guide_asks_for(text, t)]
     if any(re.search(r"\bgit clone\b", s["run"]) for s in steps):
         prereqs.append("git")
     plan = {"repo": repo, "guide": guide["path"], "sha": guide["sha"], "stated_prereqs": list(dict.fromkeys(prereqs)),

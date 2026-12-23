@@ -13,6 +13,17 @@ MAX_ATTEMPTS = 9
 MIN_QUOTE = 8
 
 
+# Words a claim may use freely. Anything else has to be in the command or its output.
+PLAIN = set("""a an and are as at be because been but by can cannot could did didn't do does doesn't don't due during each error
+errors even every exist existing exists exit exited code codes fail failed failing fails failure file files folder folders directory
+command commands executable binary for found from gave give guide had has have here if in indicates install installed installing
+into is isn't it its line machine machines means message missing no nor not of on one or output package packages path points
+present program project readme referenced refers repo repository required requires returned returning run running runs says
+shell shows since so step steps stopped system that the their them then there therefore this to tool tools tried tries trying
+unable unavailable up used uses using was wasn't were when where which while with within without absent available clean
+calls causing cause ended ran time b c environment expected following get same script setup status""".split())
+
+
 class BadEvidence(ValueError):
     pass
 
@@ -35,7 +46,13 @@ def _int(v, low=-1, high=2**31) -> bool:
 
 
 def _text(v, limit=MAX_TEXT) -> bool:
-    return isinstance(v, str) and len(v) <= limit
+    if not isinstance(v, str) or len(v) > limit:
+        return False
+    try:
+        v.encode("utf-8")
+    except UnicodeEncodeError:  # half a character, which can't be saved
+        return False
+    return True
 
 
 def _list(v, limit) -> bool:
@@ -120,7 +137,8 @@ def proof(evidence: dict, upto: int, failed_on: set[str]) -> tuple[bool, str]:
     and on two kinds of machine at least? One failed attempt is enough to say no for that kind."""
     good, bad = set(), {}
     for a in evidence["attempts"]:
-        if len(a["steps"]) > upto and all(map(step_ok, a["steps"][:upto + 1])) and a["failed_step"] not in range(upto + 1):
+        stale = any(n.startswith("answered_before_start") for s in a["steps"][:upto + 1] for n in s.get("notes", []))
+        if not stale and len(a["steps"]) > upto and all(map(step_ok, a["steps"][:upto + 1])) and a["failed_step"] not in range(upto + 1):
             good.add(a["machine"])
         else:
             bad.setdefault(a["machine"], len(a["steps"]))
@@ -154,6 +172,11 @@ def claim_problem(claim: dict, rounds: list[dict]) -> str | None:
     for option in re.findall(r"(?<![\w-])--[a-z][\w-]*", text):
         if option not in step["stdout"] and option not in step["stderr"]:
             return f"it blames {option[:60]!r}, which the output never mentions"
+    shown = (step["run"] + "\n" + step["stdout"] + "\n" + step["stderr"]).lower()
+    for word in re.findall(r"[^\W_][\w.'\u2019/+-]*", text.lower()):
+        word = word.replace("\u2019", "'").strip(".'/+-").removesuffix("'s")
+        if word not in PLAIN and not (word.isdigit() and int(word) in (e["step"] + 1, e["exit_code"])) and word not in shown:
+            return f"it says {word[:60]!r}, which that step never showed"
     for named in names:
         if named not in step["run"] and named not in step["stdout"] and named not in step["stderr"]:
             return f"it names {named[:60]!r}, which that step never showed"

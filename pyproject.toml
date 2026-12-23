@@ -7,6 +7,7 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+fi = ["fi-instrumentation-otel>=1.5", "ai-evaluation>=1.0.2"]
 
 [build-system]
 requires = ["setuptools>=75"]

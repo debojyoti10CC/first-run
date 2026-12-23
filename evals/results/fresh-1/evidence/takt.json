@@ -1,0 +1,196 @@
+{
+ "run_id": "fresh-1-takt",
+ "repo": "nrslib/takt",
+ "stated_prereqs": [
+  "node",
+  "git"
+ ],
+ "attempts": [
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "npm install -g takt",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 12.7,
+     "stdout": "\nadded 82 packages in 12s\n",
+     "stderr": "npm warn deprecated @opentelemetry/sdk-trace-node@2.11.0: Use @opentelemetry/sdk-trace package\nnpm warn deprecated @opentelemetry/propagator-jaeger@2.11.0: Package no longer supported. See https://github.com/open-telemetry/opentelemetry-js/pull/7077\nnpm warn deprecated @opentelemetry/sdk-trace-base@2.11.0: Use @opentelemetry/sdk-trace package\nnpm warn deprecated @opentelemetry/sdk-trace-base@2.11.0: Use @opentelemetry/sdk-trace package\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   takt@0.82.0 (postinstall: node -e \"const fs = require('node:fs'); if (fs.existsSync('patches/ink+7.1.1.patch') && fs.existsSync('node_modules/patch-package/index.js')) require('node:child_process').execSync('npm run patch:dependencies', {stdio: 'inherit'});\")\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install -g --allow-scripts=takt` to allow these scripts once, or `npm config set allow-scripts=takt --location=user` to allow them for all global installs.\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "takt install claude-sdk",
+     "exit_code": 1,
+     "timed_out": false,
+     "seconds": 0.6,
+     "stdout": "[ERROR] Global and project configuration directories resolve to the same path: /home/newcomer/.takt. Set TAKT_CONFIG_DIR to a different directory. [takt 0.82.0]\n",
+     "stderr": "",
+     "pipe_codes": [
+      1
+     ]
+    }
+   ],
+   "failed_step": 1,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "takt",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.npm\n.npm-global\n.profile\n"
+   },
+   "commits": []
+  },
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "npm install -g takt",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 12.4,
+     "stdout": "\nadded 82 packages in 12s\n",
+     "stderr": "npm warn deprecated @opentelemetry/sdk-trace-node@2.11.0: Use @opentelemetry/sdk-trace package\nnpm warn deprecated @opentelemetry/propagator-jaeger@2.11.0: Package no longer supported. See https://github.com/open-telemetry/opentelemetry-js/pull/7077\nnpm warn deprecated @opentelemetry/sdk-trace-base@2.11.0: Use @opentelemetry/sdk-trace package\nnpm warn deprecated @opentelemetry/sdk-trace-base@2.11.0: Use @opentelemetry/sdk-trace package\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   takt@0.82.0 (postinstall: node -e \"const fs = require('node:fs'); if (fs.existsSync('patches/ink+7.1.1.patch') && fs.existsSync('node_modules/patch-package/index.js')) require('node:child_process').execSync('npm run patch:dependencies', {stdio: 'inherit'});\")\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install -g --allow-scripts=takt` to allow these scripts once, or `npm config set allow-scripts=takt --location=user` to allow them for all global installs.\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "takt install claude-sdk",
+     "exit_code": 1,
+     "timed_out": false,
+     "seconds": 0.5,
+     "stdout": "[ERROR] Global and project configuration directories resolve to the same path: /home/newcomer/.takt. Set TAKT_CONFIG_DIR to a different directory. [takt 0.82.0]\n",
+     "stderr": "",
+     "pipe_codes": [
+      1
+     ]
+    }
+   ],
+   "failed_step": 1,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "takt",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.npm\n.npm-global\n.profile\n"
+   },
+   "commits": []
+  },
+  {
+   "machine": "b",
+   "steps": [
+    {
+     "run": "npm install -g takt",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 12.5,
+     "stdout": "\nadded 82 packages in 12s\n\n71 packages are looking for funding\n  run `npm fund` for details\n",
+     "stderr": "npm warn deprecated @opentelemetry/sdk-trace-node@2.11.0: Use @opentelemetry/sdk-trace package\nnpm warn deprecated @opentelemetry/propagator-jaeger@2.11.0: Package no longer supported. See https://github.com/open-telemetry/opentelemetry-js/pull/7077\nnpm warn deprecated @opentelemetry/sdk-trace-base@2.11.0: Use @opentelemetry/sdk-trace package\nnpm warn deprecated @opentelemetry/sdk-trace-base@2.11.0: Use @opentelemetry/sdk-trace package\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "takt install claude-sdk",
+     "exit_code": 1,
+     "timed_out": false,
+     "seconds": 0.6,
+     "stdout": "[ERROR] Global and project configuration directories resolve to the same path: /home/newcomer/.takt. Set TAKT_CONFIG_DIR to a different directory. [takt 0.82.0]\n",
+     "stderr": "",
+     "pipe_codes": [
+      1
+     ]
+    }
+   ],
+   "failed_step": 1,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "takt",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.npm\n.npm-global\n.profile\n"
+   },
+   "commits": []
+  }
+ ]
+}

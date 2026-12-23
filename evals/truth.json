@@ -392,7 +392,13 @@
   "needs": [],
   "confidence": "high",
   "why": "Released package, installed with the tool the guide names. Needs Python 3.13, which uv fetches itself.",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "fresh-1",
+   "note": "The package builds on machine a but its own build fails on b and c. Looks like a packaging bug, not a guide mistake. Expected answer kept, so our 'unclear' counts as wrong."
+  }
  },
  "ludwig": {
   "repo": "ludwig-ai/ludwig",
@@ -403,7 +409,13 @@
   "needs": [],
   "confidence": "medium",
   "why": "Released package. Needs Python 3.12, which machines a and b have. Big download, so it could hit the time limit.",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "fresh-1",
+   "note": "Passed on both full machines. Any failure was only on bare machine c: stock Ubuntu's pip rule, or npm not being there."
+  }
  },
  "pyvista": {
   "repo": "pyvista/pyvista",
@@ -414,7 +426,13 @@
   "needs": [],
   "confidence": "high",
   "why": "Released package with wheels.",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "fresh-1",
+   "note": "Passed on both full machines. Any failure was only on bare machine c: stock Ubuntu's pip rule, or npm not being there."
+  }
  },
  "pixelbolt": {
   "repo": "skulitom/Pixelbolt",
@@ -425,7 +443,13 @@
   "needs": [],
   "confidence": "medium",
   "why": "No dependencies. The second command reads what the first one made.",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "fresh-1",
+   "note": "Passed on both full machines. Any failure was only on bare machine c: stock Ubuntu's pip rule, or npm not being there."
+  }
  },
  "takt": {
   "repo": "nrslib/takt",
@@ -436,7 +460,13 @@
   "needs": [],
   "confidence": "medium",
   "why": "Node 22.22 or newer is stated. Later steps need an AI provider, so the plan stops here.",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "fresh-1",
+   "note": "Fails because we start in the home folder, where its global and project settings collide. Our set-up. Expected answer kept, so our 'unclear' counts as wrong."
+  }
  },
  "jev-job-search": {
   "repo": "qbeka/jev-job-search",
@@ -447,7 +477,13 @@
   "needs": [],
   "confidence": "medium",
   "why": "Later steps need a paid key and Chrome, so the plan stops at the install.",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "fresh-1",
+   "note": "Passed on both full machines. Any failure was only on bare machine c: stock Ubuntu's pip rule, or npm not being there."
+  }
  },
  "ember-cli": {
   "repo": "ember-cli/ember-cli",
@@ -458,7 +494,13 @@
   "needs": [],
   "confidence": "high",
   "why": "Released package. The guide never mentions Node, but npm says it.",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "fresh-1",
+   "note": "Passed on both full machines. Any failure was only on bare machine c: stock Ubuntu's pip rule, or npm not being there."
+  }
  },
  "gods-eye-view": {
   "repo": "bilawalsidhu/gods-eye-view",
@@ -469,6 +511,12 @@
   "needs": [],
   "confidence": "medium",
   "why": "Says it needs no keys. Node 24 is stated and machine b has 22, so b may stop at the doctor.",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "fresh-1",
+   "note": "Its doctor refuses Node 22 on machine b. The guide states Node 24. Expected answer kept, so our 'unclear' counts as wrong."
+  }
  }
 }
