@@ -16,4 +16,7 @@ Record real runs only. If a cloud run takes minutes, cut the wait and say so on 
 | 2:30 | Results table, misses included | On 26 real repos the whole agent got 12 right. Nearly all the rest came out unclear, and it missed one real mistake. It blamed one good project, and we fixed why. Calling every failure a docs bug gets more right, but blames 5 good projects. |
 | 2:45 | Repo link | It's called First Run. |
 
+The free Groq plan allows 200,000 tokens a day. One run uses about 5,000 to 15,000, and a used-up limit takes hours to refill. Don't run big tests the
+day before recording or the live final.
+
 Before recording: hide `.env`, other tabs, notifications and the account menu.
