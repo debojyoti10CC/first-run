@@ -31,7 +31,7 @@ def _unclear(why: str) -> dict:
     return {"verdict": "unclear", "step": None, "why": why}
 
 
-def judge(plan: dict, evidence: dict) -> dict:
+def judge(plan: dict, evidence: dict, guide: str = "") -> dict:
     """The classifier's verdict, held back when the run did not test what we read."""
     verdict = classify(evidence["attempts"], plan["stated_prereqs"])
     runs = [s["run"] for s in plan["steps"]]
@@ -42,6 +42,12 @@ def judge(plan: dict, evidence: dict) -> dict:
         return dict(_unclear("The project changed between reading the guide and running it."), step=verdict["step"])
     if verdict["verdict"] == "docs_wrong":
         line = plan["steps"][verdict["step"]]["source_line"]
+        # A stand-in we typed ourselves, such as a file name, is not the guide's mistake.
+        ours = [v for v in plan["filled"].values() if v.lower() != plan["repo"].split("/")[0].lower()]
+        if verdict["why"].startswith("The guide points at") and any(v in runs[verdict["step"]] for v in ours):
+            return dict(verdict, verdict="unclear", why="It failed on a name we filled in for the reader, so the guide may be fine.")
+        if verdict["why"].startswith("The guide points at") and (made := planner.reader_writes(guide, runs[verdict["step"]], line)):
+            return dict(verdict, verdict="unclear", why=f"It needs {made}, which the guide seems to leave to the reader to write. We can't do that.")
         if any(k["line"] < line and k["why"] in ("optional", "not_setup") and k.get("moves") for k in plan["skipped"]):
             return dict(verdict, verdict="unclear",
                         why="It failed, but our plan left out an earlier command that changes folder or fetches files.")
@@ -61,7 +67,7 @@ def check(repo: str, guide_path: str | None, model, runner, *, limits: Limits = 
     r = {"id": run_id, "repo": repo, "sha": "", "guide": guide_path or "README.md", "started": _now(), "finished": None,
          "model": model.name, "verdict": _unclear("The run did not finish."), "plan": None, "rounds": [], "fix": None,
          "proven": False, "approval": None, "claims": [], "usage": model.usage, "tried": [], "ignored_text": [], "notes": []}
-    memory = Memory()
+    memory, original = Memory(), ""
 
     def left() -> float:
         return limits.wall_seconds - (time.monotonic() - started)
@@ -78,7 +84,7 @@ def check(repo: str, guide_path: str | None, model, runner, *, limits: Limits = 
             evidence = runner.run(plan, f"{run_id}-r{number}", left())
             s.set("attempts", len(evidence["attempts"]))
         with span("judge", "EVALUATOR", round=number) as s:
-            verdict = judge(plan, evidence)
+            verdict = judge(plan, evidence, original)
             s.set("verdict", verdict["verdict"])
             s.set("why", verdict["why"])
         r["rounds"].append({"plan": plan, "evidence": evidence, "verdict": verdict, "fix": fix})
@@ -142,6 +148,7 @@ def check(repo: str, guide_path: str | None, model, runner, *, limits: Limits = 
             with span("read the guide", "TOOL", repo=repo):
                 guide = fetch(repo, guide_path)
             r["sha"], r["guide"] = guide["sha"], guide["path"]
+            original = guide["text"]
             r["ignored_text"] = planner.text_for_ai(guide["text"])
             with span("plan", "CHAIN", guide=guide["path"], sha=guide["sha"]) as s:
                 plan = planner.make_plan(model, guide)
@@ -150,6 +157,8 @@ def check(repo: str, guide_path: str | None, model, runner, *, limits: Limits = 
             r["plan"] = plan
             first = follow(plan, None)
             r["verdict"] = first["verdict"]
+            if first["verdict"]["verdict"] == "ok" and (later := planner.not_run(plan, guide["text"])):
+                r["notes"].append(f"We stopped before {len(later)} later command{'s' * (len(later) > 1)} in the guide, from line {later[0]}.")
             if first["verdict"]["verdict"] == "docs_wrong":
                 fix_it(guide, plan, first)
         except planner.PlanRejected as e:

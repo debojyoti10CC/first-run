@@ -156,7 +156,26 @@ def visible(guide: str) -> str:
 ATTRS_RE = re.compile(r"(<[A-Za-z][\w-]*)(?:\s+[\w:@.-]+\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s\"'>]+))+\s*(/?>)")
 REF_RE = re.compile(r"^ {0,3}\[[^\]\n]+\]:[^\n]*$", re.M)
 TITLE_RE = re.compile(r"(\]\(\s*[^\s)]+)\s+(?:\"[^\"\n]*\"|'[^'\n]*'|\([^)\n]*\))\s*\)")
-ALT_RE = re.compile(r"!\[[^\]\n]*\]")
+ALT_RE = re.compile(r"!\[[^\[\]\n]*\]")
+FOOTNOTE_RE = re.compile(r"^ {0,3}\[\^[^\]\n]+\]:")
+VOID = set("area base br col embed hr img input link meta source track wbr".split())
+
+
+def _no_footnotes(guide: str) -> str:
+    """GitHub drops a footnote nobody points at. Few guides put a command in one, so none of them count."""
+    out, inside, blank = [], False, False
+    for line in guide.split("\n"):
+        if FOOTNOTE_RE.match(line):
+            inside, blank = True, False
+            line = ""
+        elif inside and line.strip():
+            if re.match(r" {4}|\t", line) or not (blank or FENCE_RE.match(line) or line.lstrip().startswith(("#", "<"))):
+                line = ""
+            else:
+                inside = False
+        blank = not line.strip()
+        out.append(line)
+    return "\n".join(out)
 
 
 def _unseen(text: str) -> str:
@@ -171,15 +190,24 @@ class _Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.text, self.off = [], 0
+        self.gone, self.depth = "", 0  # inside an element marked hidden, and how deep in others of its kind
 
     def handle_starttag(self, tag, attrs):
         self.off += tag in ("script", "style", "template", "title")
+        if self.gone:
+            self.depth += tag == self.gone
+        elif tag not in VOID and any(k == "hidden" or (k == "style" and re.search(r"display\s*:\s*none|visibility\s*:\s*hidden", v or "", re.I))
+                                     for k, v in attrs):
+            self.gone, self.depth = tag, 1
 
     def handle_endtag(self, tag):
         self.off -= tag in ("script", "style", "template", "title") and self.off > 0
+        if tag == self.gone:
+            self.depth -= 1
+            self.gone = self.gone if self.depth else ""
 
     def handle_data(self, data):
-        if not self.off:
+        if not self.off and not self.gone:
             self.text.append(data)
 
 
@@ -187,7 +215,7 @@ class _Page(HTMLParser):
 def shown(guide: str) -> str:
     """The guide as a rendered page, words only. A command that is not in here is hidden from readers."""
     page = _Page()
-    page.feed(MarkdownIt("commonmark", {"html": True, "maxNesting": 20}).render(guide))
+    page.feed(MarkdownIt("commonmark", {"html": True, "maxNesting": 20}).enable("table").render(_no_footnotes(guide)))
     return " ".join(re.sub(r"\\\n\s*(?:> )?", " ", "".join(page.text)).split())
 
 
@@ -306,6 +334,9 @@ ALIASES = {"python3": ["python"], "python": ["python"], "pip": ["pip", "python"]
            "rustc": ["rust"], "psql": ["postgres"], "java": ["java", "jdk"], "javac": ["jdk"], "mvn": ["maven"],
            "docker-compose": ["docker compose", "docker-compose"], "bundle": ["bundler"], "gcc": ["gcc", "c compiler"],
            "sudo": ["sudo", "apt"], "make": ["make"], "g++": ["g++", "c++"]}
+
+
+STAND_IN = re.compile(r"(?:^|/)path/to(?:/|$)|(?:^|[/_.:-])your(?:[/_.-]|$)|(?:^|[/_.-])(?:xxx+|changeme)(?:[/_.-]|$)", re.I)
 
 
 def _is_hole(p: str) -> bool:
@@ -443,6 +474,42 @@ def _locate(cmds: list[Command], guide_lines: list[str], run: str, line: int, fi
     return None, "is on more than one line, and the line given is not one of them" if same else "is not in the guide word for word"
 
 
+KIND = {"yml": "yaml", "py": "python", "js": "javascript", "jsx": "javascript", "mjs": "javascript", "ts": "typescript", "tsx": "typescript",
+        "rs": "rust", "rb": "ruby", "md": "markdown", "sh": "bash", "env": "dotenv", "cfg": "ini", "conf": "ini"}
+
+
+def reader_writes(guide: str, run: str, line: int) -> str | None:
+    """A file in this command that the reader is meant to write: its contents are shown further up, or the guide says to make it."""
+    names = {w.rsplit("/", 1)[-1] for w in re.split(r"[\s='\"]+", run) if re.fullmatch(r"[\w./-]*\w\.[a-z]\w{0,7}", w)}
+    fence = None
+    for n, text in enumerate(visible(guide).split("\n"), 1):
+        if m := FENCE_RE.match(text):
+            if fence is None:
+                fence, lang = m.group(1), m.group(2).lower()
+                for name in names if n < line else ():
+                    ext = name.rsplit(".", 1)[-1]
+                    if lang and lang not in SHELL_LANGS and lang in (ext, KIND.get(ext)) or KIND.get(lang) == ext:
+                        return name
+            elif m.group(1).startswith(fence):
+                fence = None
+        elif fence is None and n < line:
+            for name in names:
+                if re.search(rf"\b(?:creat(?:e|ing)|sav(?:e|ing)|writ(?:e|ing)|put|paste|named|called|make an?)\b[^.]{{0,60}}?{re.escape(name)}", text, re.I):
+                    return name
+    return None
+
+
+FETCHES = re.compile(r"(?:(?:git\s+clone|cd)\s[^&;|\n]*(?:&&|;|\n|$)\s*)+")
+
+
+def not_run(plan: dict, guide: str) -> list[int]:
+    """Lines of setup commands further down the guide that the plan never got to."""
+    lines, last = visible(guide).split("\n"), max(s["source_line"] for s in plan["steps"])
+    runs, listed = {s["run"] for s in plan["steps"]}, {k["line"] for k in plan["skipped"]}
+    return [c.line for c in commands(guide) if c.fenced and c.line > last and c.text.split()[0] in SETUP_WORDS and c.line not in listed
+            and fill(c.text, plan["filled"]) not in runs and not system_of(lines, c.line)]
+
+
 def _guide_clones(cmds: list[Command], name: str, filled: dict) -> bool:
     clones = re.compile(rf"\bgit\s+clone\b.*[/:]{re.escape(name)}(?:\.git)?(?:/|\s|$)", re.I)
     return any(clones.search(fill(c.text, filled)) for c in cmds)
@@ -474,12 +541,12 @@ def check_plan(plan: dict, guide: str, original: str | None = None) -> list[str]
         if s.get("implied"):
             if guide_clones:
                 bad.append(f"step {i} is marked implied, but the guide shows its own clone command, so nothing may be added")
-            elif real_seen or implied_seen >= 2 or run not in allowed_implied[implied_seen]:
+            elif i > implied_seen + 1 or implied_seen >= 2 or run not in allowed_implied[implied_seen]:
                 bad.append(f"step {i} is marked implied, but only a clone of the repo and then a cd into it may be, at the start")
             implied_seen += 1
             s["source_line"] = 0
             continue
-        real_seen = True
+        real_seen = real_seen or not FETCHES.fullmatch(run.strip())
         cmd, why = _locate(cmds, lines, run, s["source_line"], filled)
         if cmd is None:
             bad.append(f"step {i} ({run[:80]!r}) {why}")
@@ -487,8 +554,9 @@ def check_plan(plan: dict, guide: str, original: str | None = None) -> list[str]
         s["run"], s["source_line"] = fill(cmd.text, filled), cmd.line
         if HOLE_RE.search(s["run"]):
             bad.append(f"step {i} still has a placeholder that nobody filled in")
-        elif re.search(r"(?:^|[\s='\"/])path/to/", s["run"]):
-            bad.append(f"step {i} uses a made-up path that stands for the reader's own file. Leave it out and list it in skipped as optional")
+        elif made_up := next((w for w in re.split(r"[\s='\"]+", s["run"]) if STAND_IN.search(w) and not STAND_IN.search(name)), None):
+            bad.append(f"step {i} uses a made-up path or name, {made_up[:60]!r}, that stands for the reader's own. "
+                       "Leave the step out and list it in skipped as optional, or give a value in filled")
         if (cmd.line, cmd.pos) <= last:
             bad.append(f"step {i} is out of order or repeated")
         last = max(last, (cmd.line, cmd.pos))
@@ -500,9 +568,11 @@ def check_plan(plan: dict, guide: str, original: str | None = None) -> list[str]
         if any(len(a) > 100 or not a.isprintable() for a in s.get("answers", [])) or len(s.get("answers", [])) > 10:
             bad.append(f"step {i} has answers that are too long")
     if not bad and not real_seen:
-        shows = next((c for c in cmds if c.fenced and c.text.split()[0] in SETUP_WORDS and not system_of(lines, c.line)), None)
-        return ["the plan only downloads the project and runs nothing from the guide"
-                + (f", which shows line {shows.line} ({shows.text[:60]!r})" if shows else "")]
+        shows = next((c for c in cmds if c.fenced and c.text.split()[0] in SETUP_WORDS and not system_of(lines, c.line)
+                      and not FETCHES.fullmatch(c.text) and not refusal(c.text)), None)
+        if shows or all(s.get("implied") for s in steps):
+            return ["the plan only downloads the project and runs nothing else from the guide"
+                    + (f", which shows line {shows.line} ({shows.text[:60]!r})" if shows else "")]
     if not bad:
         known = {s["source_line"] for s in steps} | {k["line"] for k in plan["skipped"]}
         runs = {s["run"] for s in steps}

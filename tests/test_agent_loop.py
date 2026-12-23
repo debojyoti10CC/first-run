@@ -216,10 +216,16 @@ def test_lanes(tmp_path, monkeypatch):
 def test_bare_machine_gap_needs_proof_on_the_bare_machine(tmp_path):
     no_tool = "line 1: ./start.sh: line 2: make: command not found"
     first = lambda p: passes(p) + [trial("c", p, fail_at=3, err=no_tool, code=127)]
-    add = fix("Start it with `sudo apt install -y make` and `./start.sh up`.", find="Start it with `./start.sh up`.")
-    r = go(tmp_path, FakeModel(reply(), add), FakeRunner(first, passes), fixes=1)
+    # A script that needs make is not the guide using make.
+    assert go(tmp_path, FakeModel(reply()), FakeRunner(first, passes))["verdict"]["verdict"] == "unclear"
+    text = GUIDE.replace("./start.sh up", "make up")
+    steps = reply()
+    steps["steps"][-1]["run"] = "make up"
+    add = fix("Start it with `sudo apt install -y make` and `make up`.", find="Start it with `make up`.")
+    kw = {"text": text}
+    r = go(tmp_path, FakeModel(steps, add), FakeRunner(first, passes), fixes=1, **kw)
     assert r["verdict"]["verdict"] == "docs_wrong" and not r["proven"]
-    r = go(tmp_path, FakeModel(reply(), add), FakeRunner(first, lambda p: passes(p) + [trial("c", p)]))
+    r = go(tmp_path, FakeModel(steps, add), FakeRunner(first, lambda p: passes(p) + [trial("c", p)]), **kw)
     assert r["proven"]
 
 

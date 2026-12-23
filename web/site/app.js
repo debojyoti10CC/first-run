@@ -43,7 +43,7 @@ function headline(r) {
   const { verdict, step } = r.verdict || {};
   const at = Number.isInteger(step) ? ` at step ${step + 1}` : "";
   return {
-    ok: "The docs work from start to finish.",
+    ok: "Every step we ran passed.",
     docs_wrong: `The docs stop working${at}.`,
     network: `The network failed${at}, so this run can't judge the docs.`,
     sandbox_difference: `It stopped${at} because of our machine, not the docs.`,

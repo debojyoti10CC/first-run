@@ -25,7 +25,10 @@ def save(report: dict, runs_dir: Path) -> Path:
 
 
 def load(run_id: str, runs_dir: Path) -> dict:
-    return json.loads((folder(runs_dir, run_id) / "report.json").read_text(encoding="utf-8"))
+    r = json.loads((folder(runs_dir, run_id) / "report.json").read_text(encoding="utf-8"))
+    if not isinstance(r, dict) or not {"repo", "verdict", "rounds"} <= r.keys():
+        raise ValueError("That report is damaged.")
+    return r
 
 
 def plain(text: str) -> str:
@@ -82,12 +85,13 @@ def issue_draft(r: dict) -> str:
     out = ["> **Before you send this:** read the project's contribution guide and its rules on AI-written reports. "
            "Search for an existing issue. Rewrite this in your own words. Nothing has been sent, and this tool can't send it.",
            "", f"# Setup guide: a step in {r['guide']} fails on a clean machine", "",
-           f"I followed `{r['guide']}` at commit `{r['sha']}` from start to finish on clean Linux machines, {len(tries)} times. "
+           f"I followed `{r['guide']}` at commit `{r['sha']}` from the top on clean Linux machines, {len(tries)} times, each until a step failed or the guide ended. "
            f"Step {step + 1} ({where}) failed in {failed} of them:", "", _fence(run["run"], "sh")]
     if claim:
         out += ["", "Output:", "", _fence(claim["evidence"]["quote"])]
     if r["fix"] and r["proven"]:
-        out += ["", "With this change, the edited step and everything before it ran without errors, from clean, on two kinds of machine:", "",
+        kinds = len({a["machine"] for a in r["rounds"][-1]["evidence"]["attempts"]})
+        out += ["", f"With this change, the edited step and everything before it ran without errors, from clean, on {kinds} kinds of machine:", "",
                 _fence(diff(r["fix"]), "diff")]
         if r["fix"].get("source"):
             out += ["", f"Source for the new address: {plain(r['fix']['source'])}"]

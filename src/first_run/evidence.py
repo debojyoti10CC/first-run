@@ -214,8 +214,8 @@ def failure_claims(rounds: list[dict], number: int) -> list[dict]:
         lines = [x for x in (s["stderr"] + "\n" + s["stdout"]).splitlines() if len(x.strip()) >= MIN_QUOTE]
         if lines:
             quote = next((x for x in lines if re.search(r"error|no such|not found|fail|fatal", x, re.I)), lines[-1])
-            code = "ran out of time" if s["exit_code"] is None else f"ended with exit code {s['exit_code']}"
-            out.append({"text": f"On machine {a['machine']}, step {at + 1} failed and {code}.",
+            code = " and ran out of time" if s["timed_out"] else "" if s["exit_code"] is None else f" and ended with exit code {s['exit_code']}"
+            out.append({"text": f"On machine {a['machine']}, step {at + 1} failed{code}.",
                         "evidence": {"round": number, "attempt": i, "step": at, "quote": quote[:400],
                                      "exit_code": s["exit_code"]}})
     return out

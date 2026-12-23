@@ -11,10 +11,10 @@ import re
 import shlex
 
 NETWORK_RE = re.compile(
-    r"could not resolve(?! dependency)|temporary failure in name resolution|name or service not known|"
+    r"could not resolve (?:host|hostname|proxy|address|'[\w-]+(?:\.[\w-]+)+')|temporary failure in name resolution|name or service not known|"
     r"network is unreachable|connection (timed out|refused|reset)|failed to connect|"
     r"max retries exceeded|newconnectionerror|read timed out|connecttimeout|empty reply|"
-    r"getaddrinfo|EAI_AGAIN|ENOTFOUND|ETIMEDOUT|ECONNRESET|temporary failure resolving|"
+    r"getaddrinfo|EAI_AGAIN|(?-i:\bENOTFOUND\b)|ETIMEDOUT|ECONNRESET|temporary failure resolving|"
     r"curl: \((5|6|7|22|28|35|52|56|60)\)|unable to access 'http", re.I)
 LOCAL_FILE_RE = re.compile(
     r"no such file or directory|could not open requirements file|missing script|"
@@ -90,11 +90,33 @@ def _names_path(word: str, path: str) -> bool:
     return path == word or (path.startswith("/") and path.endswith("/" + word))
 
 
-def _guide_names_it(step: dict) -> bool:
+def _runs(run: str, tool: str) -> bool:
+    """Is this program started by the guide's own command, and not by a script behind it?"""
+    for words in _parts(re.sub(r"\$\(|`", "\n", run)):
+        while words and (words[0] in ("sudo", "env", "time", "exec", "npx", "command") or re.match(r"\w+=", words[0]) or words[0].startswith("-")):
+            words = words[1:]
+        if words and words[0] == tool:
+            return True
+    return False
+
+
+def _own_folder(path: str, run: str, cwd: str) -> bool:
+    """Is this package.json the one the step itself reads? One in dist/ or a sub-package is the project's business."""
+    folder = path.rsplit("/", 1)[0] if "/" in path else ""
+    if not folder or not cwd or folder == cwd:
+        return True
+    moves = [w[-1] for w in _parts(run) if w[0] == "cd" and len(w) > 1] + re.findall(r"(?:--prefix|--cwd|--dir|-C)[ =](\S+)", run)
+    return any(folder.endswith("/" + m.strip("./")) for m in moves if m.strip("./"))
+
+
+def _guide_names_it(step: dict, cwd: str = "") -> bool:
     """Does the guide's own command name the thing that is missing? A file some script wanted is another matter."""
     text, run = _text(step), step["run"]
+    if re.search(r"npm (?:error|err!) (?:workspace|in workspace)", text, re.I) and not re.search(r"\s(?:-w|--workspace)\b", run):
+        return False
+    text = "\n".join(x for x in text.splitlines() if not re.match(r"make\[\d+\]:", x))  # a make that make started
     wanted = re.findall(r"open '([^']*package\.json)'", text) or re.findall(r"enoent.*?([^\s']*package\.json)", text, re.I)
-    if wanted and all("node_modules/" not in w for w in wanted) and re.search(r"\b(?:npm|npx|yarn|pnpm|bun)\b", run):
+    if wanted and all("node_modules/" not in w and _own_folder(w, run, cwd) for w in wanted) and re.search(r"\b(?:npm|npx|yarn|pnpm|bun)\b", run):
         return True
     if re.search(r"does not appear to be a python project", text, re.I) and re.search(r"\bpip3? install\b", run):
         return True
@@ -154,6 +176,8 @@ def _missing_tool(attempts: list[dict], tool: str, step: int, stated_prereqs: li
     """A command that is not there. Did the guide tell the reader to have it, and which machines lack it?"""
     if tool in BASE_TOOLS | PACKAGE_MANAGERS or tool in stated_prereqs:
         return "sandbox_difference", f"The guide expects {tool} to be there already. Our machine lacks it."
+    if not any(_runs(a["steps"][step]["run"], tool) for a in attempts if a["failed_step"] == step):
+        return "unclear", f"Something behind this step needs {tool}, which our machines lack. The guide's own command doesn't name it."
     lack = sorted({a["machine"] for a in attempts if a["failed_step"] == step and _kind(a) == ("command_missing", tool)})
     have = sorted({a["machine"] for a in attempts} - set(lack))
     if len(lack) >= 2:
@@ -176,7 +200,7 @@ def _one_odd_machine(attempts: list[dict], bad: dict, stated_prereqs: list[str])
     if ours:
         return {"verdict": "ok", "step": None, "why": f"Every step passed on two kinds of clean machine. Machine {m} "
                                                       f"stopped at step {step + 1} for a reason of its own."}
-    if kind[0] == "command_missing" and bad is attempts[-1]:
+    if kind[0] == "command_missing" and bad is attempts[-1] and _runs(bad["steps"][step]["run"], kind[1]):
         # The barest machine goes last. It holds what the guide asks for and little else.
         return {"verdict": "docs_wrong", "step": step, "why": f"The guide uses {kind[1]} without saying to install it. "
                                                               f"Our other machines had it already. Bare machine {m} did not."}
@@ -256,7 +280,7 @@ def classify(attempts: list[dict], stated_prereqs: list[str]) -> dict:
         return say("sandbox_difference", "The output says it ran out of memory.")
     if any(BUSY_RE.search(_text(a["steps"][step])) for a in here):
         return say("network", "A site it needed was busy or refused to answer.")
-    named = all(_guide_names_it(a["steps"][step]) for a in here)
+    named = all(_guide_names_it(a["steps"][step], a["probes"].get("listing", "").split("\n")[0].strip()) for a in here)
     # `cd services` fails the same way with or without a network. A command with an address in it may not.
     local = kind[0] == "file_missing" and named and not re.search(r"https?://", here[0]["steps"][step]["run"])
     if not local and any(_canaries_up(a["probes"]) <= len(a["probes"]["canaries"]) // 2 for a in here):

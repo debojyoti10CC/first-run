@@ -88,7 +88,7 @@ def test_flapping_404_is_not_called_docs():
 
 
 def test_stated_tool_missing_is_ours_and_unstated_is_docs():
-    f = fail("bash: line 1: docker: command not found", 127)
+    f = fail("bash: line 1: docker: command not found", 127, "docker compose up")
     assert verdict(f, f, f, prereqs=["docker"]) == "sandbox_difference"
     assert verdict(f, f, f) == "docs_wrong"
 
@@ -120,8 +120,10 @@ NO_MAKE = "bash: line 1: make: command not found"
 
 
 def test_tool_missing_on_two_kinds_of_machine_is_docs():
-    f = fail(NO_MAKE, 127)
+    f = fail(NO_MAKE, 127, "sudo make build")
     assert verdict(f, f, good(), f) == "docs_wrong"
+    f = fail(NO_MAKE, 127, "npm run build")
+    assert verdict(f, f, good(), f) == "unclear"
 
 
 def test_tool_missing_on_one_of_two_kinds_is_unclear():
@@ -131,7 +133,7 @@ def test_tool_missing_on_one_of_two_kinds_is_unclear():
 
 @pytest.mark.parametrize("stated, not_installed, want", [([], [], "docs_wrong"), (["make"], [], "ok"), ([], ["make"], "ok")])
 def test_tool_missing_only_on_the_bare_machine(stated, not_installed, want):
-    f = dict(fail(NO_MAKE, 127), prereqs_not_installed=not_installed)
+    f = dict(fail(NO_MAKE, 127, "make"), prereqs_not_installed=not_installed)
     assert verdict(good(), good(), good(), f, prereqs=stated) == want
 
 
@@ -180,7 +182,7 @@ def test_real_evidence_from_run_1(case):
 def test_package_manager_missing_on_the_bare_machine_is_not_a_docs_mistake():
     passed = [dict(good(), machine=m) for m in "aab"]
     for tool, want in (("npm", "ok"), ("pip", "ok"), ("python", "docs_wrong")):
-        bare = fail(f"bash: line 1: {tool}: command not found", 127, machine="c")
+        bare = fail(f"bash: line 1: {tool}: command not found", 127, f"{tool} x", machine="c")
         assert verdict(*passed, bare) == want
 
 

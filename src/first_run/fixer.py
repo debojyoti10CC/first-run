@@ -10,7 +10,7 @@ import urllib.parse
 
 from . import jobs
 from .llm import INT, STR, arr, maybe, obj
-from .planner import (SETUP_WORDS, GuideError, changed_lines, check_plan, commands, fetch_text, fill, numbered,
+from .planner import (FENCE_RE, SETUP_WORDS, SHELL_LANGS, GuideError, changed_lines, check_plan, commands, fetch_text, fill, numbered,
                       refusal, replan, visible)
 
 # One mistake sits in one place. A missing cd, a wrong path or a dead link is a one line fix, and
@@ -181,9 +181,23 @@ def check_fix(fix: dict, guide: dict, plan: dict, step: int, evidence: dict, rea
             kept.remove(s["run"])
         else:
             replaced.append(s["run"])
-    if why := jobs.why_not(replaced, [new_plan["steps"][i]["run"] for i in added], plan["repo"].split("/")[1], guide["files"]):
+    tested = [new_plan["steps"][i]["run"] for i in added]
+    if why := jobs.why_not(replaced, tested, plan["repo"].split("/")[1], guide["files"], sorted(before)):
         raise FixRejected(why)
-    if jobs.only_moves(broken["run"]):  # so the step that uses the folder has to work too
+    # Whatever we call proven must have run. That includes a command in a sentence next to the fix.
+    for c in commands(new):
+        run = fill(c.text, plan["filled"])
+        if first <= c.end and c.line <= new_end and run not in before and run not in tested and (c.block or " " in run or run.startswith("./")):
+            raise FixRejected(f"The new text also shows {run[:80]!r}, which we would not test.")
+    for text in new.split("\n")[first - 1:new_end]:
+        if text in old.split("\n") or any(run in text for run in tested):
+            continue
+        fence = FENCE_RE.match(text)
+        if fence and fence.group(2).lower() not in SHELL_LANGS:
+            raise FixRejected("The new text opens a code block we can't test.")
+        if refusal(text) or TO_SHELL.search(text) or re.search(r"\b(?:sudo|rm|chmod|chown|dd|mv)\s+[-~/]", text):
+            raise FixRejected("The new text tells the reader to run something we would not test.")
+    if jobs.only_moves(broken["run"]) or jobs.installs_elsewhere(replaced, tested):  # so the step that uses it has to work too
         must_pass = min(must_pass + 1, len(new_plan["steps"]) - 1)
     known = visible(old) + "\n" + outputs + "\n" + "\n".join(guide["files"])
     for dotted in re.findall(r"(?<![\w./@-])(?:[\w-]+\.)+[a-z]{2,}(?![\w/])", re.sub(URL_RE, " ", new_part), re.I):
