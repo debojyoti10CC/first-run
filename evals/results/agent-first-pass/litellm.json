@@ -1,0 +1,34 @@
+{
+ "id": "20261223-093801-8561",
+ "repo": "BerriAI/litellm",
+ "sha": "cceab7502816e6f650bb6fc4037e6fddf53cf8b5",
+ "guide": "README.md",
+ "started": "2026-12-23T09:38:01+00:00",
+ "finished": "2026-12-23T09:38:09+00:00",
+ "model": "groq/openai/gpt-oss-120b",
+ "verdict": {
+  "verdict": "unclear",
+  "step": null,
+  "why": "We could not make a plan that matches the guide word for word."
+ },
+ "plan": null,
+ "rounds": [],
+ "fix": null,
+ "proven": false,
+ "approval": null,
+ "claims": [],
+ "usage": {
+  "model_calls": 2,
+  "input_tokens": 4542,
+  "output_tokens": 2012
+ },
+ "tried": [],
+ "ignored_text": [],
+ "notes": [
+  "step 3 ('make install-dev    # Install development dependencies') is not in the guide word for word",
+  "step 4 ('make format         # Format your code') is not in the guide word for word",
+  "step 5 ('make lint           # Run all linting checks') is not in the guide word for word",
+  "step 6 ('make test-unit      # Run unit tests') is not in the guide word for word",
+  "step 7 ('make format-check   # Check formatting only') is not in the guide word for word"
+ ]
+}

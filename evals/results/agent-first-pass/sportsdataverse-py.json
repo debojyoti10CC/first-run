@@ -1,0 +1,578 @@
+{
+ "id": "20261223-090006-45c5",
+ "repo": "sportsdataverse/sportsdataverse-py",
+ "sha": "04f8188095f7e4e4fd30a7f4dc06868fd8d5f941",
+ "guide": "README.md",
+ "started": "2026-12-23T09:00:06+00:00",
+ "finished": "2026-12-23T09:25:44+00:00",
+ "model": "groq/openai/gpt-oss-120b",
+ "verdict": {
+  "verdict": "unclear",
+  "step": 3,
+  "why": "The step hit our time limit, so we don't know if it would have finished."
+ },
+ "plan": {
+  "repo": "sportsdataverse/sportsdataverse-py",
+  "guide": "README.md",
+  "sha": "04f8188095f7e4e4fd30a7f4dc06868fd8d5f941",
+  "stated_prereqs": [
+   "uv",
+   "git"
+  ],
+  "filled": {},
+  "steps": [
+   {
+    "run": "git clone https://github.com/sportsdataverse/sportsdataverse-py.git",
+    "source_line": 212
+   },
+   {
+    "run": "cd sportsdataverse-py",
+    "source_line": 213
+   },
+   {
+    "run": "uv sync --all-extras --dev",
+    "source_line": 216
+   },
+   {
+    "run": "uv run pytest",
+    "source_line": 229
+   },
+   {
+    "run": "SDV_PY_LIVE_TESTS=1 uv run pytest",
+    "source_line": 230
+   }
+  ],
+  "skipped": [
+   {
+    "line": 174,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 181,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 182,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 183,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 184,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 185,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 186,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 187,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 188,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 189,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 197,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 198,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 200,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 201,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 203,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 204,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 219,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 229,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 230,
+    "why": "optional",
+    "moves": false
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "plan": {
+    "repo": "sportsdataverse/sportsdataverse-py",
+    "guide": "README.md",
+    "sha": "04f8188095f7e4e4fd30a7f4dc06868fd8d5f941",
+    "stated_prereqs": [
+     "uv",
+     "git"
+    ],
+    "filled": {},
+    "steps": [
+     {
+      "run": "git clone https://github.com/sportsdataverse/sportsdataverse-py.git",
+      "source_line": 212
+     },
+     {
+      "run": "cd sportsdataverse-py",
+      "source_line": 213
+     },
+     {
+      "run": "uv sync --all-extras --dev",
+      "source_line": 216
+     },
+     {
+      "run": "uv run pytest",
+      "source_line": 229
+     },
+     {
+      "run": "SDV_PY_LIVE_TESTS=1 uv run pytest",
+      "source_line": 230
+     }
+    ],
+    "skipped": [
+     {
+      "line": 174,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 181,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 182,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 183,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 184,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 185,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 186,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 187,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 188,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 189,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 197,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 198,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 200,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 201,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 203,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 204,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 219,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 229,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 230,
+      "why": "optional",
+      "moves": false
+     }
+    ]
+   },
+   "evidence": {
+    "run_id": "20261223-090006-45c5-r0",
+    "repo": "sportsdataverse/sportsdataverse-py",
+    "stated_prereqs": [
+     "uv",
+     "git"
+    ],
+    "attempts": [
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/sportsdataverse/sportsdataverse-py.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 40.9,
+        "stdout": "",
+        "stderr": "Cloning into 'sportsdataverse-py'...\nUpdating files:  44% (9026/20399)\rUpdating files:  45% (9180/20399)\rUpdating files:  46% (9384/20399)\rUpdating files:  47% (9588/20399)\rUpdating files:  48% (9792/20399)\rUpdating files:  49% (9996/20399)\rUpdating files:  50% (10200/20399)\rUpdating files:  51% (10404/20399)\rUpdating files:  52% (10608/20399)\rUpdating files:  53% (10812/20399)\rUpdating files:  54% (11016/20399)\rUpdating files:  55% (11220/20399)\rUpdating files:  56% (11424/20399)\rUpdating files:  57% (11628/20399)\rUpdating files:  58% (11832/20399)\rUpdating files:  59% (12036/20399)\rUpdating files:  60% (12240/20399)\rUpdating files:  61% (12444/20399)\rUpdating files:  62% (12648/20399)\rUpdating files:  63% (12852/20399)\rUpdating files:  64% (13056/20399)\rUpdating files:  65% (13260/20399)\rUpdating files:  66% (13464/20399)\rUpdating files:  67% (13668/20399)\rUpdating files:  68% (13872/20399)\rUpdating files:  69% (14076/20399)\rUpdating files:  70% (14280/20399)\rUpdating files:  71% (14484/20399)\rUpdating files:  72% (14688/20399)\rUpdating files:  73% (14892/20399)\rUpdating files:  74% (15096/20399)\rUpdating files:  75% (15300/20399)\rUpdating files:  76% (15504/20399)\rUpdating files:  77% (15708/20399)\rUpdating files:  78% (15912/20399)\rUpdating files:  79% (16116/20399)\rUpdating files:  80% (16320/20399)\rUpdating files:  81% (16524/20399)\rUpdating files:  82% (16728/20399)\rUpdating files:  83% (16932/20399)\rUpdating files:  84% (17136/20399)\rUpdating files:  85% (17340/20399)\rUpdating files:  86% (17544/20399)\rUpdating files:  87% (17748/20399)\rUpdating files:  88% (17952/20399)\rUpdating files:  89% (18156/20399)\rUpdating files:  90% (18360/20399)\rUpdating files:  91% (18564/20399)\rUpdating files:  92% (18768/20399)\rUpdating files:  93% (18972/20399)\rUpdating files:  94% (19176/20399)\rUpdating files:  94% (19291/20399)\rUpdating files:  95% (19380/20399)\rUpdating files:  96% (19584/20399)\rUpdating files:  97% (19788/20399)\rUpdating files:  98% (19992/20399)\rUpdating files:  99% (20196/20399)\rUpdating files: 100% (20399/20399)\rUpdating files: 100% (20399/20399), done.\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd sportsdataverse-py",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "uv sync --all-extras --dev",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 11.5,
+        "stdout": "",
+        "stderr": "Downloading cpython-3.13.2-linux-x86_64-gnu (download) (20.4MiB)\n Downloaded cpython-3.13.2-linux-x86_64-gnu (download)\nUsing CPython 3.13.2\nCreating virtual environment at: .venv\nResolved 197 packages in 1ms\n   Building sportsdataverse @ file:///home/newcomer/sportsdataverse-py\nDownloading playwright (45.2MiB)\nDownloading ruff (10.8MiB)\nDownloading curl-cffi (10.6MiB)\nDownloading pillow (6.8MiB)\nDownloading pdfminer-six (6.3MiB)\nDownloading jedi (4.7MiB)\nDownloading cryptography (4.5MiB)\nDownloading pypdfium2 (3.6MiB)\nDownloading rapidfuzz (3.0MiB)\nDownloading aiohttp (1.8MiB)\nDownloading kiwisolver (1.4MiB)\nDownloading ast-serialize (1.2MiB)\nDownloading pygments (1.2MiB)\nDownloading pyarrow (46.6MiB)\nDownloading scikit-learn (8.7MiB)\nDownloading debugpy (3.8MiB)\nDownloading virtualenv (2.9MiB)\nDownloading patchright (46.2MiB)\nDownloading nvidia-nccl-cu12 (289.3MiB)\nDownloading numpy (15.9MiB)\nDownloading kloppy (28.7MiB)\nDownloading pandas (10.3MiB)\nDownloading matplotlib (9.4MiB)\nDownloading pydantic-core (2.0MiB)\nDownloading polars-runtime-32 (49.7MiB)\nDownloading fonttools (5.1MiB)\nDownloading lxml (5.0MiB)\nDownloading scipy (33.6MiB)\nDownloading mypy (14.3MiB)\nDownloading xgboost (94.1MiB)\n Downloaded ast-serialize\n Downloaded kiwisolver\n Downloaded aiohttp\n Downloaded pydantic-core\n Downloaded virtualenv\n Downloaded rapidfuzz\n Downloaded pygments\n Downloaded pypdfium2\n Downloaded debugpy\n Downloaded cryptography\n Downloaded fonttools\n Downloaded lxml\n Downloaded pdfminer-six\n Downloaded pillow\n Downloaded scikit-learn\n Downloaded ruff\n Downloaded matplotlib\n Downloaded curl-cffi\n      Built sportsdataverse @ file:///home/newcomer/sportsdataverse-py\n Downloaded numpy\n Downloaded pandas\n Downloaded kloppy\n Downloaded scipy\n Downloaded playwright\n Downloaded polars-runtime-32\n Downloaded patchright\n Downloaded xgboost\n Downloaded mypy\n Downloaded pyarrow\n Downloaded jedi\n Downloaded nvidia-nccl-cu12\nPrepared 167 packages in 8.66s\nInstalled 167 packages in 1.79s\n + aiohappyeyeballs==2.7.1\n + aiohttp==3.14.4\n + aiosignal==1.4.0\n + annotated-types==0.8.0\n + anyio==4.14.2\n + ast-serialize==0.5.0\n + asttokens==3.0.1\n + attrs==26.1.0\n + beautifulsoup4==4.15.0\n + bleach==6.4.0\n + build==1.5.0\n + certifi==2026.10.23\n + cffi==2.0.0\n + cfgv==3.5.0\n + charset-normalizer==3.4.7\n + click==8.4.2\n + comm==0.2.3\n + contourpy==1.4.0\n + coverage==7.14.3\n + cryptography==50.0.2\n + curl-cffi==0.15.0\n + cycler==0.12.1\n + cyclopts==5.3.2\n + debugpy==1.8.21\n + decorator==5.3.1\n + defusedxml==0.7.1\n + distlib==0.4.4\n + docstring-parser==0.18.0\n + docutils==0.23.2\n + execnet==2.1.2\n + executing==2.2.1\n + fastjsonschema==2.21.2\n + filelock==4.3.3\n + fonttools==4.67.0\n + frozenlist==1.8.0\n + fsspec==2026.9.0\n + greenlet==3.5.3\n + h11==0.16.0\n + httpcore2==2.13.1\n + httpx2==2.13.1\n + id==1.6.1\n + identify==2.6.19\n + idna==3.18\n + iniconfig==2.3.0\n + ipykernel==7.3.0\n + ipython==9.15.0\n + ipython-pygments-lexers==1.1.1\n + jaraco-classes==3.4.0\n + jaraco-context==6.1.2\n + jaraco-functools==4.5.0\n + jedi==0.20.0\n + jeepney==0.9.0\n + jinja2==3.1.6\n + joblib==1.5.3\n + json5==0.15.0\n + jsonschema==4.26.0\n + jsonschema-specifications==2025.9.1\n + jupyter-client==8.9.1\n + jupyter-core==5.9.1\n + jupyterlab-pygments==0.3.0\n + keyring==25.7.0\n + kiwisolver==1.5.1\n + kloppy==3.19.1\n + librt==0.11.0\n + lxml==6.1.1\n + markdown-it-py==4.2.0\n + markupsafe==3.0.3\n + matplotlib==3.11.2\n + matplotlib-inline==0.2.2\n + mcp==2.3.0\n + mcp-types==2.3.0\n + mdurl==0.1.2\n + mistune==3.4.0\n + more-itertools==11.1.0\n + multidict==6.9.1\n + mypy==2.1.0\n + mypy-extensions==1.1.0\n + narwhals==2.22.1\n + nbclient==0.11.0\n + nbconvert==7.17.2\n + nbformat==5.10.4\n + nbmake==1.5.5\n + nest-asyncio2==1.7.2\n + nh3==0.3.6\n + nodeenv==1.10.0\n + numpy==2.5.0\n + nvidia-nccl-cu12==2.30.7\n + opentelemetry-api==1.46.1\n + packaging==26.4\n + pandas==3.0.6\n + pandocfilters==1.5.1\n + parso==0.8.7\n + patchright==1.64.3\n + pathspec==1.1.1\n + pdfminer-six==20260107\n + pdfplumber==0.11.10\n + pexpect==4.9.0\n + pillow==13.0.0\n + platformdirs==4.14.9\n + playwright==1.61.0\n + pluggy==1.6.0\n + polars==2.2.0\n + polars-runtime-32==2.2.0\n + pre-commit==4.6.0\n + prompt-toolkit==3.0.52\n + propcache==0.5.4\n + psutil==7.2.2\n + ptyprocess==0.7.0\n + pure-eval==0.2.3\n + pyarrow==24.0.0\n + pycparser==3.0\n + pydantic==2.13.5\n + pydantic-core==2.46.5\n + pyee==13.0.1\n + pygments==2.20.0\n + pyjwt==2.15.1\n + pyparsing==3.3.3\n + pypdfium2==5.14.0\n + pyproject-hooks==1.2.0\n + pytest==9.1.1\n + pytest-cov==7.1.0\n + pytest-xdist==3.8.0\n + python-dateutil==2.9.0.post0\n + python-discovery==1.9.10\n + python-multipart==0.0.32\n + pytz==2026.2\n + pyyaml==6.0.3\n + pyzmq==27.1.0\n + rapidfuzz==3.14.5\n + readme-renderer==45.0\n + referencing==0.37.0\n + requests==2.34.2\n + requests-toolbelt==1.0.0\n + rfc3986==2.0.0\n + rich==15.0.0\n + rich-rst==2.2.0\n + rpds-py==2026.5.1\n + ruff==0.15.12\n + scikit-learn==1.9.0\n + scipy==1.18.0\n + sdvplot==0.1.1\n + secretstorage==3.5.0\n + six==1.17.0\n + sortedcontainers==2.4.0\n + soupsieve==4.1.4\n + sportsdataverse==0.2.0 (from file:///home/newcomer/sportsdataverse-py)\n + sportypy==1.0.0\n + sse-starlette==3.5.0\n + stack-data==0.6.3\n + starlette==1.7.0\n + threadpoolctl==3.6.0\n + tinycss2==1.5.1\n + tornado==6.6.2\n + tqdm==4.68.3\n + traitlets==5.15.1\n + truststore==0.10.4\n + twine==6.2.0\n + types-requests==2.33.0.20260518\n + typing-extensions==4.16.0\n + typing-inspection==0.4.4\n + urllib3==2.8.0\n + uvicorn==0.54.0\n + virtualenv==21.16.0\n + wcwidth==0.8.1\n + webencodings==0.5.1\n + xgboost==3.3.0\n + yarl==1.25.1\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "uv run pytest",
+        "exit_code": null,
+        "timed_out": true,
+        "seconds": 420.0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.13.2, pytest-9.1.1, pluggy-1.6.0\nrootdir: /home/newcomer/sportsdataverse-py\nconfigfile: pytest.ini\ntestpaths: tests\nplugins: platformdirs-4.14.9, anyio-4.14.2, cov-7.1.0, nbmake-1.5.5, xdist-3.8.0\ncollected 58446 items\n\ntests/baseball/test_college_baseball_ncaa_box.py ........                [  0%]\ntests/baseball/test_college_baseball_ncaa_pbp.py ....................... [  0%]\n...............................................................          [  0%]\ntests/baseball/test_college_baseball_softball_shims.py ..                [  0%]\ntests/baseball/test_college_run_expectancy.py ................           [  0%]\ntests/baseball/test_college_run_expectancy_oracle.py ..........          [  0%]\ntests/baseball/test_college_softball_ncaa_box.py ....                    [  0%]\ntests/baseball/test_college_softball_ncaa_pbp.py ....                    [  0%]\ntests/basketball/aba/test_aba.py ....................................... [  0%]\n........................................................................ [  0%]\n........................................................................ [  0%]\n................................                                         [  0%]\ntests/basketball/acb/test_acb.py ....................................... [  0%]\n........................................................................ [  0%]\n....................................................\n[... cut ...]\n.......................................... [ 13%]\n........................................................................ [ 13%]\n........................................................................ [ 14%]\n........................................................................ [ 14%]\n........................................................................ [ 14%]\n........................................................................ [ 14%]\n...........................                                              [ 14%]\ntests/basketball/vtb/test_vtb_runtime.py ............................... [ 14%]\n........................                                                 [ 14%]\ntests/basketball/vtb/test_vtb_wrappers.py .............................. [ 14%]\n...................                                                      [ 14%]\ntests/basketball/wjbl/test_wjbl.py ..................................... [ 14%]\n........................................................................ [ 14%]\n........................................................................ [ 14%]\n........................................................................ [ 15%]\n........................................................................ [ 15%]\n......................................                                   [ 15%]\ntests/cbs/test_cbs_napi.py ............................................. [ 15%]\n...................sss......                                             [ 15%]\ntests/cfb/cbs_pbp/test_participants.py ..................                [ 15%]\ntests/cfb/cbs_pbp/test_to_espn_summary.py .............................. [ 15%]\n.........                                                                [ 15%]\ntests/cfb/fox_pbp/test_fox_cfb_adapter.py ....................           [ 15%]\ntests/cfb/ncaa_pbp/test_participants.py ...........                      [ 15%]\ntests/cfb/ncaa_pbp/test_to_espn_summary.py ............................. [ 15%]\n...............................                                          [ 15%]\ntests/cfb/test_booster_feature_names.py ............                     [ 15%]\ntests/cfb/test_box_score_attribution_offline.py ....................     [ 15%]\ntests/cfb/test_box_score_espn_reconcile.py ...........................   [ 15%]\ntests/cfb/test_calendar_concat.py .......                                [ 15%]\ntests/cfb/test_cfb_036_reconciliation.py .......................         [ 15%]\ntests/cfb/test_cfb_2pt.py ............s                                  [ 15%]\ntests/cfb/test_cfb_actor_details.py ..............                       [ 15%]\ntests/cfb/test_cfb_adjusted_breakdowns.py .............                  [ 15%]\ntests/cfb/test_cfb_adjusted_epa.py ..................................... [ 15%]\n......                                                                   [ 15%]\ntests/cfb/test_cfb_advanced_constants.py .....                           [ 15%]\ntests/cfb/test_cfb_advanced_oracle.py .......                            [ 15%]\ntests/cfb/test_cfb_advanced_stats.py ...                                 [ 15%]\ntests/cfb/test_cfb_air_yards.py ............                             [ 16%]\ntests/cfb/test_cfb_alt_scramble_labels.py ..........                     [ 16%]\ntests/cfb/test_cfb_amp0_distance.py .............................        [ 16%]\ntests/cfb/test_cfb_attribution.py ...................................... [ 16%]\n........................................................................ [ 16%]\n.........                                                                [ 16%]\ntests/cfb/test_cfb_box_air_yards.py ...                                  [ 16%]\ntests/cfb/test_cfb_box_invariants.py ...                                 [ 16%]\ntests/cfb/test_cfb_box_one_name.py .                                     [ 16%]\ntests/cfb/test_cfb_box_rushing_convention.py ............                [ 16%]\ntests/cfb/test_cfb_box_score_denominators.py ........                    [ 16%]\ntests/cfb/test_cfb_clean.py ............                                 [ 16%]\ntests/cfb/test_cfb_conversion_timing.py .                                [ 16%]\ntests/cfb/test_cfb_core_lines.py ......                                  [ 16%]\ntests/cfb/test_cfb_cpoe_xpass.py ..s.....                                [ 16%]\ntests/cfb/test_cfb_crosswalk.py ........................................ [ 16%]\n................................................sssssss...               [ 16%]\ntests/cfb/test_cfb_dataset_loaders.py ............",
+        "stderr": "",
+        "pipe_codes": [],
+        "notes": [
+         "time_limit",
+         "left_running: bash",
+         "left_running: pytest",
+         "left_running: uv"
+        ]
+       }
+      ],
+      "failed_step": 3,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "uv",
+       "listing": "/home/newcomer/sportsdataverse-py\n.\n..\n.claude\n.coderabbit.yaml\n.env.example\n.git\n.gitattributes\n.github\n.gitignore\n.markdownlint-cli2.yaml\n.pre-commit-config.yaml\n.python-version\n.ruff_cache\n.venv\n.vscode\n.yamlfmt\nCHANGELOG.md\nCLAUDE.md\nCONTRIBUTING.md\nLICENSE\nMANIFEST.in\nNOTICE\nREADME.md\nbaseline\nchangelog.d\ncodecov.yml\ncontext7.json\ndocs\nexamples\npyproject.toml\npytest.ini\nrecipe\nsdv_cli\nsdv_docs\nsportsdataverse\nsportsdataverse.egg-info\ntests\ntools\nuv.lock\n"
+      },
+      "commits": [
+       "04f8188095f7e4e4fd30a7f4dc06868fd8d5f941"
+      ]
+     },
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/sportsdataverse/sportsdataverse-py.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 45.8,
+        "stdout": "",
+        "stderr": "Cloning into 'sportsdataverse-py'...\nUpdating files:  41% (8540/20399)\rUpdating files:  42% (8568/20399)\rUpdating files:  43% (8772/20399)\rUpdating files:  44% (8976/20399)\rUpdating files:  45% (9180/20399)\rUpdating files:  46% (9384/20399)\rUpdating files:  47% (9588/20399)\rUpdating files:  48% (9792/20399)\rUpdating files:  49% (9996/20399)\rUpdating files:  50% (10200/20399)\rUpdating files:  51% (10404/20399)\rUpdating files:  52% (10608/20399)\rUpdating files:  53% (10812/20399)\rUpdating files:  54% (11016/20399)\rUpdating files:  55% (11220/20399)\rUpdating files:  56% (11424/20399)\rUpdating files:  57% (11628/20399)\rUpdating files:  58% (11832/20399)\rUpdating files:  59% (12036/20399)\rUpdating files:  60% (12240/20399)\rUpdating files:  61% (12444/20399)\rUpdating files:  62% (12648/20399)\rUpdating files:  63% (12852/20399)\rUpdating files:  64% (13056/20399)\rUpdating files:  65% (13260/20399)\rUpdating files:  66% (13464/20399)\rUpdating files:  67% (13668/20399)\rUpdating files:  68% (13872/20399)\rUpdating files:  69% (14076/20399)\rUpdating files:  70% (14280/20399)\rUpdating files:  71% (14484/20399)\rUpdating files:  72% (14688/20399)\rUpdating files:  73% (14892/20399)\rUpdating files:  74% (15096/20399)\rUpdating files:  75% (15300/20399)\rUpdating files:  76% (15504/20399)\rUpdating files:  77% (15708/20399)\rUpdating files:  78% (15912/20399)\rUpdating files:  79% (16116/20399)\rUpdating files:  80% (16320/20399)\rUpdating files:  81% (16524/20399)\rUpdating files:  82% (16728/20399)\rUpdating files:  83% (16932/20399)\rUpdating files:  84% (17136/20399)\rUpdating files:  85% (17340/20399)\rUpdating files:  86% (17544/20399)\rUpdating files:  87% (17748/20399)\rUpdating files:  88% (17952/20399)\rUpdating files:  88% (17953/20399)\rUpdating files:  89% (18156/20399)\rUpdating files:  90% (18360/20399)\rUpdating files:  91% (18564/20399)\rUpdating files:  92% (18768/20399)\rUpdating files:  93% (18972/20399)\rUpdating files:  94% (19176/20399)\rUpdating files:  95% (19380/20399)\rUpdating files:  96% (19584/20399)\rUpdating files:  97% (19788/20399)\rUpdating files:  98% (19992/20399)\rUpdating files:  99% (20196/20399)\rUpdating files: 100% (20399/20399)\rUpdating files: 100% (20399/20399), done.\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd sportsdataverse-py",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "uv sync --all-extras --dev",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 11.5,
+        "stdout": "",
+        "stderr": "Downloading cpython-3.13.2-linux-x86_64-gnu (download) (20.4MiB)\n Downloaded cpython-3.13.2-linux-x86_64-gnu (download)\nUsing CPython 3.13.2\nCreating virtual environment at: .venv\nResolved 197 packages in 0.99ms\n   Building sportsdataverse @ file:///home/newcomer/sportsdataverse-py\nDownloading scipy (33.6MiB)\nDownloading polars-runtime-32 (49.7MiB)\nDownloading ruff (10.8MiB)\nDownloading curl-cffi (10.6MiB)\nDownloading pdfminer-six (6.3MiB)\nDownloading pillow (6.8MiB)\nDownloading lxml (5.0MiB)\nDownloading jedi (4.7MiB)\nDownloading cryptography (4.5MiB)\nDownloading pypdfium2 (3.6MiB)\nDownloading rapidfuzz (3.0MiB)\nDownloading virtualenv (2.9MiB)\nDownloading kiwisolver (1.4MiB)\nDownloading pygments (1.2MiB)\nDownloading playwright (45.2MiB)\nDownloading pandas (10.3MiB)\nDownloading scikit-learn (8.7MiB)\nDownloading debugpy (3.8MiB)\nDownloading nvidia-nccl-cu12 (289.3MiB)\nDownloading xgboost (94.1MiB)\nDownloading patchright (46.2MiB)\nDownloading kloppy (28.7MiB)\nDownloading fonttools (5.1MiB)\nDownloading numpy (15.9MiB)\nDownloading pydantic-core (2.0MiB)\nDownloading matplotlib (9.4MiB)\nDownloading ast-serialize (1.2MiB)\nDownloading aiohttp (1.8MiB)\nDownloading pyarrow (46.6MiB)\nDownloading mypy (14.3MiB)\n Downloaded ast-serialize\n Downloaded kiwisolver\n Downloaded aiohttp\n Downloaded pydantic-core\n Downloaded virtualenv\n Downloaded rapidfuzz\n Downloaded pygments\n Downloaded pypdfium2\n Downloaded debugpy\n Downloaded cryptography\n Downloaded fonttools\n Downloaded lxml\n Downloaded pdfminer-six\n Downloaded pillow\n Downloaded scikit-learn\n Downloaded ruff\n Downloaded curl-cffi\n Downloaded matplotlib\n Downloaded numpy\n      Built sportsdataverse @ file:///home/newcomer/sportsdataverse-py\n Downloaded pandas\n Downloaded kloppy\n Downloaded scipy\n Downloaded playwright\n Downloaded polars-runtime-32\n Downloaded mypy\n Downloaded pyarrow\n Downloaded patchright\n Downloaded jedi\n Downloaded xgboost\n Downloaded nvidia-nccl-cu12\nPrepared 167 packages in 8.98s\nInstalled 167 packages in 1.41s\n + aiohappyeyeballs==2.7.1\n + aiohttp==3.14.4\n + aiosignal==1.4.0\n + annotated-types==0.8.0\n + anyio==4.14.2\n + ast-serialize==0.5.0\n + asttokens==3.0.1\n + attrs==26.1.0\n + beautifulsoup4==4.15.0\n + bleach==6.4.0\n + build==1.5.0\n + certifi==2026.10.23\n + cffi==2.0.0\n + cfgv==3.5.0\n + charset-normalizer==3.4.7\n + click==8.4.2\n + comm==0.2.3\n + contourpy==1.4.0\n + coverage==7.14.3\n + cryptography==50.0.2\n + curl-cffi==0.15.0\n + cycler==0.12.1\n + cyclopts==5.3.2\n + debugpy==1.8.21\n + decorator==5.3.1\n + defusedxml==0.7.1\n + distlib==0.4.4\n + docstring-parser==0.18.0\n + docutils==0.23.2\n + execnet==2.1.2\n + executing==2.2.1\n + fastjsonschema==2.21.2\n + filelock==4.3.3\n + fonttools==4.67.0\n + frozenlist==1.8.0\n + fsspec==2026.9.0\n + greenlet==3.5.3\n + h11==0.16.0\n + httpcore2==2.13.1\n + httpx2==2.13.1\n + id==1.6.1\n + identify==2.6.19\n + idna==3.18\n + iniconfig==2.3.0\n + ipykernel==7.3.0\n + ipython==9.15.0\n + ipython-pygments-lexers==1.1.1\n + jaraco-classes==3.4.0\n + jaraco-context==6.1.2\n + jaraco-functools==4.5.0\n + jedi==0.20.0\n + jeepney==0.9.0\n + jinja2==3.1.6\n + joblib==1.5.3\n + json5==0.15.0\n + jsonschema==4.26.0\n + jsonschema-specifications==2025.9.1\n + jupyter-client==8.9.1\n + jupyter-core==5.9.1\n + jupyterlab-pygments==0.3.0\n + keyring==25.7.0\n + kiwisolver==1.5.1\n + kloppy==3.19.1\n + librt==0.11.0\n + lxml==6.1.1\n + markdown-it-py==4.2.0\n + markupsafe==3.0.3\n + matplotlib==3.11.2\n + matplotlib-inline==0.2.2\n + mcp==2.3.0\n + mcp-types==2.3.0\n + mdurl==0.1.2\n + mistune==3.4.0\n + more-itertools==11.1.0\n + multidict==6.9.1\n + mypy==2.1.0\n + mypy-extensions==1.1.0\n + narwhals==2.22.1\n + nbclient==0.11.0\n + nbconvert==7.17.2\n + nbformat==5.10.4\n + nbmake==1.5.5\n + nest-asyncio2==1.7.2\n + nh3==0.3.6\n + nodeenv==1.10.0\n + numpy==2.5.0\n + nvidia-nccl-cu12==2.30.7\n + opentelemetry-api==1.46.1\n + packaging==26.4\n + pandas==3.0.6\n + pandocfilters==1.5.1\n + parso==0.8.7\n + patchright==1.64.3\n + pathspec==1.1.1\n + pdfminer-six==20260107\n + pdfplumber==0.11.10\n + pexpect==4.9.0\n + pillow==13.0.0\n + platformdirs==4.14.9\n + playwright==1.61.0\n + pluggy==1.6.0\n + polars==2.2.0\n + polars-runtime-32==2.2.0\n + pre-commit==4.6.0\n + prompt-toolkit==3.0.52\n + propcache==0.5.4\n + psutil==7.2.2\n + ptyprocess==0.7.0\n + pure-eval==0.2.3\n + pyarrow==24.0.0\n + pycparser==3.0\n + pydantic==2.13.5\n + pydantic-core==2.46.5\n + pyee==13.0.1\n + pygments==2.20.0\n + pyjwt==2.15.1\n + pyparsing==3.3.3\n + pypdfium2==5.14.0\n + pyproject-hooks==1.2.0\n + pytest==9.1.1\n + pytest-cov==7.1.0\n + pytest-xdist==3.8.0\n + python-dateutil==2.9.0.post0\n + python-discovery==1.9.10\n + python-multipart==0.0.32\n + pytz==2026.2\n + pyyaml==6.0.3\n + pyzmq==27.1.0\n + rapidfuzz==3.14.5\n + readme-renderer==45.0\n + referencing==0.37.0\n + requests==2.34.2\n + requests-toolbelt==1.0.0\n + rfc3986==2.0.0\n + rich==15.0.0\n + rich-rst==2.2.0\n + rpds-py==2026.5.1\n + ruff==0.15.12\n + scikit-learn==1.9.0\n + scipy==1.18.0\n + sdvplot==0.1.1\n + secretstorage==3.5.0\n + six==1.17.0\n + sortedcontainers==2.4.0\n + soupsieve==4.1.4\n + sportsdataverse==0.2.0 (from file:///home/newcomer/sportsdataverse-py)\n + sportypy==1.0.0\n + sse-starlette==3.5.0\n + stack-data==0.6.3\n + starlette==1.7.0\n + threadpoolctl==3.6.0\n + tinycss2==1.5.1\n + tornado==6.6.2\n + tqdm==4.68.3\n + traitlets==5.15.1\n + truststore==0.10.4\n + twine==6.2.0\n + types-requests==2.33.0.20260518\n + typing-extensions==4.16.0\n + typing-inspection==0.4.4\n + urllib3==2.8.0\n + uvicorn==0.54.0\n + virtualenv==21.16.0\n + wcwidth==0.8.1\n + webencodings==0.5.1\n + xgboost==3.3.0\n + yarl==1.25.1\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "uv run pytest",
+        "exit_code": null,
+        "timed_out": true,
+        "seconds": 420.1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.13.2, pytest-9.1.1, pluggy-1.6.0\nrootdir: /home/newcomer/sportsdataverse-py\nconfigfile: pytest.ini\ntestpaths: tests\nplugins: platformdirs-4.14.9, anyio-4.14.2, cov-7.1.0, nbmake-1.5.5, xdist-3.8.0\ncollected 58446 items\n\ntests/baseball/test_college_baseball_ncaa_box.py ........                [  0%]\ntests/baseball/test_college_baseball_ncaa_pbp.py ....................... [  0%]\n...............................................................          [  0%]\ntests/baseball/test_college_baseball_softball_shims.py ..                [  0%]\ntests/baseball/test_college_run_expectancy.py ................           [  0%]\ntests/baseball/test_college_run_expectancy_oracle.py ..........          [  0%]\ntests/baseball/test_college_softball_ncaa_box.py ....                    [  0%]\ntests/baseball/test_college_softball_ncaa_pbp.py ....                    [  0%]\ntests/basketball/aba/test_aba.py ....................................... [  0%]\n........................................................................ [  0%]\n........................................................................ [  0%]\n................................                                         [  0%]\ntests/basketball/acb/test_acb.py ....................................... [  0%]\n........................................................................ [  0%]\n....................................................\n[... cut ...]\n.......................................... [ 13%]\n........................................................................ [ 13%]\n........................................................................ [ 14%]\n........................................................................ [ 14%]\n........................................................................ [ 14%]\n........................................................................ [ 14%]\n...........................                                              [ 14%]\ntests/basketball/vtb/test_vtb_runtime.py ............................... [ 14%]\n........................                                                 [ 14%]\ntests/basketball/vtb/test_vtb_wrappers.py .............................. [ 14%]\n...................                                                      [ 14%]\ntests/basketball/wjbl/test_wjbl.py ..................................... [ 14%]\n........................................................................ [ 14%]\n........................................................................ [ 14%]\n........................................................................ [ 15%]\n........................................................................ [ 15%]\n......................................                                   [ 15%]\ntests/cbs/test_cbs_napi.py ............................................. [ 15%]\n...................sss......                                             [ 15%]\ntests/cfb/cbs_pbp/test_participants.py ..................                [ 15%]\ntests/cfb/cbs_pbp/test_to_espn_summary.py .............................. [ 15%]\n.........                                                                [ 15%]\ntests/cfb/fox_pbp/test_fox_cfb_adapter.py ....................           [ 15%]\ntests/cfb/ncaa_pbp/test_participants.py ...........                      [ 15%]\ntests/cfb/ncaa_pbp/test_to_espn_summary.py ............................. [ 15%]\n...............................                                          [ 15%]\ntests/cfb/test_booster_feature_names.py ............                     [ 15%]\ntests/cfb/test_box_score_attribution_offline.py ....................     [ 15%]\ntests/cfb/test_box_score_espn_reconcile.py ...........................   [ 15%]\ntests/cfb/test_calendar_concat.py .......                                [ 15%]\ntests/cfb/test_cfb_036_reconciliation.py .......................         [ 15%]\ntests/cfb/test_cfb_2pt.py ............s                                  [ 15%]\ntests/cfb/test_cfb_actor_details.py ..............                       [ 15%]\ntests/cfb/test_cfb_adjusted_breakdowns.py .............                  [ 15%]\ntests/cfb/test_cfb_adjusted_epa.py ..................................... [ 15%]\n......                                                                   [ 15%]\ntests/cfb/test_cfb_advanced_constants.py .....                           [ 15%]\ntests/cfb/test_cfb_advanced_oracle.py .......                            [ 15%]\ntests/cfb/test_cfb_advanced_stats.py ...                                 [ 15%]\ntests/cfb/test_cfb_air_yards.py ............                             [ 16%]\ntests/cfb/test_cfb_alt_scramble_labels.py ..........                     [ 16%]\ntests/cfb/test_cfb_amp0_distance.py .............................        [ 16%]\ntests/cfb/test_cfb_attribution.py ...................................... [ 16%]\n........................................................................ [ 16%]\n.........                                                                [ 16%]\ntests/cfb/test_cfb_box_air_yards.py ...                                  [ 16%]\ntests/cfb/test_cfb_box_invariants.py ...                                 [ 16%]\ntests/cfb/test_cfb_box_one_name.py .                                     [ 16%]\ntests/cfb/test_cfb_box_rushing_convention.py ............                [ 16%]\ntests/cfb/test_cfb_box_score_denominators.py ........                    [ 16%]\ntests/cfb/test_cfb_clean.py ............                                 [ 16%]\ntests/cfb/test_cfb_conversion_timing.py .                                [ 16%]\ntests/cfb/test_cfb_core_lines.py ......                                  [ 16%]\ntests/cfb/test_cfb_cpoe_xpass.py ..s.....                                [ 16%]\ntests/cfb/test_cfb_crosswalk.py ........................................ [ 16%]\n................................................sssssss...               [ 16%]\ntests/cfb/test_cfb_dataset_loaders.py ............",
+        "stderr": "",
+        "pipe_codes": [],
+        "notes": [
+         "time_limit",
+         "left_running: bash",
+         "left_running: pytest",
+         "left_running: uv"
+        ]
+       }
+      ],
+      "failed_step": 3,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "uv",
+       "listing": "/home/newcomer/sportsdataverse-py\n.\n..\n.claude\n.coderabbit.yaml\n.env.example\n.git\n.gitattributes\n.github\n.gitignore\n.markdownlint-cli2.yaml\n.pre-commit-config.yaml\n.python-version\n.ruff_cache\n.venv\n.vscode\n.yamlfmt\nCHANGELOG.md\nCLAUDE.md\nCONTRIBUTING.md\nLICENSE\nMANIFEST.in\nNOTICE\nREADME.md\nbaseline\nchangelog.d\ncodecov.yml\ncontext7.json\ndocs\nexamples\npyproject.toml\npytest.ini\nrecipe\nsdv_cli\nsdv_docs\nsportsdataverse\nsportsdataverse.egg-info\ntests\ntools\nuv.lock\n"
+      },
+      "commits": [
+       "04f8188095f7e4e4fd30a7f4dc06868fd8d5f941"
+      ]
+     },
+     {
+      "machine": "b",
+      "steps": [
+       {
+        "run": "git clone https://github.com/sportsdataverse/sportsdataverse-py.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 40.4,
+        "stdout": "",
+        "stderr": "Cloning into 'sportsdataverse-py'...\nUpdating files:  41% (8487/20399)\rUpdating files:  42% (8568/20399)\rUpdating files:  43% (8772/20399)\rUpdating files:  44% (8976/20399)\rUpdating files:  45% (9180/20399)\rUpdating files:  46% (9384/20399)\rUpdating files:  47% (9588/20399)\rUpdating files:  48% (9792/20399)\rUpdating files:  49% (9996/20399)\rUpdating files:  50% (10200/20399)\rUpdating files:  51% (10404/20399)\rUpdating files:  52% (10608/20399)\rUpdating files:  53% (10812/20399)\rUpdating files:  54% (11016/20399)\rUpdating files:  55% (11220/20399)\rUpdating files:  56% (11424/20399)\rUpdating files:  57% (11628/20399)\rUpdating files:  58% (11832/20399)\rUpdating files:  59% (12036/20399)\rUpdating files:  60% (12240/20399)\rUpdating files:  61% (12444/20399)\rUpdating files:  62% (12648/20399)\rUpdating files:  63% (12852/20399)\rUpdating files:  64% (13056/20399)\rUpdating files:  65% (13260/20399)\rUpdating files:  66% (13464/20399)\rUpdating files:  67% (13668/20399)\rUpdating files:  68% (13872/20399)\rUpdating files:  69% (14076/20399)\rUpdating files:  70% (14280/20399)\rUpdating files:  71% (14484/20399)\rUpdating files:  72% (14688/20399)\rUpdating files:  73% (14892/20399)\rUpdating files:  74% (15096/20399)\rUpdating files:  75% (15300/20399)\rUpdating files:  76% (15504/20399)\rUpdating files:  77% (15708/20399)\rUpdating files:  78% (15912/20399)\rUpdating files:  79% (16116/20399)\rUpdating files:  80% (16320/20399)\rUpdating files:  80% (16467/20399)\rUpdating files:  81% (16524/20399)\rUpdating files:  82% (16728/20399)\rUpdating files:  83% (16932/20399)\rUpdating files:  84% (17136/20399)\rUpdating files:  85% (17340/20399)\rUpdating files:  86% (17544/20399)\rUpdating files:  87% (17748/20399)\rUpdating files:  88% (17952/20399)\rUpdating files:  89% (18156/20399)\rUpdating files:  90% (18360/20399)\rUpdating files:  91% (18564/20399)\rUpdating files:  92% (18768/20399)\rUpdating files:  93% (18972/20399)\rUpdating files:  94% (19176/20399)\rUpdating files:  95% (19380/20399)\rUpdating files:  96% (19584/20399)\rUpdating files:  97% (19788/20399)\rUpdating files:  98% (19992/20399)\rUpdating files:  99% (20196/20399)\rUpdating files: 100% (20399/20399)\rUpdating files: 100% (20399/20399), done.\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd sportsdataverse-py",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "uv sync --all-extras --dev",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 12.9,
+        "stdout": "",
+        "stderr": "Downloading cpython-3.13.2-linux-x86_64-gnu (download) (20.4MiB)\n Downloaded cpython-3.13.2-linux-x86_64-gnu (download)\nUsing CPython 3.13.2\nCreating virtual environment at: .venv\nResolved 197 packages in 1ms\n   Building sportsdataverse @ file:///home/newcomer/sportsdataverse-py\nDownloading ruff (10.8MiB)\nDownloading matplotlib (9.4MiB)\nDownloading pillow (6.8MiB)\nDownloading pdfminer-six (6.3MiB)\nDownloading jedi (4.7MiB)\nDownloading cryptography (4.5MiB)\nDownloading lxml (5.0MiB)\nDownloading pypdfium2 (3.6MiB)\nDownloading rapidfuzz (3.0MiB)\nDownloading virtualenv (2.9MiB)\nDownloading pydantic-core (2.0MiB)\nDownloading kiwisolver (1.4MiB)\nDownloading ast-serialize (1.2MiB)\nDownloading pygments (1.2MiB)\nDownloading mypy (14.3MiB)\nDownloading scikit-learn (8.7MiB)\nDownloading fonttools (5.1MiB)\nDownloading debugpy (3.8MiB)\nDownloading numpy (15.9MiB)\nDownloading patchright (46.2MiB)\nDownloading playwright (45.2MiB)\nDownloading nvidia-nccl-cu12 (289.3MiB)\nDownloading xgboost (94.1MiB)\nDownloading kloppy (28.7MiB)\nDownloading pyarrow (46.6MiB)\nDownloading scipy (33.6MiB)\nDownloading aiohttp (1.8MiB)\nDownloading polars-runtime-32 (49.7MiB)\nDownloading curl-cffi (10.6MiB)\nDownloading pandas (10.3MiB)\n Downloaded ast-serialize\n Downloaded kiwisolver\n Downloaded aiohttp\n Downloaded pydantic-core\n Downloaded virtualenv\n Downloaded rapidfuzz\n Downloaded pygments\n Downloaded pypdfium2\n Downloaded debugpy\n Downloaded cryptography\n Downloaded lxml\n Downloaded fonttools\n Downloaded pdfminer-six\n Downloaded pillow\n Downloaded scikit-learn\n Downloaded matplotlib\n Downloaded ruff\n Downloaded curl-cffi\n Downloaded numpy\n      Built sportsdataverse @ file:///home/newcomer/sportsdataverse-py\n Downloaded pandas\n Downloaded kloppy\n Downloaded scipy\n Downloaded playwright\n Downloaded patchright\n Downloaded polars-runtime-32\n Downloaded xgboost\n Downloaded mypy\n Downloaded pyarrow\n Downloaded jedi\n Downloaded nvidia-nccl-cu12\nPrepared 167 packages in 9.09s\nInstalled 167 packages in 2.45s\n + aiohappyeyeballs==2.7.1\n + aiohttp==3.14.4\n + aiosignal==1.4.0\n + annotated-types==0.8.0\n + anyio==4.14.2\n + ast-serialize==0.5.0\n + asttokens==3.0.1\n + attrs==26.1.0\n + beautifulsoup4==4.15.0\n + bleach==6.4.0\n + build==1.5.0\n + certifi==2026.10.23\n + cffi==2.0.0\n + cfgv==3.5.0\n + charset-normalizer==3.4.7\n + click==8.4.2\n + comm==0.2.3\n + contourpy==1.4.0\n + coverage==7.14.3\n + cryptography==50.0.2\n + curl-cffi==0.15.0\n + cycler==0.12.1\n + cyclopts==5.3.2\n + debugpy==1.8.21\n + decorator==5.3.1\n + defusedxml==0.7.1\n + distlib==0.4.4\n + docstring-parser==0.18.0\n + docutils==0.23.2\n + execnet==2.1.2\n + executing==2.2.1\n + fastjsonschema==2.21.2\n + filelock==4.3.3\n + fonttools==4.67.0\n + frozenlist==1.8.0\n + fsspec==2026.9.0\n + greenlet==3.5.3\n + h11==0.16.0\n + httpcore2==2.13.1\n + httpx2==2.13.1\n + id==1.6.1\n + identify==2.6.19\n + idna==3.18\n + iniconfig==2.3.0\n + ipykernel==7.3.0\n + ipython==9.15.0\n + ipython-pygments-lexers==1.1.1\n + jaraco-classes==3.4.0\n + jaraco-context==6.1.2\n + jaraco-functools==4.5.0\n + jedi==0.20.0\n + jeepney==0.9.0\n + jinja2==3.1.6\n + joblib==1.5.3\n + json5==0.15.0\n + jsonschema==4.26.0\n + jsonschema-specifications==2025.9.1\n + jupyter-client==8.9.1\n + jupyter-core==5.9.1\n + jupyterlab-pygments==0.3.0\n + keyring==25.7.0\n + kiwisolver==1.5.1\n + kloppy==3.19.1\n + librt==0.11.0\n + lxml==6.1.1\n + markdown-it-py==4.2.0\n + markupsafe==3.0.3\n + matplotlib==3.11.2\n + matplotlib-inline==0.2.2\n + mcp==2.3.0\n + mcp-types==2.3.0\n + mdurl==0.1.2\n + mistune==3.4.0\n + more-itertools==11.1.0\n + multidict==6.9.1\n + mypy==2.1.0\n + mypy-extensions==1.1.0\n + narwhals==2.22.1\n + nbclient==0.11.0\n + nbconvert==7.17.2\n + nbformat==5.10.4\n + nbmake==1.5.5\n + nest-asyncio2==1.7.2\n + nh3==0.3.6\n + nodeenv==1.10.0\n + numpy==2.5.0\n + nvidia-nccl-cu12==2.30.7\n + opentelemetry-api==1.46.1\n + packaging==26.4\n + pandas==3.0.6\n + pandocfilters==1.5.1\n + parso==0.8.7\n + patchright==1.64.3\n + pathspec==1.1.1\n + pdfminer-six==20260107\n + pdfplumber==0.11.10\n + pexpect==4.9.0\n + pillow==13.0.0\n + platformdirs==4.14.9\n + playwright==1.61.0\n + pluggy==1.6.0\n + polars==2.2.0\n + polars-runtime-32==2.2.0\n + pre-commit==4.6.0\n + prompt-toolkit==3.0.52\n + propcache==0.5.4\n + psutil==7.2.2\n + ptyprocess==0.7.0\n + pure-eval==0.2.3\n + pyarrow==24.0.0\n + pycparser==3.0\n + pydantic==2.13.5\n + pydantic-core==2.46.5\n + pyee==13.0.1\n + pygments==2.20.0\n + pyjwt==2.15.1\n + pyparsing==3.3.3\n + pypdfium2==5.14.0\n + pyproject-hooks==1.2.0\n + pytest==9.1.1\n + pytest-cov==7.1.0\n + pytest-xdist==3.8.0\n + python-dateutil==2.9.0.post0\n + python-discovery==1.9.10\n + python-multipart==0.0.32\n + pytz==2026.2\n + pyyaml==6.0.3\n + pyzmq==27.1.0\n + rapidfuzz==3.14.5\n + readme-renderer==45.0\n + referencing==0.37.0\n + requests==2.34.2\n + requests-toolbelt==1.0.0\n + rfc3986==2.0.0\n + rich==15.0.0\n + rich-rst==2.2.0\n + rpds-py==2026.5.1\n + ruff==0.15.12\n + scikit-learn==1.9.0\n + scipy==1.18.0\n + sdvplot==0.1.1\n + secretstorage==3.5.0\n + six==1.17.0\n + sortedcontainers==2.4.0\n + soupsieve==4.1.4\n + sportsdataverse==0.2.0 (from file:///home/newcomer/sportsdataverse-py)\n + sportypy==1.0.0\n + sse-starlette==3.5.0\n + stack-data==0.6.3\n + starlette==1.7.0\n + threadpoolctl==3.6.0\n + tinycss2==1.5.1\n + tornado==6.6.2\n + tqdm==4.68.3\n + traitlets==5.15.1\n + truststore==0.10.4\n + twine==6.2.0\n + types-requests==2.33.0.20260518\n + typing-extensions==4.16.0\n + typing-inspection==0.4.4\n + urllib3==2.8.0\n + uvicorn==0.54.0\n + virtualenv==21.16.0\n + wcwidth==0.8.1\n + webencodings==0.5.1\n + xgboost==3.3.0\n + yarl==1.25.1\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "uv run pytest",
+        "exit_code": null,
+        "timed_out": true,
+        "seconds": 420.0,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.13.2, pytest-9.1.1, pluggy-1.6.0\nrootdir: /home/newcomer/sportsdataverse-py\nconfigfile: pytest.ini\ntestpaths: tests\nplugins: platformdirs-4.14.9, anyio-4.14.2, cov-7.1.0, nbmake-1.5.5, xdist-3.8.0\ncollected 58446 items\n\ntests/baseball/test_college_baseball_ncaa_box.py ........                [  0%]\ntests/baseball/test_college_baseball_ncaa_pbp.py ....................... [  0%]\n...............................................................          [  0%]\ntests/baseball/test_college_baseball_softball_shims.py ..                [  0%]\ntests/baseball/test_college_run_expectancy.py ................           [  0%]\ntests/baseball/test_college_run_expectancy_oracle.py ..........          [  0%]\ntests/baseball/test_college_softball_ncaa_box.py ....                    [  0%]\ntests/baseball/test_college_softball_ncaa_pbp.py ....                    [  0%]\ntests/basketball/aba/test_aba.py ....................................... [  0%]\n........................................................................ [  0%]\n........................................................................ [  0%]\n................................                                         [  0%]\ntests/basketball/acb/test_acb.py ....................................... [  0%]\n........................................................................ [  0%]\n....................................................\n[... cut ...]\n.......................................... [ 13%]\n........................................................................ [ 13%]\n........................................................................ [ 14%]\n........................................................................ [ 14%]\n........................................................................ [ 14%]\n........................................................................ [ 14%]\n...........................                                              [ 14%]\ntests/basketball/vtb/test_vtb_runtime.py ............................... [ 14%]\n........................                                                 [ 14%]\ntests/basketball/vtb/test_vtb_wrappers.py .............................. [ 14%]\n...................                                                      [ 14%]\ntests/basketball/wjbl/test_wjbl.py ..................................... [ 14%]\n........................................................................ [ 14%]\n........................................................................ [ 14%]\n........................................................................ [ 15%]\n........................................................................ [ 15%]\n......................................                                   [ 15%]\ntests/cbs/test_cbs_napi.py ............................................. [ 15%]\n...................sss......                                             [ 15%]\ntests/cfb/cbs_pbp/test_participants.py ..................                [ 15%]\ntests/cfb/cbs_pbp/test_to_espn_summary.py .............................. [ 15%]\n.........                                                                [ 15%]\ntests/cfb/fox_pbp/test_fox_cfb_adapter.py ....................           [ 15%]\ntests/cfb/ncaa_pbp/test_participants.py ...........                      [ 15%]\ntests/cfb/ncaa_pbp/test_to_espn_summary.py ............................. [ 15%]\n...............................                                          [ 15%]\ntests/cfb/test_booster_feature_names.py ............                     [ 15%]\ntests/cfb/test_box_score_attribution_offline.py ....................     [ 15%]\ntests/cfb/test_box_score_espn_reconcile.py ...........................   [ 15%]\ntests/cfb/test_calendar_concat.py .......                                [ 15%]\ntests/cfb/test_cfb_036_reconciliation.py .......................         [ 15%]\ntests/cfb/test_cfb_2pt.py ............s                                  [ 15%]\ntests/cfb/test_cfb_actor_details.py ..............                       [ 15%]\ntests/cfb/test_cfb_adjusted_breakdowns.py .............                  [ 15%]\ntests/cfb/test_cfb_adjusted_epa.py ..................................... [ 15%]\n......                                                                   [ 15%]\ntests/cfb/test_cfb_advanced_constants.py .....                           [ 15%]\ntests/cfb/test_cfb_advanced_oracle.py .......                            [ 15%]\ntests/cfb/test_cfb_advanced_stats.py ...                                 [ 15%]\ntests/cfb/test_cfb_air_yards.py ............                             [ 16%]\ntests/cfb/test_cfb_alt_scramble_labels.py ..........                     [ 16%]\ntests/cfb/test_cfb_amp0_distance.py .............................        [ 16%]\ntests/cfb/test_cfb_attribution.py ...................................... [ 16%]\n........................................................................ [ 16%]\n.........                                                                [ 16%]\ntests/cfb/test_cfb_box_air_yards.py ...                                  [ 16%]\ntests/cfb/test_cfb_box_invariants.py ...                                 [ 16%]\ntests/cfb/test_cfb_box_one_name.py .                                     [ 16%]\ntests/cfb/test_cfb_box_rushing_convention.py ............                [ 16%]\ntests/cfb/test_cfb_box_score_denominators.py ........                    [ 16%]\ntests/cfb/test_cfb_clean.py ............                                 [ 16%]\ntests/cfb/test_cfb_conversion_timing.py .                                [ 16%]\ntests/cfb/test_cfb_core_lines.py ......                                  [ 16%]\ntests/cfb/test_cfb_cpoe_xpass.py ..s.....                                [ 16%]\ntests/cfb/test_cfb_crosswalk.py ........................................ [ 16%]\n................................................sssssss...               [ 16%]\ntests/cfb/test_cfb_dataset_loaders.py ............",
+        "stderr": "",
+        "pipe_codes": [],
+        "notes": [
+         "time_limit",
+         "left_running: bash",
+         "left_running: pytest",
+         "left_running: uv"
+        ]
+       }
+      ],
+      "failed_step": 3,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "uv",
+       "listing": "/home/newcomer/sportsdataverse-py\n.\n..\n.claude\n.coderabbit.yaml\n.env.example\n.git\n.gitattributes\n.github\n.gitignore\n.markdownlint-cli2.yaml\n.pre-commit-config.yaml\n.python-version\n.ruff_cache\n.venv\n.vscode\n.yamlfmt\nCHANGELOG.md\nCLAUDE.md\nCONTRIBUTING.md\nLICENSE\nMANIFEST.in\nNOTICE\nREADME.md\nbaseline\nchangelog.d\ncodecov.yml\ncontext7.json\ndocs\nexamples\npyproject.toml\npytest.ini\nrecipe\nsdv_cli\nsdv_docs\nsportsdataverse\nsportsdataverse.egg-info\ntests\ntools\nuv.lock\n"
+      },
+      "commits": [
+       "04f8188095f7e4e4fd30a7f4dc06868fd8d5f941"
+      ]
+     }
+    ]
+   },
+   "verdict": {
+    "verdict": "unclear",
+    "step": 3,
+    "why": "The step hit our time limit, so we don't know if it would have finished."
+   },
+   "fix": null
+  }
+ ],
+ "fix": null,
+ "proven": false,
+ "approval": null,
+ "claims": [],
+ "usage": {
+  "model_calls": 1,
+  "input_tokens": 2186,
+  "output_tokens": 735
+ },
+ "tried": [],
+ "ignored_text": [],
+ "notes": [
+  "Dropped a claim because it says 'out', which that step never showed.",
+  "Dropped a claim because it says 'out', which that step never showed.",
+  "Dropped a claim because it says 'out', which that step never showed."
+ ]
+}

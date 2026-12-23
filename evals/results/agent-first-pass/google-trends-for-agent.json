@@ -1,0 +1,620 @@
+{
+ "id": "20261223-094731-d07f",
+ "repo": "meka-im/google-trends-for-agent",
+ "sha": "6daed9a260f282baa765b8b5ee392672f2e8d4b7",
+ "guide": "README.md",
+ "started": "2026-12-23T09:47:31+00:00",
+ "finished": "2026-12-23T09:56:53+00:00",
+ "model": "groq/openai/gpt-oss-120b",
+ "verdict": {
+  "verdict": "ok",
+  "step": null,
+  "why": "Every step passed on a clean machine."
+ },
+ "plan": {
+  "repo": "meka-im/google-trends-for-agent",
+  "guide": "README.md",
+  "sha": "6daed9a260f282baa765b8b5ee392672f2e8d4b7",
+  "stated_prereqs": [
+   "git",
+   "npm"
+  ],
+  "filled": {},
+  "steps": [
+   {
+    "run": "git clone https://github.com/meka-im/google-trends-for-agent.git\ncd google-trends-for-agent",
+    "source_line": 165
+   },
+   {
+    "run": "npm ci",
+    "source_line": 167
+   },
+   {
+    "run": "npm install -g \"$(npm pack | tail -1)\"",
+    "source_line": 168
+   },
+   {
+    "run": "npm install",
+    "source_line": 310
+   },
+   {
+    "run": "npm test",
+    "source_line": 311
+   },
+   {
+    "run": "npm run typecheck",
+    "source_line": 312
+   },
+   {
+    "run": "npm run build",
+    "source_line": 313
+   },
+   {
+    "run": "npm run trends -- --help",
+    "source_line": 314
+   }
+  ],
+  "skipped": [
+   {
+    "line": 30,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 36,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 156,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 177,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 178,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 179,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 197,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 208,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 309,
+    "why": "not_setup",
+    "moves": false
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "plan": {
+    "repo": "meka-im/google-trends-for-agent",
+    "guide": "README.md",
+    "sha": "6daed9a260f282baa765b8b5ee392672f2e8d4b7",
+    "stated_prereqs": [
+     "git",
+     "npm"
+    ],
+    "filled": {},
+    "steps": [
+     {
+      "run": "git clone https://github.com/meka-im/google-trends-for-agent.git\ncd google-trends-for-agent",
+      "source_line": 165
+     },
+     {
+      "run": "npm ci",
+      "source_line": 167
+     },
+     {
+      "run": "npm install -g \"$(npm pack | tail -1)\"",
+      "source_line": 168
+     },
+     {
+      "run": "npm install",
+      "source_line": 310
+     },
+     {
+      "run": "npm test",
+      "source_line": 311
+     },
+     {
+      "run": "npm run typecheck",
+      "source_line": 312
+     },
+     {
+      "run": "npm run build",
+      "source_line": 313
+     },
+     {
+      "run": "npm run trends -- --help",
+      "source_line": 314
+     }
+    ],
+    "skipped": [
+     {
+      "line": 30,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 36,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 156,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 177,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 178,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 179,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 197,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 208,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 309,
+      "why": "not_setup",
+      "moves": false
+     }
+    ]
+   },
+   "evidence": {
+    "run_id": "20261223-094731-d07f-r0",
+    "repo": "meka-im/google-trends-for-agent",
+    "stated_prereqs": [
+     "git",
+     "npm"
+    ],
+    "attempts": [
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/meka-im/google-trends-for-agent.git\ncd google-trends-for-agent",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.6,
+        "stdout": "",
+        "stderr": "Cloning into 'google-trends-for-agent'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm ci",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 7.6,
+        "stdout": "\n> google-trends-for-agent@0.2.72 prepare\n> npm run build\n\n\n> google-trends-for-agent@0.2.72 build\n> tsc && node scripts/build-client.mjs && node -e \"for (const f of ['dist/cli.js', 'dist/mcp-bin.js']) require('node:fs').chmodSync(f, 0o755)\"\n\n\nadded 347 packages, and audited 348 packages in 7s\n\n111 packages are looking for funding\n  run `npm fund` for details\n\n12 vulnerabilities (1 moderate, 11 high)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+        "stderr": "npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation\nnpm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.\n\n  dist/dsh-client.js  575.9kb\n\n⚡ Done in 34ms\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm install -g \"$(npm pack | tail -1)\"",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 14.3,
+        "stdout": "\nadded 81 packages in 8s\n",
+        "stderr": "\n  dist/dsh-client.js  575.9kb\n\n⚡ Done in 23ms\nnpm notice\nnpm notice package: google-trends-for-agent@0.2.72\nnpm notice Tarball Contents\nnpm notice 2.5kB .actor/icon.svg\nnpm notice 6.4kB .actor/README.md\nnpm notice 22.2kB AGENTS.md\nnpm notice 47.5kB CHANGELOG.md\nnpm notice 1.1kB LICENSE\nnpm notice 38.8kB README.ja.md\nnpm notice 29.6kB README.md\nnpm notice 29.0kB README.zh-CN.md\nnpm notice 709B dist/abort-signal.d.ts\nnpm notice 1.6kB dist/abort-signal.js\nnpm notice 3.0kB dist/actor-on-demand.d.ts\nnpm notice 25.2kB dist/actor-on-demand.js\nnpm notice 5.2kB dist/actor-proxy.d.ts\nnpm notice 17.4kB dist/actor-proxy.js\nnpm notice 7.9kB dist/actor-request.d.ts\nnpm notice 6.0kB dist/actor-request.js\nnpm notice 1.1kB dist/actor-run-ledger.d.ts\nnpm notice 10.8kB dist/actor-run-ledger.js\nnpm notice 3.4kB dist/actor-run.d.ts\nnpm notice 19.6kB dist/actor-run.js\nnpm notice 391B dist/actor-runtime.d.ts\nnpm notice 703B dist/actor-runtime.js\nnpm notice 11B dist/actor.d.ts\nnpm notice 6.2kB dist/actor.js\nnpm notice 1.7kB dist/api.d.ts\nnpm notice 2.9kB dist/api.js\nnpm notice 2.1kB dist/apify-account.d.ts\nnpm notice 6.6kB dist/apify-account.js\nnpm notice 5.2kB dist/apify-actor.d.ts\nnpm notice 24.5kB dist/apify-actor.js\nnpm notice 5.5kB dist/apify-oauth.d.ts\nnpm notice 39.2kB dist/apify-oauth.js\nnpm notice 2.6kB dist/ask-cli.d.ts\nnpm notice 19.1kB dist/ask-cli.js\nnpm notice 2.0kB dist/baseline-catalog.d.ts\nnpm notice 2.4kB dist/baseline-catalog.js\nnpm notice 671B dist/baselines-cli.d.ts\nnpm notice \n[... cut ...]\n\nnpm notice call-bind-apply-helpers\nnpm notice dunder-proto\nnpm notice es-define-property\nnpm notice es-errors\nnpm notice es-object-atoms\nnpm notice es-set-tostringtag\nnpm notice function-bind\nnpm notice get-intrinsic\nnpm notice get-proto\nnpm notice gopd\nnpm notice has-symbols\nnpm notice has-tostringtag\nnpm notice math-intrinsics\nnpm notice delayed-stream\nnpm notice event-stream\nnpm notice from\nnpm notice map-stream\nnpm notice pause-stream\nnpm notice proper-lockfile\nnpm notice robots-parser\nnpm notice split\nnpm notice stream-combiner\nnpm notice hasown\nnpm notice duplexer\nnpm notice @apify/consts\nnpm notice @apify/datastructures\nnpm notice @apify/input_secrets\nnpm notice @apify/log\nnpm notice @apify/ps-tree\nnpm notice @apify/pseudo_url\nnpm notice @apify/timeout\nnpm notice @apify/utilities\nnpm notice @crawlee/core\nnpm notice @crawlee/memory-storage\nnpm notice @keyv/serialize\nnpm notice @sec-ant/readable-stream\nnpm notice @sindresorhus/is\nnpm notice @standard-schema/spec\nnpm notice @tokenizer/inflate\nnpm notice @types/http-cache-semantics\nnpm notice @types/node\nnpm notice @types/sax\nnpm notice adm-zip\nnpm notice ansi-colors\nnpm notice apify-client\nnpm notice asynckit\nnpm notice axios\nnpm notice brace-expansion\nnpm notice browserslist\nnpm notice byte-counter\nnpm notice cacheable-lookup\nnpm notice cacheable-request\nnpm notice callsites\nnpm notice caniuse-lite\nnpm notice cheerio-select\nnpm notice cheerio\nnpm notice combined-stream\nnpm notice content-type\nnpm notice css-select\nnpm notice css-what\nnpm notice csv-stringify\nnpm notice debug\nnpm notice decompress-response\nnpm notice dom-serializer\nnpm notice domelementtype\nnpm notice domhandler\nnpm notice domutils\nnpm notice dot-prop\nnpm notice electron-to-chromium\nnpm notice entities\nnpm notice escalade\nnpm notice fast-deep-equal\nnpm notice file-type\nnpm notice follow-redirects\nnpm notice form-data-encoder\nnpm notice form-data\nnpm notice fs-extra\nnpm notice get-stream\nnpm notice got-scraping\nnpm notice got\nnpm notice graceful-fs\nnpm notice htmlparser2\nnpm notice http-cache-semantics\nnpm notice http2-wrapper\nnpm notice ieee754\nnpm notice is-obj\nnpm notice is-stream\nnpm notice jsonfile\nnpm notice keyv\nnpm notice lodash.isequal\nnpm notice lodash\nnpm notice lowercase-keys\nnpm notice mimic-response\nnpm notice node-releases\nnpm notice normalize-url\nnpm notice nth-check\nnpm notice ow\nnpm notice p-cancelable\nnpm notice p-limit\nnpm notice parse5-htmlparser2-tree-adapter\nnpm notice parse5\nnpm notice picocolors\nnpm notice proxy-from-env\nnpm notice quick-lru\nnpm notice resolve-alpn\nnpm notice responselike\nnpm notice retry\nnpm notice semver\nnpm notice stream-chain\nnpm notice stream-json\nnpm notice tldts-core\nnpm notice tldts\nnpm notice tough-cookie\nnpm notice uint8array-extras\nnpm notice undici-types\nnpm notice universalify\nnpm notice update-browserslist-db\nnpm notice vali-date\nnpm notice ws\nnpm notice yocto-queue\nnpm notice type-fest\nnpm notice through\nnpm notice baseline-browser-mapping\nnpm notice @sapphire/async-queue\nnpm notice @sapphire/shapeshift\nnpm notice @vladfrangu/async_event_emitter\nnpm notice tslib\nnpm notice strtok3\nnpm notice apify\nnpm notice https-proxy-agent\nnpm notice minimatch\nnpm notice generative-bayesian-network\nnpm notice @crawlee/utils\nnpm notice @crawlee/types\nnpm notice json5\nnpm notice header-generator\nnpm notice @borewit/text-codec\nnpm notice @isaacs/nonrecursive-glob-match\nnpm notice agent-base\nnpm notice async-retry\nnpm notice balanced-match\nnpm notice boolbase\nnpm notice ms\nnpm notice signal-exit\nnpm notice token-types\nnpm notice whatwg-mimetype\nnpm notice sax\nnpm notice @tokenizer/token\nnpm notice Tarball Details\nnpm notice name: google-trends-for-agent\nnpm notice version: 0.2.72\nnpm notice filename: google-trends-for-agent-0.2.72.tgz\nnpm notice package size: 8.5 MB\nnpm notice unpacked size: 34.0 MB\nnpm notice shasum: fa87519f1e15e48fd33c646b5c5d5cad834cf9ef\nnpm notice integrity: sha512-jemIRbEHUoQW+[...]8FAcwb/Eaxa1Q==\nnpm notice bundled deps: 148\nnpm notice bundled files: 0\nnpm notice own files: 5632\nnpm notice total files: 5632\nnpm notice\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   google-trends-for-agent@0.2.72 (prepare: npm run build)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install -g --allow-scripts=google-trends-for-agent` to allow these scripts once, or `npm config set allow-scripts=google-trends-for-agent --location=user` to allow them for all global installs.\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm install",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 4.1,
+        "stdout": "\n> google-trends-for-agent@0.2.72 prepare\n> npm run build\n\n\n> google-trends-for-agent@0.2.72 build\n> tsc && node scripts/build-client.mjs && node -e \"for (const f of ['dist/cli.js', 'dist/mcp-bin.js']) require('node:fs').chmodSync(f, 0o755)\"\n\n\nup to date, audited 348 packages in 4s\n\n111 packages are looking for funding\n  run `npm fund` for details\n\n12 vulnerabilities (1 moderate, 11 high)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+        "stderr": "\n  dist/dsh-client.js  575.9kb\n\n⚡ Done in 21ms\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm test",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 70.9,
+        "stdout": "\n> google-trends-for-agent@0.2.72 test\n> vitest run\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.12 \u001b[39m\u001b[90m/home/newcomer/google-trends-for-agent\u001b[39m\n\n \u001b[32m✓\u001b[39m test/trends-snapshot.test.ts \u001b[2m(\u001b[22m\u001b[2m60 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 339\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/dashboard-interaction.test.tsx \u001b[2m(\u001b[22m\u001b[2m49 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 12558\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m opens Query by default with a 7-day window, switches to History without querying, and opens Host settings \u001b[33m 447\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m switches Radar to the multi-region monitor, syncs the unread badge and drills a trending topic into Query \u001b[33m 341\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'now 1-H' in 'single' queries, records and row replay \u001b[33m 425\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'now 4-H' in 'single' queries, records and row replay \u001b[33m 394\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'now 1-d' in 'single' queries, records and row replay \u001b[33m 383\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'now 7-d' in 'single' queries, records and row replay \u001b[33m 377\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'today 1-m' in 'single' queries, records and row replay \u001b[33m 362\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'today 3-m' in 'single' queries, records and row replay \u001b[33m 342\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'today 12-m' in 'single' queries, records and row replay \u001b[33m 336\u001b[2mms\n[... cut ...]\n2m\u001b[39m uses defaultMaxRetries=2 for dsh local egress so queries recover from transient 429s \u001b[33m 3008\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/trending-monitor.test.ts \u001b[2m(\u001b[22m\u001b[2m10 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 494\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m scheduler refreshes only due interval rules, serialises ticks, and leaves no timers after teardown \u001b[33m 314\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/surface-alignment.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 83\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/trending-monitor-safety.test.ts \u001b[2m(\u001b[22m\u001b[2m12 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 504\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/radar.test.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 169\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/doctor.test.ts \u001b[2m(\u001b[22m\u001b[2m22 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 23\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/baseline-ladder-consistency.test.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 39\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/dsh-baselines-sync.test.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 226\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/dsh-config.test.ts \u001b[2m(\u001b[22m\u001b[2m14 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 125\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/actor-run-ledger.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 67\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/chart.test.ts \u001b[2m(\u001b[22m\u001b[2m17 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 51\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/state-hardening.test.ts \u001b[2m(\u001b[22m\u001b[2m14 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 73\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/query-history-retry.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 62\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/radar-safety.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 50\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/dsh-settings.test.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 34\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/traffic.test.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 85\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/cli.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 11692\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m defaults compare and --query to US / now 7-d, honors config defaults, and preserves explicit dates \u001b[33m 1508\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m prints CSV and rejects duplicate keywords or invalid formats without fetching \u001b[33m 1145\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m runs doctor offline and prints JSON help and version \u001b[33m 2826\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m rejects unknown/invalid flags with schema envelope and maps upstream failures to exit codes \u001b[33m 1433\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m supports gtfa help compare, -- end-of-options, strict egress/empty flags, and --calibrate constraints + CSV \u001b[33m 4779\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/connection-check.test.ts \u001b[2m(\u001b[22m\u001b[2m9 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 6089\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m uses the production local parser to fetch all three terms in one fresh comparison \u001b[33m 3015\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m never retries a data probe after upstream HTTP 429 \u001b[33m 1504\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m never retries a data probe after upstream HTTP 503 \u001b[33m 1504\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/actor-store.test.ts \u001b[2m(\u001b[22m\u001b[2m8 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 6\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/apify-account.test.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 29\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/apify-health.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 21\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/envelope-gaps.test.ts \u001b[2m(\u001b[22m\u001b[2m8 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 17\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/export.test.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 9\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/api.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 19\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/egress.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 21\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/abort-signal.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 58\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/proxy.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 20\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/input.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 6\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/apify-referral.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/package-entry.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 199\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m50 passed\u001b[39m\u001b[22m\u001b[90m (50)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m881 passed\u001b[39m\u001b[22m\u001b[90m (881)\u001b[39m\n\u001b[2m   Start at \u001b[22m 09:49:09\n\u001b[2m   Duration \u001b[22m 70.50s\u001b[2m (transform 1.55s, setup 321ms, import 6.95s, tests 58.07s, environment 624ms)\u001b[22m\n\n",
+        "stderr": "\u001b[90mstderr\u001b[2m | test/http.test.ts\u001b[2m > \u001b[22m\u001b[2mStreamable HTTP MCP transport\u001b[2m > \u001b[22m\u001b[2maborts an /mcp tool call at the configured deadline\n\u001b[22m\u001b[39mError: Cannot write headers after they are sent to the client\n\u001b[90m    at ServerResponse.writeHead (node:_http_server:420:11)\u001b[39m\n    at responseViaResponseObject \u001b[90m(file:///home/newcomer/google-trends-for-agent/\u001b[39mnode_modules/\u001b[4m@hono/node-server\u001b[24m/dist/index.mjs:1019:12\u001b[90m)\u001b[39m\n    at async \u001b[90mfile:///home/newcomer/google-trends-for-agent/\u001b[39mnode_modules/\u001b[4m@hono/node-server\u001b[24m/dist/index.mjs:1084:11\n    at async StreamableHTTPServerTransport.handleRequest \u001b[90m(file:///home/newcomer/google-trends-for-agent/\u001b[39mnode_modules/\u001b[4m@modelcontextprotocol/sdk\u001b[24m/dist/esm/server/streamableHttp.js:143:9\u001b[90m)\u001b[39m {\n  code: \u001b[32m'ERR_HTTP_HEADERS_SENT'\u001b[39m\n}\n\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm run typecheck",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 8.8,
+        "stdout": "\n> google-trends-for-agent@0.2.72 typecheck\n> tsc --noEmit && tsc --noEmit -p tsconfig.client.json && tsc --noEmit -p tsconfig.interactions.json\n\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm run build",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 3.7,
+        "stdout": "\n> google-trends-for-agent@0.2.72 build\n> tsc && node scripts/build-client.mjs && node -e \"for (const f of ['dist/cli.js', 'dist/mcp-bin.js']) require('node:fs').chmodSync(f, 0o755)\"\n\n",
+        "stderr": "\n  dist/dsh-client.js  575.9kb\n\n⚡ Done in 22ms\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm run trends -- --help",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.5,
+        "stdout": "\n> google-trends-for-agent@0.2.72 trends\n> tsx src/cli.ts --help\n\n{\"help\":\"gtfa — Search-interest signals for AI agents — an unofficial Google Trends client\\n\\nUsage:\\n  gtfa ask <term> [--validate] [--diff] [--fresh] [--points]   One term: interest, Popular + Rising, regions (ask --help)\\n  gtfa snapshot <term> [--json] [--svg] [--tz IANA]        Calibrated searches/day + chart path (snapshot --help)\\n  gtfa compare <kw> [<kw> ...] [--calibrate]        Relative interest for 1-5 distinct keywords (add --calibrate for searches/day)\\n  gtfa --query coffee [--query tea] [options]       Same as compare (default mode)\\n  gtfa now --geo SG [--json]                        Trending Now (now --help); --hours = trending window 4|24|48|168\\n  gtfa baselines [--sync] [--json]                  Inspect or manually sync MEKA calibration baselines\\n  gtfa doctor [--json]                              Check Node, Google Trends reachability, proxy, and one fetch\\nAsk batch input (--validate --from FILE|-):\\n  JSON string, object (name/term/keyword, in that order), or mixed array;\\n  wrappers: {leads|rows|keywords|table: [...]}. Example: [\\\"sora\\\",{\\\"term\\\":\\\"nano banana\\\"}]\\n  Optional metadata: variants (string[]), source, url, firstSeen (strings); preserved, not queried.\\n  All rows use CLI filters; per-row geo/time are ignored. See ask --help.\\nOptions for compare / default mode:\\n  --url URL           Explore URL (repeatable; multiple URLs run sequentially)\\n  --geo US            Country or region\\n  --time \\\"today 1-m\\\"   Relative time range\\n  --start YYYY-MM-DD --end YYYY-MM-DD\\n  --types LIST        Comma-separated data types:\\n                      interestOverTime,interestByCity,interestByMetro,\\n                      interestBySubregion,relatedQueries,relatedTopics\\n  --format json|csv   Output format (default json)\\n  --json              Agent envelope JSON (compare/default mode)\\n  --calibrate         With compare: run multi-tier MEKA batch volume calibration\\n  --egress MODE       local (default) | actor-public | actor-own (or GTFA_EGRESS)\\n  --actor ID          Apify Actor id for actor-own (or GTFA_APIFY_ACTOR)\\n  --timeout MS        Request timeout\\n  --retries N         Retry count\\n  --min-interval MS   Request spacing (default 1000)\\n  --pretty            Indent JSON\\n  --help              Show help\\n  --version           Show version\\n\\nExamples:\\n  gtfa ask \\\"nano banana\\\" --validate --diff\\n  gtfa snapshot Astra --json\\n  gtfa compare coffee tea --geo US\\n  gtfa --query coffee --query tea --geo US\\n  gtfa now --geo SG --hours 24\\n  gtfa doctor --json\\n  gtfa help now\\n\\n  GTFA_BASELINES=/path/baselines.json overrides anchor baselines for ask --validate and snapshot.\\n\\nExit codes: 0 success, 1 upstream failure, 2 partial, 3 blocked/rate limited, 4 invalid input\"}\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": [
+       "6daed9a260f282baa765b8b5ee392672f2e8d4b7"
+      ]
+     },
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/meka-im/google-trends-for-agent.git\ncd google-trends-for-agent",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.6,
+        "stdout": "",
+        "stderr": "Cloning into 'google-trends-for-agent'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm ci",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 8.2,
+        "stdout": "\n> google-trends-for-agent@0.2.72 prepare\n> npm run build\n\n\n> google-trends-for-agent@0.2.72 build\n> tsc && node scripts/build-client.mjs && node -e \"for (const f of ['dist/cli.js', 'dist/mcp-bin.js']) require('node:fs').chmodSync(f, 0o755)\"\n\n\nadded 347 packages, and audited 348 packages in 8s\n\n111 packages are looking for funding\n  run `npm fund` for details\n\n12 vulnerabilities (1 moderate, 11 high)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+        "stderr": "npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation\nnpm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.\n\n  dist/dsh-client.js  575.9kb\n\n⚡ Done in 22ms\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm install -g \"$(npm pack | tail -1)\"",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 14.5,
+        "stdout": "\nadded 81 packages in 8s\n",
+        "stderr": "\n  dist/dsh-client.js  575.9kb\n\n⚡ Done in 21ms\nnpm notice\nnpm notice package: google-trends-for-agent@0.2.72\nnpm notice Tarball Contents\nnpm notice 2.5kB .actor/icon.svg\nnpm notice 6.4kB .actor/README.md\nnpm notice 22.2kB AGENTS.md\nnpm notice 47.5kB CHANGELOG.md\nnpm notice 1.1kB LICENSE\nnpm notice 38.8kB README.ja.md\nnpm notice 29.6kB README.md\nnpm notice 29.0kB README.zh-CN.md\nnpm notice 709B dist/abort-signal.d.ts\nnpm notice 1.6kB dist/abort-signal.js\nnpm notice 3.0kB dist/actor-on-demand.d.ts\nnpm notice 25.2kB dist/actor-on-demand.js\nnpm notice 5.2kB dist/actor-proxy.d.ts\nnpm notice 17.4kB dist/actor-proxy.js\nnpm notice 7.9kB dist/actor-request.d.ts\nnpm notice 6.0kB dist/actor-request.js\nnpm notice 1.1kB dist/actor-run-ledger.d.ts\nnpm notice 10.8kB dist/actor-run-ledger.js\nnpm notice 3.4kB dist/actor-run.d.ts\nnpm notice 19.6kB dist/actor-run.js\nnpm notice 391B dist/actor-runtime.d.ts\nnpm notice 703B dist/actor-runtime.js\nnpm notice 11B dist/actor.d.ts\nnpm notice 6.2kB dist/actor.js\nnpm notice 1.7kB dist/api.d.ts\nnpm notice 2.9kB dist/api.js\nnpm notice 2.1kB dist/apify-account.d.ts\nnpm notice 6.6kB dist/apify-account.js\nnpm notice 5.2kB dist/apify-actor.d.ts\nnpm notice 24.5kB dist/apify-actor.js\nnpm notice 5.5kB dist/apify-oauth.d.ts\nnpm notice 39.2kB dist/apify-oauth.js\nnpm notice 2.6kB dist/ask-cli.d.ts\nnpm notice 19.1kB dist/ask-cli.js\nnpm notice 2.0kB dist/baseline-catalog.d.ts\nnpm notice 2.4kB dist/baseline-catalog.js\nnpm notice 671B dist/baselines-cli.d.ts\nnpm notice \n[... cut ...]\n\nnpm notice call-bind-apply-helpers\nnpm notice dunder-proto\nnpm notice es-define-property\nnpm notice es-errors\nnpm notice es-object-atoms\nnpm notice es-set-tostringtag\nnpm notice function-bind\nnpm notice get-intrinsic\nnpm notice get-proto\nnpm notice gopd\nnpm notice has-symbols\nnpm notice has-tostringtag\nnpm notice math-intrinsics\nnpm notice delayed-stream\nnpm notice event-stream\nnpm notice from\nnpm notice map-stream\nnpm notice pause-stream\nnpm notice proper-lockfile\nnpm notice robots-parser\nnpm notice split\nnpm notice stream-combiner\nnpm notice hasown\nnpm notice duplexer\nnpm notice @apify/consts\nnpm notice @apify/datastructures\nnpm notice @apify/input_secrets\nnpm notice @apify/log\nnpm notice @apify/ps-tree\nnpm notice @apify/pseudo_url\nnpm notice @apify/timeout\nnpm notice @apify/utilities\nnpm notice @crawlee/core\nnpm notice @crawlee/memory-storage\nnpm notice @keyv/serialize\nnpm notice @sec-ant/readable-stream\nnpm notice @sindresorhus/is\nnpm notice @standard-schema/spec\nnpm notice @tokenizer/inflate\nnpm notice @types/http-cache-semantics\nnpm notice @types/node\nnpm notice @types/sax\nnpm notice adm-zip\nnpm notice ansi-colors\nnpm notice apify-client\nnpm notice asynckit\nnpm notice axios\nnpm notice brace-expansion\nnpm notice browserslist\nnpm notice byte-counter\nnpm notice cacheable-lookup\nnpm notice cacheable-request\nnpm notice callsites\nnpm notice caniuse-lite\nnpm notice cheerio-select\nnpm notice cheerio\nnpm notice combined-stream\nnpm notice content-type\nnpm notice css-select\nnpm notice css-what\nnpm notice csv-stringify\nnpm notice debug\nnpm notice decompress-response\nnpm notice dom-serializer\nnpm notice domelementtype\nnpm notice domhandler\nnpm notice domutils\nnpm notice dot-prop\nnpm notice electron-to-chromium\nnpm notice entities\nnpm notice escalade\nnpm notice fast-deep-equal\nnpm notice file-type\nnpm notice follow-redirects\nnpm notice form-data-encoder\nnpm notice form-data\nnpm notice fs-extra\nnpm notice get-stream\nnpm notice got-scraping\nnpm notice got\nnpm notice graceful-fs\nnpm notice htmlparser2\nnpm notice http-cache-semantics\nnpm notice http2-wrapper\nnpm notice ieee754\nnpm notice is-obj\nnpm notice is-stream\nnpm notice jsonfile\nnpm notice keyv\nnpm notice lodash.isequal\nnpm notice lodash\nnpm notice lowercase-keys\nnpm notice mimic-response\nnpm notice node-releases\nnpm notice normalize-url\nnpm notice nth-check\nnpm notice ow\nnpm notice p-cancelable\nnpm notice p-limit\nnpm notice parse5-htmlparser2-tree-adapter\nnpm notice parse5\nnpm notice picocolors\nnpm notice proxy-from-env\nnpm notice quick-lru\nnpm notice resolve-alpn\nnpm notice responselike\nnpm notice retry\nnpm notice semver\nnpm notice stream-chain\nnpm notice stream-json\nnpm notice tldts-core\nnpm notice tldts\nnpm notice tough-cookie\nnpm notice uint8array-extras\nnpm notice undici-types\nnpm notice universalify\nnpm notice update-browserslist-db\nnpm notice vali-date\nnpm notice ws\nnpm notice yocto-queue\nnpm notice type-fest\nnpm notice through\nnpm notice baseline-browser-mapping\nnpm notice @sapphire/async-queue\nnpm notice @sapphire/shapeshift\nnpm notice @vladfrangu/async_event_emitter\nnpm notice tslib\nnpm notice strtok3\nnpm notice apify\nnpm notice https-proxy-agent\nnpm notice minimatch\nnpm notice generative-bayesian-network\nnpm notice @crawlee/utils\nnpm notice @crawlee/types\nnpm notice json5\nnpm notice header-generator\nnpm notice @borewit/text-codec\nnpm notice @isaacs/nonrecursive-glob-match\nnpm notice agent-base\nnpm notice async-retry\nnpm notice balanced-match\nnpm notice boolbase\nnpm notice ms\nnpm notice signal-exit\nnpm notice token-types\nnpm notice whatwg-mimetype\nnpm notice sax\nnpm notice @tokenizer/token\nnpm notice Tarball Details\nnpm notice name: google-trends-for-agent\nnpm notice version: 0.2.72\nnpm notice filename: google-trends-for-agent-0.2.72.tgz\nnpm notice package size: 8.5 MB\nnpm notice unpacked size: 34.0 MB\nnpm notice shasum: fa87519f1e15e48fd33c646b5c5d5cad834cf9ef\nnpm notice integrity: sha512-jemIRbEHUoQW+[...]8FAcwb/Eaxa1Q==\nnpm notice bundled deps: 148\nnpm notice bundled files: 0\nnpm notice own files: 5632\nnpm notice total files: 5632\nnpm notice\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   google-trends-for-agent@0.2.72 (prepare: npm run build)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install -g --allow-scripts=google-trends-for-agent` to allow these scripts once, or `npm config set allow-scripts=google-trends-for-agent --location=user` to allow them for all global installs.\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm install",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 4.4,
+        "stdout": "\n> google-trends-for-agent@0.2.72 prepare\n> npm run build\n\n\n> google-trends-for-agent@0.2.72 build\n> tsc && node scripts/build-client.mjs && node -e \"for (const f of ['dist/cli.js', 'dist/mcp-bin.js']) require('node:fs').chmodSync(f, 0o755)\"\n\n\nup to date, audited 348 packages in 4s\n\n111 packages are looking for funding\n  run `npm fund` for details\n\n12 vulnerabilities (1 moderate, 11 high)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+        "stderr": "\n  dist/dsh-client.js  575.9kb\n\n⚡ Done in 20ms\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm test",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 70.2,
+        "stdout": "\n> google-trends-for-agent@0.2.72 test\n> vitest run\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.12 \u001b[39m\u001b[90m/home/newcomer/google-trends-for-agent\u001b[39m\n\n \u001b[32m✓\u001b[39m test/trends-snapshot.test.ts \u001b[2m(\u001b[22m\u001b[2m60 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 349\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/dashboard-interaction.test.tsx \u001b[2m(\u001b[22m\u001b[2m49 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 12727\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m opens Query by default with a 7-day window, switches to History without querying, and opens Host settings \u001b[33m 479\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m switches Radar to the multi-region monitor, syncs the unread badge and drills a trending topic into Query \u001b[33m 378\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'now 1-H' in 'single' queries, records and row replay \u001b[33m 411\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'now 4-H' in 'single' queries, records and row replay \u001b[33m 384\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'now 1-d' in 'single' queries, records and row replay \u001b[33m 407\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'now 7-d' in 'single' queries, records and row replay \u001b[33m 369\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'today 1-m' in 'single' queries, records and row replay \u001b[33m 361\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'today 3-m' in 'single' queries, records and row replay \u001b[33m 351\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'today 12-m' in 'single' queries, records and row replay \u001b[33m 358\u001b[2mms\n[... cut ...]\n2m\u001b[39m uses defaultMaxRetries=2 for dsh local egress so queries recover from transient 429s \u001b[33m 3010\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/trending-monitor.test.ts \u001b[2m(\u001b[22m\u001b[2m10 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 500\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m scheduler refreshes only due interval rules, serialises ticks, and leaves no timers after teardown \u001b[33m 313\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/surface-alignment.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 90\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/trending-monitor-safety.test.ts \u001b[2m(\u001b[22m\u001b[2m12 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 491\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/radar.test.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 181\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/doctor.test.ts \u001b[2m(\u001b[22m\u001b[2m22 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 25\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/baseline-ladder-consistency.test.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 44\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/dsh-baselines-sync.test.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 241\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/dsh-config.test.ts \u001b[2m(\u001b[22m\u001b[2m14 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 124\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/actor-run-ledger.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 80\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/chart.test.ts \u001b[2m(\u001b[22m\u001b[2m17 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 52\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/state-hardening.test.ts \u001b[2m(\u001b[22m\u001b[2m14 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 76\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/query-history-retry.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 62\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/radar-safety.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 52\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/dsh-settings.test.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 35\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/traffic.test.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 93\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/cli.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 11231\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m defaults compare and --query to US / now 7-d, honors config defaults, and preserves explicit dates \u001b[33m 1480\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m prints CSV and rejects duplicate keywords or invalid formats without fetching \u001b[33m 1100\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m runs doctor offline and prints JSON help and version \u001b[33m 2826\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m rejects unknown/invalid flags with schema envelope and maps upstream failures to exit codes \u001b[33m 1346\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m supports gtfa help compare, -- end-of-options, strict egress/empty flags, and --calibrate constraints + CSV \u001b[33m 4477\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/connection-check.test.ts \u001b[2m(\u001b[22m\u001b[2m9 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 6088\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m uses the production local parser to fetch all three terms in one fresh comparison \u001b[33m 3014\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m never retries a data probe after upstream HTTP 429 \u001b[33m 1505\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m never retries a data probe after upstream HTTP 503 \u001b[33m 1504\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/actor-store.test.ts \u001b[2m(\u001b[22m\u001b[2m8 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 7\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/apify-account.test.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 28\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/apify-health.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 24\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/envelope-gaps.test.ts \u001b[2m(\u001b[22m\u001b[2m8 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 17\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/export.test.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 7\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/api.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 16\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/egress.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 20\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/abort-signal.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 58\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/proxy.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 22\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/input.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 6\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/apify-referral.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/package-entry.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 186\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m50 passed\u001b[39m\u001b[22m\u001b[90m (50)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m881 passed\u001b[39m\u001b[22m\u001b[90m (881)\u001b[39m\n\u001b[2m   Start at \u001b[22m 09:51:05\n\u001b[2m   Duration \u001b[22m 69.73s\u001b[2m (transform 1.53s, setup 296ms, import 6.79s, tests 57.51s, environment 635ms)\u001b[22m\n\n",
+        "stderr": "\u001b[90mstderr\u001b[2m | test/http.test.ts\u001b[2m > \u001b[22m\u001b[2mStreamable HTTP MCP transport\u001b[2m > \u001b[22m\u001b[2maborts an /mcp tool call at the configured deadline\n\u001b[22m\u001b[39mError: Cannot write headers after they are sent to the client\n\u001b[90m    at ServerResponse.writeHead (node:_http_server:420:11)\u001b[39m\n    at responseViaResponseObject \u001b[90m(file:///home/newcomer/google-trends-for-agent/\u001b[39mnode_modules/\u001b[4m@hono/node-server\u001b[24m/dist/index.mjs:1019:12\u001b[90m)\u001b[39m\n    at async \u001b[90mfile:///home/newcomer/google-trends-for-agent/\u001b[39mnode_modules/\u001b[4m@hono/node-server\u001b[24m/dist/index.mjs:1084:11\n    at async StreamableHTTPServerTransport.handleRequest \u001b[90m(file:///home/newcomer/google-trends-for-agent/\u001b[39mnode_modules/\u001b[4m@modelcontextprotocol/sdk\u001b[24m/dist/esm/server/streamableHttp.js:143:9\u001b[90m)\u001b[39m {\n  code: \u001b[32m'ERR_HTTP_HEADERS_SENT'\u001b[39m\n}\n\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm run typecheck",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 9.0,
+        "stdout": "\n> google-trends-for-agent@0.2.72 typecheck\n> tsc --noEmit && tsc --noEmit -p tsconfig.client.json && tsc --noEmit -p tsconfig.interactions.json\n\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm run build",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 3.8,
+        "stdout": "\n> google-trends-for-agent@0.2.72 build\n> tsc && node scripts/build-client.mjs && node -e \"for (const f of ['dist/cli.js', 'dist/mcp-bin.js']) require('node:fs').chmodSync(f, 0o755)\"\n\n",
+        "stderr": "\n  dist/dsh-client.js  575.9kb\n\n⚡ Done in 23ms\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm run trends -- --help",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.5,
+        "stdout": "\n> google-trends-for-agent@0.2.72 trends\n> tsx src/cli.ts --help\n\n{\"help\":\"gtfa — Search-interest signals for AI agents — an unofficial Google Trends client\\n\\nUsage:\\n  gtfa ask <term> [--validate] [--diff] [--fresh] [--points]   One term: interest, Popular + Rising, regions (ask --help)\\n  gtfa snapshot <term> [--json] [--svg] [--tz IANA]        Calibrated searches/day + chart path (snapshot --help)\\n  gtfa compare <kw> [<kw> ...] [--calibrate]        Relative interest for 1-5 distinct keywords (add --calibrate for searches/day)\\n  gtfa --query coffee [--query tea] [options]       Same as compare (default mode)\\n  gtfa now --geo SG [--json]                        Trending Now (now --help); --hours = trending window 4|24|48|168\\n  gtfa baselines [--sync] [--json]                  Inspect or manually sync MEKA calibration baselines\\n  gtfa doctor [--json]                              Check Node, Google Trends reachability, proxy, and one fetch\\nAsk batch input (--validate --from FILE|-):\\n  JSON string, object (name/term/keyword, in that order), or mixed array;\\n  wrappers: {leads|rows|keywords|table: [...]}. Example: [\\\"sora\\\",{\\\"term\\\":\\\"nano banana\\\"}]\\n  Optional metadata: variants (string[]), source, url, firstSeen (strings); preserved, not queried.\\n  All rows use CLI filters; per-row geo/time are ignored. See ask --help.\\nOptions for compare / default mode:\\n  --url URL           Explore URL (repeatable; multiple URLs run sequentially)\\n  --geo US            Country or region\\n  --time \\\"today 1-m\\\"   Relative time range\\n  --start YYYY-MM-DD --end YYYY-MM-DD\\n  --types LIST        Comma-separated data types:\\n                      interestOverTime,interestByCity,interestByMetro,\\n                      interestBySubregion,relatedQueries,relatedTopics\\n  --format json|csv   Output format (default json)\\n  --json              Agent envelope JSON (compare/default mode)\\n  --calibrate         With compare: run multi-tier MEKA batch volume calibration\\n  --egress MODE       local (default) | actor-public | actor-own (or GTFA_EGRESS)\\n  --actor ID          Apify Actor id for actor-own (or GTFA_APIFY_ACTOR)\\n  --timeout MS        Request timeout\\n  --retries N         Retry count\\n  --min-interval MS   Request spacing (default 1000)\\n  --pretty            Indent JSON\\n  --help              Show help\\n  --version           Show version\\n\\nExamples:\\n  gtfa ask \\\"nano banana\\\" --validate --diff\\n  gtfa snapshot Astra --json\\n  gtfa compare coffee tea --geo US\\n  gtfa --query coffee --query tea --geo US\\n  gtfa now --geo SG --hours 24\\n  gtfa doctor --json\\n  gtfa help now\\n\\n  GTFA_BASELINES=/path/baselines.json overrides anchor baselines for ask --validate and snapshot.\\n\\nExit codes: 0 success, 1 upstream failure, 2 partial, 3 blocked/rate limited, 4 invalid input\"}\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": [
+       "6daed9a260f282baa765b8b5ee392672f2e8d4b7"
+      ]
+     },
+     {
+      "machine": "b",
+      "steps": [
+       {
+        "run": "git clone https://github.com/meka-im/google-trends-for-agent.git\ncd google-trends-for-agent",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.7,
+        "stdout": "",
+        "stderr": "Cloning into 'google-trends-for-agent'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm ci",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 8.4,
+        "stdout": "\n> google-trends-for-agent@0.2.72 prepare\n> npm run build\n\n\n> google-trends-for-agent@0.2.72 build\n> tsc && node scripts/build-client.mjs && node -e \"for (const f of ['dist/cli.js', 'dist/mcp-bin.js']) require('node:fs').chmodSync(f, 0o755)\"\n\n\nadded 347 packages, and audited 348 packages in 8s\n\n111 packages are looking for funding\n  run `npm fund` for details\n\n12 vulnerabilities (1 moderate, 11 high)\n\nTo address issues that do not require attention, run:\n  npm audit fix\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+        "stderr": "npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation\nnpm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.\n\n  dist/dsh-client.js  575.9kb\n\n⚡ Done in 24ms\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm install -g \"$(npm pack | tail -1)\"",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 15.6,
+        "stdout": "\nadded 81 packages in 8s\n\n89 packages are looking for funding\n  run `npm fund` for details\n",
+        "stderr": "\n  dist/dsh-client.js  575.9kb\n\n⚡ Done in 26ms\nnpm notice\nnpm notice 📦  google-trends-for-agent@0.2.72\nnpm notice Tarball Contents\nnpm notice 2.5kB .actor/icon.svg\nnpm notice 6.4kB .actor/README.md\nnpm notice 22.2kB AGENTS.md\nnpm notice 47.5kB CHANGELOG.md\nnpm notice 1.1kB LICENSE\nnpm notice 38.8kB README.ja.md\nnpm notice 29.6kB README.md\nnpm notice 29.0kB README.zh-CN.md\nnpm notice 709B dist/abort-signal.d.ts\nnpm notice 1.6kB dist/abort-signal.js\nnpm notice 3.0kB dist/actor-on-demand.d.ts\nnpm notice 25.2kB dist/actor-on-demand.js\nnpm notice 5.2kB dist/actor-proxy.d.ts\nnpm notice 17.4kB dist/actor-proxy.js\nnpm notice 7.9kB dist/actor-request.d.ts\nnpm notice 6.0kB dist/actor-request.js\nnpm notice 1.1kB dist/actor-run-ledger.d.ts\nnpm notice 10.8kB dist/actor-run-ledger.js\nnpm notice 3.4kB dist/actor-run.d.ts\nnpm notice 19.6kB dist/actor-run.js\nnpm notice 391B dist/actor-runtime.d.ts\nnpm notice 703B dist/actor-runtime.js\nnpm notice 11B dist/actor.d.ts\nnpm notice 6.2kB dist/actor.js\nnpm notice 1.7kB dist/api.d.ts\nnpm notice 2.9kB dist/api.js\nnpm notice 2.1kB dist/apify-account.d.ts\nnpm notice 6.6kB dist/apify-account.js\nnpm notice 5.2kB dist/apify-actor.d.ts\nnpm notice 24.5kB dist/apify-actor.js\nnpm notice 5.5kB dist/apify-oauth.d.ts\nnpm notice 39.2kB dist/apify-oauth.js\nnpm notice 2.6kB dist/ask-cli.d.ts\nnpm notice 19.1kB dist/ask-cli.js\nnpm notice 2.0kB dist/baseline-catalog.d.ts\nnpm notice 2.4kB dist/baseline-catalog.js\nnpm notice 671B dist/baselines-cli.d.ts\nnpm notice 3.6kB \n[... cut ...]\nd\nnpm notice 47.8kB docs/mcp-api.md\nnpm notice 48.6kB docs/reference.md\nnpm notice 5.4kB docs/releasing.md\nnpm notice 3.6kB docs/testing.md\nnpm notice 99B dsh/cordis.patch.yml\nnpm notice 5.1kB dsh/skill.md\nnpm notice 255B examples/baselines.json\nnpm notice 2.5kB icon.svg\nnpm notice 164B locale/en.json\nnpm notice 165B locale/zh.json\nnpm notice 3.6kB package.json\nnpm notice 1.4kB server.json\nnpm notice Bundled Dependencies\nnpm notice call-bind-apply-helpers\nnpm notice dunder-proto\nnpm notice es-define-property\nnpm notice es-errors\nnpm notice es-object-atoms\nnpm notice es-set-tostringtag\nnpm notice function-bind\nnpm notice get-intrinsic\nnpm notice get-proto\nnpm notice gopd\nnpm notice has-symbols\nnpm notice has-tostringtag\nnpm notice math-intrinsics\nnpm notice delayed-stream\nnpm notice event-stream\nnpm notice from\nnpm notice map-stream\nnpm notice pause-stream\nnpm notice proper-lockfile\nnpm notice robots-parser\nnpm notice split\nnpm notice stream-combiner\nnpm notice hasown\nnpm notice duplexer\nnpm notice @apify/consts\nnpm notice @apify/datastructures\nnpm notice @apify/input_secrets\nnpm notice @apify/log\nnpm notice @apify/ps-tree\nnpm notice @apify/pseudo_url\nnpm notice @apify/timeout\nnpm notice @apify/utilities\nnpm notice @crawlee/core\nnpm notice @crawlee/memory-storage\nnpm notice @keyv/serialize\nnpm notice @sec-ant/readable-stream\nnpm notice @sindresorhus/is\nnpm notice @standard-schema/spec\nnpm notice @tokenizer/inflate\nnpm notice @types/http-cache-semantics\nnpm notice @types/node\nnpm notice @types/sax\nnpm notice adm-zip\nnpm notice ansi-colors\nnpm notice apify-client\nnpm notice asynckit\nnpm notice axios\nnpm notice brace-expansion\nnpm notice browserslist\nnpm notice byte-counter\nnpm notice cacheable-lookup\nnpm notice cacheable-request\nnpm notice callsites\nnpm notice caniuse-lite\nnpm notice cheerio-select\nnpm notice cheerio\nnpm notice combined-stream\nnpm notice content-type\nnpm notice css-select\nnpm notice css-what\nnpm notice csv-stringify\nnpm notice debug\nnpm notice decompress-response\nnpm notice dom-serializer\nnpm notice domelementtype\nnpm notice domhandler\nnpm notice domutils\nnpm notice dot-prop\nnpm notice electron-to-chromium\nnpm notice entities\nnpm notice escalade\nnpm notice fast-deep-equal\nnpm notice file-type\nnpm notice follow-redirects\nnpm notice form-data-encoder\nnpm notice form-data\nnpm notice fs-extra\nnpm notice get-stream\nnpm notice got-scraping\nnpm notice got\nnpm notice graceful-fs\nnpm notice htmlparser2\nnpm notice http-cache-semantics\nnpm notice http2-wrapper\nnpm notice ieee754\nnpm notice is-obj\nnpm notice is-stream\nnpm notice jsonfile\nnpm notice keyv\nnpm notice lodash.isequal\nnpm notice lodash\nnpm notice lowercase-keys\nnpm notice mimic-response\nnpm notice node-releases\nnpm notice normalize-url\nnpm notice nth-check\nnpm notice ow\nnpm notice p-cancelable\nnpm notice p-limit\nnpm notice parse5-htmlparser2-tree-adapter\nnpm notice parse5\nnpm notice picocolors\nnpm notice proxy-from-env\nnpm notice quick-lru\nnpm notice resolve-alpn\nnpm notice responselike\nnpm notice retry\nnpm notice semver\nnpm notice stream-chain\nnpm notice stream-json\nnpm notice tldts-core\nnpm notice tldts\nnpm notice tough-cookie\nnpm notice uint8array-extras\nnpm notice undici-types\nnpm notice universalify\nnpm notice update-browserslist-db\nnpm notice vali-date\nnpm notice ws\nnpm notice yocto-queue\nnpm notice type-fest\nnpm notice through\nnpm notice baseline-browser-mapping\nnpm notice @sapphire/async-queue\nnpm notice @sapphire/shapeshift\nnpm notice @vladfrangu/async_event_emitter\nnpm notice tslib\nnpm notice strtok3\nnpm notice apify\nnpm notice https-proxy-agent\nnpm notice minimatch\nnpm notice generative-bayesian-network\nnpm notice @crawlee/utils\nnpm notice @crawlee/types\nnpm notice json5\nnpm notice header-generator\nnpm notice @borewit/text-codec\nnpm notice @isaacs/nonrecursive-glob-match\nnpm notice agent-base\nnpm notice async-retry\nnpm notice balanced-match\nnpm notice boolbase\nnpm notice ms\nnpm notice signal-exit\nnpm notice token-types\nnpm notice whatwg-mimetype\nnpm notice sax\nnpm notice @tokenizer/token\nnpm notice Tarball Details\nnpm notice name: google-trends-for-agent\nnpm notice version: 0.2.72\nnpm notice filename: google-trends-for-agent-0.2.72.tgz\nnpm notice package size: 8.5 MB\nnpm notice unpacked size: 34.0 MB\nnpm notice shasum: fa87519f1e15e48fd33c646b5c5d5cad834cf9ef\nnpm notice integrity: sha512-jemIRbEHUoQW+[...]8FAcwb/Eaxa1Q==\nnpm notice bundled deps: 148\nnpm notice bundled files: 0\nnpm notice own files: 5632\nnpm notice total files: 5632\nnpm notice\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm install",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 5.5,
+        "stdout": "\n> google-trends-for-agent@0.2.72 prepare\n> npm run build\n\n\n> google-trends-for-agent@0.2.72 build\n> tsc && node scripts/build-client.mjs && node -e \"for (const f of ['dist/cli.js', 'dist/mcp-bin.js']) require('node:fs').chmodSync(f, 0o755)\"\n\n\nup to date, audited 348 packages in 5s\n\n111 packages are looking for funding\n  run `npm fund` for details\n\n12 vulnerabilities (1 moderate, 11 high)\n\nTo address issues that do not require attention, run:\n  npm audit fix\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+        "stderr": "\n  dist/dsh-client.js  575.9kb\n\n⚡ Done in 25ms\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm test",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 76.2,
+        "stdout": "\n> google-trends-for-agent@0.2.72 test\n> vitest run\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.12 \u001b[39m\u001b[90m/home/newcomer/google-trends-for-agent\u001b[39m\n\n \u001b[32m✓\u001b[39m test/trends-snapshot.test.ts \u001b[2m(\u001b[22m\u001b[2m60 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 381\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/dashboard-interaction.test.tsx \u001b[2m(\u001b[22m\u001b[2m49 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 14859\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m opens Query by default with a 7-day window, switches to History without querying, and opens Host settings \u001b[33m 490\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m opens the Radar tab with new-term discovery, caps growth at 1000%+, and drills a term into Query \u001b[33m 344\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m switches Radar to the multi-region monitor, syncs the unread badge and drills a trending topic into Query \u001b[33m 376\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m serializes rapid quick-rule toggles so the second save keeps the first change \u001b[33m 321\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'now 1-H' in 'single' queries, records and row replay \u001b[33m 487\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'now 4-H' in 'single' queries, records and row replay \u001b[33m 442\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'now 1-d' in 'single' queries, records and row replay \u001b[33m 476\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'now 7-d' in 'single' queries, records and row replay \u001b[33m 456\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'today 1-m' in 'single' queri\n[... cut ...]\n2m\u001b[39m uses defaultMaxRetries=2 for dsh local egress so queries recover from transient 429s \u001b[33m 3010\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/trending-monitor.test.ts \u001b[2m(\u001b[22m\u001b[2m10 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 497\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m scheduler refreshes only due interval rules, serialises ticks, and leaves no timers after teardown \u001b[33m 313\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/surface-alignment.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 97\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/trending-monitor-safety.test.ts \u001b[2m(\u001b[22m\u001b[2m12 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 492\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/radar.test.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 169\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/doctor.test.ts \u001b[2m(\u001b[22m\u001b[2m22 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 25\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/baseline-ladder-consistency.test.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 43\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/dsh-baselines-sync.test.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 228\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/dsh-config.test.ts \u001b[2m(\u001b[22m\u001b[2m14 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 190\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/actor-run-ledger.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 66\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/chart.test.ts \u001b[2m(\u001b[22m\u001b[2m17 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 53\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/state-hardening.test.ts \u001b[2m(\u001b[22m\u001b[2m14 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 61\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/query-history-retry.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 55\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/radar-safety.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 41\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/dsh-settings.test.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 34\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/traffic.test.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 88\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/cli.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 12893\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m defaults compare and --query to US / now 7-d, honors config defaults, and preserves explicit dates \u001b[33m 1702\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m prints CSV and rejects duplicate keywords or invalid formats without fetching \u001b[33m 1364\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m runs doctor offline and prints JSON help and version \u001b[33m 2951\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m rejects unknown/invalid flags with schema envelope and maps upstream failures to exit codes \u001b[33m 1556\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m supports gtfa help compare, -- end-of-options, strict egress/empty flags, and --calibrate constraints + CSV \u001b[33m 5316\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/connection-check.test.ts \u001b[2m(\u001b[22m\u001b[2m9 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 6088\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m uses the production local parser to fetch all three terms in one fresh comparison \u001b[33m 3013\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m never retries a data probe after upstream HTTP 429 \u001b[33m 1506\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m never retries a data probe after upstream HTTP 503 \u001b[33m 1504\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/actor-store.test.ts \u001b[2m(\u001b[22m\u001b[2m8 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 7\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/apify-account.test.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 28\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/apify-health.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 21\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/envelope-gaps.test.ts \u001b[2m(\u001b[22m\u001b[2m8 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 19\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/export.test.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 8\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/api.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 18\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/egress.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 25\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/abort-signal.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 58\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/proxy.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 25\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/input.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 6\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/apify-referral.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/package-entry.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 209\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m50 passed\u001b[39m\u001b[22m\u001b[90m (50)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m881 passed\u001b[39m\u001b[22m\u001b[90m (881)\u001b[39m\n\u001b[2m   Start at \u001b[22m 09:53:03\n\u001b[2m   Duration \u001b[22m 75.78s\u001b[2m (transform 1.78s, setup 340ms, import 7.90s, tests 62.39s, environment 783ms)\u001b[22m\n\n",
+        "stderr": "\u001b[90mstderr\u001b[2m | test/http.test.ts\u001b[2m > \u001b[22m\u001b[2mStreamable HTTP MCP transport\u001b[2m > \u001b[22m\u001b[2maborts an /mcp tool call at the configured deadline\n\u001b[22m\u001b[39mError: Cannot write headers after they are sent to the client\n\u001b[90m    at ServerResponse.writeHead (node:_http_server:356:11)\u001b[39m\n    at responseViaResponseObject \u001b[90m(file:///home/newcomer/google-trends-for-agent/\u001b[39mnode_modules/\u001b[4m@hono/node-server\u001b[24m/dist/index.mjs:1019:12\u001b[90m)\u001b[39m\n    at async \u001b[90mfile:///home/newcomer/google-trends-for-agent/\u001b[39mnode_modules/\u001b[4m@hono/node-server\u001b[24m/dist/index.mjs:1084:11\n    at async StreamableHTTPServerTransport.handleRequest \u001b[90m(file:///home/newcomer/google-trends-for-agent/\u001b[39mnode_modules/\u001b[4m@modelcontextprotocol/sdk\u001b[24m/dist/esm/server/streamableHttp.js:143:9\u001b[90m)\u001b[39m {\n  code: \u001b[32m'ERR_HTTP_HEADERS_SENT'\u001b[39m\n}\n\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm run typecheck",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 11.6,
+        "stdout": "\n> google-trends-for-agent@0.2.72 typecheck\n> tsc --noEmit && tsc --noEmit -p tsconfig.client.json && tsc --noEmit -p tsconfig.interactions.json\n\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm run build",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 4.5,
+        "stdout": "\n> google-trends-for-agent@0.2.72 build\n> tsc && node scripts/build-client.mjs && node -e \"for (const f of ['dist/cli.js', 'dist/mcp-bin.js']) require('node:fs').chmodSync(f, 0o755)\"\n\n",
+        "stderr": "\n  dist/dsh-client.js  575.9kb\n\n⚡ Done in 21ms\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm run trends -- --help",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.5,
+        "stdout": "\n> google-trends-for-agent@0.2.72 trends\n> tsx src/cli.ts --help\n\n{\"help\":\"gtfa — Search-interest signals for AI agents — an unofficial Google Trends client\\n\\nUsage:\\n  gtfa ask <term> [--validate] [--diff] [--fresh] [--points]   One term: interest, Popular + Rising, regions (ask --help)\\n  gtfa snapshot <term> [--json] [--svg] [--tz IANA]        Calibrated searches/day + chart path (snapshot --help)\\n  gtfa compare <kw> [<kw> ...] [--calibrate]        Relative interest for 1-5 distinct keywords (add --calibrate for searches/day)\\n  gtfa --query coffee [--query tea] [options]       Same as compare (default mode)\\n  gtfa now --geo SG [--json]                        Trending Now (now --help); --hours = trending window 4|24|48|168\\n  gtfa baselines [--sync] [--json]                  Inspect or manually sync MEKA calibration baselines\\n  gtfa doctor [--json]                              Check Node, Google Trends reachability, proxy, and one fetch\\nAsk batch input (--validate --from FILE|-):\\n  JSON string, object (name/term/keyword, in that order), or mixed array;\\n  wrappers: {leads|rows|keywords|table: [...]}. Example: [\\\"sora\\\",{\\\"term\\\":\\\"nano banana\\\"}]\\n  Optional metadata: variants (string[]), source, url, firstSeen (strings); preserved, not queried.\\n  All rows use CLI filters; per-row geo/time are ignored. See ask --help.\\nOptions for compare / default mode:\\n  --url URL           Explore URL (repeatable; multiple URLs run sequentially)\\n  --geo US            Country or region\\n  --time \\\"today 1-m\\\"   Relative time range\\n  --start YYYY-MM-DD --end YYYY-MM-DD\\n  --types LIST        Comma-separated data types:\\n                      interestOverTime,interestByCity,interestByMetro,\\n                      interestBySubregion,relatedQueries,relatedTopics\\n  --format json|csv   Output format (default json)\\n  --json              Agent envelope JSON (compare/default mode)\\n  --calibrate         With compare: run multi-tier MEKA batch volume calibration\\n  --egress MODE       local (default) | actor-public | actor-own (or GTFA_EGRESS)\\n  --actor ID          Apify Actor id for actor-own (or GTFA_APIFY_ACTOR)\\n  --timeout MS        Request timeout\\n  --retries N         Retry count\\n  --min-interval MS   Request spacing (default 1000)\\n  --pretty            Indent JSON\\n  --help              Show help\\n  --version           Show version\\n\\nExamples:\\n  gtfa ask \\\"nano banana\\\" --validate --diff\\n  gtfa snapshot Astra --json\\n  gtfa compare coffee tea --geo US\\n  gtfa --query coffee --query tea --geo US\\n  gtfa now --geo SG --hours 24\\n  gtfa doctor --json\\n  gtfa help now\\n\\n  GTFA_BASELINES=/path/baselines.json overrides anchor baselines for ask --validate and snapshot.\\n\\nExit codes: 0 success, 1 upstream failure, 2 partial, 3 blocked/rate limited, 4 invalid input\"}\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": [
+       "6daed9a260f282baa765b8b5ee392672f2e8d4b7"
+      ]
+     },
+     {
+      "machine": "c",
+      "steps": [
+       {
+        "run": "git clone https://github.com/meka-im/google-trends-for-agent.git\ncd google-trends-for-agent",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.8,
+        "stdout": "",
+        "stderr": "Cloning into 'google-trends-for-agent'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm ci",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 7.9,
+        "stdout": "\n> google-trends-for-agent@0.2.72 prepare\n> npm run build\n\n\n> google-trends-for-agent@0.2.72 build\n> tsc && node scripts/build-client.mjs && node -e \"for (const f of ['dist/cli.js', 'dist/mcp-bin.js']) require('node:fs').chmodSync(f, 0o755)\"\n\n\nadded 347 packages, and audited 348 packages in 8s\n\n111 packages are looking for funding\n  run `npm fund` for details\n\n12 vulnerabilities (1 moderate, 11 high)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+        "stderr": "npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation\nnpm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.\n\n  dist/dsh-client.js  575.9kb\n\n⚡ Done in 20ms\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm install -g \"$(npm pack | tail -1)\"",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 14.3,
+        "stdout": "\nadded 81 packages in 8s\n",
+        "stderr": "\n  dist/dsh-client.js  575.9kb\n\n⚡ Done in 23ms\nnpm notice\nnpm notice package: google-trends-for-agent@0.2.72\nnpm notice Tarball Contents\nnpm notice 2.5kB .actor/icon.svg\nnpm notice 6.4kB .actor/README.md\nnpm notice 22.2kB AGENTS.md\nnpm notice 47.5kB CHANGELOG.md\nnpm notice 1.1kB LICENSE\nnpm notice 38.8kB README.ja.md\nnpm notice 29.6kB README.md\nnpm notice 29.0kB README.zh-CN.md\nnpm notice 709B dist/abort-signal.d.ts\nnpm notice 1.6kB dist/abort-signal.js\nnpm notice 3.0kB dist/actor-on-demand.d.ts\nnpm notice 25.2kB dist/actor-on-demand.js\nnpm notice 5.2kB dist/actor-proxy.d.ts\nnpm notice 17.4kB dist/actor-proxy.js\nnpm notice 7.9kB dist/actor-request.d.ts\nnpm notice 6.0kB dist/actor-request.js\nnpm notice 1.1kB dist/actor-run-ledger.d.ts\nnpm notice 10.8kB dist/actor-run-ledger.js\nnpm notice 3.4kB dist/actor-run.d.ts\nnpm notice 19.6kB dist/actor-run.js\nnpm notice 391B dist/actor-runtime.d.ts\nnpm notice 703B dist/actor-runtime.js\nnpm notice 11B dist/actor.d.ts\nnpm notice 6.2kB dist/actor.js\nnpm notice 1.7kB dist/api.d.ts\nnpm notice 2.9kB dist/api.js\nnpm notice 2.1kB dist/apify-account.d.ts\nnpm notice 6.6kB dist/apify-account.js\nnpm notice 5.2kB dist/apify-actor.d.ts\nnpm notice 24.5kB dist/apify-actor.js\nnpm notice 5.5kB dist/apify-oauth.d.ts\nnpm notice 39.2kB dist/apify-oauth.js\nnpm notice 2.6kB dist/ask-cli.d.ts\nnpm notice 19.1kB dist/ask-cli.js\nnpm notice 2.0kB dist/baseline-catalog.d.ts\nnpm notice 2.4kB dist/baseline-catalog.js\nnpm notice 671B dist/baselines-cli.d.ts\nnpm notice \n[... cut ...]\n\nnpm notice call-bind-apply-helpers\nnpm notice dunder-proto\nnpm notice es-define-property\nnpm notice es-errors\nnpm notice es-object-atoms\nnpm notice es-set-tostringtag\nnpm notice function-bind\nnpm notice get-intrinsic\nnpm notice get-proto\nnpm notice gopd\nnpm notice has-symbols\nnpm notice has-tostringtag\nnpm notice math-intrinsics\nnpm notice delayed-stream\nnpm notice event-stream\nnpm notice from\nnpm notice map-stream\nnpm notice pause-stream\nnpm notice proper-lockfile\nnpm notice robots-parser\nnpm notice split\nnpm notice stream-combiner\nnpm notice hasown\nnpm notice duplexer\nnpm notice @apify/consts\nnpm notice @apify/datastructures\nnpm notice @apify/input_secrets\nnpm notice @apify/log\nnpm notice @apify/ps-tree\nnpm notice @apify/pseudo_url\nnpm notice @apify/timeout\nnpm notice @apify/utilities\nnpm notice @crawlee/core\nnpm notice @crawlee/memory-storage\nnpm notice @keyv/serialize\nnpm notice @sec-ant/readable-stream\nnpm notice @sindresorhus/is\nnpm notice @standard-schema/spec\nnpm notice @tokenizer/inflate\nnpm notice @types/http-cache-semantics\nnpm notice @types/node\nnpm notice @types/sax\nnpm notice adm-zip\nnpm notice ansi-colors\nnpm notice apify-client\nnpm notice asynckit\nnpm notice axios\nnpm notice brace-expansion\nnpm notice browserslist\nnpm notice byte-counter\nnpm notice cacheable-lookup\nnpm notice cacheable-request\nnpm notice callsites\nnpm notice caniuse-lite\nnpm notice cheerio-select\nnpm notice cheerio\nnpm notice combined-stream\nnpm notice content-type\nnpm notice css-select\nnpm notice css-what\nnpm notice csv-stringify\nnpm notice debug\nnpm notice decompress-response\nnpm notice dom-serializer\nnpm notice domelementtype\nnpm notice domhandler\nnpm notice domutils\nnpm notice dot-prop\nnpm notice electron-to-chromium\nnpm notice entities\nnpm notice escalade\nnpm notice fast-deep-equal\nnpm notice file-type\nnpm notice follow-redirects\nnpm notice form-data-encoder\nnpm notice form-data\nnpm notice fs-extra\nnpm notice get-stream\nnpm notice got-scraping\nnpm notice got\nnpm notice graceful-fs\nnpm notice htmlparser2\nnpm notice http-cache-semantics\nnpm notice http2-wrapper\nnpm notice ieee754\nnpm notice is-obj\nnpm notice is-stream\nnpm notice jsonfile\nnpm notice keyv\nnpm notice lodash.isequal\nnpm notice lodash\nnpm notice lowercase-keys\nnpm notice mimic-response\nnpm notice node-releases\nnpm notice normalize-url\nnpm notice nth-check\nnpm notice ow\nnpm notice p-cancelable\nnpm notice p-limit\nnpm notice parse5-htmlparser2-tree-adapter\nnpm notice parse5\nnpm notice picocolors\nnpm notice proxy-from-env\nnpm notice quick-lru\nnpm notice resolve-alpn\nnpm notice responselike\nnpm notice retry\nnpm notice semver\nnpm notice stream-chain\nnpm notice stream-json\nnpm notice tldts-core\nnpm notice tldts\nnpm notice tough-cookie\nnpm notice uint8array-extras\nnpm notice undici-types\nnpm notice universalify\nnpm notice update-browserslist-db\nnpm notice vali-date\nnpm notice ws\nnpm notice yocto-queue\nnpm notice type-fest\nnpm notice through\nnpm notice baseline-browser-mapping\nnpm notice @sapphire/async-queue\nnpm notice @sapphire/shapeshift\nnpm notice @vladfrangu/async_event_emitter\nnpm notice tslib\nnpm notice strtok3\nnpm notice apify\nnpm notice https-proxy-agent\nnpm notice minimatch\nnpm notice generative-bayesian-network\nnpm notice @crawlee/utils\nnpm notice @crawlee/types\nnpm notice json5\nnpm notice header-generator\nnpm notice @borewit/text-codec\nnpm notice @isaacs/nonrecursive-glob-match\nnpm notice agent-base\nnpm notice async-retry\nnpm notice balanced-match\nnpm notice boolbase\nnpm notice ms\nnpm notice signal-exit\nnpm notice token-types\nnpm notice whatwg-mimetype\nnpm notice sax\nnpm notice @tokenizer/token\nnpm notice Tarball Details\nnpm notice name: google-trends-for-agent\nnpm notice version: 0.2.72\nnpm notice filename: google-trends-for-agent-0.2.72.tgz\nnpm notice package size: 8.5 MB\nnpm notice unpacked size: 34.0 MB\nnpm notice shasum: fa87519f1e15e48fd33c646b5c5d5cad834cf9ef\nnpm notice integrity: sha512-jemIRbEHUoQW+[...]8FAcwb/Eaxa1Q==\nnpm notice bundled deps: 148\nnpm notice bundled files: 0\nnpm notice own files: 5632\nnpm notice total files: 5632\nnpm notice\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   google-trends-for-agent@0.2.72 (prepare: npm run build)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install -g --allow-scripts=google-trends-for-agent` to allow these scripts once, or `npm config set allow-scripts=google-trends-for-agent --location=user` to allow them for all global installs.\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm install",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 4.2,
+        "stdout": "\n> google-trends-for-agent@0.2.72 prepare\n> npm run build\n\n\n> google-trends-for-agent@0.2.72 build\n> tsc && node scripts/build-client.mjs && node -e \"for (const f of ['dist/cli.js', 'dist/mcp-bin.js']) require('node:fs').chmodSync(f, 0o755)\"\n\n\nup to date, audited 348 packages in 4s\n\n111 packages are looking for funding\n  run `npm fund` for details\n\n12 vulnerabilities (1 moderate, 11 high)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+        "stderr": "\n  dist/dsh-client.js  575.9kb\n\n⚡ Done in 23ms\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm test",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 70.1,
+        "stdout": "\n> google-trends-for-agent@0.2.72 test\n> vitest run\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv4.1.12 \u001b[39m\u001b[90m/home/newcomer/google-trends-for-agent\u001b[39m\n\n \u001b[32m✓\u001b[39m test/trends-snapshot.test.ts \u001b[2m(\u001b[22m\u001b[2m60 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 331\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/dashboard-interaction.test.tsx \u001b[2m(\u001b[22m\u001b[2m49 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 12762\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m opens Query by default with a 7-day window, switches to History without querying, and opens Host settings \u001b[33m 455\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m switches Radar to the multi-region monitor, syncs the unread badge and drills a trending topic into Query \u001b[33m 344\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'now 1-H' in 'single' queries, records and row replay \u001b[33m 423\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'now 4-H' in 'single' queries, records and row replay \u001b[33m 376\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'now 1-d' in 'single' queries, records and row replay \u001b[33m 372\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'now 7-d' in 'single' queries, records and row replay \u001b[33m 360\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'today 1-m' in 'single' queries, records and row replay \u001b[33m 366\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'today 3-m' in 'single' queries, records and row replay \u001b[33m 362\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m preserves 'today 12-m' in 'single' queries, records and row replay \u001b[33m 362\u001b[2mms\n[... cut ...]\n2m\u001b[39m uses defaultMaxRetries=2 for dsh local egress so queries recover from transient 429s \u001b[33m 3011\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/trending-monitor.test.ts \u001b[2m(\u001b[22m\u001b[2m10 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 509\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m scheduler refreshes only due interval rules, serialises ticks, and leaves no timers after teardown \u001b[33m 313\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/surface-alignment.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 87\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/trending-monitor-safety.test.ts \u001b[2m(\u001b[22m\u001b[2m12 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 497\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/radar.test.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 168\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/doctor.test.ts \u001b[2m(\u001b[22m\u001b[2m22 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 23\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/baseline-ladder-consistency.test.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 51\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/dsh-baselines-sync.test.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 227\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/dsh-config.test.ts \u001b[2m(\u001b[22m\u001b[2m14 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 114\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/actor-run-ledger.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 61\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/chart.test.ts \u001b[2m(\u001b[22m\u001b[2m17 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 52\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/state-hardening.test.ts \u001b[2m(\u001b[22m\u001b[2m14 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 76\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/query-history-retry.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 76\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/radar-safety.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 46\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/dsh-settings.test.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 31\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/traffic.test.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 75\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/cli.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 11226\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m defaults compare and --query to US / now 7-d, honors config defaults, and preserves explicit dates \u001b[33m 1423\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m prints CSV and rejects duplicate keywords or invalid formats without fetching \u001b[33m 1047\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m runs doctor offline and prints JSON help and version \u001b[33m 2776\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m rejects unknown/invalid flags with schema envelope and maps upstream failures to exit codes \u001b[33m 1467\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m supports gtfa help compare, -- end-of-options, strict egress/empty flags, and --calibrate constraints + CSV \u001b[33m 4511\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/connection-check.test.ts \u001b[2m(\u001b[22m\u001b[2m9 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 6087\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m uses the production local parser to fetch all three terms in one fresh comparison \u001b[33m 3015\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m never retries a data probe after upstream HTTP 429 \u001b[33m 1505\u001b[2mms\u001b[22m\u001b[39m\n     \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m never retries a data probe after upstream HTTP 503 \u001b[33m 1502\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/actor-store.test.ts \u001b[2m(\u001b[22m\u001b[2m8 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 6\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/apify-account.test.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 26\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/apify-health.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 24\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/envelope-gaps.test.ts \u001b[2m(\u001b[22m\u001b[2m8 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 15\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/export.test.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 8\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/api.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 15\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/egress.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 21\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/abort-signal.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 56\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/proxy.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 19\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/input.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 6\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/apify-referral.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m test/package-entry.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 185\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m50 passed\u001b[39m\u001b[22m\u001b[90m (50)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m881 passed\u001b[39m\u001b[22m\u001b[90m (881)\u001b[39m\n\u001b[2m   Start at \u001b[22m 09:55:09\n\u001b[2m   Duration \u001b[22m 69.66s\u001b[2m (transform 1.52s, setup 288ms, import 6.62s, tests 57.77s, environment 633ms)\u001b[22m\n\n",
+        "stderr": "\u001b[90mstderr\u001b[2m | test/http.test.ts\u001b[2m > \u001b[22m\u001b[2mStreamable HTTP MCP transport\u001b[2m > \u001b[22m\u001b[2maborts an /mcp tool call at the configured deadline\n\u001b[22m\u001b[39mError: Cannot write headers after they are sent to the client\n\u001b[90m    at ServerResponse.writeHead (node:_http_server:420:11)\u001b[39m\n    at responseViaResponseObject \u001b[90m(file:///home/newcomer/google-trends-for-agent/\u001b[39mnode_modules/\u001b[4m@hono/node-server\u001b[24m/dist/index.mjs:1019:12\u001b[90m)\u001b[39m\n    at async \u001b[90mfile:///home/newcomer/google-trends-for-agent/\u001b[39mnode_modules/\u001b[4m@hono/node-server\u001b[24m/dist/index.mjs:1084:11\n    at async StreamableHTTPServerTransport.handleRequest \u001b[90m(file:///home/newcomer/google-trends-for-agent/\u001b[39mnode_modules/\u001b[4m@modelcontextprotocol/sdk\u001b[24m/dist/esm/server/streamableHttp.js:143:9\u001b[90m)\u001b[39m {\n  code: \u001b[32m'ERR_HTTP_HEADERS_SENT'\u001b[39m\n}\n\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm run typecheck",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 8.3,
+        "stdout": "\n> google-trends-for-agent@0.2.72 typecheck\n> tsc --noEmit && tsc --noEmit -p tsconfig.client.json && tsc --noEmit -p tsconfig.interactions.json\n\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm run build",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 3.5,
+        "stdout": "\n> google-trends-for-agent@0.2.72 build\n> tsc && node scripts/build-client.mjs && node -e \"for (const f of ['dist/cli.js', 'dist/mcp-bin.js']) require('node:fs').chmodSync(f, 0o755)\"\n\n",
+        "stderr": "\n  dist/dsh-client.js  575.9kb\n\n⚡ Done in 20ms\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm run trends -- --help",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.5,
+        "stdout": "\n> google-trends-for-agent@0.2.72 trends\n> tsx src/cli.ts --help\n\n{\"help\":\"gtfa — Search-interest signals for AI agents — an unofficial Google Trends client\\n\\nUsage:\\n  gtfa ask <term> [--validate] [--diff] [--fresh] [--points]   One term: interest, Popular + Rising, regions (ask --help)\\n  gtfa snapshot <term> [--json] [--svg] [--tz IANA]        Calibrated searches/day + chart path (snapshot --help)\\n  gtfa compare <kw> [<kw> ...] [--calibrate]        Relative interest for 1-5 distinct keywords (add --calibrate for searches/day)\\n  gtfa --query coffee [--query tea] [options]       Same as compare (default mode)\\n  gtfa now --geo SG [--json]                        Trending Now (now --help); --hours = trending window 4|24|48|168\\n  gtfa baselines [--sync] [--json]                  Inspect or manually sync MEKA calibration baselines\\n  gtfa doctor [--json]                              Check Node, Google Trends reachability, proxy, and one fetch\\nAsk batch input (--validate --from FILE|-):\\n  JSON string, object (name/term/keyword, in that order), or mixed array;\\n  wrappers: {leads|rows|keywords|table: [...]}. Example: [\\\"sora\\\",{\\\"term\\\":\\\"nano banana\\\"}]\\n  Optional metadata: variants (string[]), source, url, firstSeen (strings); preserved, not queried.\\n  All rows use CLI filters; per-row geo/time are ignored. See ask --help.\\nOptions for compare / default mode:\\n  --url URL           Explore URL (repeatable; multiple URLs run sequentially)\\n  --geo US            Country or region\\n  --time \\\"today 1-m\\\"   Relative time range\\n  --start YYYY-MM-DD --end YYYY-MM-DD\\n  --types LIST        Comma-separated data types:\\n                      interestOverTime,interestByCity,interestByMetro,\\n                      interestBySubregion,relatedQueries,relatedTopics\\n  --format json|csv   Output format (default json)\\n  --json              Agent envelope JSON (compare/default mode)\\n  --calibrate         With compare: run multi-tier MEKA batch volume calibration\\n  --egress MODE       local (default) | actor-public | actor-own (or GTFA_EGRESS)\\n  --actor ID          Apify Actor id for actor-own (or GTFA_APIFY_ACTOR)\\n  --timeout MS        Request timeout\\n  --retries N         Retry count\\n  --min-interval MS   Request spacing (default 1000)\\n  --pretty            Indent JSON\\n  --help              Show help\\n  --version           Show version\\n\\nExamples:\\n  gtfa ask \\\"nano banana\\\" --validate --diff\\n  gtfa snapshot Astra --json\\n  gtfa compare coffee tea --geo US\\n  gtfa --query coffee --query tea --geo US\\n  gtfa now --geo SG --hours 24\\n  gtfa doctor --json\\n  gtfa help now\\n\\n  GTFA_BASELINES=/path/baselines.json overrides anchor baselines for ask --validate and snapshot.\\n\\nExit codes: 0 success, 1 upstream failure, 2 partial, 3 blocked/rate limited, 4 invalid input\"}\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": [
+       "6daed9a260f282baa765b8b5ee392672f2e8d4b7"
+      ]
+     }
+    ]
+   },
+   "verdict": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on a clean machine."
+   },
+   "fix": null
+  }
+ ],
+ "fix": null,
+ "proven": false,
+ "approval": null,
+ "claims": [],
+ "usage": {
+  "model_calls": 1,
+  "input_tokens": 4036,
+  "output_tokens": 779
+ },
+ "tried": [],
+ "ignored_text": [],
+ "notes": []
+}

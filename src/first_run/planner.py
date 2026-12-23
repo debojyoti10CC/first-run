@@ -392,7 +392,7 @@ Rules. Code checks every one and rejects the whole answer if one is broken.
 - Only when the guide shows no clone command at all may you begin with an implied `git clone https://github.com/OWNER/REPO.git` and an implied `cd REPO`. Set implied to true and source_line to 0.
 - If the guide gives several systems, follow Linux, and Debian or Ubuntu when it matters. If it gives several ways to do one thing, take the first that works on Linux and do not mix them.
 - Stop once the project is set up and running, or its tests run. Leave out deploying, publishing, pushing, signing in to services and contributing steps.
-- List in skipped every other command line that appears in a code block before your last step, with the reason.
+- List in skipped every other command line that appears in a code block before your last step. why is one of: other_system, alternative, optional, not_setup, unsafe.
 - filled lists placeholders such as <your-name> that a reader must replace, with a harmless value made of letters, digits, dots and dashes. Leave run as the guide has it. Code does the replacing.
 - serves: for a command that starts a server and keeps running, the local address it should answer on. Otherwise null.
 - answers: what a person would type if the command asks questions, in order. Otherwise null.
@@ -433,7 +433,8 @@ def _locate(cmds: list[Command], guide_lines: list[str], run: str, line: int, fi
             return Command(line, line + len(want) - 1, 0, "\n".join(want), True), ""
         return None, "is not in the guide word for word"
     want = _bare(joined)
-    same = [c for c in cmds if want in (fill(c.text, filled), _no_comment(fill(c.text, filled)))]
+    # "make lint   # Run all checks": the model may copy the comment along. The guide's own command is what gets run.
+    same = [c for c in cmds if {want, _no_comment(want)} & {fill(c.text, filled), _no_comment(fill(c.text, filled))}]
     here = [c for c in same if c.line <= line <= c.end]
     if here:
         return here[0], ""
@@ -486,6 +487,8 @@ def check_plan(plan: dict, guide: str, original: str | None = None) -> list[str]
         s["run"], s["source_line"] = fill(cmd.text, filled), cmd.line
         if HOLE_RE.search(s["run"]):
             bad.append(f"step {i} still has a placeholder that nobody filled in")
+        elif re.search(r"(?:^|[\s='\"/])path/to/", s["run"]):
+            bad.append(f"step {i} uses a made-up path that stands for the reader's own file. Leave it out and list it in skipped as optional")
         if (cmd.line, cmd.pos) <= last:
             bad.append(f"step {i} is out of order or repeated")
         last = max(last, (cmd.line, cmd.pos))
@@ -496,6 +499,10 @@ def check_plan(plan: dict, guide: str, original: str | None = None) -> list[str]
             bad.append(f"step {i} serves an address that is not on this machine")
         if any(len(a) > 100 or not a.isprintable() for a in s.get("answers", [])) or len(s.get("answers", [])) > 10:
             bad.append(f"step {i} has answers that are too long")
+    if not bad and not real_seen:
+        shows = next((c for c in cmds if c.fenced and c.text.split()[0] in SETUP_WORDS and not system_of(lines, c.line)), None)
+        return ["the plan only downloads the project and runs nothing from the guide"
+                + (f", which shows line {shows.line} ({shows.text[:60]!r})" if shows else "")]
     if not bad:
         known = {s["source_line"] for s in steps} | {k["line"] for k in plan["skipped"]}
         runs = {s["run"] for s in steps}
@@ -555,12 +562,12 @@ def _shape(raw: dict, guide: dict) -> tuple[dict, list[str]]:
 
 
 def make_plan(model, guide: dict) -> dict:
-    """Ask, check, ask once more with the reasons, then give up."""
+    """Ask, check, ask twice more with the reasons, then give up."""
     mark = secrets.token_hex(8)
     text, _ = numbered(guide["text"], model.prompt_chars - len(SYSTEM) - 2500)
     user = f"Project: {guide['repo']}\nFile: {guide['path']}\n--- guide {mark} ---\n{text}\n--- end of guide {mark} ---"
     problems: list[str] = []
-    for _ in range(2):
+    for _ in range(3):
         extra = "\n\nYour last answer was rejected by code:\n- " + "\n- ".join(p[:200] for p in problems[:8]) if problems else ""
         raw = model.ask(SYSTEM, user + extra, SCHEMA, "plan")
         if not raw["steps"]:

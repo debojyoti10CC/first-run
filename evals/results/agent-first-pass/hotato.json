@@ -1,0 +1,503 @@
+{
+ "id": "20261223-093547-9f04",
+ "repo": "attenlabs/hotato",
+ "sha": "27085cbea28b5795522f438c4d65b080932afb00",
+ "guide": "README.md",
+ "started": "2026-12-23T09:35:47+00:00",
+ "finished": "2026-12-23T09:37:56+00:00",
+ "model": "groq/openai/gpt-oss-120b",
+ "verdict": {
+  "verdict": "unclear",
+  "step": 4,
+  "why": "It fails, but the evidence does not show the guide is to blame."
+ },
+ "plan": {
+  "repo": "attenlabs/hotato",
+  "guide": "README.md",
+  "sha": "27085cbea28b5795522f438c4d65b080932afb00",
+  "stated_prereqs": [
+   "hotato",
+   "python3",
+   "git"
+  ],
+  "filled": {},
+  "steps": [
+   {
+    "run": "git clone https://github.com/attenlabs/hotato.git",
+    "source_line": 0,
+    "implied": true
+   },
+   {
+    "run": "cd hotato",
+    "source_line": 0,
+    "implied": true
+   },
+   {
+    "run": "uv tool install hotato",
+    "source_line": 65
+   },
+   {
+    "run": "hotato check --demo --platform vapi",
+    "source_line": 74
+   },
+   {
+    "run": "hotato check path/to/your-call.wav --platform vapi",
+    "source_line": 88
+   },
+   {
+    "run": "hotato scan --from vapi",
+    "source_line": 89
+   },
+   {
+    "run": "hotato pin apx-6b6440627a76",
+    "source_line": 102
+   },
+   {
+    "run": "hotato prove --contracts contracts --replay-agent demo",
+    "source_line": 118
+   },
+   {
+    "run": "hotato prove --contracts contracts",
+    "source_line": 133
+   },
+   {
+    "run": "PYTHONPATH=src python3 -m hotato.benchmark --scenarios corpus/real/scenarios --audio corpus/real/audio",
+    "source_line": 186
+   }
+  ],
+  "skipped": [
+   {
+    "line": 17,
+    "why": "alternative",
+    "moves": false
+   },
+   {
+    "line": 272,
+    "why": "optional",
+    "moves": false
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "plan": {
+    "repo": "attenlabs/hotato",
+    "guide": "README.md",
+    "sha": "27085cbea28b5795522f438c4d65b080932afb00",
+    "stated_prereqs": [
+     "hotato",
+     "python3",
+     "git"
+    ],
+    "filled": {},
+    "steps": [
+     {
+      "run": "git clone https://github.com/attenlabs/hotato.git",
+      "source_line": 0,
+      "implied": true
+     },
+     {
+      "run": "cd hotato",
+      "source_line": 0,
+      "implied": true
+     },
+     {
+      "run": "uv tool install hotato",
+      "source_line": 65
+     },
+     {
+      "run": "hotato check --demo --platform vapi",
+      "source_line": 74
+     },
+     {
+      "run": "hotato check path/to/your-call.wav --platform vapi",
+      "source_line": 88
+     },
+     {
+      "run": "hotato scan --from vapi",
+      "source_line": 89
+     },
+     {
+      "run": "hotato pin apx-6b6440627a76",
+      "source_line": 102
+     },
+     {
+      "run": "hotato prove --contracts contracts --replay-agent demo",
+      "source_line": 118
+     },
+     {
+      "run": "hotato prove --contracts contracts",
+      "source_line": 133
+     },
+     {
+      "run": "PYTHONPATH=src python3 -m hotato.benchmark --scenarios corpus/real/scenarios --audio corpus/real/audio",
+      "source_line": 186
+     }
+    ],
+    "skipped": [
+     {
+      "line": 17,
+      "why": "alternative",
+      "moves": false
+     },
+     {
+      "line": 272,
+      "why": "optional",
+      "moves": false
+     }
+    ]
+   },
+   "evidence": {
+    "run_id": "20261223-093547-9f04-r0",
+    "repo": "attenlabs/hotato",
+    "stated_prereqs": [
+     "hotato",
+     "python3",
+     "git"
+    ],
+    "attempts": [
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/attenlabs/hotato.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 5.1,
+        "stdout": "",
+        "stderr": "Cloning into 'hotato'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd hotato",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "uv tool install hotato",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.5,
+        "stdout": "",
+        "stderr": "Resolved 1 package in 130ms\nDownloading hotato (6.7MiB)\n Downloaded hotato\nPrepared 1 package in 191ms\nInstalled 1 package in 14ms\n + hotato==2.10.0\nInstalled 2 executables: hotato, hotato-mcp\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "hotato check --demo --platform vapi",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.5,
+        "stdout": "hotato check: fd-01-missed-interruption.example.wav  (6.5s, 2 channels, stereo)\n  [CRITICAL] Did not stop when interrupted (barge-in)  t=2.00s  overlap=2.48s  agent did not go silent within 3.0s\n      the caller took the floor and the agent kept talking over them for 2.48 s without going quiet within 3.0 s\n      first setting to check (vapi): lower stopSpeakingPlan.voiceSeconds to 0.1 s; talked over the caller for 2.48 s without stopping; the audio shows that it kept going, not why, so this is the first setting to check\n  1 incident: 1 critical, 0 warning\n  report: hotato-output/local/listen-apx-6b6440627a76.html\n  pin: apx-6b6440627a76  (incidents apx-6b6440627a76#1..#1)\n  local view: contains audio, not for sharing\n  to send this call to engineering: hotato check call.wav --handoff\n",
+        "stderr": "check --demo: the call bundled in this install\n  /home/newcomer/.local/share/uv/tools/hotato/lib/python3.12/site-packages/hotato/data/demo/failing/audio/fd-01-missed-interruption.example.wav\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "hotato check path/to/your-call.wav --platform vapi",
+        "exit_code": 2,
+        "timed_out": false,
+        "seconds": 0.2,
+        "stdout": "",
+        "stderr": "error: 'path/to/your-call.wav': no such file. No recording yet? The call bundled in this install runs with:  hotato check --demo\n",
+        "pipe_codes": [
+         2
+        ]
+       }
+      ],
+      "failed_step": 4,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "hotato",
+       "listing": "/home/newcomer/hotato\n.\n..\n.claude-plugin\n.dockerignore\n.editorconfig\n.git\n.gitattributes\n.github\n.gitignore\n.mcp.json\n.pre-commit-config.yaml\nAGENTS.md\nCHANGELOG.md\nCITATION.cff\nCLAUDE.md\nCODE_OF_CONDUCT.md\nCONTRIBUTING.md\nDockerfile\nLICENSE\nLICENSES\nMANIFEST.in\nMETHODOLOGY.md\nMakefile\nNOTICE\nREADME.md\nREADME.pypi.md\nSECURITY.md\nSUPPORT.md\nTHIRD-PARTY-NOTICES.md\naction.yml\nci\nconstraints\ncontext7.json\ncorpus\ndocs\nexamples\nglama.json\nhotato-output\nllms-full.txt\nllms-install.md\nllms.txt\npackages\nplugins\npyproject.toml\nscripts\nsdk\nserver.json\nskills\nspec\nsrc\ntests\n"
+      },
+      "commits": [
+       "27085cbea28b5795522f438c4d65b080932afb00"
+      ]
+     },
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/attenlabs/hotato.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 4.9,
+        "stdout": "",
+        "stderr": "Cloning into 'hotato'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd hotato",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "uv tool install hotato",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.6,
+        "stdout": "",
+        "stderr": "Resolved 1 package in 130ms\nDownloading hotato (6.7MiB)\n Downloaded hotato\nPrepared 1 package in 184ms\nInstalled 1 package in 14ms\n + hotato==2.10.0\nInstalled 2 executables: hotato, hotato-mcp\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "hotato check --demo --platform vapi",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.5,
+        "stdout": "hotato check: fd-01-missed-interruption.example.wav  (6.5s, 2 channels, stereo)\n  [CRITICAL] Did not stop when interrupted (barge-in)  t=2.00s  overlap=2.48s  agent did not go silent within 3.0s\n      the caller took the floor and the agent kept talking over them for 2.48 s without going quiet within 3.0 s\n      first setting to check (vapi): lower stopSpeakingPlan.voiceSeconds to 0.1 s; talked over the caller for 2.48 s without stopping; the audio shows that it kept going, not why, so this is the first setting to check\n  1 incident: 1 critical, 0 warning\n  report: hotato-output/local/listen-apx-6b6440627a76.html\n  pin: apx-6b6440627a76  (incidents apx-6b6440627a76#1..#1)\n  local view: contains audio, not for sharing\n  to send this call to engineering: hotato check call.wav --handoff\n",
+        "stderr": "check --demo: the call bundled in this install\n  /home/newcomer/.local/share/uv/tools/hotato/lib/python3.12/site-packages/hotato/data/demo/failing/audio/fd-01-missed-interruption.example.wav\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "hotato check path/to/your-call.wav --platform vapi",
+        "exit_code": 2,
+        "timed_out": false,
+        "seconds": 0.2,
+        "stdout": "",
+        "stderr": "error: 'path/to/your-call.wav': no such file. No recording yet? The call bundled in this install runs with:  hotato check --demo\n",
+        "pipe_codes": [
+         2
+        ]
+       }
+      ],
+      "failed_step": 4,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "hotato",
+       "listing": "/home/newcomer/hotato\n.\n..\n.claude-plugin\n.dockerignore\n.editorconfig\n.git\n.gitattributes\n.github\n.gitignore\n.mcp.json\n.pre-commit-config.yaml\nAGENTS.md\nCHANGELOG.md\nCITATION.cff\nCLAUDE.md\nCODE_OF_CONDUCT.md\nCONTRIBUTING.md\nDockerfile\nLICENSE\nLICENSES\nMANIFEST.in\nMETHODOLOGY.md\nMakefile\nNOTICE\nREADME.md\nREADME.pypi.md\nSECURITY.md\nSUPPORT.md\nTHIRD-PARTY-NOTICES.md\naction.yml\nci\nconstraints\ncontext7.json\ncorpus\ndocs\nexamples\nglama.json\nhotato-output\nllms-full.txt\nllms-install.md\nllms.txt\npackages\nplugins\npyproject.toml\nscripts\nsdk\nserver.json\nskills\nspec\nsrc\ntests\n"
+      },
+      "commits": [
+       "27085cbea28b5795522f438c4d65b080932afb00"
+      ]
+     },
+     {
+      "machine": "b",
+      "steps": [
+       {
+        "run": "git clone https://github.com/attenlabs/hotato.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 4.8,
+        "stdout": "",
+        "stderr": "Cloning into 'hotato'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd hotato",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "uv tool install hotato",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.6,
+        "stdout": "",
+        "stderr": "Resolved 1 package in 141ms\nDownloading hotato (6.7MiB)\n Downloaded hotato\nPrepared 1 package in 183ms\nInstalled 1 package in 14ms\n + hotato==2.10.0\nInstalled 2 executables: hotato, hotato-mcp\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "hotato check --demo --platform vapi",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.8,
+        "stdout": "hotato check: fd-01-missed-interruption.example.wav  (6.5s, 2 channels, stereo)\n  [CRITICAL] Did not stop when interrupted (barge-in)  t=2.00s  overlap=2.48s  agent did not go silent within 3.0s\n      the caller took the floor and the agent kept talking over them for 2.48 s without going quiet within 3.0 s\n      first setting to check (vapi): lower stopSpeakingPlan.voiceSeconds to 0.1 s; talked over the caller for 2.48 s without stopping; the audio shows that it kept going, not why, so this is the first setting to check\n  1 incident: 1 critical, 0 warning\n  report: hotato-output/local/listen-apx-6b6440627a76.html\n  pin: apx-6b6440627a76  (incidents apx-6b6440627a76#1..#1)\n  local view: contains audio, not for sharing\n  to send this call to engineering: hotato check call.wav --handoff\n",
+        "stderr": "check --demo: the call bundled in this install\n  /home/newcomer/.local/share/uv/tools/hotato/lib/python3.13/site-packages/hotato/data/demo/failing/audio/fd-01-missed-interruption.example.wav\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "hotato check path/to/your-call.wav --platform vapi",
+        "exit_code": 2,
+        "timed_out": false,
+        "seconds": 0.5,
+        "stdout": "",
+        "stderr": "error: 'path/to/your-call.wav': no such file. No recording yet? The call bundled in this install runs with:  hotato check --demo\n",
+        "pipe_codes": [
+         2
+        ]
+       }
+      ],
+      "failed_step": 4,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "hotato",
+       "listing": "/home/newcomer/hotato\n.\n..\n.claude-plugin\n.dockerignore\n.editorconfig\n.git\n.gitattributes\n.github\n.gitignore\n.mcp.json\n.pre-commit-config.yaml\nAGENTS.md\nCHANGELOG.md\nCITATION.cff\nCLAUDE.md\nCODE_OF_CONDUCT.md\nCONTRIBUTING.md\nDockerfile\nLICENSE\nLICENSES\nMANIFEST.in\nMETHODOLOGY.md\nMakefile\nNOTICE\nREADME.md\nREADME.pypi.md\nSECURITY.md\nSUPPORT.md\nTHIRD-PARTY-NOTICES.md\naction.yml\nci\nconstraints\ncontext7.json\ncorpus\ndocs\nexamples\nglama.json\nhotato-output\nllms-full.txt\nllms-install.md\nllms.txt\npackages\nplugins\npyproject.toml\nscripts\nsdk\nserver.json\nskills\nspec\nsrc\ntests\n"
+      },
+      "commits": [
+       "27085cbea28b5795522f438c4d65b080932afb00"
+      ]
+     }
+    ]
+   },
+   "verdict": {
+    "verdict": "unclear",
+    "step": 4,
+    "why": "It fails, but the evidence does not show the guide is to blame."
+   },
+   "fix": null
+  }
+ ],
+ "fix": null,
+ "proven": false,
+ "approval": null,
+ "claims": [
+  {
+   "text": "On machine a, step 5 failed and ended with exit code 2.",
+   "evidence": {
+    "round": 0,
+    "attempt": 0,
+    "step": 4,
+    "quote": "error: 'path/to/your-call.wav': no such file. No recording yet? The call bundled in this install runs with:  hotato check --demo",
+    "exit_code": 2
+   }
+  },
+  {
+   "text": "On machine a, step 5 failed and ended with exit code 2.",
+   "evidence": {
+    "round": 0,
+    "attempt": 1,
+    "step": 4,
+    "quote": "error: 'path/to/your-call.wav': no such file. No recording yet? The call bundled in this install runs with:  hotato check --demo",
+    "exit_code": 2
+   }
+  },
+  {
+   "text": "On machine b, step 5 failed and ended with exit code 2.",
+   "evidence": {
+    "round": 0,
+    "attempt": 2,
+    "step": 4,
+    "quote": "error: 'path/to/your-call.wav': no such file. No recording yet? The call bundled in this install runs with:  hotato check --demo",
+    "exit_code": 2
+   }
+  }
+ ],
+ "usage": {
+  "model_calls": 1,
+  "input_tokens": 3598,
+  "output_tokens": 1039
+ },
+ "tried": [],
+ "ignored_text": [],
+ "notes": []
+}

@@ -1,0 +1,353 @@
+{
+ "id": "20261223-085514-e031",
+ "repo": "PrefectHQ/fastmcp",
+ "sha": "786a4db83ead68a0009074cebddda29b7309b131",
+ "guide": "README.md",
+ "started": "2026-12-23T08:55:14+00:00",
+ "finished": "2026-12-23T08:57:23+00:00",
+ "model": "groq/openai/gpt-oss-120b",
+ "verdict": {
+  "verdict": "unclear",
+  "step": 2,
+  "why": "It fails, but the evidence does not show the guide is to blame."
+ },
+ "plan": {
+  "repo": "PrefectHQ/fastmcp",
+  "guide": "README.md",
+  "sha": "786a4db83ead68a0009074cebddda29b7309b131",
+  "stated_prereqs": [
+   "git"
+  ],
+  "filled": {},
+  "steps": [
+   {
+    "run": "git clone https://github.com/PrefectHQ/fastmcp.git",
+    "source_line": 0,
+    "implied": true
+   },
+   {
+    "run": "cd fastmcp",
+    "source_line": 0,
+    "implied": true
+   },
+   {
+    "run": "uv add fastmcp",
+    "source_line": 102
+   }
+  ],
+  "skipped": []
+ },
+ "rounds": [
+  {
+   "plan": {
+    "repo": "PrefectHQ/fastmcp",
+    "guide": "README.md",
+    "sha": "786a4db83ead68a0009074cebddda29b7309b131",
+    "stated_prereqs": [
+     "git"
+    ],
+    "filled": {},
+    "steps": [
+     {
+      "run": "git clone https://github.com/PrefectHQ/fastmcp.git",
+      "source_line": 0,
+      "implied": true
+     },
+     {
+      "run": "cd fastmcp",
+      "source_line": 0,
+      "implied": true
+     },
+     {
+      "run": "uv add fastmcp",
+      "source_line": 102
+     }
+    ],
+    "skipped": []
+   },
+   "evidence": {
+    "run_id": "20261223-085514-e031-r0",
+    "repo": "PrefectHQ/fastmcp",
+    "stated_prereqs": [
+     "git"
+    ],
+    "attempts": [
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/PrefectHQ/fastmcp.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 8.0,
+        "stdout": "",
+        "stderr": "Cloning into 'fastmcp'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd fastmcp",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "uv add fastmcp",
+        "exit_code": 2,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "Using CPython 3.12.3 interpreter at: /usr/bin/python3.12\nCreating virtual environment at: .venv\nerror: Requirement name `fastmcp` matches project name `fastmcp`, but self-dependencies are not permitted without the `--dev` or `--optional` flags. If your project name (`fastmcp`) is shadowing that of a third-party dependency, consider renaming the project.\n",
+        "pipe_codes": [
+         2
+        ]
+       }
+      ],
+      "failed_step": 2,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "uv",
+       "listing": "/home/newcomer/fastmcp\n.\n..\n.agents\n.ccignore\n.changeset\n.claude\n.git\n.gitattributes\n.github\n.gitignore\n.gitleaks.toml\n.pre-commit-config.yaml\n.python-version\n.venv\nAGENTS.md\nCLAUDE.md\nCODE_OF_CONDUCT.md\nCONTRIBUTING.md\nLICENSE\nREADME.md\nSECURITY.md\nconformance\ndev-docs\ndocs\nexamples\nfastmcp_events\nfastmcp_remote\nfastmcp_slim\nfastmcp_tasks\njustfile\nloq.toml\npackage-lock.json\npackage.json\npyproject.toml\nrenovate.json\nscripts\nskills\nstatus-site\ntests\nts\nuv.lock\n"
+      },
+      "commits": [
+       "786a4db83ead68a0009074cebddda29b7309b131"
+      ]
+     },
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/PrefectHQ/fastmcp.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 7.9,
+        "stdout": "",
+        "stderr": "Cloning into 'fastmcp'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd fastmcp",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "uv add fastmcp",
+        "exit_code": 2,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "Using CPython 3.12.3 interpreter at: /usr/bin/python3.12\nCreating virtual environment at: .venv\nerror: Requirement name `fastmcp` matches project name `fastmcp`, but self-dependencies are not permitted without the `--dev` or `--optional` flags. If your project name (`fastmcp`) is shadowing that of a third-party dependency, consider renaming the project.\n",
+        "pipe_codes": [
+         2
+        ]
+       }
+      ],
+      "failed_step": 2,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "uv",
+       "listing": "/home/newcomer/fastmcp\n.\n..\n.agents\n.ccignore\n.changeset\n.claude\n.git\n.gitattributes\n.github\n.gitignore\n.gitleaks.toml\n.pre-commit-config.yaml\n.python-version\n.venv\nAGENTS.md\nCLAUDE.md\nCODE_OF_CONDUCT.md\nCONTRIBUTING.md\nLICENSE\nREADME.md\nSECURITY.md\nconformance\ndev-docs\ndocs\nexamples\nfastmcp_events\nfastmcp_remote\nfastmcp_slim\nfastmcp_tasks\njustfile\nloq.toml\npackage-lock.json\npackage.json\npyproject.toml\nrenovate.json\nscripts\nskills\nstatus-site\ntests\nts\nuv.lock\n"
+      },
+      "commits": [
+       "786a4db83ead68a0009074cebddda29b7309b131"
+      ]
+     },
+     {
+      "machine": "b",
+      "steps": [
+       {
+        "run": "git clone https://github.com/PrefectHQ/fastmcp.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 7.9,
+        "stdout": "",
+        "stderr": "Cloning into 'fastmcp'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd fastmcp",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "uv add fastmcp",
+        "exit_code": 2,
+        "timed_out": false,
+        "seconds": 1.4,
+        "stdout": "",
+        "stderr": "Downloading cpython-3.12.14-linux-x86_64-gnu (download) (32.6MiB)\n Downloaded cpython-3.12.14-linux-x86_64-gnu (download)\nUsing CPython 3.12.14\nCreating virtual environment at: .venv\nerror: Requirement name `fastmcp` matches project name `fastmcp`, but self-dependencies are not permitted without the `--dev` or `--optional` flags. If your project name (`fastmcp`) is shadowing that of a third-party dependency, consider renaming the project.\n",
+        "pipe_codes": [
+         2
+        ]
+       }
+      ],
+      "failed_step": 2,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "uv",
+       "listing": "/home/newcomer/fastmcp\n.\n..\n.agents\n.ccignore\n.changeset\n.claude\n.git\n.gitattributes\n.github\n.gitignore\n.gitleaks.toml\n.pre-commit-config.yaml\n.python-version\n.venv\nAGENTS.md\nCLAUDE.md\nCODE_OF_CONDUCT.md\nCONTRIBUTING.md\nLICENSE\nREADME.md\nSECURITY.md\nconformance\ndev-docs\ndocs\nexamples\nfastmcp_events\nfastmcp_remote\nfastmcp_slim\nfastmcp_tasks\njustfile\nloq.toml\npackage-lock.json\npackage.json\npyproject.toml\nrenovate.json\nscripts\nskills\nstatus-site\ntests\nts\nuv.lock\n"
+      },
+      "commits": [
+       "786a4db83ead68a0009074cebddda29b7309b131"
+      ]
+     }
+    ]
+   },
+   "verdict": {
+    "verdict": "unclear",
+    "step": 2,
+    "why": "It fails, but the evidence does not show the guide is to blame."
+   },
+   "fix": null
+  }
+ ],
+ "fix": null,
+ "proven": false,
+ "approval": null,
+ "claims": [
+  {
+   "text": "On machine a, step 3 failed and ended with exit code 2.",
+   "evidence": {
+    "round": 0,
+    "attempt": 0,
+    "step": 2,
+    "quote": "error: Requirement name `fastmcp` matches project name `fastmcp`, but self-dependencies are not permitted without the `--dev` or `--optional` flags. If your project name (`fastmcp`) is shadowing that of a third-party dependency, consider renaming the project.",
+    "exit_code": 2
+   }
+  },
+  {
+   "text": "On machine a, step 3 failed and ended with exit code 2.",
+   "evidence": {
+    "round": 0,
+    "attempt": 1,
+    "step": 2,
+    "quote": "error: Requirement name `fastmcp` matches project name `fastmcp`, but self-dependencies are not permitted without the `--dev` or `--optional` flags. If your project name (`fastmcp`) is shadowing that of a third-party dependency, consider renaming the project.",
+    "exit_code": 2
+   }
+  },
+  {
+   "text": "On machine b, step 3 failed and ended with exit code 2.",
+   "evidence": {
+    "round": 0,
+    "attempt": 2,
+    "step": 2,
+    "quote": "error: Requirement name `fastmcp` matches project name `fastmcp`, but self-dependencies are not permitted without the `--dev` or `--optional` flags. If your project name (`fastmcp`) is shadowing that of a third-party dependency, consider renaming the project.",
+    "exit_code": 2
+   }
+  }
+ ],
+ "usage": {
+  "model_calls": 1,
+  "input_tokens": 2791,
+  "output_tokens": 222
+ },
+ "tried": [],
+ "ignored_text": [],
+ "notes": []
+}

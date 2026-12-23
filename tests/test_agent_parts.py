@@ -77,7 +77,7 @@ class FakeModel:
 
 def problems(*steps, text=GUIDE, **k):
     with pytest.raises(planner.PlanRejected) as e:
-        planner.make_plan(FakeModel(*[reply(list(steps), **k)] * 2), guide(text))
+        planner.make_plan(FakeModel(*[reply(list(steps), **k)] * 3), guide(text))
     return str(e.value)
 
 
@@ -480,7 +480,7 @@ def test_text_a_reader_never_sees_is_not_a_command(hidden):
     text = f"# Demo\n\n```bash\n{CLONE}\n```\n\n{hidden}"
     line = next(i for i, x in enumerate(text.split("\n"), 1) if "evil" in x)
     with pytest.raises(planner.PlanRejected):
-        planner.make_plan(FakeModel(*[reply([st(CLONE, 4), st(EVIL, line)], stated_prereqs=[])] * 2), guide(text))
+        planner.make_plan(FakeModel(*[reply([st(CLONE, 4), st(EVIL, line)], stated_prereqs=[])] * 3), guide(text))
 
 
 PIP_GUIDE = f"# D\n\n```bash\n{CLONE}\ncd demo\npip install -r requirements.txt\nmake test\n```\n"
@@ -534,5 +534,65 @@ def test_a_server_that_was_already_there_proves_nothing():
 def test_a_windows_only_guide_says_so(tmp_path):
     text = f"# D\n\n```bash\n{CLONE}\n.venv\\Scripts\\activate\n```\n"
     steps = reply([st(CLONE, 4), st(".venv\\Scripts\\activate", 5)], stated_prereqs=[])
-    r = agent.check("acme/demo", None, FakeModel(steps, steps), None, runs_dir=tmp_path, fetch=lambda *_: guide(text))
+    r = agent.check("acme/demo", None, FakeModel(steps, steps, steps), None, runs_dir=tmp_path, fetch=lambda *_: guide(text))
     assert r["verdict"]["verdict"] == "unclear" and "for Windows" in r["verdict"]["why"]
+
+
+# Found by the first pass of whole-agent runs, 23 Dec 2026. The guides here are still made up.
+
+COMMENTED = """# Demo
+
+```bash
+git clone https://github.com/acme/demo.git
+cd demo
+make install    # Install everything
+make lint path/to/file.py
+```
+"""
+
+
+def _plan(steps, text, skipped=()):
+    raw = {"stated_prereqs": [], "filled": [], "steps": steps, "skipped": list(skipped)}
+    plan, bad = planner._shape(raw, guide(text))
+    return plan, bad + planner.check_plan(plan, text)
+
+
+def test_a_copied_comment_is_fine_and_never_run():
+    steps = [st("git clone https://github.com/acme/demo.git", 4), st("cd demo", 5), st("make install    # Install everything", 6)]
+    plan, bad = _plan(steps, COMMENTED)
+    assert not bad and plan["steps"][-1]["run"] == "make install"
+    steps[-1] = st("make install    # and something the guide does not say; true", 6)
+    plan, bad = _plan(steps, COMMENTED)
+    assert not bad and plan["steps"][-1]["run"] == "make install"
+    steps[-1] = st("make everything   # Install everything", 6)
+    assert "word for word" in _plan(steps, COMMENTED)[1][0]
+
+
+def test_a_made_up_path_is_not_run():
+    steps = [st("git clone https://github.com/acme/demo.git", 4), st("cd demo", 5), st("make install", 6), st("make lint path/to/file.py", 7)]
+    assert "made-up path" in _plan(steps, COMMENTED)[1][0]
+    assert not _plan(steps[:-1], COMMENTED, [{"source_line": 7, "why": "optional"}])[1]
+
+
+def test_downloading_the_project_is_not_a_plan():
+    text = "# Demo\n\n```bash\npip install demo\n```\n"
+    steps = [st("git clone https://github.com/acme/demo.git", 0, implied=True), st("cd demo", 0, implied=True)]
+    bad = _plan(steps, text)[1]
+    assert "only downloads" in bad[0] and "pip install demo" in bad[0]
+    assert not _plan(steps + [st("pip install demo", 4)], text)[1]
+
+
+@pytest.mark.parametrize("body, kind", [
+    (b'{"error":{"message":"Generated JSON does not match the expected schema.","code":"json_validate_failed"}}', llm._Retry),
+    (b'{"error":{"message":"model not found"}}', llm.ModelError)])
+def test_a_badly_formatted_reply_is_asked_again(monkeypatch, body, kind):
+    import io
+    import urllib.error
+
+    class Opener:
+        def open(self, req, timeout):
+            raise urllib.error.HTTPError(req.full_url, 400, "Bad Request", {}, io.BytesIO(body))
+
+    monkeypatch.setattr(llm.urllib.request, "build_opener", lambda *a: Opener())
+    with pytest.raises(kind):
+        llm._post("https://model.example/v1", {}, {}, 5)

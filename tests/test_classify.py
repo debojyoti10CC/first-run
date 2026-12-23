@@ -210,3 +210,9 @@ DEAD_REF = [[{"url": "https://github.com/o/r.git@main", "http": 404, "curl_exit"
 ])
 def test_other_causes_are_not_blamed_on_the_guide(run, err, more):
     assert verdict(*[fail(err, run=run, **more)] * 3) != "docs_wrong"
+
+
+def test_a_package_conflict_is_not_a_network_problem():
+    from first_run.classify import NETWORK_RE
+    assert not NETWORK_RE.search("npm error ERESOLVE unable to resolve dependency tree\nnpm error Could not resolve dependency:")
+    assert NETWORK_RE.search("curl: (6) Could not resolve host: example.test")

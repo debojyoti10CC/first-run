@@ -1,0 +1,399 @@
+{
+ "id": "20261223-095658-9afd",
+ "repo": "webpack/webpack",
+ "sha": "a4027f66c9c4378c805361bd4ebd63fbaa93a295",
+ "guide": "README.md",
+ "started": "2026-12-23T09:56:58+00:00",
+ "finished": "2026-12-23T10:02:15+00:00",
+ "model": "groq/openai/gpt-oss-120b",
+ "verdict": {
+  "verdict": "unclear",
+  "step": 2,
+  "why": "Network-looking error, but every address we checked was fine."
+ },
+ "plan": {
+  "repo": "webpack/webpack",
+  "guide": "README.md",
+  "sha": "a4027f66c9c4378c805361bd4ebd63fbaa93a295",
+  "stated_prereqs": [
+   "npm",
+   "npx",
+   "git"
+  ],
+  "filled": {},
+  "steps": [
+   {
+    "run": "git clone https://github.com/webpack/webpack.git",
+    "source_line": 0,
+    "implied": true
+   },
+   {
+    "run": "cd webpack",
+    "source_line": 0,
+    "implied": true
+   },
+   {
+    "run": "npm install --save-dev webpack webpack-cli",
+    "source_line": 93
+   },
+   {
+    "run": "npx webpack",
+    "source_line": 146
+   }
+  ],
+  "skipped": [
+   {
+    "line": 95,
+    "why": "alternative",
+    "moves": false
+   },
+   {
+    "line": 97,
+    "why": "alternative",
+    "moves": false
+   },
+   {
+    "line": 99,
+    "why": "alternative",
+    "moves": false
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "plan": {
+    "repo": "webpack/webpack",
+    "guide": "README.md",
+    "sha": "a4027f66c9c4378c805361bd4ebd63fbaa93a295",
+    "stated_prereqs": [
+     "npm",
+     "npx",
+     "git"
+    ],
+    "filled": {},
+    "steps": [
+     {
+      "run": "git clone https://github.com/webpack/webpack.git",
+      "source_line": 0,
+      "implied": true
+     },
+     {
+      "run": "cd webpack",
+      "source_line": 0,
+      "implied": true
+     },
+     {
+      "run": "npm install --save-dev webpack webpack-cli",
+      "source_line": 93
+     },
+     {
+      "run": "npx webpack",
+      "source_line": 146
+     }
+    ],
+    "skipped": [
+     {
+      "line": 95,
+      "why": "alternative",
+      "moves": false
+     },
+     {
+      "line": 97,
+      "why": "alternative",
+      "moves": false
+     },
+     {
+      "line": 99,
+      "why": "alternative",
+      "moves": false
+     }
+    ]
+   },
+   "evidence": {
+    "run_id": "20261223-095658-9afd-r0",
+    "repo": "webpack/webpack",
+    "stated_prereqs": [
+     "npm",
+     "npx",
+     "git"
+    ],
+    "attempts": [
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/webpack/webpack.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 46.4,
+        "stdout": "",
+        "stderr": "Cloning into 'webpack'...\nUpdating files:  16% (20109/120773)\rUpdating files:  17% (20532/120773)\rUpdating files:  18% (21740/120773)\rUpdating files:  19% (22947/120773)\rUpdating files:  20% (24155/120773)\rUpdating files:  21% (25363/120773)\rUpdating files:  22% (26571/120773)\rUpdating files:  23% (27778/120773)\rUpdating files:  24% (28986/120773)\rUpdating files:  25% (30194/120773)\rUpdating files:  26% (31401/120773)\rUpdating files:  27% (32609/120773)\rUpdating files:  28% (33817/120773)\rUpdating files:  29% (35025/120773)\rUpdating files:  30% (36232/120773)\rUpdating files:  31% (37440/120773)\rUpdating files:  32% (38648/120773)\rUpdating files:  33% (39856/120773)\rUpdating files:  33% (40450/120773)\rUpdating files:  34% (41063/120773)\rUpdating files:  35% (42271/120773)\rUpdating files:  36% (43479/120773)\rUpdating files:  37% (44687/120773)\rUpdating files:  38% (45894/120773)\rUpdating files:  39% (47102/120773)\rUpdating files:  40% (48310/120773)\rUpdating files:  41% (49517/120773)\rUpdating files:  42% (50725/120773)\rUpdating files:  42% (51676/120773)\rUpdating files:  43% (51933/120773)\rUpdating files:  44% (53141/120773)\rUpdating files:  45% (54348/120773)\rUpdating files:  46% (55556/120773)\rUpdating files:  47% (56764/120773)\rUpdating files:  48% (57972/120773)\rUpdating files:  49% (59179/120773)\rUpdating files:  50% (60387/120773)\rUpdating files:  50% (60688/120773)\rUpdating files:  51% (61595/120773)\rUpdating files:  52% (62802/120773)\rUpdating files:  53% (64010/120773)\rUpdating files:  54% (65218/120773)\rUpdating files:  55% (66426/120773)\rUpdating files:  56% (67633/120773)\rUpdating files:  57% (68841/120773)\rUpdating files:  58% (70049/120773)\rUpdating files:  58% (70989/120773)\rUpdating files:  59% (71257/120773)\rUpdating files:  60% (72464/120773)\rUpdating files:  61% (73672/120773)\rUpdating files:  62% (74880/120773)\rUpdating files:  63% (76087/120773)\rUpdating files:  64% (77295/120773)\rUpdating files:  65% (78503/120773)\rUpdating files:  66% (79711/120773)\rUpdating files:  66% (79733/120773)\rUpdating files:  67% (80918/120773)\rUpdating files:  68% (82126/120773)\rUpdating files:  69% (83334/120773)\rUpdating files:  70% (84542/120773)\rUpdating files:  71% (85749/120773)\rUpdating files:  72% (86957/120773)\rUpdating files:  73% (88165/120773)\rUpdating files:  74% (89373/120773)\rUpdating files:  75% (90580/120773)\rUpdating files:  75% (91694/120773)\rUpdating files:  76% (91788/120773)\rUpdating files:  77% (92996/120773)\rUpdating files:  78% (94203/120773)\rUpdating files:  79% (95411/120773)\rUpdating files:  80% (96619/120773)\rUpdating files:  81% (97827/120773)\rUpdating files:  82% (99034/120773)\rUpdating files:  83% (100242/120773)\rUpdating files:  84% (101450/120773)\rUpdating files:  85% (102658/120773)\rUpdating files:  86% (103865/120773)\rUpdating files:  87% (105073/120773)\rUpdating files:  87% (106120/120773)\rUpdating files:  88% (106281/120773)\rUpdating files:  89% (107488/120773)\rUpdating files:  90% (108696/120773)\rUpdating files:  91% (109904/120773)\rUpdating files:  92% (111112/120773)\rUpdating files:  93% (112319/120773)\rUpdating files:  94% (113527/120773)\rUpdating files:  95% (114735/120773)\rUpdating files:  96% (115943/120773)\rUpdating files:  97% (117150/120773)\rUpdating files:  98% (118358/120773)\rUpdating files:  99% (119566/120773)\rUpdating files: 100% (120773/120773)\rUpdating files: 100% (120773/120773), done.\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd webpack",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm install --save-dev webpack webpack-cli",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 7.6,
+        "stdout": "",
+        "stderr": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: webpack@5.114.2\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   dev typescript@\"^7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\">=4.8.4 <6.1.0\" from typescript-eslint@8.77.0\nnpm error node_modules/typescript-eslint\nnpm error   dev typescript-eslint@\"^8.70.0\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/newcomer/.npm/_logs/2026-12-23T09_58_59_740Z-eresolve-report.txt\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\nnpm error A complete log of this run can be found in: /home/newcomer/.npm/_logs/2026-12-23T09_58_59_740Z-debug-0.log\n",
+        "pipe_codes": [
+         1
+        ]
+       }
+      ],
+      "failed_step": 2,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "npm",
+       "listing": "/home/newcomer/webpack\n.\n..\n.changeset\n.claude\n.coderabbit.yaml\n.editorconfig\n.git\n.gitattributes\n.github\n.gitignore\n.gitmodules\n.husky\n.istanbul.yml\n.npmrc\n.prettierignore\n.prettierrc.js\n.yarnrc\nAGENTS.md\nCHANGELOG.md\nCONTRIBUTING.md\nGOVERNANCE.md\nLICENSE\nREADME.md\nRELEASE_SCHEDULE.md\nTESTING_DOCS.md\nWORKING_GROUP.md\n_SETUP.md\nassembly\nbin\ncodecov.yml\ncspell.json\ndeclarations\ndeclarations.d.ts\ndeclarations.test.d.ts\ndocs\neslint.config.mjs\nexamples\ngenerate-types-config.js\nhot\njest.config.js\nlib\nmodule.d.ts\nopen-bot.yaml\nosv-scanner.toml\npackage.json\nschemas\nscorecard.yml\nsetup\ntest\ntooling\ntsconfig.hot.json\ntsconfig.json\ntsconfig.module.test.json\ntsconfig.types.benchmark.json\ntsconfig.types.json\ntsconfig.types.test.json\ntsconfig.validation.esnext.json\ntsconfig.validation.json\ntypes.d.ts\nyarn.lock\n"
+      },
+      "commits": [
+       "a4027f66c9c4378c805361bd4ebd63fbaa93a295"
+      ]
+     },
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/webpack/webpack.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 44.8,
+        "stdout": "",
+        "stderr": "Cloning into 'webpack'...\nUpdating files:  16% (19752/120773)\rUpdating files:  17% (20532/120773)\rUpdating files:  18% (21740/120773)\rUpdating files:  19% (22947/120773)\rUpdating files:  20% (24155/120773)\rUpdating files:  21% (25363/120773)\rUpdating files:  22% (26571/120773)\rUpdating files:  23% (27778/120773)\rUpdating files:  24% (28986/120773)\rUpdating files:  25% (30194/120773)\rUpdating files:  26% (31401/120773)\rUpdating files:  27% (32609/120773)\rUpdating files:  28% (33817/120773)\rUpdating files:  29% (35025/120773)\rUpdating files:  30% (36232/120773)\rUpdating files:  31% (37440/120773)\rUpdating files:  32% (38648/120773)\rUpdating files:  32% (38685/120773)\rUpdating files:  33% (39856/120773)\rUpdating files:  34% (41063/120773)\rUpdating files:  35% (42271/120773)\rUpdating files:  36% (43479/120773)\rUpdating files:  37% (44687/120773)\rUpdating files:  38% (45894/120773)\rUpdating files:  39% (47102/120773)\rUpdating files:  40% (48310/120773)\rUpdating files:  41% (49517/120773)\rUpdating files:  42% (50725/120773)\rUpdating files:  43% (51933/120773)\rUpdating files:  43% (52061/120773)\rUpdating files:  44% (53141/120773)\rUpdating files:  45% (54348/120773)\rUpdating files:  46% (55556/120773)\rUpdating files:  47% (56764/120773)\rUpdating files:  48% (57972/120773)\rUpdating files:  49% (59179/120773)\rUpdating files:  50% (60387/120773)\rUpdating files:  51% (61595/120773)\rUpdating files:  52% (62802/120773)\rUpdating files:  53% (64010/120773)\rUpdating files:  54% (65218/120773)\rUpdating files:  55% (66426/120773)\rUpdating files:  55% (67517/120773)\rUpdating files:  56% (67633/120773)\rUpdating files:  57% (68841/120773)\rUpdating files:  58% (70049/120773)\rUpdating files:  59% (71257/120773)\rUpdating files:  60% (72464/120773)\rUpdating files:  61% (73672/120773)\rUpdating files:  62% (74880/120773)\rUpdating files:  63% (76087/120773)\rUpdating files:  64% (77295/120773)\rUpdating files:  65% (78503/120773)\rUpdating files:  66% (79711/120773)\rUpdating files:  66% (79911/120773)\rUpdating files:  67% (80918/120773)\rUpdating files:  68% (82126/120773)\rUpdating files:  69% (83334/120773)\rUpdating files:  70% (84542/120773)\rUpdating files:  71% (85749/120773)\rUpdating files:  72% (86957/120773)\rUpdating files:  73% (88165/120773)\rUpdating files:  74% (89373/120773)\rUpdating files:  75% (90580/120773)\rUpdating files:  76% (91788/120773)\rUpdating files:  77% (92996/120773)\rUpdating files:  78% (94203/120773)\rUpdating files:  78% (94296/120773)\rUpdating files:  79% (95411/120773)\rUpdating files:  80% (96619/120773)\rUpdating files:  81% (97827/120773)\rUpdating files:  82% (99034/120773)\rUpdating files:  83% (100242/120773)\rUpdating files:  84% (101450/120773)\rUpdating files:  85% (102658/120773)\rUpdating files:  86% (103865/120773)\rUpdating files:  87% (105073/120773)\rUpdating files:  88% (106281/120773)\rUpdating files:  88% (107433/120773)\rUpdating files:  89% (107488/120773)\rUpdating files:  90% (108696/120773)\rUpdating files:  91% (109904/120773)\rUpdating files:  92% (111112/120773)\rUpdating files:  93% (112319/120773)\rUpdating files:  94% (113527/120773)\rUpdating files:  95% (114735/120773)\rUpdating files:  96% (115943/120773)\rUpdating files:  97% (117150/120773)\rUpdating files:  98% (118358/120773)\rUpdating files:  99% (119566/120773)\rUpdating files: 100% (120773/120773)\rUpdating files: 100% (120773/120773), done.\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd webpack",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm install --save-dev webpack webpack-cli",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 6.9,
+        "stdout": "",
+        "stderr": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: webpack@5.114.2\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   dev typescript@\"^7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\">=4.8.4 <6.1.0\" from typescript-eslint@8.77.0\nnpm error node_modules/typescript-eslint\nnpm error   dev typescript-eslint@\"^8.70.0\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/newcomer/.npm/_logs/2026-12-23T10_00_15_014Z-eresolve-report.txt\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\nnpm error A complete log of this run can be found in: /home/newcomer/.npm/_logs/2026-12-23T10_00_15_014Z-debug-0.log\n",
+        "pipe_codes": [
+         1
+        ]
+       }
+      ],
+      "failed_step": 2,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "npm",
+       "listing": "/home/newcomer/webpack\n.\n..\n.changeset\n.claude\n.coderabbit.yaml\n.editorconfig\n.git\n.gitattributes\n.github\n.gitignore\n.gitmodules\n.husky\n.istanbul.yml\n.npmrc\n.prettierignore\n.prettierrc.js\n.yarnrc\nAGENTS.md\nCHANGELOG.md\nCONTRIBUTING.md\nGOVERNANCE.md\nLICENSE\nREADME.md\nRELEASE_SCHEDULE.md\nTESTING_DOCS.md\nWORKING_GROUP.md\n_SETUP.md\nassembly\nbin\ncodecov.yml\ncspell.json\ndeclarations\ndeclarations.d.ts\ndeclarations.test.d.ts\ndocs\neslint.config.mjs\nexamples\ngenerate-types-config.js\nhot\njest.config.js\nlib\nmodule.d.ts\nopen-bot.yaml\nosv-scanner.toml\npackage.json\nschemas\nscorecard.yml\nsetup\ntest\ntooling\ntsconfig.hot.json\ntsconfig.json\ntsconfig.module.test.json\ntsconfig.types.benchmark.json\ntsconfig.types.json\ntsconfig.types.test.json\ntsconfig.validation.esnext.json\ntsconfig.validation.json\ntypes.d.ts\nyarn.lock\n"
+      },
+      "commits": [
+       "a4027f66c9c4378c805361bd4ebd63fbaa93a295"
+      ]
+     },
+     {
+      "machine": "b",
+      "steps": [
+       {
+        "run": "git clone https://github.com/webpack/webpack.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 47.3,
+        "stdout": "",
+        "stderr": "Cloning into 'webpack'...\nUpdating files:  16% (19884/120773)\rUpdating files:  17% (20532/120773)\rUpdating files:  18% (21740/120773)\rUpdating files:  19% (22947/120773)\rUpdating files:  20% (24155/120773)\rUpdating files:  21% (25363/120773)\rUpdating files:  22% (26571/120773)\rUpdating files:  23% (27778/120773)\rUpdating files:  24% (28986/120773)\rUpdating files:  25% (30194/120773)\rUpdating files:  26% (31401/120773)\rUpdating files:  27% (32609/120773)\rUpdating files:  28% (33817/120773)\rUpdating files:  29% (35025/120773)\rUpdating files:  30% (36232/120773)\rUpdating files:  31% (37440/120773)\rUpdating files:  32% (38648/120773)\rUpdating files:  32% (39420/120773)\rUpdating files:  33% (39856/120773)\rUpdating files:  34% (41063/120773)\rUpdating files:  35% (42271/120773)\rUpdating files:  36% (43479/120773)\rUpdating files:  37% (44687/120773)\rUpdating files:  38% (45894/120773)\rUpdating files:  39% (47102/120773)\rUpdating files:  40% (48310/120773)\rUpdating files:  41% (49517/120773)\rUpdating files:  42% (50725/120773)\rUpdating files:  43% (51933/120773)\rUpdating files:  43% (52084/120773)\rUpdating files:  44% (53141/120773)\rUpdating files:  45% (54348/120773)\rUpdating files:  46% (55556/120773)\rUpdating files:  47% (56764/120773)\rUpdating files:  48% (57972/120773)\rUpdating files:  49% (59179/120773)\rUpdating files:  50% (60387/120773)\rUpdating files:  51% (61595/120773)\rUpdating files:  52% (62802/120773)\rUpdating files:  53% (64010/120773)\rUpdating files:  54% (65218/120773)\rUpdating files:  55% (66426/120773)\rUpdating files:  55% (67114/120773)\rUpdating files:  56% (67633/120773)\rUpdating files:  57% (68841/120773)\rUpdating files:  58% (70049/120773)\rUpdating files:  59% (71257/120773)\rUpdating files:  60% (72464/120773)\rUpdating files:  61% (73672/120773)\rUpdating files:  62% (74880/120773)\rUpdating files:  63% (76087/120773)\rUpdating files:  64% (77295/120773)\rUpdating files:  65% (78503/120773)\rUpdating files:  66% (79711/120773)\rUpdating files:  66% (79961/120773)\rUpdating files:  67% (80918/120773)\rUpdating files:  68% (82126/120773)\rUpdating files:  69% (83334/120773)\rUpdating files:  70% (84542/120773)\rUpdating files:  71% (85749/120773)\rUpdating files:  72% (86957/120773)\rUpdating files:  73% (88165/120773)\rUpdating files:  74% (89373/120773)\rUpdating files:  75% (90580/120773)\rUpdating files:  76% (91788/120773)\rUpdating files:  77% (92996/120773)\rUpdating files:  78% (94203/120773)\rUpdating files:  78% (94303/120773)\rUpdating files:  79% (95411/120773)\rUpdating files:  80% (96619/120773)\rUpdating files:  81% (97827/120773)\rUpdating files:  82% (99034/120773)\rUpdating files:  83% (100242/120773)\rUpdating files:  84% (101450/120773)\rUpdating files:  85% (102658/120773)\rUpdating files:  86% (103865/120773)\rUpdating files:  87% (105073/120773)\rUpdating files:  88% (106281/120773)\rUpdating files:  89% (107488/120773)\rUpdating files:  90% (108696/120773)\rUpdating files:  90% (109749/120773)\rUpdating files:  91% (109904/120773)\rUpdating files:  92% (111112/120773)\rUpdating files:  93% (112319/120773)\rUpdating files:  94% (113527/120773)\rUpdating files:  95% (114735/120773)\rUpdating files:  96% (115943/120773)\rUpdating files:  97% (117150/120773)\rUpdating files:  98% (118358/120773)\rUpdating files:  99% (119566/120773)\rUpdating files: 100% (120773/120773)\rUpdating files: 100% (120773/120773), done.\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd webpack",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "npm install --save-dev webpack webpack-cli",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 8.1,
+        "stdout": "",
+        "stderr": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: webpack@5.114.2\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   dev typescript@\"^7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\">=4.8.4 <6.1.0\" from typescript-eslint@8.77.0\nnpm error node_modules/typescript-eslint\nnpm error   dev typescript-eslint@\"^8.70.0\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry\nnpm error this command with --force or --legacy-peer-deps\nnpm error to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/newcomer/.npm/_logs/2026-12-23T10_01_35_421Z-eresolve-report.txt\nnpm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\nnpm error A complete log of this run can be found in: /home/newcomer/.npm/_logs/2026-12-23T10_01_35_421Z-debug-0.log\n",
+        "pipe_codes": [
+         1
+        ]
+       }
+      ],
+      "failed_step": 2,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "npm",
+       "listing": "/home/newcomer/webpack\n.\n..\n.changeset\n.claude\n.coderabbit.yaml\n.editorconfig\n.git\n.gitattributes\n.github\n.gitignore\n.gitmodules\n.husky\n.istanbul.yml\n.npmrc\n.prettierignore\n.prettierrc.js\n.yarnrc\nAGENTS.md\nCHANGELOG.md\nCONTRIBUTING.md\nGOVERNANCE.md\nLICENSE\nREADME.md\nRELEASE_SCHEDULE.md\nTESTING_DOCS.md\nWORKING_GROUP.md\n_SETUP.md\nassembly\nbin\ncodecov.yml\ncspell.json\ndeclarations\ndeclarations.d.ts\ndeclarations.test.d.ts\ndocs\neslint.config.mjs\nexamples\ngenerate-types-config.js\nhot\njest.config.js\nlib\nmodule.d.ts\nopen-bot.yaml\nosv-scanner.toml\npackage.json\nschemas\nscorecard.yml\nsetup\ntest\ntooling\ntsconfig.hot.json\ntsconfig.json\ntsconfig.module.test.json\ntsconfig.types.benchmark.json\ntsconfig.types.json\ntsconfig.types.test.json\ntsconfig.validation.esnext.json\ntsconfig.validation.json\ntypes.d.ts\nyarn.lock\n"
+      },
+      "commits": [
+       "a4027f66c9c4378c805361bd4ebd63fbaa93a295"
+      ]
+     }
+    ]
+   },
+   "verdict": {
+    "verdict": "unclear",
+    "step": 2,
+    "why": "Network-looking error, but every address we checked was fine."
+   },
+   "fix": null
+  }
+ ],
+ "fix": null,
+ "proven": false,
+ "approval": null,
+ "claims": [
+  {
+   "text": "On machine a, step 3 failed and ended with exit code 1.",
+   "evidence": {
+    "round": 0,
+    "attempt": 0,
+    "step": 2,
+    "quote": "npm error code ERESOLVE",
+    "exit_code": 1
+   }
+  },
+  {
+   "text": "On machine a, step 3 failed and ended with exit code 1.",
+   "evidence": {
+    "round": 0,
+    "attempt": 1,
+    "step": 2,
+    "quote": "npm error code ERESOLVE",
+    "exit_code": 1
+   }
+  },
+  {
+   "text": "On machine b, step 3 failed and ended with exit code 1.",
+   "evidence": {
+    "round": 0,
+    "attempt": 2,
+    "step": 2,
+    "quote": "npm error code ERESOLVE",
+    "exit_code": 1
+   }
+  }
+ ],
+ "usage": {
+  "model_calls": 1,
+  "input_tokens": 1575,
+  "output_tokens": 484
+ },
+ "tried": [],
+ "ignored_text": [],
+ "notes": []
+}

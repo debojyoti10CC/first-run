@@ -11,7 +11,7 @@ import re
 import shlex
 
 NETWORK_RE = re.compile(
-    r"could not resolve|temporary failure in name resolution|name or service not known|"
+    r"could not resolve(?! dependency)|temporary failure in name resolution|name or service not known|"
     r"network is unreachable|connection (timed out|refused|reset)|failed to connect|"
     r"max retries exceeded|newconnectionerror|read timed out|connecttimeout|empty reply|"
     r"getaddrinfo|EAI_AGAIN|ENOTFOUND|ETIMEDOUT|ECONNRESET|temporary failure resolving|"

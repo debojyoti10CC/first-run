@@ -181,7 +181,7 @@ def claim_problem(claim: dict, rounds: list[dict]) -> str | None:
     for option in re.findall(r"(?<![\w-])--[a-z][\w-]*", text):
         if option not in step["stdout"] and option not in step["stderr"]:
             return f"it blames {option[:60]!r}, which the output never mentions"
-    shown = (step["run"] + "\n" + step["stdout"] + "\n" + step["stderr"]).lower()
+    shown = (step["run"] + "\n" + step["stdout"] + "\n" + step["stderr"]).lower() + (" ran out of time" if step.get("timed_out") else "")
     for word in re.findall(r"[^\W_][\w.'\u2019/+-]*", text.lower()):
         word = word.replace("\u2019", "'").strip(".'/+-").removesuffix("'s")
         if word not in PLAIN and not (word.isdigit() and int(word) in (e["step"] + 1, e["exit_code"])) and word not in shown:

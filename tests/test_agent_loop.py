@@ -77,7 +77,7 @@ def test_invented_plan_ends_unclear_before_any_run(tmp_path):
     bad = reply()
     bad["steps"][1]["run"] = "cd demo/docker"
     runner = FakeRunner()
-    r = go(tmp_path, FakeModel(bad, bad), runner)
+    r = go(tmp_path, FakeModel(bad, bad, bad), runner)
     assert r["verdict"]["verdict"] == "unclear" and not runner.plans and r["plan"] is None
 
 

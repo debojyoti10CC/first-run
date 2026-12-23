@@ -1,0 +1,28 @@
+{
+ "id": "20261223-092549-28f0",
+ "repo": "moritztng/tt-bio",
+ "sha": "700e76d1be6b4c508d58a9b6c86205b1b02dadfc",
+ "guide": "README.md",
+ "started": "2026-12-23T09:25:49+00:00",
+ "finished": "2026-12-23T09:25:54+00:00",
+ "model": "groq/openai/gpt-oss-120b",
+ "verdict": {
+  "verdict": "unclear",
+  "step": null,
+  "why": "The guide is too long for this model. Use a provider with a bigger limit."
+ },
+ "plan": null,
+ "rounds": [],
+ "fix": null,
+ "proven": false,
+ "approval": null,
+ "claims": [],
+ "usage": {
+  "model_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "tried": [],
+ "ignored_text": [],
+ "notes": []
+}

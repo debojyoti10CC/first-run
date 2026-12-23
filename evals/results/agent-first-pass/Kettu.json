@@ -1,0 +1,369 @@
+{
+ "id": "20261223-094508-e38a",
+ "repo": "KettuAI/Kettu",
+ "sha": "5d90e6fdf7198b141be934826525ea518d5149bf",
+ "guide": "README.md",
+ "started": "2026-12-23T09:45:08+00:00",
+ "finished": "2026-12-23T09:47:26+00:00",
+ "model": "groq/openai/gpt-oss-120b",
+ "verdict": {
+  "verdict": "sandbox_difference",
+  "step": 0,
+  "why": "Needs systemd, which our sandbox does not have."
+ },
+ "plan": {
+  "repo": "KettuAI/Kettu",
+  "guide": "README.md",
+  "sha": "5d90e6fdf7198b141be934826525ea518d5149bf",
+  "stated_prereqs": [
+   "sh",
+   "kettu"
+  ],
+  "filled": {
+   "<your-server-address>": "example.com"
+  },
+  "steps": [
+   {
+    "run": "curl -fsSL https://kettu.sh/install | sh",
+    "source_line": 82
+   },
+   {
+    "run": "docker run -d --name kettu -p 4567:4567 -v kettu:/home/node -v ~/code:/workspace ghcr.io/kettuai/kettu",
+    "source_line": 90,
+    "serves": "http://localhost:4567"
+   },
+   {
+    "run": "docker exec kettu kettu direct add example.com:4567",
+    "source_line": 91
+   },
+   {
+    "run": "docker exec -it kettu kettu pair",
+    "source_line": 92
+   },
+   {
+    "run": "kettu direct listen tailscale0",
+    "source_line": 98
+   }
+  ],
+  "skipped": [
+   {
+    "line": 71,
+    "why": "other_system",
+    "moves": false
+   },
+   {
+    "line": 108,
+    "why": "optional",
+    "moves": false
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "plan": {
+    "repo": "KettuAI/Kettu",
+    "guide": "README.md",
+    "sha": "5d90e6fdf7198b141be934826525ea518d5149bf",
+    "stated_prereqs": [
+     "sh",
+     "kettu"
+    ],
+    "filled": {
+     "<your-server-address>": "example.com"
+    },
+    "steps": [
+     {
+      "run": "curl -fsSL https://kettu.sh/install | sh",
+      "source_line": 82
+     },
+     {
+      "run": "docker run -d --name kettu -p 4567:4567 -v kettu:/home/node -v ~/code:/workspace ghcr.io/kettuai/kettu",
+      "source_line": 90,
+      "serves": "http://localhost:4567"
+     },
+     {
+      "run": "docker exec kettu kettu direct add example.com:4567",
+      "source_line": 91
+     },
+     {
+      "run": "docker exec -it kettu kettu pair",
+      "source_line": 92
+     },
+     {
+      "run": "kettu direct listen tailscale0",
+      "source_line": 98
+     }
+    ],
+    "skipped": [
+     {
+      "line": 71,
+      "why": "other_system",
+      "moves": false
+     },
+     {
+      "line": 108,
+      "why": "optional",
+      "moves": false
+     }
+    ]
+   },
+   "evidence": {
+    "run_id": "20261223-094508-e38a-r0",
+    "repo": "KettuAI/Kettu",
+    "stated_prereqs": [
+     "sh",
+     "kettu"
+    ],
+    "attempts": [
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "curl -fsSL https://kettu.sh/install | sh",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 5.6,
+        "stdout": "Downloading kettu-daemon-linux-x64.tar.gz from https://download.kettu.sh\nInstalled the Kettu daemon 0.1.98 in /home/newcomer/.local/share/kettu/versions/0.1.98\n",
+        "stderr": "kettu: systemctl --user daemon-reload failed with 127: spawn systemctl ENOENT\nkettu install: The daemon is installed, but its service is not set up; run kettu service install again, or kettu run in the foreground\n",
+        "pipe_codes": [
+         0,
+         1
+        ]
+       }
+      ],
+      "failed_step": 0,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [
+         {
+          "url": "https://kettu.sh/install",
+          "http": 200,
+          "curl_exit": 0,
+          "source": "guide"
+         }
+        ],
+        [
+         {
+          "url": "https://kettu.sh/install",
+          "http": 200,
+          "curl_exit": 0,
+          "source": "guide"
+         }
+        ]
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "curl",
+       "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.config\n.local\n.profile\n"
+      },
+      "commits": []
+     },
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "curl -fsSL https://kettu.sh/install | sh",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 5.2,
+        "stdout": "Downloading kettu-daemon-linux-x64.tar.gz from https://download.kettu.sh\nInstalled the Kettu daemon 0.1.98 in /home/newcomer/.local/share/kettu/versions/0.1.98\n",
+        "stderr": "kettu: systemctl --user daemon-reload failed with 127: spawn systemctl ENOENT\nkettu install: The daemon is installed, but its service is not set up; run kettu service install again, or kettu run in the foreground\n",
+        "pipe_codes": [
+         0,
+         1
+        ]
+       }
+      ],
+      "failed_step": 0,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [
+         {
+          "url": "https://kettu.sh/install",
+          "http": 200,
+          "curl_exit": 0,
+          "source": "guide"
+         }
+        ],
+        [
+         {
+          "url": "https://kettu.sh/install",
+          "http": 200,
+          "curl_exit": 0,
+          "source": "guide"
+         }
+        ]
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "curl",
+       "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.config\n.local\n.profile\n"
+      },
+      "commits": []
+     },
+     {
+      "machine": "b",
+      "steps": [
+       {
+        "run": "curl -fsSL https://kettu.sh/install | sh",
+        "exit_code": 1,
+        "timed_out": false,
+        "seconds": 5.6,
+        "stdout": "Downloading kettu-daemon-linux-x64.tar.gz from https://download.kettu.sh\nInstalled the Kettu daemon 0.1.98 in /home/newcomer/.local/share/kettu/versions/0.1.98\n",
+        "stderr": "kettu: systemctl --user daemon-reload failed with 127: spawn systemctl ENOENT\nkettu install: The daemon is installed, but its service is not set up; run kettu service install again, or kettu run in the foreground\n",
+        "pipe_codes": [
+         0,
+         1
+        ]
+       }
+      ],
+      "failed_step": 0,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [
+         {
+          "url": "https://kettu.sh/install",
+          "http": 200,
+          "curl_exit": 0,
+          "source": "guide"
+         }
+        ],
+        [
+         {
+          "url": "https://kettu.sh/install",
+          "http": 200,
+          "curl_exit": 0,
+          "source": "guide"
+         }
+        ]
+       ],
+       "machine_has": [
+        "first_word_found"
+       ],
+       "first_word": "curl",
+       "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.config\n.local\n.profile\n"
+      },
+      "commits": []
+     }
+    ]
+   },
+   "verdict": {
+    "verdict": "sandbox_difference",
+    "step": 0,
+    "why": "Needs systemd, which our sandbox does not have."
+   },
+   "fix": null
+  }
+ ],
+ "fix": null,
+ "proven": false,
+ "approval": null,
+ "claims": [
+  {
+   "text": "On machine a, step 1 failed and ended with exit code 1.",
+   "evidence": {
+    "round": 0,
+    "attempt": 0,
+    "step": 0,
+    "quote": "kettu: systemctl --user daemon-reload failed with 127: spawn systemctl ENOENT",
+    "exit_code": 1
+   }
+  },
+  {
+   "text": "On machine a, step 1 failed and ended with exit code 1.",
+   "evidence": {
+    "round": 0,
+    "attempt": 1,
+    "step": 0,
+    "quote": "kettu: systemctl --user daemon-reload failed with 127: spawn systemctl ENOENT",
+    "exit_code": 1
+   }
+  },
+  {
+   "text": "On machine b, step 1 failed and ended with exit code 1.",
+   "evidence": {
+    "round": 0,
+    "attempt": 2,
+    "step": 0,
+    "quote": "kettu: systemctl --user daemon-reload failed with 127: spawn systemctl ENOENT",
+    "exit_code": 1
+   }
+  }
+ ],
+ "usage": {
+  "model_calls": 1,
+  "input_tokens": 1264,
+  "output_tokens": 894
+ },
+ "tried": [],
+ "ignored_text": [],
+ "notes": []
+}

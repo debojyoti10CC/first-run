@@ -139,6 +139,8 @@ def _post(url: str, headers: dict, body: dict, timeout: int) -> dict:
             except ValueError:
                 wait = 5
             raise _Retry(f"HTTP {e.code}: {detail[:300]}", wait, busy=e.code == 429) from None
+        if e.code == 400 and re.search(r"failed_generation|json_validate_failed|Generated JSON", detail):
+            raise _Retry(f"the reply did not fit the format: {detail[:300]}") from None  # the model's slip, not our request
         raise ModelError(f"HTTP {e.code}: {detail[:300]}") from None
     except (urllib.error.URLError, socket.timeout, ConnectionError) as e:
         raise _Retry(f"no answer from the model service: {e}", 3) from None

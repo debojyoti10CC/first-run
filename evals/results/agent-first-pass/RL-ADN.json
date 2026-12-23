@@ -1,0 +1,700 @@
+{
+ "id": "20261223-084947-2d40",
+ "repo": "ShengrenHOU/RL-ADN",
+ "sha": "77e35b68ef1f5c40e990dac9e901c02255767cc2",
+ "guide": "README.md",
+ "started": "2026-12-23T08:49:47+00:00",
+ "finished": "2026-12-23T08:55:08+00:00",
+ "model": "groq/openai/gpt-oss-120b",
+ "verdict": {
+  "verdict": "docs_wrong",
+  "step": 2,
+  "why": "The guide uses py without saying to install it. It is missing on 2 kinds of clean machine."
+ },
+ "plan": {
+  "repo": "ShengrenHOU/RL-ADN",
+  "guide": "README.md",
+  "sha": "77e35b68ef1f5c40e990dac9e901c02255767cc2",
+  "stated_prereqs": [
+   "git"
+  ],
+  "filled": {},
+  "steps": [
+   {
+    "run": "git clone https://github.com/ShengrenHOU/RL-ADN.git",
+    "source_line": 0,
+    "implied": true
+   },
+   {
+    "run": "cd RL-ADN",
+    "source_line": 0,
+    "implied": true
+   },
+   {
+    "run": "py -3 -m pip install -e .[dev]",
+    "source_line": 20
+   },
+   {
+    "run": "py -3 -m pytest -q -m \"not powerflow\"",
+    "source_line": 26
+   },
+   {
+    "run": "py -3 examples/quickstart_env.py",
+    "source_line": 44
+   }
+  ],
+  "skipped": []
+ },
+ "rounds": [
+  {
+   "plan": {
+    "repo": "ShengrenHOU/RL-ADN",
+    "guide": "README.md",
+    "sha": "77e35b68ef1f5c40e990dac9e901c02255767cc2",
+    "stated_prereqs": [
+     "git"
+    ],
+    "filled": {},
+    "steps": [
+     {
+      "run": "git clone https://github.com/ShengrenHOU/RL-ADN.git",
+      "source_line": 0,
+      "implied": true
+     },
+     {
+      "run": "cd RL-ADN",
+      "source_line": 0,
+      "implied": true
+     },
+     {
+      "run": "py -3 -m pip install -e .[dev]",
+      "source_line": 20
+     },
+     {
+      "run": "py -3 -m pytest -q -m \"not powerflow\"",
+      "source_line": 26
+     },
+     {
+      "run": "py -3 examples/quickstart_env.py",
+      "source_line": 44
+     }
+    ],
+    "skipped": []
+   },
+   "evidence": {
+    "run_id": "20261223-084947-2d40-r0",
+    "repo": "ShengrenHOU/RL-ADN",
+    "stated_prereqs": [
+     "git"
+    ],
+    "attempts": [
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/ShengrenHOU/RL-ADN.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 1.6,
+        "stdout": "",
+        "stderr": "Cloning into 'RL-ADN'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd RL-ADN",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "py -3 -m pip install -e .[dev]",
+        "exit_code": 127,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "first-run: line 17: py: command not found\n",
+        "pipe_codes": [
+         127
+        ]
+       }
+      ],
+      "failed_step": 2,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [],
+       "first_word": "py",
+       "listing": "/home/newcomer/RL-ADN\n.\n..\n.git\n.github\n.gitignore\nLICENSE\nREADME.md\n__init__.py\ndocs\nexamples\npyproject.toml\nrequirements-ci.txt\nrequirements-dev.txt\nrequirements.txt\nrl_adn\ntests\n"
+      },
+      "commits": [
+       "77e35b68ef1f5c40e990dac9e901c02255767cc2"
+      ]
+     },
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/ShengrenHOU/RL-ADN.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 1.4,
+        "stdout": "",
+        "stderr": "Cloning into 'RL-ADN'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd RL-ADN",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "py -3 -m pip install -e .[dev]",
+        "exit_code": 127,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "first-run: line 17: py: command not found\n",
+        "pipe_codes": [
+         127
+        ]
+       }
+      ],
+      "failed_step": 2,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [],
+       "first_word": "py",
+       "listing": "/home/newcomer/RL-ADN\n.\n..\n.git\n.github\n.gitignore\nLICENSE\nREADME.md\n__init__.py\ndocs\nexamples\npyproject.toml\nrequirements-ci.txt\nrequirements-dev.txt\nrequirements.txt\nrl_adn\ntests\n"
+      },
+      "commits": [
+       "77e35b68ef1f5c40e990dac9e901c02255767cc2"
+      ]
+     },
+     {
+      "machine": "b",
+      "steps": [
+       {
+        "run": "git clone https://github.com/ShengrenHOU/RL-ADN.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 2.3,
+        "stdout": "",
+        "stderr": "Cloning into 'RL-ADN'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd RL-ADN",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "py -3 -m pip install -e .[dev]",
+        "exit_code": 127,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "first-run: line 17: py: command not found\n",
+        "pipe_codes": [
+         127
+        ]
+       }
+      ],
+      "failed_step": 2,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [],
+       "first_word": "py",
+       "listing": "/home/newcomer/RL-ADN\n.\n..\n.git\n.github\n.gitignore\nLICENSE\nREADME.md\n__init__.py\ndocs\nexamples\npyproject.toml\nrequirements-ci.txt\nrequirements-dev.txt\nrequirements.txt\nrl_adn\ntests\n"
+      },
+      "commits": [
+       "77e35b68ef1f5c40e990dac9e901c02255767cc2"
+      ]
+     }
+    ]
+   },
+   "verdict": {
+    "verdict": "docs_wrong",
+    "step": 2,
+    "why": "The guide uses py without saying to install it. It is missing on 2 kinds of clean machine."
+   },
+   "fix": null
+  },
+  {
+   "plan": {
+    "repo": "ShengrenHOU/RL-ADN",
+    "guide": "README.md",
+    "sha": "77e35b68ef1f5c40e990dac9e901c02255767cc2",
+    "stated_prereqs": [
+     "git"
+    ],
+    "filled": {},
+    "steps": [
+     {
+      "run": "git clone https://github.com/ShengrenHOU/RL-ADN.git",
+      "source_line": 0,
+      "implied": true
+     },
+     {
+      "run": "cd RL-ADN",
+      "source_line": 0,
+      "implied": true
+     },
+     {
+      "run": "python3 -m pip install -e .[dev]",
+      "source_line": 20
+     },
+     {
+      "run": "py -3 -m pytest -q -m \"not powerflow\"",
+      "source_line": 26
+     },
+     {
+      "run": "py -3 examples/quickstart_env.py",
+      "source_line": 44
+     }
+    ],
+    "skipped": []
+   },
+   "evidence": {
+    "run_id": "20261223-084947-2d40-r1",
+    "repo": "ShengrenHOU/RL-ADN",
+    "stated_prereqs": [
+     "git"
+    ],
+    "attempts": [
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/ShengrenHOU/RL-ADN.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 1.7,
+        "stdout": "",
+        "stderr": "Cloning into 'RL-ADN'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd RL-ADN",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "python3 -m pip install -e .[dev]",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 29.5,
+        "stdout": "Defaulting to user installation because normal site-packages is not writeable\nObtaining file:///home/newcomer/RL-ADN\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Checking if build backend supports build_editable: started\n  Checking if build backend supports build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nCollecting gymnasium<2,>=1.2 (from rl-adn==0.2.0)\n  Downloading gymnasium-1.4.0-py3-none-any.whl.metadata (9.0 kB)\nCollecting matplotlib<4,>=3.8 (from rl-adn==0.2.0)\n  Downloading matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)\n     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.3/80.3 kB 8.2 MB/s eta 0:00:00\nCollecting networkx<4,>=3.2 (from rl-adn==0.2.0)\n  Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)\nCollecting numba<0.65,>=0.60 (from rl-adn==0.2.0)\n  Downloading numba-0.64.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.9 kB)\nCollecting numpy<3,>=1.26 (from rl-adn==0.2.0)\n  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)\nCollecting pandas<3,>=2.2 (from rl-adn==0.2.0)\n  Downloading pandas-2.3.3-cp312-cp312-manylinux_2_24_x86_64.manylinux\n[... cut ...]\ny.whl (115 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 115.9/115.9 kB 50.4 MB/s eta 0:00:00\nDownloading sphinxcontrib_applehelp-2.0.0-py3-none-any.whl (119 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 119.3/119.3 kB 49.7 MB/s eta 0:00:00\nDownloading sphinxcontrib_devhelp-2.0.0-py3-none-any.whl (82 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 82.5/82.5 kB 37.3 MB/s eta 0:00:00\nDownloading sphinxcontrib_htmlhelp-2.1.0-py3-none-any.whl (98 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 98.7/98.7 kB 44.3 MB/s eta 0:00:00\nDownloading sphinxcontrib_jquery-4.1-py2.py3-none-any.whl (121 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 121.1/121.1 kB 54.7 MB/s eta 0:00:00\nDownloading sphinxcontrib_jsmath-2.0.0-py3-none-any.whl (78 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.1/78.1 kB 35.8 MB/s eta 0:00:00\nDownloading sphinxcontrib_qthelp-2.0.0-py3-none-any.whl (88 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 88.7/88.7 kB 39.3 MB/s eta 0:00:00\nDownloading sphinxcontrib_serializinghtml-2.0.0-py3-none-any.whl (92 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.1/92.1 kB 41.2 MB/s eta 0:00:00\nDownloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 1.6 MB/s eta 0:00:00\nDownloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 105.8 MB/s eta 0:00:00\nDownloading pyproject_hooks-1.3.3-py3-none-any.whl (10 kB)\nDownloading certifi-2026.11.20-py3-none-any.whl (127 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 53.5 MB/s eta 0:00:00\nDownloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 257.1/257.1 kB 93.8 MB/s eta 0:00:00\nDownloading idna-3.22-py3-none-any.whl (70 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.7/70.7 kB 31.4 MB/s eta 0:00:00\nDownloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)\nDownloading urllib3-2.8.1-py3-none-any.whl (137 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 137.4/137.4 kB 62.0 MB/s eta 0:00:00\nChecking if build backend supports build_editable: started\nChecking if build backend supports build_editable: finished with status 'done'\nBuilding wheels for collected packages: rl-adn\n  Building editable for rl-adn (pyproject.toml): started\n  Building editable for rl-adn (pyproject.toml): finished with status 'done'\n  Created wheel for rl-adn: filename=rl_adn-0.2.0-0.editable-py3-none-any.whl size=6572 sha256=47dc8ce052dcbd91a47ca6c7bd48e74c43707383b8c6ae687de2de79cefb821d\n  Stored in directory: /tmp/pip-ephem-wheel-cache-9rjfp1oe/wheels/ab/57/87/970b82c3442637844534a0914653c31bf554c8e3c8226ef72c\nSuccessfully built rl-adn\nInstalling collected packages: pytz, farama-notifications, urllib3, tzdata, typing-extensions, tqdm, sphinxcontrib-serializinghtml, sphinxcontrib-qthelp, sphinxcontrib-jsmath, sphinxcontrib-htmlhelp, sphinxcontrib-devhelp, sphinxcontrib-applehelp, snowballstemmer, ruff, roman-numerals, pyproject_hooks, pyparsing, pygments, psutil, pluggy, pillow, packaging, numpy, networkx, MarkupSafe, llvmlite, kiwisolver, iniconfig, imagesize, idna, fonttools, docutils, cycler, cloudpickle, charset_normalizer, certifi, babel, alabaster, scipy, roman-numerals-py, requests, python-dateutil, pytest, numba, Jinja2, gymnasium, contourpy, build, sphinx, pandas, matplotlib, sphinxcontrib-jquery, rl-adn, sphinx-rtd-theme\nSuccessfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 alabaster-1.0.0 babel-2.19.0 build-1.6.1 certifi-2026.11.20 charset_normalizer-3.5.3 cloudpickle-3.1.3 contourpy-1.4.0 cycler-0.12.1 docutils-0.21.2 farama-notifications-0.0.6 fonttools-4.69.1 gymnasium-1.4.0 idna-3.22 imagesize-2.0.1 iniconfig-2.3.1 kiwisolver-1.5.1 llvmlite-0.46.0 matplotlib-3.11.2 networkx-3.7 numba-0.64.0 numpy-2.4.6 packaging-26.4 pandas-2.3.3 pillow-13.0.0 pluggy-1.7.0 psutil-6.1.1 pygments-2.21.1 pyparsing-3.3.4 pyproject_hooks-1.3.3 pytest-8.4.2 python-dateutil-4.0.0 pytz-2026.6 requests-2.34.2 rl-adn-0.2.0 roman-numerals-4.1.0 roman-numerals-py-4.1.0 ruff-0.17.8 scipy-1.18.1 snowballstemmer-3.2.1 sphinx-8.2.3 sphinx-rtd-theme-3.1.1 sphinxcontrib-applehelp-2.0.0 sphinxcontrib-devhelp-2.0.0 sphinxcontrib-htmlhelp-2.1.0 sphinxcontrib-jquery-4.1 sphinxcontrib-jsmath-2.0.0 sphinxcontrib-qthelp-2.0.0 sphinxcontrib-serializinghtml-2.0.0 tqdm-4.70.2 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.1\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "py -3 -m pytest -q -m \"not powerflow\"",
+        "exit_code": 127,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "first-run: line 17: py: command not found\n",
+        "pipe_codes": [
+         127
+        ]
+       }
+      ],
+      "failed_step": 3,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [],
+       "first_word": "py",
+       "listing": "/home/newcomer/RL-ADN\n.\n..\n.git\n.github\n.gitignore\nLICENSE\nREADME.md\n__init__.py\ndocs\nexamples\npyproject.toml\nrequirements-ci.txt\nrequirements-dev.txt\nrequirements.txt\nrl_adn\nrl_adn.egg-info\ntests\n"
+      },
+      "commits": [
+       "77e35b68ef1f5c40e990dac9e901c02255767cc2"
+      ]
+     },
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "git clone https://github.com/ShengrenHOU/RL-ADN.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 2.0,
+        "stdout": "",
+        "stderr": "Cloning into 'RL-ADN'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd RL-ADN",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "python3 -m pip install -e .[dev]",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 29.4,
+        "stdout": "Defaulting to user installation because normal site-packages is not writeable\nObtaining file:///home/newcomer/RL-ADN\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Checking if build backend supports build_editable: started\n  Checking if build backend supports build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nCollecting gymnasium<2,>=1.2 (from rl-adn==0.2.0)\n  Downloading gymnasium-1.4.0-py3-none-any.whl.metadata (9.0 kB)\nCollecting matplotlib<4,>=3.8 (from rl-adn==0.2.0)\n  Downloading matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)\n     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.3/80.3 kB 8.4 MB/s eta 0:00:00\nCollecting networkx<4,>=3.2 (from rl-adn==0.2.0)\n  Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)\nCollecting numba<0.65,>=0.60 (from rl-adn==0.2.0)\n  Downloading numba-0.64.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.9 kB)\nCollecting numpy<3,>=1.26 (from rl-adn==0.2.0)\n  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)\nCollecting pandas<3,>=2.2 (from rl-adn==0.2.0)\n  Downloading pandas-2.3.3-cp312-cp312-manylinux_2_24_x86_64.manylinux\n[... cut ...]\n.whl (115 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 115.9/115.9 kB 50.3 MB/s eta 0:00:00\nDownloading sphinxcontrib_applehelp-2.0.0-py3-none-any.whl (119 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 119.3/119.3 kB 51.0 MB/s eta 0:00:00\nDownloading sphinxcontrib_devhelp-2.0.0-py3-none-any.whl (82 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 82.5/82.5 kB 35.5 MB/s eta 0:00:00\nDownloading sphinxcontrib_htmlhelp-2.1.0-py3-none-any.whl (98 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 98.7/98.7 kB 42.3 MB/s eta 0:00:00\nDownloading sphinxcontrib_jquery-4.1-py2.py3-none-any.whl (121 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 121.1/121.1 kB 51.6 MB/s eta 0:00:00\nDownloading sphinxcontrib_jsmath-2.0.0-py3-none-any.whl (78 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.1/78.1 kB 32.9 MB/s eta 0:00:00\nDownloading sphinxcontrib_qthelp-2.0.0-py3-none-any.whl (88 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 88.7/88.7 kB 38.3 MB/s eta 0:00:00\nDownloading sphinxcontrib_serializinghtml-2.0.0-py3-none-any.whl (92 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.1/92.1 kB 41.1 MB/s eta 0:00:00\nDownloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 19.0 MB/s eta 0:00:00\nDownloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 113.9 MB/s eta 0:00:00\nDownloading pyproject_hooks-1.3.3-py3-none-any.whl (10 kB)\nDownloading certifi-2026.11.20-py3-none-any.whl (127 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 57.6 MB/s eta 0:00:00\nDownloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 257.1/257.1 kB 100.0 MB/s eta 0:00:00\nDownloading idna-3.22-py3-none-any.whl (70 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.7/70.7 kB 30.9 MB/s eta 0:00:00\nDownloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)\nDownloading urllib3-2.8.1-py3-none-any.whl (137 kB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 137.4/137.4 kB 60.7 MB/s eta 0:00:00\nChecking if build backend supports build_editable: started\nChecking if build backend supports build_editable: finished with status 'done'\nBuilding wheels for collected packages: rl-adn\n  Building editable for rl-adn (pyproject.toml): started\n  Building editable for rl-adn (pyproject.toml): finished with status 'done'\n  Created wheel for rl-adn: filename=rl_adn-0.2.0-0.editable-py3-none-any.whl size=6572 sha256=8ca1921712305303a8fea27da70d69e6d8637414722c0ee78d578f4ddecf8ddf\n  Stored in directory: /tmp/pip-ephem-wheel-cache-3h0kdt5p/wheels/ab/57/87/970b82c3442637844534a0914653c31bf554c8e3c8226ef72c\nSuccessfully built rl-adn\nInstalling collected packages: pytz, farama-notifications, urllib3, tzdata, typing-extensions, tqdm, sphinxcontrib-serializinghtml, sphinxcontrib-qthelp, sphinxcontrib-jsmath, sphinxcontrib-htmlhelp, sphinxcontrib-devhelp, sphinxcontrib-applehelp, snowballstemmer, ruff, roman-numerals, pyproject_hooks, pyparsing, pygments, psutil, pluggy, pillow, packaging, numpy, networkx, MarkupSafe, llvmlite, kiwisolver, iniconfig, imagesize, idna, fonttools, docutils, cycler, cloudpickle, charset_normalizer, certifi, babel, alabaster, scipy, roman-numerals-py, requests, python-dateutil, pytest, numba, Jinja2, gymnasium, contourpy, build, sphinx, pandas, matplotlib, sphinxcontrib-jquery, rl-adn, sphinx-rtd-theme\nSuccessfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 alabaster-1.0.0 babel-2.19.0 build-1.6.1 certifi-2026.11.20 charset_normalizer-3.5.3 cloudpickle-3.1.3 contourpy-1.4.0 cycler-0.12.1 docutils-0.21.2 farama-notifications-0.0.6 fonttools-4.69.1 gymnasium-1.4.0 idna-3.22 imagesize-2.0.1 iniconfig-2.3.1 kiwisolver-1.5.1 llvmlite-0.46.0 matplotlib-3.11.2 networkx-3.7 numba-0.64.0 numpy-2.4.6 packaging-26.4 pandas-2.3.3 pillow-13.0.0 pluggy-1.7.0 psutil-6.1.1 pygments-2.21.1 pyparsing-3.3.4 pyproject_hooks-1.3.3 pytest-8.4.2 python-dateutil-4.0.0 pytz-2026.6 requests-2.34.2 rl-adn-0.2.0 roman-numerals-4.1.0 roman-numerals-py-4.1.0 ruff-0.17.8 scipy-1.18.1 snowballstemmer-3.2.1 sphinx-8.2.3 sphinx-rtd-theme-3.1.1 sphinxcontrib-applehelp-2.0.0 sphinxcontrib-devhelp-2.0.0 sphinxcontrib-htmlhelp-2.1.0 sphinxcontrib-jquery-4.1 sphinxcontrib-jsmath-2.0.0 sphinxcontrib-qthelp-2.0.0 sphinxcontrib-serializinghtml-2.0.0 tqdm-4.70.2 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.1\n",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "py -3 -m pytest -q -m \"not powerflow\"",
+        "exit_code": 127,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "first-run: line 17: py: command not found\n",
+        "pipe_codes": [
+         127
+        ]
+       }
+      ],
+      "failed_step": 3,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [],
+       "first_word": "py",
+       "listing": "/home/newcomer/RL-ADN\n.\n..\n.git\n.github\n.gitignore\nLICENSE\nREADME.md\n__init__.py\ndocs\nexamples\npyproject.toml\nrequirements-ci.txt\nrequirements-dev.txt\nrequirements.txt\nrl_adn\nrl_adn.egg-info\ntests\n"
+      },
+      "commits": [
+       "77e35b68ef1f5c40e990dac9e901c02255767cc2"
+      ]
+     },
+     {
+      "machine": "b",
+      "steps": [
+       {
+        "run": "git clone https://github.com/ShengrenHOU/RL-ADN.git",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 1.6,
+        "stdout": "",
+        "stderr": "Cloning into 'RL-ADN'...\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "cd RL-ADN",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "python3 -m pip install -e .[dev]",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 30.3,
+        "stdout": "Defaulting to user installation because normal site-packages is not writeable\nObtaining file:///home/newcomer/RL-ADN\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Checking if build backend supports build_editable: started\n  Checking if build backend supports build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nCollecting gymnasium<2,>=1.2 (from rl-adn==0.2.0)\n  Downloading gymnasium-1.4.0-py3-none-any.whl.metadata (9.0 kB)\nCollecting matplotlib<4,>=3.8 (from rl-adn==0.2.0)\n  Downloading matplotlib-3.11.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)\nCollecting networkx<4,>=3.2 (from rl-adn==0.2.0)\n  Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)\nCollecting numba<0.65,>=0.60 (from rl-adn==0.2.0)\n  Downloading numba-0.64.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.9 kB)\nCollecting numpy<3,>=1.26 (from rl-adn==0.2.0)\n  Downloading numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)\nCollecting pandas<3,>=2.2 (from rl-adn==0.2.0)\n  Downloading pandas-2.3.3-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (91 kB)\nCollecting psutil<7,>=6 (from rl-adn==0.2.0)\n \n[... cut ...]\nany.whl (8.3 kB)\nDownloading farama_notifications-0.0.6-py3-none-any.whl (2.9 kB)\nDownloading fonttools-4.69.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.7 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.7/6.7 MB 156.9 MB/s  0:00:00\nDownloading imagesize-2.0.1-py3-none-any.whl (14 kB)\nDownloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)\nDownloading jinja2-3.1.6-py3-none-any.whl (134 kB)\nDownloading kiwisolver-1.5.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 161.1 MB/s  0:00:00\nDownloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)\nUsing cached packaging-26.4-py3-none-any.whl (140 kB)\nDownloading pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 165.1 MB/s  0:00:00\nDownloading pygments-2.21.1-py3-none-any.whl (1.3 MB)\n   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 116.0 MB/s  0:00:00\nDownloading pyparsing-3.3.4-py3-none-any.whl (124 kB)\nDownloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)\nDownloading pytz-2026.6-py2.py3-none-any.whl (506 kB)\nDownloading requests-2.34.2-py3-none-any.whl (73 kB)\nDownloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (256 kB)\nDownloading idna-3.22-py3-none-any.whl (70 kB)\nDownloading urllib3-2.8.1-py3-none-any.whl (137 kB)\nDownloading certifi-2026.11.20-py3-none-any.whl (127 kB)\nDownloading roman_numerals_py-4.1.0-py3-none-any.whl (4.5 kB)\nDownloading roman_numerals-4.1.0-py3-none-any.whl (7.7 kB)\nDownloading snowballstemmer-3.2.1-py3-none-any.whl (115 kB)\nDownloading sphinxcontrib_applehelp-2.0.0-py3-none-any.whl (119 kB)\nDownloading sphinxcontrib_devhelp-2.0.0-py3-none-any.whl (82 kB)\nDownloading sphinxcontrib_htmlhelp-2.1.0-py3-none-any.whl (98 kB)\nDownloading sphinxcontrib_jsmath-2.0.0-py3-none-any.whl (78 kB)\nDownloading sphinxcontrib_qthelp-2.0.0-py3-none-any.whl (88 kB)\nDownloading sphinxcontrib_serializinghtml-2.0.0-py3-none-any.whl (92 kB)\nDownloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)\nDownloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)\nDownloading pyproject_hooks-1.3.3-py3-none-any.whl (10 kB)\nBuilding wheels for collected packages: rl-adn\n  Building editable for rl-adn (pyproject.toml): started\n  Building editable for rl-adn (pyproject.toml): finished with status 'done'\n  Created wheel for rl-adn: filename=rl_adn-0.2.0-0.editable-py3-none-any.whl size=6572 sha256=514cc78c0bc86262637dfc9893e267e19be311cd46b6db9d4d84ad211c8f508e\n  Stored in directory: /tmp/pip-ephem-wheel-cache-p181miho/wheels/45/b2/a9/d729c4f103cb0eaa411cc2cce8275ca0d9aa7c4c8994cdb4e6\nSuccessfully built rl-adn\nInstalling collected packages: pytz, farama-notifications, urllib3, tzdata, typing-extensions, tqdm, sphinxcontrib-serializinghtml, sphinxcontrib-qthelp, sphinxcontrib-jsmath, sphinxcontrib-htmlhelp, sphinxcontrib-devhelp, sphinxcontrib-applehelp, snowballstemmer, ruff, roman-numerals, pyproject_hooks, pyparsing, pygments, psutil, pluggy, pillow, packaging, numpy, networkx, MarkupSafe, llvmlite, kiwisolver, iniconfig, imagesize, idna, fonttools, docutils, cycler, cloudpickle, charset_normalizer, certifi, babel, alabaster, scipy, roman-numerals-py, requests, python-dateutil, pytest, numba, Jinja2, gymnasium, contourpy, build, sphinx, pandas, matplotlib, sphinxcontrib-jquery, rl-adn, sphinx-rtd-theme\n\nSuccessfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 alabaster-1.0.0 babel-2.19.0 build-1.6.1 certifi-2026.11.20 charset_normalizer-3.5.3 cloudpickle-3.1.3 contourpy-1.4.0 cycler-0.12.1 docutils-0.21.2 farama-notifications-0.0.6 fonttools-4.69.1 gymnasium-1.4.0 idna-3.22 imagesize-2.0.1 iniconfig-2.3.1 kiwisolver-1.5.1 llvmlite-0.46.0 matplotlib-3.11.2 networkx-3.7 numba-0.64.0 numpy-2.4.6 packaging-26.4 pandas-2.3.3 pillow-13.0.0 pluggy-1.7.0 psutil-6.1.1 pygments-2.21.1 pyparsing-3.3.4 pyproject_hooks-1.3.3 pytest-8.4.2 python-dateutil-4.0.0 pytz-2026.6 requests-2.34.2 rl-adn-0.2.0 roman-numerals-4.1.0 roman-numerals-py-4.1.0 ruff-0.17.8 scipy-1.18.1 snowballstemmer-3.2.1 sphinx-8.2.3 sphinx-rtd-theme-3.1.1 sphinxcontrib-applehelp-2.0.0 sphinxcontrib-devhelp-2.0.0 sphinxcontrib-htmlhelp-2.1.0 sphinxcontrib-jquery-4.1 sphinxcontrib-jsmath-2.0.0 sphinxcontrib-qthelp-2.0.0 sphinxcontrib-serializinghtml-2.0.0 tqdm-4.70.2 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.1\n",
+        "stderr": "\n[notice] A new release of pip is available: 26.2.2 -> 26.3.1\n[notice] To update, run: pip install --upgrade pip\n",
+        "pipe_codes": [
+         0
+        ]
+       },
+       {
+        "run": "py -3 -m pytest -q -m \"not powerflow\"",
+        "exit_code": 127,
+        "timed_out": false,
+        "seconds": 0.1,
+        "stdout": "",
+        "stderr": "first-run: line 17: py: command not found\n",
+        "pipe_codes": [
+         127
+        ]
+       }
+      ],
+      "failed_step": 3,
+      "probes": {
+       "canaries": [
+        {
+         "url": "https://pypi.org/simple/pip/",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://github.com/robots.txt",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://registry.npmjs.org/npm/latest",
+         "http": 200,
+         "curl_exit": 0
+        },
+        {
+         "url": "https://deb.debian.org/debian/README",
+         "http": 200,
+         "curl_exit": 0
+        }
+       ],
+       "targets": [
+        [],
+        []
+       ],
+       "machine_has": [],
+       "first_word": "py",
+       "listing": "/home/newcomer/RL-ADN\n.\n..\n.git\n.github\n.gitignore\nLICENSE\nREADME.md\n__init__.py\ndocs\nexamples\npyproject.toml\nrequirements-ci.txt\nrequirements-dev.txt\nrequirements.txt\nrl_adn\nrl_adn.egg-info\ntests\n"
+      },
+      "commits": [
+       "77e35b68ef1f5c40e990dac9e901c02255767cc2"
+      ]
+     }
+    ]
+   },
+   "verdict": {
+    "verdict": "docs_wrong",
+    "step": 3,
+    "why": "The guide uses py without saying to install it. It is missing on 2 kinds of clean machine."
+   },
+   "fix": {
+    "file": "README.md",
+    "find": "py -3 -m pip install -e .[dev]",
+    "replace": "python3 -m pip install -e .[dev]",
+    "reason": "The guide uses the `py` launcher which is not available on clean Linux machines; using `python3` works the same way."
+   }
+  }
+ ],
+ "fix": {
+  "file": "README.md",
+  "find": "py -3 -m pip install -e .[dev]",
+  "replace": "python3 -m pip install -e .[dev]",
+  "reason": "The guide uses the `py` launcher which is not available on clean Linux machines; using `python3` works the same way."
+ },
+ "proven": true,
+ "approval": null,
+ "claims": [
+  {
+   "text": "On machine a, step 3 failed and ended with exit code 127.",
+   "evidence": {
+    "round": 0,
+    "attempt": 0,
+    "step": 2,
+    "quote": "first-run: line 17: py: command not found",
+    "exit_code": 127
+   }
+  },
+  {
+   "text": "On machine a, step 3 failed and ended with exit code 127.",
+   "evidence": {
+    "round": 0,
+    "attempt": 1,
+    "step": 2,
+    "quote": "first-run: line 17: py: command not found",
+    "exit_code": 127
+   }
+  },
+  {
+   "text": "On machine b, step 3 failed and ended with exit code 127.",
+   "evidence": {
+    "round": 0,
+    "attempt": 2,
+    "step": 2,
+    "quote": "first-run: line 17: py: command not found",
+    "exit_code": 127
+   }
+  },
+  {
+   "text": "The command failed because `py` is not installed on the system.",
+   "evidence": {
+    "round": 0,
+    "attempt": 0,
+    "step": 2,
+    "quote": "first-run: line 17: py: command not found",
+    "exit_code": 127
+   }
+  }
+ ],
+ "usage": {
+  "model_calls": 2,
+  "input_tokens": 5276,
+  "output_tokens": 685
+ },
+ "tried": [
+  {
+   "fix": {
+    "find": "py -3 -m pip install -e .[dev]",
+    "replace": "python3 -m pip install -e .[dev]",
+    "reason": "The guide uses the `py` launcher which is not available on clean Linux machines; using `python3` works the same way."
+   },
+   "result": "worked",
+   "detail": "Every step up to the fixed one passed from clean on machines a, b."
+  }
+ ],
+ "ignored_text": [],
+ "notes": [
+  "Every step up to the fixed one passed from clean on machines a, b.",
+  "With the fix, the guide gets further and then stops at step 4: docs_wrong. The guide uses py without saying to install it. It is missing on 2 kinds of clean machine.",
+  "Dropped a claim because the quote is not in that step's output."
+ ]
+}

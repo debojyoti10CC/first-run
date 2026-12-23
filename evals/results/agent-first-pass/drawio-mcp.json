@@ -1,0 +1,28 @@
+{
+ "id": "20261223-085944-df87",
+ "repo": "jgraph/drawio-mcp",
+ "sha": "9b61d04f3231c13e53e6e418215d957a768a9794",
+ "guide": "README.md",
+ "started": "2026-12-23T08:59:44+00:00",
+ "finished": "2026-12-23T08:59:51+00:00",
+ "model": "groq/openai/gpt-oss-120b",
+ "verdict": {
+  "verdict": "unclear",
+  "step": null,
+  "why": "HTTP 400: {\"error\":{\"message\":\"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '/skipped/1/why' does not validate with /properties/skipped/items/properties/why/enum: value must be one of 'other_system', 'alternative', '"
+ },
+ "plan": null,
+ "rounds": [],
+ "fix": null,
+ "proven": false,
+ "approval": null,
+ "claims": [],
+ "usage": {
+  "model_calls": 2,
+  "input_tokens": 3578,
+  "output_tokens": 856
+ },
+ "tried": [],
+ "ignored_text": [],
+ "notes": []
+}

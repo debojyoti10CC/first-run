@@ -1,0 +1,205 @@
+{
+ "id": "20261223-094051-27a0",
+ "repo": "functionalscript/functionalscript",
+ "sha": "223a5b565c3b7d9a0143f7f70b8724941edfe561",
+ "guide": "README.md",
+ "started": "2026-12-23T09:40:51+00:00",
+ "finished": "2026-12-23T09:42:25+00:00",
+ "model": "groq/openai/gpt-oss-120b",
+ "verdict": {
+  "verdict": "ok",
+  "step": null,
+  "why": "Every step passed on a clean machine."
+ },
+ "plan": {
+  "repo": "functionalscript/functionalscript",
+  "guide": "README.md",
+  "sha": "223a5b565c3b7d9a0143f7f70b8724941edfe561",
+  "stated_prereqs": [
+   "npm"
+  ],
+  "filled": {},
+  "steps": [
+   {
+    "run": "npm install -g functionalscript",
+    "source_line": 30
+   }
+  ],
+  "skipped": [
+   {
+    "line": 64,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 65,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 66,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 67,
+    "why": "optional",
+    "moves": false
+   },
+   {
+    "line": 68,
+    "why": "optional",
+    "moves": false
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "plan": {
+    "repo": "functionalscript/functionalscript",
+    "guide": "README.md",
+    "sha": "223a5b565c3b7d9a0143f7f70b8724941edfe561",
+    "stated_prereqs": [
+     "npm"
+    ],
+    "filled": {},
+    "steps": [
+     {
+      "run": "npm install -g functionalscript",
+      "source_line": 30
+     }
+    ],
+    "skipped": [
+     {
+      "line": 64,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 65,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 66,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 67,
+      "why": "optional",
+      "moves": false
+     },
+     {
+      "line": 68,
+      "why": "optional",
+      "moves": false
+     }
+    ]
+   },
+   "evidence": {
+    "run_id": "20261223-094051-27a0-r0",
+    "repo": "functionalscript/functionalscript",
+    "stated_prereqs": [
+     "npm"
+    ],
+    "attempts": [
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "npm install -g functionalscript",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.9,
+        "stdout": "\nadded 1 package in 721ms\n",
+        "stderr": "npm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [
+         0
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": []
+     },
+     {
+      "machine": "a",
+      "steps": [
+       {
+        "run": "npm install -g functionalscript",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.8,
+        "stdout": "\nadded 1 package in 662ms\n",
+        "stderr": "npm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [
+         0
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": []
+     },
+     {
+      "machine": "b",
+      "steps": [
+       {
+        "run": "npm install -g functionalscript",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.8,
+        "stdout": "\nadded 1 package in 662ms\n",
+        "stderr": "npm notice\nnpm notice New major version of npm available! 10.9.9 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [
+         0
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": []
+     },
+     {
+      "machine": "c",
+      "steps": [
+       {
+        "run": "npm install -g functionalscript",
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.8,
+        "stdout": "\nadded 1 package in 651ms\n",
+        "stderr": "npm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+        "pipe_codes": [
+         0
+        ]
+       }
+      ],
+      "failed_step": null,
+      "probes": null,
+      "commits": []
+     }
+    ]
+   },
+   "verdict": {
+    "verdict": "ok",
+    "step": null,
+    "why": "Every step passed on a clean machine."
+   },
+   "fix": null
+  }
+ ],
+ "fix": null,
+ "proven": false,
+ "approval": null,
+ "claims": [],
+ "usage": {
+  "model_calls": 1,
+  "input_tokens": 2822,
+  "output_tokens": 477
+ },
+ "tried": [],
+ "ignored_text": [],
+ "notes": []
+}
