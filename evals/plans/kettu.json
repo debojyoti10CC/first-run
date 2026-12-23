@@ -1,0 +1,13 @@
+{
+ "repo": "KettuAI/Kettu",
+ "guide": "README.md",
+ "sha": "8a14aa80306cffd17d948089959a553b27e266aa",
+ "stated_prereqs": [],
+ "steps": [
+  {
+   "run": "curl -fsSL https://kettu.sh/install | sh",
+   "source_line": 82,
+   "timeout": 600
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "repo": "sportsdataverse/sportsdataverse-py",
+ "guide": "README.md",
+ "sha": "dfa6de7b2757d772e8b5e8710ec67d07646f633d",
+ "stated_prereqs": [
+  "python",
+  "pip"
+ ],
+ "steps": [
+  {
+   "run": "pip install sportsdataverse",
+   "source_line": 174,
+   "timeout": 900
+  }
+ ]
+}

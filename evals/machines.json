@@ -1,0 +1,10 @@
+{
+ "as_of": "2026-12-23",
+ "source": "sandbox/Dockerfile.a, .b and .c. Read, not measured.",
+ "note": "Update this file when the images change. The answers in truth.json describe the guide and stay as they are. pip outside a venv works on a and b, and is refused on c, which only looks for unmentioned commands.",
+ "node": "24 on a and c, 22 on b",
+ "lacks": [
+  "python3.10",
+  "systemd"
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "repo": "attenlabs/hotato",
+ "guide": "README.md",
+ "sha": "67af6491d95987e3392e76d3d2a73f3651f27499",
+ "stated_prereqs": [
+  "python",
+  "uv"
+ ],
+ "steps": [
+  {
+   "run": "uv tool install hotato",
+   "source_line": 65
+  },
+  {
+   "run": "hotato check --demo --platform vapi",
+   "source_line": 74
+  },
+  {
+   "run": "hotato pin apx-6b6440627a76",
+   "source_line": 102
+  },
+  {
+   "run": "hotato prove --contracts contracts --replay-agent demo",
+   "source_line": 118
+  }
+ ]
+}

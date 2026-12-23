@@ -1,0 +1,45 @@
+{
+ "repo": "BerriAI/litellm",
+ "guide": "README.md",
+ "sha": "2c7adf84321b76821a9d11adf7b2003c75325e8e",
+ "stated_prereqs": [
+  "git",
+  "uv"
+ ],
+ "steps": [
+  {
+   "run": "git clone https://github.com/BerriAI/litellm.git",
+   "source_line": 537,
+   "timeout": 900
+  },
+  {
+   "run": "cd litellm",
+   "source_line": 538
+  },
+  {
+   "run": "make install-dev",
+   "source_line": 717,
+   "timeout": 900
+  },
+  {
+   "run": "make format",
+   "source_line": 718,
+   "timeout": 900
+  },
+  {
+   "run": "make lint",
+   "source_line": 719,
+   "timeout": 900
+  },
+  {
+   "run": "make test-unit",
+   "source_line": 720,
+   "timeout": 900
+  },
+  {
+   "run": "make format-check",
+   "source_line": 721,
+   "timeout": 900
+  }
+ ]
+}

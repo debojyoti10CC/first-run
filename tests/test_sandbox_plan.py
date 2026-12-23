@@ -62,7 +62,7 @@ def test_check_mode_writes_the_plan_and_only_known_packages(tmp_path):
     env = {**os.environ, "PYTHONPATH": str(ROOT / "src"), "RUN_ID": "demo-1", "PLAN_B64": b64(plan)}
     cmd = [sys.executable, "-m", "first_run.runner", "--check", str(tmp_path / "p"), str(tmp_path / "k")]
     assert subprocess.run(cmd, env=env).returncode == 0
-    assert (tmp_path / "k").read_text() == "git nodejs npm"
+    assert (tmp_path / "k").read_text() == "+node git"
     assert runner.prereq_packages(plan["stated_prereqs"])[1] == ["docker", "$(reboot)"]
     env["PLAN_B64"] = b64({**plan, "##[error]x": 1})
     p = subprocess.run(cmd, env=env, capture_output=True, text=True)

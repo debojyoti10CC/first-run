@@ -444,16 +444,17 @@ def investigate(plan: dict, fault: dict | None = None, full: bool = False) -> li
     return done
 
 
-# What a stated prerequisite means as Ubuntu packages. Names not listed here are reported, never guessed.
+# What a stated prerequisite means as Ubuntu packages. A plus marks a tool already in the image, current version.
+# Names not listed here are reported, never guessed.
 PACKAGES = {
     "git": "git", "curl": "curl", "wget": "wget", "sudo": "sudo", "unzip": "unzip", "make": "make", "cmake": "cmake",
     "gcc": "build-essential", "g++": "build-essential", "build-essential": "build-essential", "jq": "jq",
     "python": "python3 python3-pip python3-venv python-is-python3", "python3": "python3 python3-pip python3-venv",
     "pip": "python3-pip", "pip3": "python3-pip", "venv": "python3-venv", "pipx": "pipx",
-    "node": "nodejs npm", "nodejs": "nodejs npm", "node.js": "nodejs npm", "npm": "nodejs npm",
-    "go": "golang-go", "golang": "golang-go", "rust": "rustc cargo", "cargo": "rustc cargo", "rustc": "rustc cargo",
+    "node": "+node", "nodejs": "+node", "node.js": "+node", "npm": "+node",
+    "go": "golang-go", "golang": "golang-go", "rust": "+rust build-essential", "cargo": "+rust build-essential", "rustc": "+rust build-essential",
     "java": "default-jdk-headless", "jdk": "default-jdk-headless", "maven": "maven", "ruby": "ruby-full",
-    "php": "php-cli", "composer": "composer", "sqlite": "sqlite3", "sqlite3": "sqlite3", "ffmpeg": "ffmpeg",
+    "php": "php-cli", "composer": "composer", "uv": "+uv", "corepack": "+node", "rustup": "+rust build-essential", "sqlite": "sqlite3", "sqlite3": "sqlite3", "ffmpeg": "ffmpeg",
 }
 
 

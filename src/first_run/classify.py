@@ -1,7 +1,9 @@
 """Decide what a failure means, from recorded evidence only. No model is involved.
 
 Verdicts: ok, docs_wrong, sandbox_difference, network, unclear.
-The default is unclear. docs_wrong needs a repeat on two different machines.
+The default is unclear. docs_wrong needs a repeat on the same machine and a failure on a different one,
+or a command that is missing on the bare machine and that the guide never mentions.
+Machines are compared by name, so there can be any number of kinds.
 """
 from __future__ import annotations
 
@@ -19,6 +21,8 @@ LOCAL_FILE_RE = re.compile(
     r"does not appear to be a python project", re.I)
 NOT_FOUND_RE = re.compile(r"([\w.+-]+): (?:command )?not found", re.I)
 BASE_TOOLS = {"sudo", "apt", "apt-get", "brew", "dnf", "yum", "pacman", "systemctl", "snap", "choco", "winget"}
+# `npm install` in a guide already tells the reader which language tools the project uses.
+PACKAGE_MANAGERS = {"npm", "npx", "pip", "pip3", "cargo", "go"}
 CAPABILITIES = {
     "docker_socket": re.compile(r"docker daemon|docker\.sock|docker api at", re.I),
     "display": re.compile(r"no display|cannot open display|no available video device|couldn't connect to display|\$DISPLAY", re.I),
@@ -26,6 +30,9 @@ CAPABILITIES = {
     "systemd": re.compile(r"not been booted with systemd|failed to connect to bus", re.I),
     "kvm": re.compile(r"/dev/kvm", re.I),
 }
+LOCAL_ADDRESS_RE = re.compile(r"localhost|127\.0\.0\.1|0\.0\.0\.0|\[?::1\]?", re.I)
+STOPPED = {"disk_limit": "The machine ran out of disk.", "output_limit": "The step printed more than we allow.",
+           "machine_died": "The machine died during the step."}
 CURL_NET = {5, 6, 7, 22, 28, 35, 52, 56, 60}
 
 
@@ -43,7 +50,7 @@ def _kind(a: dict) -> tuple:
     if m and (s["exit_code"] == 127 or 127 in s["pipe_codes"]):
         return ("command_missing", m.group(1))
     piped = any(c in CURL_NET for c in s["pipe_codes"][:-1]) and "curl" in s["run"]
-    if NETWORK_RE.search(t) or piped:
+    if any(NETWORK_RE.search(x) and not LOCAL_ADDRESS_RE.search(x) for x in t.splitlines()) or piped:
         return ("network_text",)
     if LOCAL_FILE_RE.search(t):
         return ("file_missing",)
@@ -54,12 +61,18 @@ def _canaries_up(p: dict) -> int:
     return sum(c["curl_exit"] == 0 and c["http"] < 500 for c in p["canaries"])
 
 
-def _target_state(p: dict) -> str:
-    """dead: the address itself is wrong. unreachable: could be an outage. alive / none."""
+def _target_state(a: dict) -> str:
+    """dead: an address the guide itself gives is wrong. unreachable: could be an outage. alive / none.
+
+    An address that only shows up in the output is never called dead, since the guide did not send anyone there.
+    """
+    p, run = a["probes"], a["steps"][a["failed_step"]]["run"]
     states = []
     for rnd in p["targets"]:
         for t in rnd:
-            if t["curl_exit"] in (6, 60) or t["http"] in (404, 410):
+            # The first recorded runs have no source.
+            ours = t["source"] == "guide" if t.get("source") else t["url"] in run
+            if ours and (t["curl_exit"] in (6, 60) or t["http"] in (404, 410)):
                 states.append("dead")
             elif t["curl_exit"] != 0 or t["http"] >= 500:
                 states.append("unreachable")
@@ -74,19 +87,57 @@ def _target_state(p: dict) -> str:
     return "unreachable" if "unreachable" in states or "dead" in states else "alive"
 
 
+def _missing_tool(attempts: list[dict], tool: str, step: int, stated_prereqs: list[str]) -> tuple[str, str]:
+    """A command that is not there. Did the guide tell the reader to have it, and which machines lack it?"""
+    if tool in BASE_TOOLS | PACKAGE_MANAGERS or tool in stated_prereqs:
+        return "sandbox_difference", f"The guide expects {tool} to be there already. Our machine lacks it."
+    lack = sorted({a["machine"] for a in attempts if a["failed_step"] == step and _kind(a) == ("command_missing", tool)})
+    have = sorted({a["machine"] for a in attempts} - set(lack))
+    if len(lack) >= 2:
+        return "docs_wrong", f"The guide uses {tool} without saying to install it. It is missing on {len(lack)} kinds of clean machine."
+    if have:
+        return "unclear", (f"The guide never mentions {tool}. Machine {lack[0]} lacks it and machine {', '.join(have)} got past this step, "
+                           "so this may be a gap in the guide or a bare machine.")
+    return "unclear", f"{tool} is missing, but only one kind of machine was tried."
+
+
+def _one_odd_machine(attempts: list[dict], bad: dict, stated_prereqs: list[str]) -> dict:
+    """The guide passed every time on two kinds of machine. One attempt on a third kind did not."""
+    step, kind, m = bad["failed_step"], _kind(bad), bad["machine"]
+    notes = bad["steps"][step].get("notes", [])
+    ours = (kind[0] in ("timeout", "network_text") or any(n.split(":")[0] in {*STOPPED, "not_started"} for n in notes)
+            or "oom_killed" in bad["probes"]["machine_has"]
+            or (kind[0] == "command_missing" and (kind[1] in BASE_TOOLS | PACKAGE_MANAGERS or kind[1] in stated_prereqs))
+            or any(rx.search(_text(bad["steps"][step])) and c not in bad["probes"]["machine_has"] for c, rx in CAPABILITIES.items()))
+    if ours:
+        return {"verdict": "ok", "step": None, "why": f"Every step passed on two kinds of clean machine. Machine {m} "
+                                                      f"stopped at step {step + 1} for a reason of its own."}
+    if kind[0] == "command_missing" and bad is attempts[-1]:
+        # The barest machine goes last. It holds what the guide asks for and little else.
+        return {"verdict": "docs_wrong", "step": step, "why": f"The guide uses {kind[1]} without saying to install it. "
+                                                              f"Our other machines had it already. Bare machine {m} did not."}
+    return {"verdict": "unclear", "step": step, "why": f"It passed on two kinds of machine and failed once on machine {m}."}
+
+
 def classify(attempts: list[dict], stated_prereqs: list[str]) -> dict:
-    first = attempts[0]
-    if first["failed_step"] is None:
+    # A tool the guide does ask for, but that we could not put on the bare machine, is our gap.
+    stated_prereqs = [*stated_prereqs, *(t for a in attempts for t in a.get("prereqs_not_installed", []))]
+    failing = [a for a in attempts if a["failed_step"] is not None]
+    if not failing:
         return {"verdict": "ok", "step": None, "why": "Every step passed on a clean machine."}
+    first = failing[0]
     step = first["failed_step"]
 
     def say(verdict: str, why: str) -> dict:
         return {"verdict": verdict, "step": step, "why": why}
 
-    if len(attempts) < 3:
-        return say("unclear", "Not enough attempts to separate the causes.")
-    retry, other = attempts[1], attempts[2]
+    same = [a for a in attempts if a is not first and a["machine"] == first["machine"]]
+    others = [a for a in attempts if a["machine"] != first["machine"]]
     kind, probes = _kind(first), first["probes"]
+    if len(failing) == 1 and not same and len({a["machine"] for a in others}) >= 2:
+        return _one_odd_machine(attempts, first, stated_prereqs)
+    if not others or (not same and kind[0] != "command_missing"):
+        return say("unclear", "Not enough attempts to separate the causes.")
 
     def got_past(a: dict) -> bool:
         return a["failed_step"] is None or a["failed_step"] > step
@@ -94,17 +145,19 @@ def classify(attempts: list[dict], stated_prereqs: list[str]) -> dict:
     # 1. Limits we set ourselves.
     if any(a["probes"] and "oom_killed" in a["probes"]["machine_has"] for a in attempts):
         return say("sandbox_difference", "The machine ran out of the memory we gave it.")
+    if hit := next((n for n in first["steps"][step].get("notes", []) if n in STOPPED), None):
+        return say("sandbox_difference" if hit == "disk_limit" else "unclear", STOPPED[hit])
     if "no space left on device" in _text(first["steps"][step]).lower():
         return say("sandbox_difference", "The machine ran out of disk.")
     if kind[0] == "timeout":
         return say("unclear", "The step hit our time limit, so we don't know if it would have finished.")
 
     # 2. Same machine, same command, clean restart: did it just work the second time?
-    if got_past(retry):
+    if any(map(got_past, same)):
         if kind[0] == "network_text":
             return say("network", "Failed with a network error, then passed from a clean restart.")
         return say("unclear", "Failed once and passed once on identical machines.")
-    if retry["failed_step"] != step or _kind(retry) != kind:
+    if any(a["failed_step"] != step or _kind(a) != kind for a in same):
         return say("unclear", "The two identical runs failed in different ways.")
 
     # 3. Things a container never has. Needs the error text and a check that it is absent.
@@ -114,20 +167,15 @@ def classify(attempts: list[dict], stated_prereqs: list[str]) -> dict:
 
     # 4. A missing command: did the guide tell the reader to have it?
     if kind[0] == "command_missing":
-        tool = kind[1]
-        if tool in BASE_TOOLS or tool in stated_prereqs:
-            return say("sandbox_difference", f"The guide expects {tool} to be there already. Our machine lacks it.")
-        if got_past(other):
-            return say("sandbox_difference", f"{tool} exists on one clean machine and not the other.")
-        return say("docs_wrong", f"The guide uses {tool} without saying to install it.")
+        return say(*_missing_tool(attempts, kind[1], step, stated_prereqs))
 
     # 5. Network trouble, or a wrong address?
     if kind[0] == "network_text":
         if _canaries_up(probes) <= len(probes["canaries"]) // 2:
             return say("network", "Well-known sites were unreachable from the same machine at that moment.")
-        if got_past(other):
-            return say("network", "The other machine got through.")
-        states = {_target_state(a["probes"]) for a in attempts if a["failed_step"] == step}
+        if any(map(got_past, others)):
+            return say("network", "Another machine got through.")
+        states = {_target_state(a) for a in attempts if a["failed_step"] == step}
         if states == {"dead"}:
             return say("docs_wrong", "The address in the guide is dead on every try while other sites work.")
         if "unreachable" in states:
@@ -135,11 +183,11 @@ def classify(attempts: list[dict], stated_prereqs: list[str]) -> dict:
         return say("unclear", "Network-looking error, but every address we checked was fine.")
 
     # 6. The same local error on two different machines.
-    if got_past(other):
-        return say("sandbox_difference", "Passed on the second machine, so it depends on the setup.")
-    if kind[0] == "file_missing" and other["failed_step"] == step and _kind(other) == kind:
-        return say("docs_wrong", "The guide points at something that is not in the repo, on two machines.")
-    if all(a["failed_step"] == step and _target_state(a["probes"]) == "dead" for a in attempts):
+    if any(map(got_past, others)):
+        return say("sandbox_difference", "Passed on another kind of machine, so it depends on the setup.")
+    if kind[0] == "file_missing" and all(a["failed_step"] == step and _kind(a) == kind for a in others):
+        return say("docs_wrong", "The guide points at something that is not there, on every machine we tried.")
+    if all(a["failed_step"] == step and _target_state(a) == "dead" for a in attempts):
         # `curl dead-link | sh` without -f feeds a 404 page to the shell, so no network text appears.
         return say("docs_wrong", "The address in the guide is dead on every try while other sites work.")
     return say("unclear", "It fails, but the evidence does not show the guide is to blame.")

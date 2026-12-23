@@ -1,0 +1,1635 @@
+{
+ "fetched": "2026-12-23T05:53:20Z",
+ "common": "pushed:>=2026-11-23 archived:false fork:false is:public",
+ "queries": {
+  "py-small": "language:Python stars:20..199",
+  "py-mid": "language:Python stars:200..1999",
+  "py-large": "language:Python stars:>=2000",
+  "js-small": "language:JavaScript stars:20..199",
+  "ts-mid": "language:TypeScript stars:200..1999",
+  "js-large": "language:JavaScript stars:>=2000"
+ },
+ "sort": "updated desc, 30 per bucket",
+ "candidates": [
+  {
+   "bucket": "py-small",
+   "rank": 1,
+   "repo": "ShengrenHOU/RL-ADN",
+   "stars": 73,
+   "branch": "main",
+   "about": "DRL-based ESSs scheduling environments in distribution networks.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 2,
+   "repo": "OlusenBg/Omni-Station",
+   "stars": 25,
+   "branch": "main",
+   "about": "Omni-Station is a .pkg app on jailbroken Playstation to emulate switch games. This server does not promote piracy.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 3,
+   "repo": "Salesflare/TheMachine",
+   "stars": 29,
+   "branch": "main",
+   "about": "Your proactive AI assistant: reads your email, chats, calendar and phone, turns what matters into to-dos, prepares the work, and only sends what you approve. Op",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 4,
+   "repo": "uni-medical/med-e1",
+   "stars": 26,
+   "branch": "main",
+   "about": "",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 5,
+   "repo": "JasonShiii/STEP-LLM",
+   "stars": 36,
+   "branch": "main",
+   "about": "Official implementation of STEP-LLM: Generating CAD STEP Models from Natural Language with LLMs.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 6,
+   "repo": "kleZ799/clipmint",
+   "stars": 94,
+   "branch": "main",
+   "about": "Free, open-source AI clip generator and Opus Clip alternative. Turns game streams (GTA VI, Fortnite), podcasts, vlogs and tutorials into captioned YouTube Short",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 7,
+   "repo": "sportsdataverse/sportsdataverse-py",
+   "stars": 140,
+   "branch": "main",
+   "about": "Tidy sports data in Python: play-by-play, box scores, schedules, rosters and models across 100+ leagues (NFL, NBA, WNBA, MLB, NHL, college sports, soccer, inter",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 8,
+   "repo": "moritztng/tt-bio",
+   "stars": 147,
+   "branch": "main",
+   "about": "Protein structure prediction, binding affinity, protein design, protein language models, and virtual-cell perturbation (CellGemma) on Tenstorrent Blackhole and ",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 9,
+   "repo": "Gladtbam/TellyMeta",
+   "stars": 43,
+   "branch": "master",
+   "about": "EmbyHub 遗产，Emby Bot",
+   "auto": "1: not mostly English"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 10,
+   "repo": "open-source-modelling/Open_Source_Economic_Model",
+   "stars": 31,
+   "branch": "main",
+   "about": "Asset-liability model (ALM) in Python that projects the investments and liabilities of a life insurer or pension fund.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 11,
+   "repo": "hyperb1iss/hyperskills",
+   "stars": 41,
+   "branch": "main",
+   "about": "Agent skills for the things strong models still get wrong. For Claude Code, Codex, and any agent that reads SKILL.md, with evals in the repo and the ties publis",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 12,
+   "repo": "allstoalls/pcc",
+   "stars": 36,
+   "branch": "main",
+   "about": "A native compiler for Python written in Python",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 13,
+   "repo": "macrogrants/skydex",
+   "stars": 31,
+   "branch": "main",
+   "about": "The fastest way to report your astronomical findings.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 14,
+   "repo": "IntensiveCoLearning/Start-Web3",
+   "stars": 58,
+   "branch": "main",
+   "about": "面向小白的Web3残酷共学",
+   "auto": "1: not mostly English"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 15,
+   "repo": "mtnears/FranklinWH-Automation",
+   "stars": 34,
+   "branch": "main",
+   "about": "Solar-first battery charging automation system for FranklinWH. Optimizes charging with intelligent scheduling, data collection, and TOU rate savings. Uses frank",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 16,
+   "repo": "qiaojoin586-droid/RAG_LearnLittleCode",
+   "stars": 160,
+   "branch": "Agent",
+   "about": "基于 RAG 的 AI 智能笔记助手「云尚」：FastAPI + LangGraph + ChromaDB + Redis 构建。ReAct / Plan-and-Execute 双 Agent 模式、深度思考、图片/视频多模态、MCP 联网搜索与网页抓取、DeepL 翻译 / Wolfram 计算 / Edge TT",
+   "auto": "1: not mostly English"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 17,
+   "repo": "looomix/Node-Configs",
+   "stars": 38,
+   "branch": "main",
+   "about": "Automatically scrapes public proxy nodes, classifies them by protocol, and generates ready-to-subscribe Clash (mihomo) and V2Ray config files; updated every 12 ",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 18,
+   "repo": "flagos-ai/FlagGems-vllm",
+   "stars": 26,
+   "branch": "main",
+   "about": "",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 19,
+   "repo": "insanansharyrasul/ipb_auto_logbook",
+   "stars": 28,
+   "branch": "main",
+   "about": "Python script to automate logbook filling",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 20,
+   "repo": "MatthewPDingle/GTOpen",
+   "stars": 183,
+   "branch": "master",
+   "about": "GTOpen — open-source GTO poker solver: heads-up postflop CFR (CPU/CUDA), multiway Preflop Lab with limps & any sizings, player profiling & max-exploitation. Rus",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 21,
+   "repo": "errbotio/err-backend-gitter",
+   "stars": 22,
+   "branch": "master",
+   "about": "gitter.im backend for err",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 22,
+   "repo": "realartsbro/continuo",
+   "stars": 47,
+   "branch": "main",
+   "about": "Continuo: a film suite plugin for Hermes Agent",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 23,
+   "repo": "JeffSteinbok/hass-uiprotectalarms",
+   "stars": 20,
+   "branch": "main",
+   "about": "HomeAssistant Plugin for Enabling/Disabling Unifi Protect Alarms",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 24,
+   "repo": "JeffSteinbok/reMarkableSync",
+   "stars": 69,
+   "branch": "main",
+   "about": "Sync reMarkable to PDF and MarkDown via either USB or Wifi. Backup your device and let your AI agents reason over the content.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 25,
+   "repo": "BlocUnited-LLC/mozaiks",
+   "stars": 25,
+   "branch": "main",
+   "about": "The Mozaiks core is a self-hostable runtime for deploying AI-driven, multi-tenant web apps with real-time UI, auth, and billing built in. Apps are defined via Y",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 26,
+   "repo": "atsp-protocol/x402-conformance",
+   "stars": 32,
+   "branch": "main",
+   "about": "Conformance and fault-injection safety tests for x402 payments: catch double-credit, early credit and broken-settle bugs in your facilitator or resource server,",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 27,
+   "repo": "ahmedthebest31/navsounds",
+   "stars": 32,
+   "branch": "main",
+   "about": "An NVDA add-on that plays a sound for each element you move to and a keyboard sound as you type, with sound packs you can swap.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 28,
+   "repo": "owebeeone/anchorscad",
+   "stars": 79,
+   "branch": "main",
+   "about": "A Python 3D modelling API for generating OpenSCAD source code. This library simplifies the creating of 3D models and contains a suite of completed models includ",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 29,
+   "repo": "samyycX/awesome-cs2",
+   "stars": 114,
+   "branch": "master",
+   "about": "An awesome list for all available cs2 development information, including modding frameworks, development resources, plugins and etc.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-small",
+   "rank": 30,
+   "repo": "kristofferR/ha-adjustable-bed",
+   "stars": 84,
+   "branch": "main",
+   "about": "Home Assistant integration for controlling smart adjustable beds via Bluetooth",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 1,
+   "repo": "ProxyScrape/free-proxy-list",
+   "stars": 271,
+   "branch": "main",
+   "about": "Free HTTP, HTTPS, SOCKS4 & SOCKS5 proxy list. ~22k proxies across 90+ countries, refreshed every 5 minutes from the ProxyScrape v4 API. TXT, JSON & CSV.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 2,
+   "repo": "Sarthzk/internship-tracker",
+   "stars": 233,
+   "branch": "main",
+   "about": "Auto-updated tech internships in India from 160+ company career pages, with Telegram alerts. Serverless on GitHub Actions.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 3,
+   "repo": "LIghtJUNction/MagicNet",
+   "stars": 257,
+   "branch": "main",
+   "about": "Rooted Android networking and traffic routing with sing-box, per-app rules, DNS and Tailscale. Supports Magisk, KernelSU and APatch.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 4,
+   "repo": "Zero-Mem/Zero-mem",
+   "stars": 350,
+   "branch": "main",
+   "about": "Official code for \"Zero-Mem: Zero-Token Memory Operations for LLM Agents\".",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 5,
+   "repo": "roy-tong/Verovo",
+   "stars": 420,
+   "branch": "main",
+   "about": "OVO Lab · AI economics and financial verification: audit AI spend back to actual tasks, starting with one supplier and one billing period. CLI, SDK & MCP.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 6,
+   "repo": "waterdolphinkiller/sao-100-floors",
+   "stars": 236,
+   "branch": "main",
+   "about": "刀劍神域 100 層開源共創計畫 | SAO アインクラッド全100層オープンソース共創プロジェクト | Open-source Aincrad 100-floor world, 3D demos, bosses & lore",
+   "auto": "1: not mostly English"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 7,
+   "repo": "bamboostrip/Handwriting-simulator",
+   "stars": 389,
+   "branch": "main",
+   "about": "把普通文本变成以假乱真的手写体图片：手写字体 + 信纸背景 + 字距/行距/笔画随机扰动。GUI（PyQt6）与 CLI 双入口，numpy/scipy 高性能渲染引擎。",
+   "auto": "1: not mostly English"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 8,
+   "repo": "0xRadikal/Free-Telegram-Proxy",
+   "stars": 299,
+   "branch": "main",
+   "about": "Free Telegram Proxy List — MTProto / MTProxy proxies, verified & auto-updated every 15 min. Each one relayed a real request to a Telegram datacenter 3× before p",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 9,
+   "repo": "nerdai/llm-agents-from-scratch",
+   "stars": 203,
+   "branch": "main",
+   "about": "Build LLM agents and multi-agent systems from scratch, with MCP, Skills, and A2A",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 10,
+   "repo": "lukaszliniewicz/Pandrator",
+   "stars": 663,
+   "branch": "main",
+   "about": "Turn PDFs and EPUBs into audiobooks; subtitles or videos into dubbed videos (including translation), and more. For free. Pandrator uses local models, including ",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 11,
+   "repo": "sonichi/sutando",
+   "stars": 413,
+   "branch": "main",
+   "about": "My AI Stand. Realtime by day, rewriting itself by night. Summon my AI superpower.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 12,
+   "repo": "NeySlim/ultimate-ca-manager",
+   "stars": 223,
+   "branch": "main",
+   "about": "Self-hosted certificate authority with a web UI: ACME, SCEP, EST, OCSP, CRL, TSA, SSH CA, Windows autoenrollment, network discovery, post-quantum ML-DSA and a F",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 13,
+   "repo": "optiland/optiland",
+   "stars": 1166,
+   "branch": "master",
+   "about": "Comprehensive optical design, optimization, and analysis in Python, including GPU-accelerated and differentiable ray tracing via PyTorch.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 14,
+   "repo": "amd/gaia",
+   "stars": 1685,
+   "branch": "main",
+   "about": "Build AI agents for your PC",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 15,
+   "repo": "reata/sqllineage",
+   "stars": 1699,
+   "branch": "master",
+   "about": "SQL Lineage Analysis Tool powered by Python",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 16,
+   "repo": "bugsfreeweb/LiveTVCollector",
+   "stars": 235,
+   "branch": "main",
+   "about": "Auto m3u collections for World LiveTV",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 17,
+   "repo": "attenlabs/hotato",
+   "stars": 216,
+   "branch": "main",
+   "about": "Test voice agents offline. hotato finds talk-overs and missed interruptions in two-channel call recordings, suggests the setting to change, pins each one as a t",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 18,
+   "repo": "COSS-India/VoicEra",
+   "stars": 330,
+   "branch": "main",
+   "about": "A complete voice AI building block with telephony integration, featuring real-time speech-to-text, text-to-speech, and LLM-powered conversational agents.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 19,
+   "repo": "alphasecio/langchain-examples",
+   "stars": 553,
+   "branch": "main",
+   "about": "A Streamlit app with four LangChain tools: web research agent, summaries, news digest and chat with docs. Uses OpenAI, pgvector and your choice of search API.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 20,
+   "repo": "mindroom-ai/mindroom",
+   "stars": 449,
+   "branch": "main",
+   "about": "AI agents that know you and your work, in a chat app anyone can use. Open source, any model, self-host or hosted.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 21,
+   "repo": "Sagargupta16/awesome-mcp-servers",
+   "stars": 788,
+   "branch": "main",
+   "about": "A curated list of MCP (Model Context Protocol) servers, tools, frameworks, and resources",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 22,
+   "repo": "0xMarcio/pocindex",
+   "stars": 1638,
+   "branch": "main",
+   "about": "Search public CVE proof-of-concept exploits from GitHub, Nuclei, ExploitDB, Metasploit and Vulhub, with CVSS, EPSS and CISA KEV context.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 23,
+   "repo": "judahpaul16/gpt-home",
+   "stars": 654,
+   "branch": "main",
+   "about": "ChatGPT at home! A better alternative to commercial smart home assistants, built on the Raspberry Pi using LiteLLM and LangGraph.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 24,
+   "repo": "damianvtran/local-operator",
+   "stars": 235,
+   "branch": "main",
+   "about": "An open-source AI agent hub for your own machine: build organizations of collaborating agents that message each other, run in the background around the clock, a",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 25,
+   "repo": "krishna3163/best_shizuku_apps_for_android_no_root",
+   "stars": 216,
+   "branch": "main",
+   "about": "Curated Shizuku and no-root Android apps, wireless ADB tools, debloat utilities, privacy tools, and root alternatives.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 26,
+   "repo": "gslege/CloudflareIP",
+   "stars": 717,
+   "branch": "main",
+   "about": "全自动优选CF的IP，包含美国US，日本JP，新加坡SG，德国DE，荷兰NL等cloudflare每天每小时自动优选IP，自动生成CF免费Vless节点。",
+   "auto": "1: not mostly English"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 27,
+   "repo": "Bartixxx32/OnePlus-antirollchecker",
+   "stars": 286,
+   "branch": "main",
+   "about": "Automated ARB (Anti-Rollback) index tracker for OnePlus 16, 15, 15R, 13, and many more across multiple regions",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 28,
+   "repo": "Lore-Hex/quill-router",
+   "stars": 869,
+   "branch": "main",
+   "about": "TrustedRouter.com repo for secure LLM proxying",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 29,
+   "repo": "wh000wh000/awesome-jev-live",
+   "stars": 347,
+   "branch": "main",
+   "about": "Awesome Jev — evidence-graded index of TypeSafe System One: SDKs, MCP tools, agents, apps and open models. 20 languages, rebuilt every 2 hours.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-mid",
+   "rank": 30,
+   "repo": "yushui2022/Moltskin-Browser",
+   "stars": 275,
+   "branch": "main",
+   "about": "Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies & local runtime for AI agents (Claude, GPT/Codex, Antigravity",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 1,
+   "repo": "NVIDIA-NeMo/RL",
+   "stars": 2209,
+   "branch": "main",
+   "about": "Scalable toolkit for efficient model reinforcement",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 2,
+   "repo": "sickn33/agentic-awesome-skills",
+   "stars": 54320,
+   "branch": "main",
+   "about": "3,913+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CL",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 3,
+   "repo": "nix-community/NUR",
+   "stars": 2015,
+   "branch": "main",
+   "about": "Nix User Repository: User contributed nix packages [maintainer=@Pandapip1]",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 4,
+   "repo": "vllm-project/vllm",
+   "stars": 99373,
+   "branch": "main",
+   "about": "A high-throughput and memory-efficient inference and serving engine for LLMs",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 5,
+   "repo": "NousResearch/hermes-agent",
+   "stars": 275561,
+   "branch": "main",
+   "about": "The agent that grows with you",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 6,
+   "repo": "Significant-Gravitas/AutoGPT",
+   "stars": 188681,
+   "branch": "master",
+   "about": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and mode",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 7,
+   "repo": "BerriAI/litellm",
+   "stars": 65563,
+   "branch": "main",
+   "about": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and l",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 8,
+   "repo": "volcengine/OpenViking",
+   "stars": 43988,
+   "branch": "main",
+   "about": "Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 9,
+   "repo": "loopx-project/loopx",
+   "stars": 6889,
+   "branch": "main",
+   "about": "The control plane for 24/7 always-on agents. Turn long-horizon goals into verifiable results across Codex, Claude Code, and custom runtimes—from local SQLite to",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 10,
+   "repo": "paperless-ngx/paperless-ngx",
+   "stars": 49572,
+   "branch": "dev",
+   "about": "A community-supported supercharged document management system: scan, index and archive all your documents",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 11,
+   "repo": "huggingface/diffusers",
+   "stars": 35180,
+   "branch": "main",
+   "about": "🤗 Diffusers: State-of-the-art diffusion models for image, video, and audio generation in PyTorch.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 12,
+   "repo": "ikaijua/Awesome-AITools",
+   "stars": 6459,
+   "branch": "main",
+   "about": "This repo collects awesome AI tools. Welcome everyone to recommend more awesome AI tools together!",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 13,
+   "repo": "ultralytics/ultralytics",
+   "stars": 64481,
+   "branch": "main",
+   "about": "Ultralytics YOLO27, YOLO26, YOLO11, YOLOv8 — object detection, instance segmentation, semantic segmentation, image classification, pose estimation, object track",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 14,
+   "repo": "triton-inference-server/server",
+   "stars": 11222,
+   "branch": "main",
+   "about": "The Triton Inference Server provides an optimized cloud and edge inferencing solution. ",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 15,
+   "repo": "PrefectHQ/fastmcp",
+   "stars": 29088,
+   "branch": "main",
+   "about": "🚀 The fast, Pythonic way to build MCP servers and clients.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 16,
+   "repo": "ludwig-ai/ludwig",
+   "stars": 11794,
+   "branch": "main",
+   "about": "Low-code framework for building custom LLMs, neural networks, and other AI models",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 17,
+   "repo": "kirodotdev/KiroCrew",
+   "stars": 5494,
+   "branch": "main",
+   "about": "A persistent workspace for development work that self-improves and continues beyond one session.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 18,
+   "repo": "sgl-project/sglang-omni",
+   "stars": 2355,
+   "branch": "main",
+   "about": "High Performance Serving Runtime For Interactive Super Intelligence System",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 19,
+   "repo": "unslothai/unsloth",
+   "stars": 84980,
+   "branch": "main",
+   "about": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 20,
+   "repo": "3441293738/creatorhub",
+   "stars": 5466,
+   "branch": "main",
+   "about": "本地优先的 11 平台内容监控采集与矩阵运营工作台：关键词与推荐流采集 → 主页/评论/弹幕与增长预警 → 文案提取与 AI 拆解 → 矩阵群发与私信（支持指纹浏览器与 MCP）。覆盖抖音/小红书/海外小红书(RedNote)/快手/视频号/哔哩哔哩/TikTok/YouTube/Instagram/X(Twitter",
+   "auto": "1: not mostly English"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 21,
+   "repo": "pyvista/pyvista",
+   "stars": 3932,
+   "branch": "main",
+   "about": "3D visualization and mesh analysis for science and engineering",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 22,
+   "repo": "VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy",
+   "stars": 5932,
+   "branch": "main",
+   "about": "Top free VPN (ClashX & V2Ray proxy) with subscription links. [免费VPN、免费梯子、免费科学上网、免费订阅链接、免费节点、精选、ClashX & V2Ray 教程]",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 23,
+   "repo": "Skyvern-AI/skyvern",
+   "stars": 23742,
+   "branch": "main",
+   "about": "Automate browser based workflows with AI",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 24,
+   "repo": "commaai/openpilot",
+   "stars": 66587,
+   "branch": "master",
+   "about": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 25,
+   "repo": "home-assistant/core",
+   "stars": 93128,
+   "branch": "dev",
+   "about": ":house_with_garden: Open source home automation that puts local control and privacy first.",
+   "auto": "1: no README.md in the root"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 26,
+   "repo": "vllm-project/vllm-metal",
+   "stars": 2110,
+   "branch": "main",
+   "about": "Community maintained hardware plugin for vLLM on Apple Silicon",
+   "auto": "pass"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 27,
+   "repo": "SemiAnalysisAI/InferenceX",
+   "stars": 2222,
+   "branch": "main",
+   "about": "Open Source AI Accelerator Research Platform Standard / 开源推理研究平台",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 28,
+   "repo": "217heidai/adblockfilters",
+   "stars": 8000,
+   "branch": "main",
+   "about": "去广告合并规则，每8个小时更新一次。",
+   "auto": "1: not mostly English"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 29,
+   "repo": "SimplifyJobs/Summer2027-Internships",
+   "stars": 48716,
+   "branch": "dev",
+   "about": "Summer 2027 software engineering, data science, AI, quant, product management, and hardware internship postings. Updated daily by Simplify and Pitt CSC.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "py-large",
+   "rank": 30,
+   "repo": "AI-Hypercomputer/maxtext",
+   "stars": 2513,
+   "branch": "main",
+   "about": "A simple, performant, and scalable Jax LLM!",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 1,
+   "repo": "ksa402/brave-shields-full-engine",
+   "stars": 36,
+   "branch": "main",
+   "about": "Brave Shields as a browser extension, on Brave's real adblock-rust engine. For Chrome, Edge and other Chromium browsers, and Firefox.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 2,
+   "repo": "sl-works/zotero-lib-view",
+   "stars": 27,
+   "branch": "main",
+   "about": "Open Zotero Library in Obsidian!",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 3,
+   "repo": "rohitg00/rohitg00",
+   "stars": 59,
+   "branch": "master",
+   "about": "",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 4,
+   "repo": "bendrucker/creditcards-types",
+   "stars": 77,
+   "branch": "main",
+   "about": "Card type definitions and methods for creditcards",
+   "auto": "1: no README.md in the root"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 5,
+   "repo": "raad-altaie/scientific-calculator",
+   "stars": 46,
+   "branch": "master",
+   "about": "Chrome Extension https://goo.gl/dvrvUY",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 6,
+   "repo": "buidangminh23/codex-mcp-bridge",
+   "stars": 47,
+   "branch": "main",
+   "about": "MCP bridges connecting Claude, Codex, and Antigravity. Native Desktop handoffs and bridge-owned Antigravity CLI sessions, with identity and permission checks.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 7,
+   "repo": "ketle-man/comfyui-comic-creator",
+   "stars": 38,
+   "branch": "master",
+   "about": "A manga page creation SPA running on top of ComfyUI. Layer-based image editor, font manager, AI image generation (Nanobanana), and script management — everythin",
+   "auto": "1: not mostly English"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 8,
+   "repo": "sucipnoto5-bit/hentaipark-thirdparty",
+   "stars": 68,
+   "branch": "main",
+   "about": "HentaiPark 第三方站点插件",
+   "auto": "1: not mostly English"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 9,
+   "repo": "functionalscript/functionalscript",
+   "stars": 77,
+   "branch": "main",
+   "about": "FunctionalScript is a safe purely functional subset of JavaScript",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 10,
+   "repo": "hpoenixf/fundlix",
+   "stars": 58,
+   "branch": "main",
+   "about": "Open-source research workspace for wealth management and investing. Trace reports back to their evidence. ｜ 面向财富管理与投资的开源研究工作台，报告结论可回查原始证据。",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 11,
+   "repo": "preetmendpara/runs-at.dev",
+   "stars": 42,
+   "branch": "main",
+   "about": "",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 12,
+   "repo": "qizhitang/xiaozhi-skills",
+   "stars": 136,
+   "branch": "main",
+   "about": "小智伴学系列SKILL",
+   "auto": "1: not mostly English"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 13,
+   "repo": "Posnic/POS",
+   "stars": 55,
+   "branch": "develop",
+   "about": "Free offline-first open source POS and billing software for retail and restaurants. AGPL-3.0-only source; packages include separately licensed components.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 14,
+   "repo": "Frostyume/xiaojingyu",
+   "stars": 37,
+   "branch": "main",
+   "about": "本地优先、可控安全的双端 Personal Agent：DSH 桌面工作台 + QQ 长期陪伴 AI + 手机 PWA 与治理主权底座（全部运行于本机 SQLite）｜在线功能手册见主页链接",
+   "auto": "1: not mostly English"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 15,
+   "repo": "skulitom/Pixelbolt",
+   "stars": 195,
+   "branch": "main",
+   "about": "Agent-first pixel art and animation toolkit. JSON recipes to PNG, APNG and sprite atlases via CLI, MCP server and local studio. Zero dependencies. MIT.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 16,
+   "repo": "gouzikit/loop",
+   "stars": 51,
+   "branch": "main",
+   "about": "Loop (回环): Multi-account AI coding orchestrator, quota rotation & cross-device control console for Claude Code, Codex & Antigravity.",
+   "auto": "1: not mostly English"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 17,
+   "repo": "coatless-quarto/pyodide",
+   "stars": 109,
+   "branch": "main",
+   "about": "Community developed Quarto extension to enable interactive Python code cells in HTML documents using Pyodide",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 18,
+   "repo": "Fighter90/career-ops-ui",
+   "stars": 106,
+   "branch": "main",
+   "about": "Clean, docs-style web UI for the career-ops AI job-search pipeline. Search ATS adapters (Greenhouse/Ashby/Lever) + regional portals (hh.ru/Habr Career), evaluat",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 19,
+   "repo": "omnimux-ai/omnimux-client",
+   "stars": 185,
+   "branch": "main",
+   "about": "Open-source local AI video studio & editor for e-commerce product videos, UGC ads & AI agent workflows (macOS/Windows). 开源本地 AI 电商带货与 UGC 短视频工作台，集成数字人资产库、灵感拆解、无",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 20,
+   "repo": "wilgon456/icatdoit",
+   "stars": 34,
+   "branch": "main",
+   "about": "Fifteen reusable agent skills for Orca and Paseo: projects, browsers, design checks, file sharing and connected computers.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 21,
+   "repo": "nokryong/CodePet",
+   "stars": 43,
+   "branch": "main",
+   "about": "A desktop pet for Codex, Antigravity, Claude Code, and Grok, with live agent activity, usage tracking, account switching, and a shared agent chat room.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 22,
+   "repo": "bendrucker/postgres-interval",
+   "stars": 40,
+   "branch": "master",
+   "about": "Parse Postgres interval columns",
+   "auto": "1: no README.md in the root"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 23,
+   "repo": "baidu-maps/jsapi-skills",
+   "stars": 47,
+   "branch": "main",
+   "about": "A collection of Baidu Maps JSAPI skills",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 24,
+   "repo": "FaserF/hassio-addons",
+   "stars": 138,
+   "branch": "master",
+   "about": "Curated collection of multi-arch Home Assistant apps including WhatsApp, Wiki.js, Apache, Nginx, and more.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 25,
+   "repo": "espresso3389/nekomu",
+   "stars": 30,
+   "branch": "main",
+   "about": "The cats do all the playing. We just watch.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 26,
+   "repo": "nira-community/awesome-low-level",
+   "stars": 81,
+   "branch": "main",
+   "about": "A curated collection of resources for learning low-level programming",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 27,
+   "repo": "MotoSquid/PS5-Kraken-Jailbreak",
+   "stars": 94,
+   "branch": "main",
+   "about": "Kraken — community-friendly PS5 14.00–14.10 jailbreak with the Inkjet web launcher and AniketosHEN",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 28,
+   "repo": "Arrow-programming/KACP-Alternative-WIP",
+   "stars": 23,
+   "branch": "main",
+   "about": "An alternative to the soon-shutting-down Khan Academy Coding Platform. ",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 29,
+   "repo": "babamba2/superclaude-for-sap",
+   "stars": 86,
+   "branch": "main",
+   "about": "SuperClaude for SAP — Claude Code plugin for SAP On-Premise S/4HANA ABAP development (24 agents, 14 skills, 150+ MCP tools)",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "js-small",
+   "rank": 30,
+   "repo": "uapowerguardkit/outage-data-ua",
+   "stars": 118,
+   "branch": "main",
+   "about": "Публічне сховище даних про планові відключення електроенергії в Україні.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 1,
+   "repo": "AVIDS2/memorix",
+   "stars": 1007,
+   "branch": "main",
+   "about": "Open-source cross-agent memory layer for coding agents via MCP. Compatible with Claude Code, Codex, Cursor, Windsurf, Gemini CLI, Antigravity, OpenClaw, Hermes ",
+   "auto": "pass"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 2,
+   "repo": "johannesjo/parallel-code",
+   "stars": 1139,
+   "branch": "main",
+   "about": "Run Claude Code, Codex, Copilot and other agent CLIs in parallel worktrees, then check what each one did before you merge.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 3,
+   "repo": "KettuAI/Kettu",
+   "stars": 1769,
+   "branch": "main",
+   "about": "Beauty is productivity. Claude Code, Codex, OpenCode, Pi and 40+ more coding agents, side by side in one window.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 4,
+   "repo": "ai-sdlc-framework/ai-sdlc",
+   "stars": 479,
+   "branch": "main",
+   "about": "Declarative governance framework for AI-augmented software development lifecycles",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 5,
+   "repo": "libredb/libredb-studio",
+   "stars": 1428,
+   "branch": "main",
+   "about": "One browser tab for PostgreSQL, MySQL, Oracle, SQL Server, MongoDB, Redis, SQLite, Couchbase, ClickHouse, Druid, DuckDB, Turso and more. An open-source SQL IDE ",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 6,
+   "repo": "opengovsg/FormSG",
+   "stars": 375,
+   "branch": "develop",
+   "about": "Form builder for the Singapore Government",
+   "auto": "pass"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 7,
+   "repo": "joshuaswarren/remnic",
+   "stars": 255,
+   "branch": "main",
+   "about": "Open-source memory and context for user-aware agents: scoped memory, provenance, retrieval quality, correction, boundaries, evals, and MCP/HTTP access.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 8,
+   "repo": "yannicschuller/flowplan",
+   "stars": 409,
+   "branch": "main",
+   "about": "Flowplan is an open-source workspace for documents, databases, whiteboards, chat and calls – self-hosted in one container or hosted in Germany.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 9,
+   "repo": "current/matter",
+   "stars": 331,
+   "branch": "main",
+   "about": "The best way to control Claude Code, Codex and more from any computer or phone",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 10,
+   "repo": "Sinotrade/shioaji-pro-app",
+   "stars": 478,
+   "branch": "main",
+   "about": "Shioaji Pro — professional trading terminal for Taiwan markets (TWSE/TPEX/TAIFEX) built on the Shioaji HTTP API: real-time SSE quotes, candlestick charts with c",
+   "auto": "1: not mostly English"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 11,
+   "repo": "legeling/PromptHub",
+   "stars": 1849,
+   "branch": "main",
+   "about": "一款包含了 Prompt管理，Skill管理，Agent管理的一站式AI工具箱，助你高效管理提示词，一键分发skills ，一站式管理Agent资产，并实现云同步，备份，版本管理 | An all-in-one AI toolbox for prompt, agent, and skills management. R",
+   "auto": "1: not mostly English"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 12,
+   "repo": "meka-im/google-trends-for-agent",
+   "stars": 806,
+   "branch": "main",
+   "about": "Open-source (MIT) pytrends alternative for AI agents, CLI & MCP — calibrated daily search volume via 59 Google Ads anchors",
+   "auto": "pass"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 13,
+   "repo": "nrslib/takt",
+   "stars": 1529,
+   "branch": "main",
+   "about": "TAKT Agent Koordination Topology - Define how AI agents coordinate, where humans intervene, and what gets recorded — in YAML",
+   "auto": "pass"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 14,
+   "repo": "kodustech/kodus-ai",
+   "stars": 1756,
+   "branch": "main",
+   "about": "Open source, self-hosted AI code review. Bring your own LLM.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 15,
+   "repo": "qbeka/jev-job-search",
+   "stars": 426,
+   "branch": "main",
+   "about": "Find software internships and new-grad jobs, fill the application forms, check every answer on the page, and send the ones you approve. JEV decides, code acts, ",
+   "auto": "pass"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 16,
+   "repo": "Platform-Collective/platform",
+   "stars": 205,
+   "branch": "develop",
+   "about": "Open-source, self-hosted platform for teamwork — tasks, chat, docs and more. A Huly Platform fork.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 17,
+   "repo": "ChanMeng666/archlang",
+   "stars": 457,
+   "branch": "main",
+   "about": "Floor plans as code. Your AI writes ArchLang; the compiler draws a precise, dimensioned plan (SVG, DXF, PDF) and tells it what's wrong. Open source, MIT.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 18,
+   "repo": "openwaka/openwaka",
+   "stars": 291,
+   "branch": "main",
+   "about": "Open Source AI employee: Not a chatbot. A hire. The Open Source Alternative to Viktor.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 19,
+   "repo": "Water-Run/deepseek-harness-uncensored",
+   "stars": 868,
+   "branch": "main",
+   "about": "更自由的探索未至之境.",
+   "auto": "1: not mostly English"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 20,
+   "repo": "chromaui/chromatic-cli",
+   "stars": 350,
+   "branch": "main",
+   "about": "Chromatic CLI: `npx chromatic`",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 21,
+   "repo": "LayerNorm/overlay",
+   "stars": 206,
+   "branch": "main",
+   "about": "The AI Chief of Staff that works with your team",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 22,
+   "repo": "Lumina-Finance/lumina-finance",
+   "stars": 237,
+   "branch": "main",
+   "about": "Make sense of your money and see where you stand with a feature rich, self hostable app for managing your personal finances",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 23,
+   "repo": "okou-ai/okou",
+   "stars": 1170,
+   "branch": "main",
+   "about": "Okou connects to the tools your team already uses and does the work — across marketing, sales, engineering, and operations, under your control.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 24,
+   "repo": "dreamshiftdev/dreamshift",
+   "stars": 368,
+   "branch": "master",
+   "about": "Background AI agents with your tools, logins and connectors. They work until done and bring you only what needs you. Self-hosted, any model, web, desktop and ph",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 25,
+   "repo": "Kaos599/Maglev",
+   "stars": 1560,
+   "branch": "main",
+   "about": "Download anything on Android: a free, open-source torrent client, download manager and video downloader in one app. Save YouTube, Instagram Reels and X videos, ",
+   "auto": "pass"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 26,
+   "repo": "jannskiee/floe",
+   "stars": 224,
+   "branch": "main",
+   "about": "Encrypted P2P file transfer in the browser, on the desktop, and in the CLI. No accounts, no uploads, no file storage.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 27,
+   "repo": "kody-hq/kody",
+   "stars": 1096,
+   "branch": "main",
+   "about": "🐨 The cloud for your team's agents. Save your agent memory, credentials, code, and automations, portable across every agent with Kody.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 28,
+   "repo": "vb2250158/RabiRoute",
+   "stars": 494,
+   "branch": "main",
+   "about": "Self-hosted platform connecting agent sessions, computers, and model services. Resume tasks across devices, route chat and scheduled events, and control compute",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 29,
+   "repo": "bubugx/lumo",
+   "stars": 708,
+   "branch": "main",
+   "about": "Lumo · 本地优先的 AI 工作台，支持 Agent 协作、插件扩展与私有部署",
+   "auto": "1: not mostly English"
+  },
+  {
+   "bucket": "ts-mid",
+   "rank": 30,
+   "repo": "bex-co/beancount-io",
+   "stars": 1791,
+   "branch": "main",
+   "about": "💰 Double-entry bookkeeping made easy — plain-text accounting for humans and AI agents. Polished iOS & Android app built with React Native + Expo.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 1,
+   "repo": "open-gsd/gsd-core",
+   "stars": 12510,
+   "branch": "next",
+   "about": "Spec-driven workflow that takes AI coding agents from plan to verified ship. Claude Code and other runtimes.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 2,
+   "repo": "saadkamal/opensky",
+   "stars": 7540,
+   "branch": "main",
+   "about": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offli",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 3,
+   "repo": "OWASP/CheatSheetSeries",
+   "stars": 34599,
+   "branch": "master",
+   "about": "The OWASP Cheat Sheet Series was created to provide a concise collection of high value information on specific application security topics.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 4,
+   "repo": "voideditor/void",
+   "stars": 28677,
+   "branch": "main",
+   "about": "",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 5,
+   "repo": "WhiteBr1ck/agy-powertools",
+   "stars": 7246,
+   "branch": "main",
+   "about": "Antigravity 2.0 原生界面增强插件：界面汉化、类 Codex 紧凑排版与阶段汇报、上下文与缓存监控、会话分支及本地用量面板",
+   "auto": "1: not mostly English"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 6,
+   "repo": "leeoniya/uPlot",
+   "stars": 10761,
+   "branch": "master",
+   "about": "📈 A small, fast chart for time series, lines, areas, ohlc & bars",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 7,
+   "repo": "sveltejs/kit",
+   "stars": 20961,
+   "branch": "main",
+   "about": "web development, streamlined",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 8,
+   "repo": "is-a-dev/register",
+   "stars": 12213,
+   "branch": "main",
+   "about": "Grab your own sweet-looking '.is-a.dev' subdomain.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 9,
+   "repo": "quantskills/quantskills",
+   "stars": 2981,
+   "branch": "main",
+   "about": "QuantSkills组织的全景导航 ：面向 AI Agent 的开源量化 Skill & Agent 生态，从数据、因子研究、回测验证到风险监控与交易自动化。｜Open-source Quant Skills & Agents for AI-driven research, backtesting, risk and",
+   "auto": "1: not mostly English"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 10,
+   "repo": "mui/material-ui",
+   "stars": 99552,
+   "branch": "master",
+   "about": "Material UI: Comprehensive React component library that implements Google's Material Design. Free forever.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 11,
+   "repo": "jgraph/drawio-mcp",
+   "stars": 6026,
+   "branch": "main",
+   "about": "",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 12,
+   "repo": "Seagey/couch-tv",
+   "stars": 2162,
+   "branch": "main",
+   "about": "Your Own TV Home Screen - Faster, nicer, removes spyware and tonnes more features.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 13,
+   "repo": "MarSeventh/CloudFlare-ImgBed",
+   "stars": 7091,
+   "branch": "main",
+   "about": "🏖️ A serverless, open-source file hosting solution built on Cloudflare. Supports image hosting, secure file storage, and personal cloud drive capabilities.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 14,
+   "repo": "steveseguin/vdo.ninja",
+   "stars": 4217,
+   "branch": "develop",
+   "about": "VDO.Ninja is a powerful tool that lets you bring remote video feeds into OBS or other studio software via WebRTC.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 15,
+   "repo": "InukaAsith/TwinDesk",
+   "stars": 7583,
+   "branch": "main",
+   "about": " All your computers and your phone/iPhone, working as one desk. Screens, apps, files, clipboard, calls, texts, notifications, mouse and keyboard, shared between",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 16,
+   "repo": "vercel/next.js",
+   "stars": 144144,
+   "branch": "canary",
+   "about": "The React Framework",
+   "auto": "1: no README.md in the root"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 17,
+   "repo": "tt-a1i/archify",
+   "stars": 113469,
+   "branch": "main",
+   "about": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An A",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 18,
+   "repo": "Snailclimb/JavaGuide",
+   "stars": 159955,
+   "branch": "main",
+   "about": "从 Java 面试到后端 + AI 全栈开发，覆盖 Java、Go、Python、计算机基础、数据库、分布式、高并发、系统设计、AI 应用开发和 AI 编程。",
+   "auto": "1: not mostly English"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 19,
+   "repo": "Fei-Craft/DS-Bot",
+   "stars": 10923,
+   "branch": "main",
+   "about": "A team of long-lived bots for DeepSeek Harness, with main bots, bot-to-bot messages and group chats.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 20,
+   "repo": "electerm/electerm",
+   "stars": 15920,
+   "branch": "master",
+   "about": "Free and open-sourced terminal/ssh/sftp/ftp/telnet/serialport/RDP/VNC/Spice client(Linux, Mac, Windows, Android, HarmonyOS, iOS)",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 21,
+   "repo": "webpack/webpack",
+   "stars": 66039,
+   "branch": "main",
+   "about": "A bundler for javascript and friends. Packs many modules into a few bundled assets. Code Splitting allows for loading parts of the application on demand. Throug",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 22,
+   "repo": "n00bcodr/Jellyfin-Enhanced",
+   "stars": 2159,
+   "branch": "main",
+   "about": "A comprehensive enhancement layer for the Jellyfin web UI with keyboard shortcuts, subtitle styling, TMDB and User reviews, Seerr integration with auto-request,",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 23,
+   "repo": "OpenWhispr/openwhispr",
+   "stars": 13985,
+   "branch": "main",
+   "about": "Voice-to-text dictation app with local (Nvidia Parakeet/Whisper) and cloud models (BYOK). Privacy-first and available cross-platform.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 24,
+   "repo": "flizzywine/dsh-tavern",
+   "stars": 2071,
+   "branch": "main",
+   "about": "基于DSH的Agent酒馆。兼容SillyTavern生态，人物卡直接导入就能玩。更快、更稳、更鲜活。所有模型都能用。手机也能玩。 | An Agent-powered Tavern built on DSH. SillyTavern-compatible — import character cards and pl",
+   "auto": "1: not mostly English"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 25,
+   "repo": "WebKit/WebKit",
+   "stars": 10471,
+   "branch": "main",
+   "about": "Home of the WebKit project, the browser engine used by Safari, Mail, App Store and many other applications on macOS, iOS and Linux.",
+   "auto": "1: no README.md in the root"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 26,
+   "repo": "mrdoob/three.js",
+   "stars": 122161,
+   "branch": "dev",
+   "about": "JavaScript 3D Library.",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 27,
+   "repo": "ember-cli/ember-cli",
+   "stars": 3233,
+   "branch": "master",
+   "about": "The Ember.js command line utility.",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 28,
+   "repo": "bilawalsidhu/gods-eye-view",
+   "stars": 70015,
+   "branch": "main",
+   "about": "God's Eye View: a spy satellite simulator in your browser, except the data is real. Live open source spatial intelligence on a photorealistic 3D globe. Official",
+   "auto": "pass"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 29,
+   "repo": "dillonzq/LoveIt",
+   "stars": 3868,
+   "branch": "master",
+   "about": "Write it. Read it. Love it. A Clean, Elegant and Powerful Hugo Theme",
+   "auto": "2: no setup heading with an install or build command"
+  },
+  {
+   "bucket": "js-large",
+   "rank": 30,
+   "repo": "sveltejs/svelte",
+   "stars": 90341,
+   "branch": "main",
+   "about": "web development for the rest of us",
+   "auto": "2: no setup heading with an install or build command"
+  }
+ ]
+}

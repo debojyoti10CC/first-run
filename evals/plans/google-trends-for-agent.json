@@ -1,0 +1,16 @@
+{
+ "repo": "meka-im/google-trends-for-agent",
+ "guide": "README.md",
+ "sha": "6daed9a260f282baa765b8b5ee392672f2e8d4b7",
+ "stated_prereqs": [
+  "node",
+  "npm",
+  "npx"
+ ],
+ "steps": [
+  {
+   "run": "npx -y -p google-trends-for-agent gtfa snapshot Sora --geo US --json --pretty",
+   "source_line": 30
+  }
+ ]
+}

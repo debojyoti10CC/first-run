@@ -1,0 +1,45 @@
+{
+ "repo": "ksa402/brave-shields-full-engine",
+ "guide": "README.md",
+ "sha": "95fe460255571411c8616bf8fbbea637421bc152",
+ "stated_prereqs": [
+  "rust",
+  "rustup",
+  "cargo",
+  "node",
+  "npm"
+ ],
+ "steps": [
+  {
+   "run": "git clone https://github.com/ksa402/brave-shields-full-engine.git",
+   "implied": true
+  },
+  {
+   "run": "cd brave-shields-full-engine",
+   "implied": true
+  },
+  {
+   "run": "rustup target add wasm32-unknown-unknown",
+   "source_line": 263
+  },
+  {
+   "run": "cargo install wasm-bindgen-cli --version 0.2.130 --locked",
+   "source_line": 264,
+   "timeout": 900
+  },
+  {
+   "run": "npm ci",
+   "source_line": 265
+  },
+  {
+   "run": "npm run build",
+   "source_line": 266,
+   "timeout": 900
+  },
+  {
+   "run": "npm test",
+   "source_line": 267,
+   "timeout": 900
+  }
+ ]
+}

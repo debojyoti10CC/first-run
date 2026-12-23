@@ -1,0 +1,14 @@
+{
+ "repo": "PrefectHQ/fastmcp",
+ "guide": "README.md",
+ "sha": "70442dc2479a8005907614c565c34decdacf7330",
+ "stated_prereqs": [
+  "uv"
+ ],
+ "steps": [
+  {
+   "run": "uv add fastmcp",
+   "source_line": 102
+  }
+ ]
+}

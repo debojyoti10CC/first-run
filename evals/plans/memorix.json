@@ -1,0 +1,25 @@
+{
+ "repo": "AVIDS2/memorix",
+ "guide": "README.md",
+ "sha": "d91a60fe5db5242a6d1df021a81cceccff8ad90f",
+ "stated_prereqs": [
+  "node",
+  "npm",
+  "git"
+ ],
+ "steps": [
+  {
+   "run": "npm install -g memorix",
+   "source_line": 251,
+   "timeout": 900
+  },
+  {
+   "run": "memorix init --global",
+   "source_line": 252
+  },
+  {
+   "run": "memorix setup --agent claude --global",
+   "source_line": 253
+  }
+ ]
+}

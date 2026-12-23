@@ -1,0 +1,15 @@
+{
+ "repo": "webpack/webpack",
+ "guide": "README.md",
+ "sha": "a4027f66c9c4378c805361bd4ebd63fbaa93a295",
+ "stated_prereqs": [
+  "node",
+  "npm"
+ ],
+ "steps": [
+  {
+   "run": "npm install --save-dev webpack webpack-cli",
+   "source_line": 93
+  }
+ ]
+}

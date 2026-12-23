@@ -1,0 +1,33 @@
+{
+ "repo": "hpoenixf/fundlix",
+ "guide": "README.md",
+ "sha": "5b913a435a0d38db16de3e1298c6728aa451b5c2",
+ "stated_prereqs": [
+  "node",
+  "npm",
+  "git"
+ ],
+ "steps": [
+  {
+   "run": "git clone https://github.com/hpoenixf/fundlix.git",
+   "source_line": 45
+  },
+  {
+   "run": "cd fundlix",
+   "source_line": 46
+  },
+  {
+   "run": "npm ci --ignore-scripts --no-audit --no-fund",
+   "source_line": 47
+  },
+  {
+   "run": "npm run build",
+   "source_line": 48,
+   "timeout": 900
+  },
+  {
+   "run": "npm run agent -- --case document-compare",
+   "source_line": 49
+  }
+ ]
+}

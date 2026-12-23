@@ -1,0 +1,286 @@
+{
+ "about": {
+  "name": "spike-run-1-rescored",
+  "date": "2026-12-23T06:01:40+00:00",
+  "commit": "5317b2f2acd95f5e9813e06d126b7384cf0c0158",
+  "uncommitted_changes": true,
+  "python": "3.12.10",
+  "packages": {
+   "ai-evaluation": "1.0.2",
+   "fi-instrumentation-otel": "1.5.2",
+   "futureagi": "0.9.0"
+  },
+  "settings": {
+   "evidence": [
+    "spike/results/run-1"
+   ],
+   "reports": null,
+   "fi": true,
+   "limit": 60,
+   "machines": {
+    "as_of": "2026-12-23",
+    "source": "sandbox/Dockerfile.a, .b and .c, and the Ubuntu 24.04 and Debian 12 package pages for the Node versions. Read, not measured.",
+    "note": "Update this file when the images change. The answers in truth.json describe the guide and stay as they are.",
+    "node": "18",
+    "lacks": [
+     "python3.10",
+     "uv",
+     "rustup",
+     "systemd",
+     "user-writable global npm folder",
+     "pip outside a venv"
+    ]
+   }
+  },
+  "agent_models": []
+ },
+ "result": {
+  "by_group": {
+   "natural": {
+    "hand_plan": {
+     "counts": {
+      "cases": 18,
+      "missing": 18,
+      "scored": 0,
+      "answers_confirmed": 0,
+      "right_verdict": 0,
+      "docs_bugs": 0,
+      "missed_docs_bugs": 0,
+      "step_known": 0,
+      "right_step": 0,
+      "not_docs_bugs": 0,
+      "false_alarms": 0,
+      "said_unclear": 0
+     },
+     "rates": {
+      "accuracy": null,
+      "missed_docs_bugs": null,
+      "false_alarms": null,
+      "unclear": null,
+      "right_step": null
+     }
+    },
+    "baseline": {
+     "counts": {
+      "cases": 18,
+      "missing": 18,
+      "scored": 0,
+      "answers_confirmed": 0,
+      "right_verdict": 0,
+      "docs_bugs": 0,
+      "missed_docs_bugs": 0,
+      "step_known": 0,
+      "right_step": 0,
+      "not_docs_bugs": 0,
+      "false_alarms": 0,
+      "said_unclear": 0
+     },
+     "rates": {
+      "accuracy": null,
+      "missed_docs_bugs": null,
+      "false_alarms": null,
+      "unclear": null,
+      "right_step": null
+     }
+    },
+    "agent": {
+     "counts": {
+      "cases": 18,
+      "missing": 18,
+      "scored": 0,
+      "answers_confirmed": 0,
+      "right_verdict": 0,
+      "docs_bugs": 0,
+      "missed_docs_bugs": 0,
+      "step_known": 0,
+      "right_step": 0,
+      "not_docs_bugs": 0,
+      "false_alarms": 0,
+      "said_unclear": 0
+     },
+     "rates": {
+      "accuracy": null,
+      "missed_docs_bugs": null,
+      "false_alarms": null,
+      "unclear": null,
+      "right_step": null
+     }
+    }
+   },
+   "spike-natural": {
+    "hand_plan": {
+     "counts": {
+      "cases": 5,
+      "missing": 0,
+      "scored": 5,
+      "answers_confirmed": 5,
+      "right_verdict": 5,
+      "docs_bugs": 3,
+      "missed_docs_bugs": 0,
+      "step_known": 4,
+      "right_step": 4,
+      "not_docs_bugs": 2,
+      "false_alarms": 0,
+      "said_unclear": 0
+     },
+     "rates": {
+      "accuracy": 1.0,
+      "missed_docs_bugs": 0.0,
+      "false_alarms": 0.0,
+      "unclear": 0.0,
+      "right_step": 1.0
+     }
+    },
+    "baseline": {
+     "counts": {
+      "cases": 5,
+      "missing": 1,
+      "scored": 4,
+      "answers_confirmed": 4,
+      "right_verdict": 3,
+      "docs_bugs": 2,
+      "missed_docs_bugs": 0,
+      "step_known": 3,
+      "right_step": 3,
+      "not_docs_bugs": 2,
+      "false_alarms": 1,
+      "said_unclear": 0
+     },
+     "rates": {
+      "accuracy": 0.75,
+      "missed_docs_bugs": 0.0,
+      "false_alarms": 0.5,
+      "unclear": 0.0,
+      "right_step": 1.0
+     }
+    },
+    "agent": {
+     "counts": {
+      "cases": 5,
+      "missing": 5,
+      "scored": 0,
+      "answers_confirmed": 0,
+      "right_verdict": 0,
+      "docs_bugs": 0,
+      "missed_docs_bugs": 0,
+      "step_known": 0,
+      "right_step": 0,
+      "not_docs_bugs": 0,
+      "false_alarms": 0,
+      "said_unclear": 0
+     },
+     "rates": {
+      "accuracy": null,
+      "missed_docs_bugs": null,
+      "false_alarms": null,
+      "unclear": null,
+      "right_step": null
+     }
+    }
+   },
+   "spike-injected": {
+    "hand_plan": {
+     "counts": {
+      "cases": 7,
+      "missing": 0,
+      "scored": 7,
+      "answers_confirmed": 7,
+      "right_verdict": 7,
+      "docs_bugs": 2,
+      "missed_docs_bugs": 0,
+      "step_known": 6,
+      "right_step": 6,
+      "not_docs_bugs": 5,
+      "false_alarms": 0,
+      "said_unclear": 0
+     },
+     "rates": {
+      "accuracy": 1.0,
+      "missed_docs_bugs": 0.0,
+      "false_alarms": 0.0,
+      "unclear": 0.0,
+      "right_step": 1.0
+     }
+    },
+    "baseline": {
+     "counts": {
+      "cases": 7,
+      "missing": 1,
+      "scored": 6,
+      "answers_confirmed": 6,
+      "right_verdict": 2,
+      "docs_bugs": 2,
+      "missed_docs_bugs": 0,
+      "step_known": 5,
+      "right_step": 5,
+      "not_docs_bugs": 4,
+      "false_alarms": 4,
+      "said_unclear": 0
+     },
+     "rates": {
+      "accuracy": 0.333,
+      "missed_docs_bugs": 0.0,
+      "false_alarms": 1.0,
+      "unclear": 0.0,
+      "right_step": 1.0
+     }
+    },
+    "agent": {
+     "counts": {
+      "cases": 7,
+      "missing": 7,
+      "scored": 0,
+      "answers_confirmed": 0,
+      "right_verdict": 0,
+      "docs_bugs": 0,
+      "missed_docs_bugs": 0,
+      "step_known": 0,
+      "right_step": 0,
+      "not_docs_bugs": 0,
+      "false_alarms": 0,
+      "said_unclear": 0
+     },
+     "rates": {
+      "accuracy": null,
+      "missed_docs_bugs": null,
+      "false_alarms": null,
+      "unclear": null,
+      "right_step": null
+     }
+    }
+   }
+  },
+  "plans": {
+   "counts": {
+    "model_steps": 0,
+    "hand_steps": 0,
+    "matched": 0,
+    "in_order": 0,
+    "plans": 0,
+    "missed": 0,
+    "extra": 0,
+    "invented": 0,
+    "plans_without_guide_text": 0
+   },
+   "rates": {
+    "precision": null,
+    "recall": null,
+    "order": null
+   }
+  },
+  "claims": {
+   "counts": {
+    "reports": 0,
+    "claims": 0,
+    "quote_found": 0
+   },
+   "rates": {
+    "quote_found": null
+   },
+   "bad": []
+  },
+  "future_agi": {
+   "skipped": "FI_API_KEY and FI_SECRET_KEY are not set. No score was made."
+  }
+ }
+}

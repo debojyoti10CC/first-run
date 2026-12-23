@@ -1,0 +1,31 @@
+{
+ "repo": "ShengrenHOU/RL-ADN",
+ "guide": "README.md",
+ "sha": "77e35b68ef1f5c40e990dac9e901c02255767cc2",
+ "stated_prereqs": [],
+ "steps": [
+  {
+   "run": "git clone https://github.com/ShengrenHOU/RL-ADN.git",
+   "implied": true
+  },
+  {
+   "run": "cd RL-ADN",
+   "implied": true
+  },
+  {
+   "run": "py -3 -m pip install .",
+   "source_line": 14,
+   "timeout": 900
+  },
+  {
+   "run": "py -3 -m pip install -e .[dev]",
+   "source_line": 20,
+   "timeout": 900
+  },
+  {
+   "run": "py -3 -m pytest -q -m \"not powerflow\"",
+   "source_line": 26,
+   "timeout": 900
+  }
+ ]
+}

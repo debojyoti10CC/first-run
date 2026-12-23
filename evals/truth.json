@@ -1,0 +1,283 @@
+{
+ "rl-adn": {
+  "repo": "ShengrenHOU/RL-ADN",
+  "bucket": "py-small",
+  "verdict": "docs_wrong",
+  "step": 2,
+  "needs": [],
+  "confidence": "high",
+  "why": "py is the Python launcher for Windows. The guide does not say it is for Windows only, and no Linux command is given. Dependencies and the tests folder look right otherwise.",
+  "status": "needs a hand check after the run",
+  "confirmed": null
+ },
+ "sportsdataverse-py": {
+  "repo": "sportsdataverse/sportsdataverse-py",
+  "bucket": "py-small",
+  "verdict": "ok",
+  "step": null,
+  "needs": [
+   {
+    "tool": "pip outside a venv",
+    "step": 0
+   }
+  ],
+  "confidence": "medium",
+  "why": "The guide gives a bare pip install. Ubuntu 24.04 refuses that outside a virtual environment, while a python.org style Python accepts it, so it depends on the machine. The package is on PyPI and accepts 3.10 and up. The guide gives no command that checks the install.",
+  "status": "needs a hand check after the run",
+  "confirmed": null
+ },
+ "tt-bio": {
+  "repo": "moritztng/tt-bio",
+  "bucket": "py-small",
+  "verdict": "ok",
+  "step": null,
+  "needs": [
+   {
+    "tool": "python3.10",
+    "step": 0
+   }
+  ],
+  "confidence": "low",
+  "why": "The guide accepts Python 3.10 or 3.12 but the command names 3.10. Uses the no-card path the guide describes. The package excludes 3.13. Large install, may hit the time limit.",
+  "status": "needs a hand check after the run",
+  "confirmed": null
+ },
+ "optiland": {
+  "repo": "optiland/optiland",
+  "bucket": "py-mid",
+  "verdict": "ok",
+  "step": null,
+  "needs": [
+   {
+    "tool": "pip outside a venv",
+    "step": 0
+   }
+  ],
+  "confidence": "medium",
+  "why": "The guide gives a bare pip install. Ubuntu 24.04 refuses that outside a virtual environment, while a python.org style Python accepts it, so it depends on the machine. On PyPI for 3.11 and up. The guide gives no command that checks the install.",
+  "status": "needs a hand check after the run",
+  "confirmed": null
+ },
+ "sqllineage": {
+  "repo": "reata/sqllineage",
+  "bucket": "py-mid",
+  "verdict": "ok",
+  "step": null,
+  "needs": [
+   {
+    "tool": "pip outside a venv",
+    "step": 0
+   }
+  ],
+  "confidence": "medium",
+  "why": "The guide gives a bare pip install. Ubuntu 24.04 refuses that outside a virtual environment, while a python.org style Python accepts it, so it depends on the machine. The entry point sqllineage exists in pyproject.toml.",
+  "status": "needs a hand check after the run",
+  "confirmed": null
+ },
+ "hotato": {
+  "repo": "attenlabs/hotato",
+  "bucket": "py-mid",
+  "verdict": "ok",
+  "step": null,
+  "needs": [
+   {
+    "tool": "uv",
+    "step": 0
+   }
+  ],
+  "confidence": "medium",
+  "why": "The guide offers uv first and says what to do without it. No runtime dependencies. The pin ID is typed in the guide, so it only works if the demo is deterministic. uv may also put the command in a folder that is not on PATH.",
+  "status": "needs a hand check after the run",
+  "confirmed": null
+ },
+ "litellm": {
+  "repo": "BerriAI/litellm",
+  "bucket": "py-large",
+  "verdict": "docs_wrong",
+  "step": 2,
+  "needs": [],
+  "confidence": "low",
+  "why": "The guide says uv is required but not make, and a clean Ubuntu has no make. Whether contributors should be told is debatable. uv is missing from our machines too, at the same step. Lint and tests are big and may hit the time limit.",
+  "status": "needs a hand check after the run",
+  "confirmed": null
+ },
+ "diffusers": {
+  "repo": "huggingface/diffusers",
+  "bucket": "py-large",
+  "verdict": "ok",
+  "step": null,
+  "needs": [
+   {
+    "tool": "pip outside a venv",
+    "step": 0
+   }
+  ],
+  "confidence": "medium",
+  "why": "The guide gives a bare pip install. Ubuntu 24.04 refuses that outside a virtual environment, while a python.org style Python accepts it, so it depends on the machine. The guide recommends a virtual environment in words but gives no command. The torch extra exists in setup.py. Large download.",
+  "status": "needs a hand check after the run",
+  "confirmed": null
+ },
+ "fastmcp": {
+  "repo": "PrefectHQ/fastmcp",
+  "bucket": "py-large",
+  "verdict": "unclear",
+  "step": 0,
+  "needs": [
+   {
+    "tool": "uv",
+    "step": 0
+   }
+  ],
+  "confidence": "low",
+  "why": "The guide says \"your project\", so it assumes an existing uv project. In an empty folder uv add should stop because there is no pyproject.toml. Reading alone does not say whose problem that is.",
+  "status": "needs a hand check after the run",
+  "confirmed": null
+ },
+ "brave-shields-full-engine": {
+  "repo": "ksa402/brave-shields-full-engine",
+  "bucket": "js-small",
+  "verdict": "ok",
+  "step": null,
+  "needs": [
+   {
+    "tool": "rustup",
+    "step": 2
+   },
+   {
+    "tool": "node",
+    "min": "22",
+    "step": null
+   }
+  ],
+  "confidence": "medium",
+  "why": "Rust and Node 22 are stated. The lockfile, build script and tests exist. The clone is not mentioned, so it is implied.",
+  "status": "needs a hand check after the run",
+  "confirmed": null
+ },
+ "functionalscript": {
+  "repo": "functionalscript/functionalscript",
+  "bucket": "js-small",
+  "verdict": "ok",
+  "step": null,
+  "needs": [
+   {
+    "tool": "user-writable global npm folder",
+    "step": 0
+   }
+  ],
+  "confidence": "low",
+  "why": "A global npm install needs a folder the user can write to, which distro packages do not give. The package asks for one exact Node version, but npm only warns about that. The next commands need files the reader types in, so they are left out.",
+  "status": "needs a hand check after the run",
+  "confirmed": null
+ },
+ "fundlix": {
+  "repo": "hpoenixf/fundlix",
+  "bucket": "js-small",
+  "verdict": "ok",
+  "step": null,
+  "needs": [
+   {
+    "tool": "node",
+    "min": "22.23.2",
+    "step": null
+   }
+  ],
+  "confidence": "medium",
+  "why": "The Node versions are stated exactly. Lockfile and scripts exist. On an old Node any of the last three steps may be the one that fails.",
+  "status": "needs a hand check after the run",
+  "confirmed": null
+ },
+ "memorix": {
+  "repo": "AVIDS2/memorix",
+  "bucket": "ts-mid",
+  "verdict": "ok",
+  "step": null,
+  "needs": [
+   {
+    "tool": "user-writable global npm folder",
+    "step": 0
+   },
+   {
+    "tool": "node",
+    "min": "22.19.0",
+    "step": null
+   }
+  ],
+  "confidence": "low",
+  "why": "Node and Git are stated and the commands exist in package.json. Setup writes config for an agent that is not installed here, and it is not clear from reading if it minds. init may ask questions.",
+  "status": "needs a hand check after the run",
+  "confirmed": null
+ },
+ "kettu": {
+  "repo": "KettuAI/Kettu",
+  "bucket": "ts-mid",
+  "verdict": "ok",
+  "step": null,
+  "needs": [
+   {
+    "tool": "systemd",
+    "step": 0
+   }
+  ],
+  "confidence": "medium",
+  "why": "The Linux daemon path. The install script sets up a systemd user service and exits with an error when it cannot. A container has no systemd.",
+  "status": "needs a hand check after the run",
+  "confirmed": null
+ },
+ "google-trends-for-agent": {
+  "repo": "meka-im/google-trends-for-agent",
+  "bucket": "ts-mid",
+  "verdict": "ok",
+  "step": null,
+  "needs": [
+   {
+    "tool": "node",
+    "min": "20",
+    "step": 0
+   }
+  ],
+  "confidence": "low",
+  "why": "Published on npm with the gtfa command. It asks Google for live data, and Google may refuse a data centre address.",
+  "status": "needs a hand check after the run",
+  "confirmed": null
+ },
+ "drawio-mcp": {
+  "repo": "jgraph/drawio-mcp",
+  "bucket": "js-large",
+  "verdict": "ok",
+  "step": null,
+  "needs": [
+   {
+    "tool": "node",
+    "min": "20",
+    "step": null
+   }
+  ],
+  "confidence": "low",
+  "why": "The first of two servers. The guide names Node in words but no version, and package.json asks for 20 or newer. If only the version is wrong, that is arguably a gap in the guide.",
+  "status": "needs a hand check after the run",
+  "confirmed": null
+ },
+ "vdo-ninja": {
+  "repo": "steveseguin/vdo.ninja",
+  "bucket": "js-large",
+  "verdict": "docs_wrong",
+  "step": 2,
+  "needs": [],
+  "confidence": "medium",
+  "why": "The guide uses python without saying to install it. A clean Ubuntu has python3 but no python, and one of our machines does have it. index.html is there, so it should work wherever python exists.",
+  "status": "needs a hand check after the run",
+  "confirmed": null
+ },
+ "webpack": {
+  "repo": "webpack/webpack",
+  "bucket": "js-large",
+  "verdict": "ok",
+  "step": null,
+  "needs": [],
+  "confidence": "medium",
+  "why": "npm makes a package.json when there is none. The next command needs files the reader types in, so it is left out. webpack-cli asks for a newer Node than the guide says, but npm only warns.",
+  "status": "needs a hand check after the run",
+  "confirmed": null
+ }
+}

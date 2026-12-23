@@ -1,5 +1,13 @@
 """SYNTHETIC evidence, made by hand for these tests. Not results from real repos."""
+import json
+from pathlib import Path
+
+import pytest
+
 from first_run.classify import classify
+
+ROOT = Path(__file__).parents[1]
+TRUTH = json.loads((ROOT / "spike/truth.json").read_text(encoding="utf-8"))
 
 UP = [{"url": u, "http": 200, "curl_exit": 0} for u in "abcd"]
 DOWN = [{"url": u, "http": 0, "curl_exit": 6} for u in "abcd"]
@@ -17,11 +25,13 @@ def good():
 
 
 def verdict(*attempts, prereqs=()):
+    """Machine a twice, then b, then the bare c, like the real runner."""
+    attempts = [dict(a, machine=m) for a, m in zip(attempts, "aabc")]
     return classify(list(attempts), list(prereqs))["verdict"]
 
 
 def tgt(http, exit_, n=2):
-    return [[{"url": "https://x.example/", "http": http, "curl_exit": exit_}]] * n
+    return [[{"url": "https://x.example", "http": http, "curl_exit": exit_}]] * n
 
 
 MISSING = "ERROR: Could not open requirements file: [Errno 2] No such file or directory"
@@ -103,3 +113,71 @@ def test_too_few_attempts_never_blames_docs():
 
 def test_different_failures_are_unclear():
     assert verdict(fail(MISSING), fail("boom"), fail(MISSING)) == "unclear"
+
+
+NO_MAKE = "bash: line 1: make: command not found"
+
+
+def test_tool_missing_on_two_kinds_of_machine_is_docs():
+    f = fail(NO_MAKE, 127)
+    assert verdict(f, f, good(), f) == "docs_wrong"
+
+
+def test_tool_missing_on_one_of_two_kinds_is_unclear():
+    f = fail(NO_MAKE, 127)
+    assert verdict(f, f, good()) == "unclear"
+
+
+@pytest.mark.parametrize("stated, not_installed, want", [([], [], "docs_wrong"), (["make"], [], "ok"), ([], ["make"], "ok")])
+def test_tool_missing_only_on_the_bare_machine(stated, not_installed, want):
+    f = dict(fail(NO_MAKE, 127), prereqs_not_installed=not_installed)
+    assert verdict(good(), good(), good(), f, prereqs=stated) == want
+
+
+def test_other_trouble_on_the_bare_machine_is_not_blamed_on_docs():
+    assert verdict(good(), good(), good(), fail(MISSING)) == "unclear"
+
+
+@pytest.mark.parametrize("source, want", [("guide", "docs_wrong"), ("output", "network")])
+def test_only_an_address_from_the_guide_can_be_dead(source, want):
+    t = [[{"url": "https://x.example/", "http": 0, "curl_exit": 6, "source": source}]] * 2
+    f = fail("Could not resolve host: x.example", 6, "make", targets=t)
+    assert verdict(f, f, f) == want
+
+
+def test_a_404_that_only_the_output_mentions_is_not_blamed_on_docs():
+    t = [[{"url": "https://x.example/", "http": 404, "curl_exit": 0, "source": "output"}]] * 2
+    f = fail("boom", targets=t)
+    assert verdict(f, f, f) == "unclear"
+
+
+def test_two_runs_on_one_kind_of_machine_never_blame_docs():
+    f = fail(MISSING)
+    assert classify([f, f, f], [])["verdict"] == "unclear"
+
+
+def test_a_local_service_that_is_not_running_is_not_the_network():
+    f = fail("connection to server at localhost (127.0.0.1), port 5432 failed: Connection refused")
+    assert verdict(f, f, f) == "unclear"
+
+
+def test_limits_we_set_are_never_the_guide():
+    f = fail(MISSING)
+    f["steps"][0]["notes"] = ["disk_limit"]
+    assert verdict(f, f, f) == "sandbox_difference"
+
+
+@pytest.mark.parametrize("case", sorted(TRUTH))
+def test_real_evidence_from_run_1(case):
+    """REAL evidence, recorded on GitHub, against answers fixed before the run."""
+    ev = json.loads((ROOT / f"spike/results/run-1/{case}.json").read_text(encoding="utf-8"))
+    got, want = classify(ev["attempts"], ev["stated_prereqs"]), TRUTH[case]
+    assert got["verdict"] == want["verdict"]
+    assert want["step"] is None or got["step"] == want["step"]
+
+
+def test_package_manager_missing_on_the_bare_machine_is_not_a_docs_mistake():
+    passed = [dict(good(), machine=m) for m in "aab"]
+    for tool, want in (("npm", "ok"), ("pip", "ok"), ("python", "docs_wrong")):
+        bare = fail(f"bash: line 1: {tool}: command not found", 127, machine="c")
+        assert verdict(*passed, bare) == want

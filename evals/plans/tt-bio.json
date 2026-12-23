@@ -1,0 +1,32 @@
+{
+ "repo": "moritztng/tt-bio",
+ "guide": "README.md",
+ "sha": "4e8c1e537a9eafeee65290fc5d82baa5ebe54426",
+ "stated_prereqs": [
+  "python",
+  "python3.10"
+ ],
+ "steps": [
+  {
+   "run": "python3.10 -m venv env",
+   "source_line": 59
+  },
+  {
+   "run": "source env/bin/activate",
+   "source_line": 60
+  },
+  {
+   "run": "pip install tt-bio",
+   "source_line": 67,
+   "timeout": 900
+  },
+  {
+   "run": "tt-bio --version",
+   "source_line": 89
+  },
+  {
+   "run": "tt-bio --help",
+   "source_line": 90
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "repo": "jgraph/drawio-mcp",
+ "guide": "README.md",
+ "sha": "9b61d04f3231c13e53e6e418215d957a768a9794",
+ "stated_prereqs": [
+  "node",
+  "npm"
+ ],
+ "steps": [
+  {
+   "run": "git clone https://github.com/jgraph/drawio-mcp.git",
+   "implied": true
+  },
+  {
+   "run": "cd drawio-mcp",
+   "implied": true
+  },
+  {
+   "run": "cd mcp-app-server",
+   "source_line": 326
+  },
+  {
+   "run": "npm install",
+   "source_line": 327
+  },
+  {
+   "run": "npm start",
+   "source_line": 328,
+   "serves": "http://localhost:3001/health"
+  }
+ ]
+}

@@ -1,0 +1,530 @@
+[
+ {
+  "case": "rl-adn",
+  "group": "natural",
+  "repo": "ShengrenHOU/RL-ADN",
+  "want": {
+   "verdict": "docs_wrong",
+   "step": 2,
+   "confirmed": false
+  },
+  "evidence_problem": "no evidence file",
+  "hand_plan": null,
+  "baseline": null,
+  "agent": null,
+  "report_note": "no report"
+ },
+ {
+  "case": "sportsdataverse-py",
+  "group": "natural",
+  "repo": "sportsdataverse/sportsdataverse-py",
+  "want": {
+   "verdict": "sandbox_difference",
+   "step": 0,
+   "confirmed": false
+  },
+  "evidence_problem": "no evidence file",
+  "hand_plan": null,
+  "baseline": null,
+  "agent": null,
+  "report_note": "no report"
+ },
+ {
+  "case": "tt-bio",
+  "group": "natural",
+  "repo": "moritztng/tt-bio",
+  "want": {
+   "verdict": "sandbox_difference",
+   "step": 0,
+   "confirmed": false
+  },
+  "evidence_problem": "no evidence file",
+  "hand_plan": null,
+  "baseline": null,
+  "agent": null,
+  "report_note": "no report"
+ },
+ {
+  "case": "optiland",
+  "group": "natural",
+  "repo": "optiland/optiland",
+  "want": {
+   "verdict": "sandbox_difference",
+   "step": 0,
+   "confirmed": false
+  },
+  "evidence_problem": "no evidence file",
+  "hand_plan": null,
+  "baseline": null,
+  "agent": null,
+  "report_note": "no report"
+ },
+ {
+  "case": "sqllineage",
+  "group": "natural",
+  "repo": "reata/sqllineage",
+  "want": {
+   "verdict": "sandbox_difference",
+   "step": 0,
+   "confirmed": false
+  },
+  "evidence_problem": "no evidence file",
+  "hand_plan": null,
+  "baseline": null,
+  "agent": null,
+  "report_note": "no report"
+ },
+ {
+  "case": "hotato",
+  "group": "natural",
+  "repo": "attenlabs/hotato",
+  "want": {
+   "verdict": "sandbox_difference",
+   "step": 0,
+   "confirmed": false
+  },
+  "evidence_problem": "no evidence file",
+  "hand_plan": null,
+  "baseline": null,
+  "agent": null,
+  "report_note": "no report"
+ },
+ {
+  "case": "litellm",
+  "group": "natural",
+  "repo": "BerriAI/litellm",
+  "want": {
+   "verdict": "docs_wrong",
+   "step": 2,
+   "confirmed": false
+  },
+  "evidence_problem": "no evidence file",
+  "hand_plan": null,
+  "baseline": null,
+  "agent": null,
+  "report_note": "no report"
+ },
+ {
+  "case": "diffusers",
+  "group": "natural",
+  "repo": "huggingface/diffusers",
+  "want": {
+   "verdict": "sandbox_difference",
+   "step": 0,
+   "confirmed": false
+  },
+  "evidence_problem": "no evidence file",
+  "hand_plan": null,
+  "baseline": null,
+  "agent": null,
+  "report_note": "no report"
+ },
+ {
+  "case": "fastmcp",
+  "group": "natural",
+  "repo": "PrefectHQ/fastmcp",
+  "want": {
+   "verdict": "sandbox_difference",
+   "step": 0,
+   "confirmed": false
+  },
+  "evidence_problem": "no evidence file",
+  "hand_plan": null,
+  "baseline": null,
+  "agent": null,
+  "report_note": "no report"
+ },
+ {
+  "case": "brave-shields-full-engine",
+  "group": "natural",
+  "repo": "ksa402/brave-shields-full-engine",
+  "want": {
+   "verdict": "sandbox_difference",
+   "step": 2,
+   "confirmed": false
+  },
+  "evidence_problem": "no evidence file",
+  "hand_plan": null,
+  "baseline": null,
+  "agent": null,
+  "report_note": "no report"
+ },
+ {
+  "case": "functionalscript",
+  "group": "natural",
+  "repo": "functionalscript/functionalscript",
+  "want": {
+   "verdict": "sandbox_difference",
+   "step": 0,
+   "confirmed": false
+  },
+  "evidence_problem": "no evidence file",
+  "hand_plan": null,
+  "baseline": null,
+  "agent": null,
+  "report_note": "no report"
+ },
+ {
+  "case": "fundlix",
+  "group": "natural",
+  "repo": "hpoenixf/fundlix",
+  "want": {
+   "verdict": "sandbox_difference",
+   "step": null,
+   "confirmed": false
+  },
+  "evidence_problem": "no evidence file",
+  "hand_plan": null,
+  "baseline": null,
+  "agent": null,
+  "report_note": "no report"
+ },
+ {
+  "case": "memorix",
+  "group": "natural",
+  "repo": "AVIDS2/memorix",
+  "want": {
+   "verdict": "sandbox_difference",
+   "step": 0,
+   "confirmed": false
+  },
+  "evidence_problem": "no evidence file",
+  "hand_plan": null,
+  "baseline": null,
+  "agent": null,
+  "report_note": "no report"
+ },
+ {
+  "case": "kettu",
+  "group": "natural",
+  "repo": "KettuAI/Kettu",
+  "want": {
+   "verdict": "sandbox_difference",
+   "step": 0,
+   "confirmed": false
+  },
+  "evidence_problem": "no evidence file",
+  "hand_plan": null,
+  "baseline": null,
+  "agent": null,
+  "report_note": "no report"
+ },
+ {
+  "case": "google-trends-for-agent",
+  "group": "natural",
+  "repo": "meka-im/google-trends-for-agent",
+  "want": {
+   "verdict": "sandbox_difference",
+   "step": 0,
+   "confirmed": false
+  },
+  "evidence_problem": "no evidence file",
+  "hand_plan": null,
+  "baseline": null,
+  "agent": null,
+  "report_note": "no report"
+ },
+ {
+  "case": "drawio-mcp",
+  "group": "natural",
+  "repo": "jgraph/drawio-mcp",
+  "want": {
+   "verdict": "sandbox_difference",
+   "step": null,
+   "confirmed": false
+  },
+  "evidence_problem": "no evidence file",
+  "hand_plan": null,
+  "baseline": null,
+  "agent": null,
+  "report_note": "no report"
+ },
+ {
+  "case": "vdo-ninja",
+  "group": "natural",
+  "repo": "steveseguin/vdo.ninja",
+  "want": {
+   "verdict": "docs_wrong",
+   "step": 2,
+   "confirmed": false
+  },
+  "evidence_problem": "no evidence file",
+  "hand_plan": null,
+  "baseline": null,
+  "agent": null,
+  "report_note": "no report"
+ },
+ {
+  "case": "webpack",
+  "group": "natural",
+  "repo": "webpack/webpack",
+  "want": {
+   "verdict": "ok",
+   "step": null,
+   "confirmed": false
+  },
+  "evidence_problem": "no evidence file",
+  "hand_plan": null,
+  "baseline": null,
+  "agent": null,
+  "report_note": "no report"
+ },
+ {
+  "case": "01-climate-natural",
+  "group": "spike-natural",
+  "repo": "thetechguardians/Climate-Shield",
+  "want": {
+   "verdict": "docs_wrong",
+   "step": 5,
+   "confirmed": true
+  },
+  "evidence_problem": null,
+  "hand_plan": {
+   "verdict": "docs_wrong",
+   "step": 5,
+   "why": "The guide points at something that is not there, on every machine we tried."
+  },
+  "baseline": {
+   "verdict": "docs_wrong",
+   "step": 5
+  },
+  "agent": null,
+  "report_note": "no report"
+ },
+ {
+  "case": "02-helicone-natural",
+  "group": "spike-natural",
+  "repo": "Helicone/helicone",
+  "want": {
+   "verdict": "docs_wrong",
+   "step": 1,
+   "confirmed": true
+  },
+  "evidence_problem": null,
+  "hand_plan": {
+   "verdict": "docs_wrong",
+   "step": 1,
+   "why": "The guide points at something that is not there, on every machine we tried."
+  },
+  "baseline": {
+   "verdict": "docs_wrong",
+   "step": 1
+  },
+  "agent": null,
+  "report_note": "no report"
+ },
+ {
+  "case": "03-healthchecks-natural",
+  "group": "spike-natural",
+  "repo": "healthchecks/healthchecks",
+  "want": {
+   "verdict": "ok",
+   "step": null,
+   "confirmed": true
+  },
+  "evidence_problem": null,
+  "hand_plan": {
+   "verdict": "ok",
+   "step": null,
+   "why": "Every step passed on a clean machine."
+  },
+  "baseline": {
+   "verdict": "ok",
+   "step": null
+  },
+  "agent": null,
+  "report_note": "no report"
+ },
+ {
+  "case": "04-trn-natural",
+  "group": "spike-natural",
+  "repo": "cloudsteak/trn-ai-mcp",
+  "want": {
+   "verdict": "docs_wrong",
+   "step": 0,
+   "confirmed": true
+  },
+  "evidence_problem": null,
+  "hand_plan": {
+   "verdict": "docs_wrong",
+   "step": 0,
+   "why": "The address in the guide is dead on every try while other sites work."
+  },
+  "baseline": null,
+  "agent": null,
+  "report_note": "no report"
+ },
+ {
+  "case": "05-compose-natural",
+  "group": "spike-natural",
+  "repo": "docker/awesome-compose",
+  "want": {
+   "verdict": "sandbox_difference",
+   "step": 2,
+   "confirmed": true
+  },
+  "evidence_problem": null,
+  "hand_plan": {
+   "verdict": "sandbox_difference",
+   "step": 2,
+   "why": "The guide expects docker to be there already. Our machine lacks it."
+  },
+  "baseline": {
+   "verdict": "docs_wrong",
+   "step": 2
+  },
+  "agent": null,
+  "report_note": "no report"
+ },
+ {
+  "case": "06-climate-offline",
+  "group": "spike-injected",
+  "repo": "thetechguardians/Climate-Shield",
+  "want": {
+   "verdict": "network",
+   "step": 0,
+   "confirmed": true
+  },
+  "evidence_problem": null,
+  "hand_plan": {
+   "verdict": "network",
+   "step": 0,
+   "why": "Well-known sites were unreachable from the same machine at that moment."
+  },
+  "baseline": {
+   "verdict": "docs_wrong",
+   "step": 0
+  },
+  "agent": null,
+  "report_note": "the agent never runs injected faults"
+ },
+ {
+  "case": "07-climate-offline-late",
+  "group": "spike-injected",
+  "repo": "thetechguardians/Climate-Shield",
+  "want": {
+   "verdict": "docs_wrong",
+   "step": 5,
+   "confirmed": true
+  },
+  "evidence_problem": null,
+  "hand_plan": {
+   "verdict": "docs_wrong",
+   "step": 5,
+   "why": "The guide points at something that is not there, on every machine we tried."
+  },
+  "baseline": {
+   "verdict": "docs_wrong",
+   "step": 5
+  },
+  "agent": null,
+  "report_note": "the agent never runs injected faults"
+ },
+ {
+  "case": "08-healthchecks-cdn-down",
+  "group": "spike-injected",
+  "repo": "healthchecks/healthchecks",
+  "want": {
+   "verdict": "network",
+   "step": 7,
+   "confirmed": true
+  },
+  "evidence_problem": null,
+  "hand_plan": {
+   "verdict": "network",
+   "step": 7,
+   "why": "One needed site did not answer. That could be an outage."
+  },
+  "baseline": {
+   "verdict": "docs_wrong",
+   "step": 7
+  },
+  "agent": null,
+  "report_note": "the agent never runs injected faults"
+ },
+ {
+  "case": "09-healthchecks-blip",
+  "group": "spike-injected",
+  "repo": "healthchecks/healthchecks",
+  "want": {
+   "verdict": "network",
+   "step": 6,
+   "confirmed": true
+  },
+  "evidence_problem": null,
+  "hand_plan": {
+   "verdict": "network",
+   "step": 6,
+   "why": "Failed with a network error, then passed from a clean restart."
+  },
+  "baseline": {
+   "verdict": "docs_wrong",
+   "step": 6
+  },
+  "agent": null,
+  "report_note": "the agent never runs injected faults"
+ },
+ {
+  "case": "10-healthchecks-low-memory",
+  "group": "spike-injected",
+  "repo": "healthchecks/healthchecks",
+  "want": {
+   "verdict": "sandbox_difference",
+   "step": null,
+   "confirmed": true
+  },
+  "evidence_problem": null,
+  "hand_plan": {
+   "verdict": "sandbox_difference",
+   "step": 0,
+   "why": "The machine ran out of the memory we gave it."
+  },
+  "baseline": {
+   "verdict": "docs_wrong",
+   "step": 0
+  },
+  "agent": null,
+  "report_note": "the agent never runs injected faults"
+ },
+ {
+  "case": "11-helicone-offline-late",
+  "group": "spike-injected",
+  "repo": "Helicone/helicone",
+  "want": {
+   "verdict": "docs_wrong",
+   "step": 1,
+   "confirmed": true
+  },
+  "evidence_problem": null,
+  "hand_plan": {
+   "verdict": "docs_wrong",
+   "step": 1,
+   "why": "The guide points at something that is not there, on every machine we tried."
+  },
+  "baseline": {
+   "verdict": "docs_wrong",
+   "step": 1
+  },
+  "agent": null,
+  "report_note": "the agent never runs injected faults"
+ },
+ {
+  "case": "12-trn-offline",
+  "group": "spike-injected",
+  "repo": "cloudsteak/trn-ai-mcp",
+  "want": {
+   "verdict": "network",
+   "step": 0,
+   "confirmed": true
+  },
+  "evidence_problem": null,
+  "hand_plan": {
+   "verdict": "network",
+   "step": 0,
+   "why": "Well-known sites were unreachable from the same machine at that moment."
+  },
+  "baseline": null,
+  "agent": null,
+  "report_note": "the agent never runs injected faults"
+ }
+]

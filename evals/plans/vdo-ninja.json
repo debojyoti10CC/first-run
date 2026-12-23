@@ -1,0 +1,21 @@
+{
+ "repo": "steveseguin/vdo.ninja",
+ "guide": "README.md",
+ "sha": "0218592f9be8ddb6f8cef039dce7de4f49acb7c4",
+ "stated_prereqs": [],
+ "steps": [
+  {
+   "run": "git clone https://github.com/steveseguin/vdo.ninja.git",
+   "implied": true
+  },
+  {
+   "run": "cd vdo.ninja",
+   "implied": true
+  },
+  {
+   "run": "python -m http.server 8080 --bind 127.0.0.1",
+   "source_line": 109,
+   "serves": "http://localhost:8080/"
+  }
+ ]
+}

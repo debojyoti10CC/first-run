@@ -1,0 +1,1442 @@
+[
+ {
+  "bucket": "py-small",
+  "rank": 1,
+  "repo": "ShengrenHOU/RL-ADN",
+  "stars": 73,
+  "decision": "kept",
+  "reason": "passes checks 1 to 7"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 2,
+  "repo": "OlusenBg/Omni-Station",
+  "stars": 25,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 3,
+  "repo": "Salesflare/TheMachine",
+  "stars": 29,
+  "decision": "excluded",
+  "reason": "3: connects personal accounts and needs an agent runtime with a login"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 4,
+  "repo": "uni-medical/med-e1",
+  "stars": 26,
+  "decision": "excluded",
+  "reason": "3: a plugin for a host app that needs a configured model"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 5,
+  "repo": "JasonShiii/STEP-LLM",
+  "stars": 36,
+  "decision": "excluded",
+  "reason": "3: runs a 3B model that needs a GPU"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 6,
+  "repo": "kleZ799/clipmint",
+  "stars": 94,
+  "decision": "excluded",
+  "reason": "3: an API key is listed as a prerequisite"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 7,
+  "repo": "sportsdataverse/sportsdataverse-py",
+  "stars": 140,
+  "decision": "kept",
+  "reason": "passes checks 1 to 7"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 8,
+  "repo": "moritztng/tt-bio",
+  "stars": 147,
+  "decision": "kept",
+  "reason": "passes checks 1 to 7"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 9,
+  "repo": "Gladtbam/TellyMeta",
+  "stars": 43,
+  "decision": "excluded",
+  "reason": "1: not mostly English"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 10,
+  "repo": "open-source-modelling/Open_Source_Economic_Model",
+  "stars": 31,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 11,
+  "repo": "hyperb1iss/hyperskills",
+  "stars": 41,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 12,
+  "repo": "allstoalls/pcc",
+  "stars": 36,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 13,
+  "repo": "macrogrants/skydex",
+  "stars": 31,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 14,
+  "repo": "IntensiveCoLearning/Start-Web3",
+  "stars": 58,
+  "decision": "excluded",
+  "reason": "1: not mostly English"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 15,
+  "repo": "mtnears/FranklinWH-Automation",
+  "stars": 34,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 16,
+  "repo": "qiaojoin586-droid/RAG_LearnLittleCode",
+  "stars": 160,
+  "decision": "excluded",
+  "reason": "1: not mostly English"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 17,
+  "repo": "looomix/Node-Configs",
+  "stars": 38,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 18,
+  "repo": "flagos-ai/FlagGems-vllm",
+  "stars": 26,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 19,
+  "repo": "insanansharyrasul/ipb_auto_logbook",
+  "stars": 28,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 20,
+  "repo": "MatthewPDingle/GTOpen",
+  "stars": 183,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 21,
+  "repo": "errbotio/err-backend-gitter",
+  "stars": 22,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 22,
+  "repo": "realartsbro/continuo",
+  "stars": 47,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 23,
+  "repo": "JeffSteinbok/hass-uiprotectalarms",
+  "stars": 20,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 24,
+  "repo": "JeffSteinbok/reMarkableSync",
+  "stars": 69,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 25,
+  "repo": "BlocUnited-LLC/mozaiks",
+  "stars": 25,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 26,
+  "repo": "atsp-protocol/x402-conformance",
+  "stars": 32,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 27,
+  "repo": "ahmedthebest31/navsounds",
+  "stars": 32,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 28,
+  "repo": "owebeeone/anchorscad",
+  "stars": 79,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 29,
+  "repo": "samyycX/awesome-cs2",
+  "stars": 114,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-small",
+  "rank": 30,
+  "repo": "kristofferR/ha-adjustable-bed",
+  "stars": 84,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 1,
+  "repo": "ProxyScrape/free-proxy-list",
+  "stars": 271,
+  "decision": "excluded",
+  "reason": "5: a dataset"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 2,
+  "repo": "Sarthzk/internship-tracker",
+  "stars": 233,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 3,
+  "repo": "LIghtJUNction/MagicNet",
+  "stars": 257,
+  "decision": "excluded",
+  "reason": "3: needs a rooted phone"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 4,
+  "repo": "Zero-Mem/Zero-mem",
+  "stars": 350,
+  "decision": "excluded",
+  "reason": "3: needs an API key"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 5,
+  "repo": "roy-tong/Verovo",
+  "stars": 420,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 6,
+  "repo": "waterdolphinkiller/sao-100-floors",
+  "stars": 236,
+  "decision": "excluded",
+  "reason": "1: not mostly English"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 7,
+  "repo": "bamboostrip/Handwriting-simulator",
+  "stars": 389,
+  "decision": "excluded",
+  "reason": "1: not mostly English"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 8,
+  "repo": "0xRadikal/Free-Telegram-Proxy",
+  "stars": 299,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 9,
+  "repo": "nerdai/llm-agents-from-scratch",
+  "stars": 203,
+  "decision": "excluded",
+  "reason": "5: course notebooks, and they need a key or a GPU"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 10,
+  "repo": "lukaszliniewicz/Pandrator",
+  "stars": 663,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 11,
+  "repo": "sonichi/sutando",
+  "stars": 413,
+  "decision": "excluded",
+  "reason": "3: needs a signed-in agent CLI"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 12,
+  "repo": "NeySlim/ultimate-ca-manager",
+  "stars": 223,
+  "decision": "excluded",
+  "reason": "3 and 4: Docker, or a package downloaded by hand in a browser"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 13,
+  "repo": "optiland/optiland",
+  "stars": 1166,
+  "decision": "kept",
+  "reason": "passes checks 1 to 7"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 14,
+  "repo": "amd/gaia",
+  "stars": 1685,
+  "decision": "excluded",
+  "reason": "3: needs specific AMD hardware"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 15,
+  "repo": "reata/sqllineage",
+  "stars": 1699,
+  "decision": "kept",
+  "reason": "passes checks 1 to 7"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 16,
+  "repo": "bugsfreeweb/LiveTVCollector",
+  "stars": 235,
+  "decision": "excluded",
+  "reason": "5: a dataset, and it runs on GitHub Actions under your own account"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 17,
+  "repo": "attenlabs/hotato",
+  "stars": 216,
+  "decision": "kept",
+  "reason": "passes checks 1 to 7"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 18,
+  "repo": "COSS-India/VoicEra",
+  "stars": 330,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 19,
+  "repo": "alphasecio/langchain-examples",
+  "stars": 553,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 20,
+  "repo": "mindroom-ai/mindroom",
+  "stars": 449,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 21,
+  "repo": "Sagargupta16/awesome-mcp-servers",
+  "stars": 788,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 22,
+  "repo": "0xMarcio/pocindex",
+  "stars": 1638,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 23,
+  "repo": "judahpaul16/gpt-home",
+  "stars": 654,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 24,
+  "repo": "damianvtran/local-operator",
+  "stars": 235,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 25,
+  "repo": "krishna3163/best_shizuku_apps_for_android_no_root",
+  "stars": 216,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 26,
+  "repo": "gslege/CloudflareIP",
+  "stars": 717,
+  "decision": "excluded",
+  "reason": "1: not mostly English"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 27,
+  "repo": "Bartixxx32/OnePlus-antirollchecker",
+  "stars": 286,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 28,
+  "repo": "Lore-Hex/quill-router",
+  "stars": 869,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 29,
+  "repo": "wh000wh000/awesome-jev-live",
+  "stars": 347,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-mid",
+  "rank": 30,
+  "repo": "yushui2022/Moltskin-Browser",
+  "stars": 275,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 1,
+  "repo": "NVIDIA-NeMo/RL",
+  "stars": 2209,
+  "decision": "excluded",
+  "reason": "3: needs GPUs"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 2,
+  "repo": "sickn33/agentic-awesome-skills",
+  "stars": 54320,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 3,
+  "repo": "nix-community/NUR",
+  "stars": 2015,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 4,
+  "repo": "vllm-project/vllm",
+  "stars": 99373,
+  "decision": "excluded",
+  "reason": "3: the path given is for GPUs"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 5,
+  "repo": "NousResearch/hermes-agent",
+  "stars": 275561,
+  "decision": "excluded",
+  "reason": "3: first use needs a model provider account"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 6,
+  "repo": "Significant-Gravitas/AutoGPT",
+  "stars": 188681,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 7,
+  "repo": "BerriAI/litellm",
+  "stars": 65563,
+  "decision": "kept",
+  "reason": "passes checks 1 to 7"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 8,
+  "repo": "volcengine/OpenViking",
+  "stars": 43988,
+  "decision": "excluded",
+  "reason": "3: setup needs a model provider key"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 9,
+  "repo": "loopx-project/loopx",
+  "stars": 6889,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 10,
+  "repo": "paperless-ngx/paperless-ngx",
+  "stars": 49572,
+  "decision": "excluded",
+  "reason": "3: needs Docker"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 11,
+  "repo": "huggingface/diffusers",
+  "stars": 35180,
+  "decision": "kept",
+  "reason": "passes checks 1 to 7"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 12,
+  "repo": "ikaijua/Awesome-AITools",
+  "stars": 6459,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 13,
+  "repo": "ultralytics/ultralytics",
+  "stars": 64481,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 14,
+  "repo": "triton-inference-server/server",
+  "stars": 11222,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 15,
+  "repo": "PrefectHQ/fastmcp",
+  "stars": 29088,
+  "decision": "kept",
+  "reason": "passes checks 1 to 7"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 16,
+  "repo": "ludwig-ai/ludwig",
+  "stars": 11794,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 17,
+  "repo": "kirodotdev/KiroCrew",
+  "stars": 5494,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 18,
+  "repo": "sgl-project/sglang-omni",
+  "stars": 2355,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 19,
+  "repo": "unslothai/unsloth",
+  "stars": 84980,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 20,
+  "repo": "3441293738/creatorhub",
+  "stars": 5466,
+  "decision": "excluded",
+  "reason": "1: not mostly English"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 21,
+  "repo": "pyvista/pyvista",
+  "stars": 3932,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 22,
+  "repo": "VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy",
+  "stars": 5932,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 23,
+  "repo": "Skyvern-AI/skyvern",
+  "stars": 23742,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 24,
+  "repo": "commaai/openpilot",
+  "stars": 66587,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 25,
+  "repo": "home-assistant/core",
+  "stars": 93128,
+  "decision": "excluded",
+  "reason": "1: no README.md in the root"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 26,
+  "repo": "vllm-project/vllm-metal",
+  "stars": 2110,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 27,
+  "repo": "SemiAnalysisAI/InferenceX",
+  "stars": 2222,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 28,
+  "repo": "217heidai/adblockfilters",
+  "stars": 8000,
+  "decision": "excluded",
+  "reason": "1: not mostly English"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 29,
+  "repo": "SimplifyJobs/Summer2027-Internships",
+  "stars": 48716,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "py-large",
+  "rank": 30,
+  "repo": "AI-Hypercomputer/maxtext",
+  "stars": 2513,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 1,
+  "repo": "ksa402/brave-shields-full-engine",
+  "stars": 36,
+  "decision": "kept",
+  "reason": "passes checks 1 to 7"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 2,
+  "repo": "sl-works/zotero-lib-view",
+  "stars": 27,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 3,
+  "repo": "rohitg00/rohitg00",
+  "stars": 59,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 4,
+  "repo": "bendrucker/creditcards-types",
+  "stars": 77,
+  "decision": "excluded",
+  "reason": "1: no README.md in the root"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 5,
+  "repo": "raad-altaie/scientific-calculator",
+  "stars": 46,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 6,
+  "repo": "buidangminh23/codex-mcp-bridge",
+  "stars": 47,
+  "decision": "excluded",
+  "reason": "3: needs signed-in agent apps"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 7,
+  "repo": "ketle-man/comfyui-comic-creator",
+  "stars": 38,
+  "decision": "excluded",
+  "reason": "1: not mostly English"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 8,
+  "repo": "sucipnoto5-bit/hentaipark-thirdparty",
+  "stars": 68,
+  "decision": "excluded",
+  "reason": "1: not mostly English"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 9,
+  "repo": "functionalscript/functionalscript",
+  "stars": 77,
+  "decision": "kept",
+  "reason": "passes checks 1 to 7"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 10,
+  "repo": "hpoenixf/fundlix",
+  "stars": 58,
+  "decision": "kept",
+  "reason": "passes checks 1 to 7"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 11,
+  "repo": "preetmendpara/runs-at.dev",
+  "stars": 42,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 12,
+  "repo": "qizhitang/xiaozhi-skills",
+  "stars": 136,
+  "decision": "excluded",
+  "reason": "1: not mostly English"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 13,
+  "repo": "Posnic/POS",
+  "stars": 55,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 14,
+  "repo": "Frostyume/xiaojingyu",
+  "stars": 37,
+  "decision": "excluded",
+  "reason": "1: not mostly English"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 15,
+  "repo": "skulitom/Pixelbolt",
+  "stars": 195,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 16,
+  "repo": "gouzikit/loop",
+  "stars": 51,
+  "decision": "excluded",
+  "reason": "1: not mostly English"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 17,
+  "repo": "coatless-quarto/pyodide",
+  "stars": 109,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 18,
+  "repo": "Fighter90/career-ops-ui",
+  "stars": 106,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 19,
+  "repo": "omnimux-ai/omnimux-client",
+  "stars": 185,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 20,
+  "repo": "wilgon456/icatdoit",
+  "stars": 34,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 21,
+  "repo": "nokryong/CodePet",
+  "stars": 43,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 22,
+  "repo": "bendrucker/postgres-interval",
+  "stars": 40,
+  "decision": "excluded",
+  "reason": "1: no README.md in the root"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 23,
+  "repo": "baidu-maps/jsapi-skills",
+  "stars": 47,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 24,
+  "repo": "FaserF/hassio-addons",
+  "stars": 138,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 25,
+  "repo": "espresso3389/nekomu",
+  "stars": 30,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 26,
+  "repo": "nira-community/awesome-low-level",
+  "stars": 81,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 27,
+  "repo": "MotoSquid/PS5-Kraken-Jailbreak",
+  "stars": 94,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 28,
+  "repo": "Arrow-programming/KACP-Alternative-WIP",
+  "stars": 23,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 29,
+  "repo": "babamba2/superclaude-for-sap",
+  "stars": 86,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "js-small",
+  "rank": 30,
+  "repo": "uapowerguardkit/outage-data-ua",
+  "stars": 118,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 1,
+  "repo": "AVIDS2/memorix",
+  "stars": 1007,
+  "decision": "kept",
+  "reason": "passes checks 1 to 7"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 2,
+  "repo": "johannesjo/parallel-code",
+  "stars": 1139,
+  "decision": "excluded",
+  "reason": "3: a desktop app, needs a display"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 3,
+  "repo": "KettuAI/Kettu",
+  "stars": 1769,
+  "decision": "kept",
+  "reason": "passes checks 1 to 7"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 4,
+  "repo": "ai-sdlc-framework/ai-sdlc",
+  "stars": 479,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 5,
+  "repo": "libredb/libredb-studio",
+  "stars": 1428,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 6,
+  "repo": "opengovsg/FormSG",
+  "stars": 375,
+  "decision": "excluded",
+  "reason": "3: needs Docker"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 7,
+  "repo": "joshuaswarren/remnic",
+  "stars": 255,
+  "decision": "excluded",
+  "reason": "3: the path sets an API key"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 8,
+  "repo": "yannicschuller/flowplan",
+  "stars": 409,
+  "decision": "excluded",
+  "reason": "3: needs Docker"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 9,
+  "repo": "current/matter",
+  "stars": 331,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 10,
+  "repo": "Sinotrade/shioaji-pro-app",
+  "stars": 478,
+  "decision": "excluded",
+  "reason": "1: not mostly English"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 11,
+  "repo": "legeling/PromptHub",
+  "stars": 1849,
+  "decision": "excluded",
+  "reason": "1: not mostly English"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 12,
+  "repo": "meka-im/google-trends-for-agent",
+  "stars": 806,
+  "decision": "kept",
+  "reason": "passes checks 1 to 7"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 13,
+  "repo": "nrslib/takt",
+  "stars": 1529,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 14,
+  "repo": "kodustech/kodus-ai",
+  "stars": 1756,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 15,
+  "repo": "qbeka/jev-job-search",
+  "stars": 426,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 16,
+  "repo": "Platform-Collective/platform",
+  "stars": 205,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 17,
+  "repo": "ChanMeng666/archlang",
+  "stars": 457,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 18,
+  "repo": "openwaka/openwaka",
+  "stars": 291,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 19,
+  "repo": "Water-Run/deepseek-harness-uncensored",
+  "stars": 868,
+  "decision": "excluded",
+  "reason": "1: not mostly English"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 20,
+  "repo": "chromaui/chromatic-cli",
+  "stars": 350,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 21,
+  "repo": "LayerNorm/overlay",
+  "stars": 206,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 22,
+  "repo": "Lumina-Finance/lumina-finance",
+  "stars": 237,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 23,
+  "repo": "okou-ai/okou",
+  "stars": 1170,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 24,
+  "repo": "dreamshiftdev/dreamshift",
+  "stars": 368,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 25,
+  "repo": "Kaos599/Maglev",
+  "stars": 1560,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 26,
+  "repo": "jannskiee/floe",
+  "stars": 224,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 27,
+  "repo": "kody-hq/kody",
+  "stars": 1096,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 28,
+  "repo": "vb2250158/RabiRoute",
+  "stars": 494,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 29,
+  "repo": "bubugx/lumo",
+  "stars": 708,
+  "decision": "excluded",
+  "reason": "1: not mostly English"
+ },
+ {
+  "bucket": "ts-mid",
+  "rank": 30,
+  "repo": "bex-co/beancount-io",
+  "stars": 1791,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 1,
+  "repo": "open-gsd/gsd-core",
+  "stars": 12510,
+  "decision": "excluded",
+  "reason": "3: the first use happens inside an agent that needs an account"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 2,
+  "repo": "saadkamal/opensky",
+  "stars": 7540,
+  "decision": "excluded",
+  "reason": "3: a desktop app, needs a display"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 3,
+  "repo": "OWASP/CheatSheetSeries",
+  "stars": 34599,
+  "decision": "excluded",
+  "reason": "5: a set of notes"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 4,
+  "repo": "voideditor/void",
+  "stars": 28677,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 5,
+  "repo": "WhiteBr1ck/agy-powertools",
+  "stars": 7246,
+  "decision": "excluded",
+  "reason": "1: not mostly English"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 6,
+  "repo": "leeoniya/uPlot",
+  "stars": 10761,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 7,
+  "repo": "sveltejs/kit",
+  "stars": 20961,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 8,
+  "repo": "is-a-dev/register",
+  "stars": 12213,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 9,
+  "repo": "quantskills/quantskills",
+  "stars": 2981,
+  "decision": "excluded",
+  "reason": "1: not mostly English"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 10,
+  "repo": "mui/material-ui",
+  "stars": 99552,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 11,
+  "repo": "jgraph/drawio-mcp",
+  "stars": 6026,
+  "decision": "kept",
+  "reason": "passes checks 1 to 7"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 12,
+  "repo": "Seagey/couch-tv",
+  "stars": 2162,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 13,
+  "repo": "MarSeventh/CloudFlare-ImgBed",
+  "stars": 7091,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 14,
+  "repo": "steveseguin/vdo.ninja",
+  "stars": 4217,
+  "decision": "kept",
+  "reason": "passes checks 1 to 7"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 15,
+  "repo": "InukaAsith/TwinDesk",
+  "stars": 7583,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 16,
+  "repo": "vercel/next.js",
+  "stars": 144144,
+  "decision": "excluded",
+  "reason": "1: no README.md in the root"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 17,
+  "repo": "tt-a1i/archify",
+  "stars": 113469,
+  "decision": "excluded",
+  "reason": "3: the first use happens inside an agent that needs an account"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 18,
+  "repo": "Snailclimb/JavaGuide",
+  "stars": 159955,
+  "decision": "excluded",
+  "reason": "1: not mostly English"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 19,
+  "repo": "Fei-Craft/DS-Bot",
+  "stars": 10923,
+  "decision": "excluded",
+  "reason": "3: needs a configured model"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 20,
+  "repo": "electerm/electerm",
+  "stars": 15920,
+  "decision": "excluded",
+  "reason": "3: a desktop app, needs a display"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 21,
+  "repo": "webpack/webpack",
+  "stars": 66039,
+  "decision": "kept",
+  "reason": "passes checks 1 to 7"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 22,
+  "repo": "n00bcodr/Jellyfin-Enhanced",
+  "stars": 2159,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 23,
+  "repo": "OpenWhispr/openwhispr",
+  "stars": 13985,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 24,
+  "repo": "flizzywine/dsh-tavern",
+  "stars": 2071,
+  "decision": "excluded",
+  "reason": "1: not mostly English"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 25,
+  "repo": "WebKit/WebKit",
+  "stars": 10471,
+  "decision": "excluded",
+  "reason": "1: no README.md in the root"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 26,
+  "repo": "mrdoob/three.js",
+  "stars": 122161,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 27,
+  "repo": "ember-cli/ember-cli",
+  "stars": 3233,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 28,
+  "repo": "bilawalsidhu/gods-eye-view",
+  "stars": 70015,
+  "decision": "not reached",
+  "reason": "three already kept in this bucket"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 29,
+  "repo": "dillonzq/LoveIt",
+  "stars": 3868,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ },
+ {
+  "bucket": "js-large",
+  "rank": 30,
+  "repo": "sveltejs/svelte",
+  "stars": 90341,
+  "decision": "excluded",
+  "reason": "2: no setup heading with an install or build command"
+ }
+]

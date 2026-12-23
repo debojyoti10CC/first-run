@@ -1,0 +1,16 @@
+{
+ "repo": "optiland/optiland",
+ "guide": "README.md",
+ "sha": "dbc1214b88268dd58c87eef0078ebb4bb2d096e9",
+ "stated_prereqs": [
+  "python",
+  "pip"
+ ],
+ "steps": [
+  {
+   "run": "pip install optiland",
+   "source_line": 121,
+   "timeout": 900
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "repo": "functionalscript/functionalscript",
+ "guide": "README.md",
+ "sha": "9cd1ed860fbc8ce88115a0f5ffdf937f787f2f16",
+ "stated_prereqs": [
+  "node",
+  "npm"
+ ],
+ "steps": [
+  {
+   "run": "npm install -g functionalscript",
+   "source_line": 30
+  }
+ ]
+}

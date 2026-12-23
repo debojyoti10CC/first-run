@@ -1,0 +1,16 @@
+{
+ "repo": "huggingface/diffusers",
+ "guide": "README.md",
+ "sha": "e4de37173a69081565cd9f93feb7861351122423",
+ "stated_prereqs": [
+  "python",
+  "pip"
+ ],
+ "steps": [
+  {
+   "run": "pip install --upgrade diffusers[torch]",
+   "source_line": 51,
+   "timeout": 900
+  }
+ ]
+}
