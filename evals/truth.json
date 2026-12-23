@@ -8,7 +8,13 @@
   "confidence": "high",
   "why": "py is the Python launcher for Windows. The guide does not say it is for Windows only, and no Linux command is given. Dependencies and the tests folder look right otherwise.",
   "status": "needs a hand check after the run",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "test-1",
+   "note": "Every failure or success in the logs is the one expected."
+  }
  },
  "sportsdataverse-py": {
   "repo": "sportsdataverse/sportsdataverse-py",
@@ -24,7 +30,13 @@
   "confidence": "medium",
   "why": "The guide gives a bare pip install. Ubuntu 24.04 refuses that outside a virtual environment, while a python.org style Python accepts it, so it depends on the machine. The package is on PyPI and accepts 3.10 and up. The guide gives no command that checks the install.",
   "status": "needs a hand check after the run",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "test-1",
+   "note": "Fails only on stock Ubuntu's pip, which refuses installs outside a virtual environment. Passed everywhere else."
+  }
  },
  "tt-bio": {
   "repo": "moritztng/tt-bio",
@@ -40,7 +52,13 @@
   "confidence": "low",
   "why": "The guide accepts Python 3.10 or 3.12 but the command names 3.10. Uses the no-card path the guide describes. The package excludes 3.13. Large install, may hit the time limit.",
   "status": "needs a hand check after the run",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "test-1",
+   "note": "Needs python3.10, which the guide states."
+  }
  },
  "optiland": {
   "repo": "optiland/optiland",
@@ -56,7 +74,13 @@
   "confidence": "medium",
   "why": "The guide gives a bare pip install. Ubuntu 24.04 refuses that outside a virtual environment, while a python.org style Python accepts it, so it depends on the machine. On PyPI for 3.11 and up. The guide gives no command that checks the install.",
   "status": "needs a hand check after the run",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "test-1",
+   "note": "Fails only on stock Ubuntu's pip, which refuses installs outside a virtual environment. Passed everywhere else."
+  }
  },
  "sqllineage": {
   "repo": "reata/sqllineage",
@@ -72,7 +96,13 @@
   "confidence": "medium",
   "why": "The guide gives a bare pip install. Ubuntu 24.04 refuses that outside a virtual environment, while a python.org style Python accepts it, so it depends on the machine. The entry point sqllineage exists in pyproject.toml.",
   "status": "needs a hand check after the run",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "test-1",
+   "note": "Fails only on stock Ubuntu's pip, which refuses installs outside a virtual environment. Passed everywhere else."
+  }
  },
  "hotato": {
   "repo": "attenlabs/hotato",
@@ -88,7 +118,13 @@
   "confidence": "medium",
   "why": "The guide offers uv first and says what to do without it. No runtime dependencies. The pin ID is typed in the guide, so it only works if the demo is deterministic. uv may also put the command in a folder that is not on PATH.",
   "status": "needs a hand check after the run",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "test-1",
+   "note": "Every failure or success in the logs is the one expected."
+  }
  },
  "litellm": {
   "repo": "BerriAI/litellm",
@@ -99,7 +135,8 @@
   "confidence": "low",
   "why": "The guide says uv is required but not make, and a clean Ubuntu has no make. Whether contributors should be told is debatable. uv is missing from our machines too, at the same step. Lint and tests are big and may hit the time limit.",
   "status": "needs a hand check after the run",
-  "confirmed": null
+  "confirmed": null,
+  "note_after_run": "Not settled. Our 4 GB limit killed the build before the missing 'make' could matter. Expected answer kept, so our 'sandbox_difference' counts as a missed docs mistake."
  },
  "diffusers": {
   "repo": "huggingface/diffusers",
@@ -115,7 +152,13 @@
   "confidence": "medium",
   "why": "The guide gives a bare pip install. Ubuntu 24.04 refuses that outside a virtual environment, while a python.org style Python accepts it, so it depends on the machine. The guide recommends a virtual environment in words but gives no command. The torch extra exists in setup.py. Large download.",
   "status": "needs a hand check after the run",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "test-1",
+   "note": "Fails only on stock Ubuntu's pip, which refuses installs outside a virtual environment. Passed everywhere else."
+  }
  },
  "fastmcp": {
   "repo": "PrefectHQ/fastmcp",
@@ -131,7 +174,13 @@
   "confidence": "low",
   "why": "The guide says \"your project\", so it assumes an existing uv project. In an empty folder uv add should stop because there is no pyproject.toml. Reading alone does not say whose problem that is.",
   "status": "needs a hand check after the run",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "test-1",
+   "note": "Every failure or success in the logs is the one expected."
+  }
  },
  "brave-shields-full-engine": {
   "repo": "ksa402/brave-shields-full-engine",
@@ -152,7 +201,13 @@
   "confidence": "medium",
   "why": "Rust and Node 22 are stated. The lockfile, build script and tests exist. The clone is not mentioned, so it is implied.",
   "status": "needs a hand check after the run",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "test-1",
+   "note": "Every failure or success in the logs is the one expected."
+  }
  },
  "functionalscript": {
   "repo": "functionalscript/functionalscript",
@@ -168,7 +223,13 @@
   "confidence": "low",
   "why": "A global npm install needs a folder the user can write to, which distro packages do not give. The package asks for one exact Node version, but npm only warns about that. The next commands need files the reader types in, so they are left out.",
   "status": "needs a hand check after the run",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "test-1",
+   "note": "Every failure or success in the logs is the one expected."
+  }
  },
  "fundlix": {
   "repo": "hpoenixf/fundlix",
@@ -185,7 +246,13 @@
   "confidence": "medium",
   "why": "The Node versions are stated exactly. Lockfile and scripts exist. On an old Node any of the last three steps may be the one that fails.",
   "status": "needs a hand check after the run",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "test-1",
+   "note": "Every failure or success in the logs is the one expected."
+  }
  },
  "memorix": {
   "repo": "AVIDS2/memorix",
@@ -206,7 +273,13 @@
   "confidence": "low",
   "why": "Node and Git are stated and the commands exist in package.json. Setup writes config for an agent that is not installed here, and it is not clear from reading if it minds. init may ask questions.",
   "status": "needs a hand check after the run",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "test-1",
+   "note": "The setup command opens an interactive menu and needs a real terminal. Ours has none. Expected answer kept, so our 'unclear' counts as wrong."
+  }
  },
  "kettu": {
   "repo": "KettuAI/Kettu",
@@ -222,7 +295,13 @@
   "confidence": "medium",
   "why": "The Linux daemon path. The install script sets up a systemd user service and exits with an error when it cannot. A container has no systemd.",
   "status": "needs a hand check after the run",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "test-1",
+   "note": "Installer needs systemd, which our containers lack."
+  }
  },
  "google-trends-for-agent": {
   "repo": "meka-im/google-trends-for-agent",
@@ -239,7 +318,13 @@
   "confidence": "low",
   "why": "Published on npm with the gtfa command. It asks Google for live data, and Google may refuse a data centre address.",
   "status": "needs a hand check after the run",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "test-1",
+   "note": "Every failure or success in the logs is the one expected."
+  }
  },
  "drawio-mcp": {
   "repo": "jgraph/drawio-mcp",
@@ -256,7 +341,13 @@
   "confidence": "low",
   "why": "The first of two servers. The guide names Node in words but no version, and package.json asks for 20 or newer. If only the version is wrong, that is arguably a gap in the guide.",
   "status": "needs a hand check after the run",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "test-1",
+   "note": "Every failure or success in the logs is the one expected."
+  }
  },
  "vdo-ninja": {
   "repo": "steveseguin/vdo.ninja",
@@ -267,7 +358,13 @@
   "confidence": "medium",
   "why": "The guide uses python without saying to install it. A clean Ubuntu has python3 but no python, and one of our machines does have it. index.html is there, so it should work wherever python exists.",
   "status": "needs a hand check after the run",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "test-1",
+   "note": "Every failure or success in the logs is the one expected."
+  }
  },
  "webpack": {
   "repo": "webpack/webpack",
@@ -278,6 +375,12 @@
   "confidence": "medium",
   "why": "npm makes a package.json when there is none. The next command needs files the reader types in, so it is left out. webpack-cli asks for a newer Node than the guide says, but npm only warns.",
   "status": "needs a hand check after the run",
-  "confirmed": null
+  "confirmed": null,
+  "checked": {
+   "by": "Claude, reading the logs. Not yet checked by a person.",
+   "date": "2026-12-23",
+   "run": "test-1",
+   "note": "Every failure or success in the logs is the one expected."
+  }
  }
 }

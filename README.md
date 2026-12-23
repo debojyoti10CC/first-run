@@ -20,13 +20,13 @@ Built for Future AGI Hacks, track 02, Engineering at enterprise scale.
 |---|---|---|---|---|
 | First 5 real repos | 5 | 5 | 0 | 0 |
 | Same repos, faults we caused | 7 | 7 | 0 | 0 |
-| 18 repos picked by a fixed rule | **not finished** | | | |
+| 18 repos picked by a fixed rule, first try | 18 | 11 | 1 of 3 | 0 |
 
-The first two rows are small and easy. We picked those repos ourselves, and three came from bug reports. The third row is the one to trust. How it was picked: [evals/PROCEDURE.md](evals/PROCEDURE.md). Raw evidence: [spike/results/run-1](spike/results/run-1).
+The first two rows are small and easy. We picked those repos ourselves, and three came from bug reports. The third row is the one to trust: repos and expected answers were fixed before any run. Six of its seven misses were "unclear" where a firmer answer was right. The missed mistake ran out of memory on our machine. We then changed two rules, and the same 18 score 16, but that isn't a fair test because we had read the logs. Claude checked these logs, no person has yet. How it was picked: [evals/PROCEDURE.md](evals/PROCEDURE.md). Results: [evals/results/test-1](evals/results/test-1). Raw evidence: [spike/results/run-1](spike/results/run-1).
 
 The sandbox passes 20 of 20 break-out checks on a real runner: [results](docs/evidence/sandbox-selftest-1.json).
 
-**Not measured yet:** the agent with a real model, Future AGI traces and hosted evals.
+These rows test the judging rules on plans written by hand. **Not measured yet:** the whole agent, writing its own plans, over the full test set.
 
 ## Set it up
 

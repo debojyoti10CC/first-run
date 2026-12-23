@@ -149,7 +149,7 @@ class Capture(threading.Thread):
 class Box:
     """One clean machine. No mounts, no docker socket, none of our environment."""
 
-    def __init__(self, machine: str, fault: dict | None = None, pids: int = 1024, memory: str = "4g"):
+    def __init__(self, machine: str, fault: dict | None = None, pids: int = 1024, memory: str = "8g"):
         self.name = "fr-" + uuid.uuid4().hex[:10]
         self.machine, self.fault = machine, fault
         self.cwd = self.state = ""

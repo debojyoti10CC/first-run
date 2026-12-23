@@ -1,0 +1,238 @@
+{
+ "run_id": "test-1-litellm",
+ "repo": "BerriAI/litellm",
+ "stated_prereqs": [
+  "git",
+  "uv"
+ ],
+ "attempts": [
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "git clone https://github.com/BerriAI/litellm.git",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 227.6,
+     "stdout": "",
+     "stderr": "Cloning into 'litellm'...\nUpdating files:  74% (13606/18365)\rUpdating files:  75% (13774/18365)\rUpdating files:  76% (13958/18365)\rUpdating files:  77% (14142/18365)\rUpdating files:  78% (14325/18365)\rUpdating files:  79% (14509/18365)\rUpdating files:  80% (14692/18365)\rUpdating files:  81% (14876/18365)\rUpdating files:  82% (15060/18365)\rUpdating files:  83% (15243/18365)\rUpdating files:  84% (15427/18365)\rUpdating files:  85% (15611/18365)\rUpdating files:  86% (15794/18365)\rUpdating files:  87% (15978/18365)\rUpdating files:  88% (16162/18365)\rUpdating files:  89% (16345/18365)\rUpdating files:  90% (16529/18365)\rUpdating files:  91% (16713/18365)\rUpdating files:  92% (16896/18365)\rUpdating files:  93% (17080/18365)\rUpdating files:  94% (17264/18365)\rUpdating files:  95% (17447/18365)\rUpdating files:  96% (17631/18365)\rUpdating files:  97% (17815/18365)\rUpdating files:  98% (17998/18365)\rUpdating files:  99% (18182/18365)\rUpdating files: 100% (18365/18365)\rUpdating files: 100% (18365/18365), done.\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "cd litellm",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "make install-dev",
+     "exit_code": 2,
+     "timed_out": false,
+     "seconds": 409.6,
+     "stdout": "uv sync --inexact --frozen\n",
+     "stderr": "Using CPython 3.12.3 interpreter at: /usr/bin/python3\nCreating virtual environment at: .venv\n   Building litellm @ file:///home/newcomer/litellm\nDownloading cryptography (4.5MiB)\nDownloading psycopg-binary (5.0MiB)\nDownloading pygments (1.2MiB)\nDownloading grpcio (6.8MiB)\nDownloading tiktoken (1.1MiB)\nDownloading mypy (14.0MiB)\nDownloading botocore (15.3MiB)\nDownloading hypothesis (1.1MiB)\nDownloading numpy (15.9MiB)\nDownloading openai (1.1MiB)\nDownloading nodejs-wheel-binaries (57.9MiB)\nDownloading aiohttp (1.8MiB)\nDownloading tokenizers (3.2MiB)\nDownloading reportlab (1.9MiB)\nDownloading pydantic-core (2.0MiB)\nDownloading grpcio-tools (2.4MiB)\nDownloading hf-xet (4.3MiB)\nDownloading pillow (6.8MiB)\nDownloading ruff (10.6MiB)\nDownloading basedpyright (12.6MiB)\n Downloaded tiktoken\n Downloaded aiohttp\n Downloaded pydantic-core\n Downloaded hypothesis\n Downloaded grpcio-tools\n Downloaded tokenizers\n Downloaded hf-xet\n Downloaded reportlab\n Downloaded psycopg-binary\n Downloaded pygments\n Downloaded cryptography\n Downloaded grpcio\n Downloaded pillow\n Downloaded openai\n Downloaded ruff\n Downloaded numpy\n Downloaded botocore\n Downloaded mypy\n Downloaded basedpyright\n Downloaded nodejs-wheel-binaries\n  \u00d7 Failed to build `litellm @ file:///home/newcomer/litellm`\n  \u251c\u2500\u25b6 The build backend returned an error\n  \u2570\u2500\u25b6 Call to `build_backend.build_editable` failed (exit status: 1)\n\n      [stdout]\n      Running `maturin pep517 build-wheel -i\n      /home/newcomer/.cache/uv/builds-v0/.tmpa7MYV7/b\n[... cut ...]\nories-b31c9cec8ebe5062.rlib\n      --extern\n      litellm_router_core=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_router_core-1845281abc3e12f2.rlib\n      --extern\n      litellm_router_types=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_router_types-1841d07466eb5b68.rlib\n      --extern\n      litellm_secret_value=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_secret_value-aaf79f7105b45d68.rlib\n      --extern\n      litellm_secrets=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_secrets-70d199665f6939d3.rlib\n      --extern\n      litellm_secrets_types=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_secrets_types-c129b1f3c304bf56.rlib\n      --extern\n      litellm_spend_clickhouse=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_spend_clickhouse-a20207331dab36f0.rlib\n      --extern\n      litellm_spend_log_row=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_spend_log_row-272f1b85c73a881d.rlib\n      --extern\n      litellm_spend_log_writer=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_spend_log_writer-eaf8c32f466c127d.rlib\n      --extern\n      litellm_storage_clickhouse=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_storage_clickhouse-7166870c91ba3c2e.rlib\n      --extern\n      litellm_token_counter=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_token_counter-598c4947ff5b71fe.rlib\n      --extern\n      litellm_tracing=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_tracing-e56c282f49bdc13d.rlib\n      --extern\n      parking_lot=/home/newcomer/litellm/litellm/rust/target/debug/deps/libparking_lot-15c327781be20293.rlib\n      --extern\n      prost=/home/newcomer/litellm/litellm/rust/target/debug/deps/libprost-800fa31783d50342.rlib\n      --extern\n      pyo3=/home/newcomer/litellm/litellm/rust/target/debug/deps/libpyo3-a394b986aec17542.rlib\n      --extern\n      pyo3_async_runtimes=/home/newcomer/litellm/litellm/rust/target/debug/deps/libpyo3_async_runtimes-cbaf7681f7c9594e.rlib\n      --extern\n      reqwest=/home/newcomer/litellm/litellm/rust/target/debug/deps/libreqwest-d8ea80bb26ee375f.rlib\n      --extern\n      rustls=/home/newcomer/litellm/litellm/rust/target/debug/deps/librustls-2201f85d732f1dbc.rlib\n      --extern\n      serde=/home/newcomer/litellm/litellm/rust/target/debug/deps/libserde-06b0d62002c81932.rlib\n      --extern\n      serde_json=/home/newcomer/litellm/litellm/rust/target/debug/deps/libserde_json-8159a17752ab2e19.rlib\n      --extern\n      strum=/home/newcomer/litellm/litellm/rust/target/debug/deps/libstrum-9f1c818473483b63.rlib\n      --extern\n      thiserror=/home/newcomer/litellm/litellm/rust/target/debug/deps/libthiserror-587167f916de2f97.rlib\n      --extern\n      tokio=/home/newcomer/litellm/litellm/rust/target/debug/deps/libtokio-8eae512636df4514.rlib\n      --extern\n      tracing=/home/newcomer/litellm/litellm/rust/target/debug/deps/libtracing-4ad1ec53a32214ba.rlib\n      --extern\n      veil=/home/newcomer/litellm/litellm/rust/target/debug/deps/libveil-03942b6a24f01a2d.rlib\n      -L\n      native=/home/newcomer/litellm/litellm/rust/target/debug/build/aws-lc-sys-6d8cdb82f8265182/out\n      -L\n      native=/home/newcomer/litellm/litellm/rust/target/debug/build/onig_sys-1ff86ba1eb99c1da/out`\n      (signal: 9, SIGKILL: kill)\n      \ud83d\udca5 maturin failed\n        Caused by: Failed to build a native library through cargo\n        Caused by: Cargo build finished with \"exit status:\n      101\": `env -u CARGO PYO3_BUILD_EXTENSION_MODULE=\"1\"\n      PYO3_CONFIG_FILE=\"/home/newcomer/litellm/litellm/rust/target/maturin/pyo3-config-x86_64-unknown-linux-gnu-3.12-abi3.txt\"\n      PYO3_ENVIRONMENT_SIGNATURE=\"cpython-3.12-64bit\"\n      PYO3_PYTHON=\"/home/newcomer/.cache/uv/builds-v0/.tmpa7MYV7/bin/python\"\n      PYTHON_SYS_EXECUTABLE=\"/home/newcomer/.cache/uv/builds-v0/.tmpa7MYV7/bin/python\"\n      \"cargo\" \"rustc\" \"--profile\" \"dev\" \"--features\" \"extension-module\"\n      \"--message-format\" \"json-render-diagnostics\" \"--manifest-path\"\n      \"/home/newcomer/litellm/litellm/rust/crates/python-bridge/Cargo.toml\"\n      \"--lib\"`\n      Error: command ['maturin', 'pep517', 'build-wheel', '-i',\n      '/home/newcomer/.cache/uv/builds-v0/.tmpa7MYV7/bin/python',\n      '--compatibility', 'off', '--editable'] returned non-zero exit status 1\n\n\nhint: Build failures usually indicate a problem with the package or the build environment\nmake: *** [Makefile:95: install-dev] Error 1\n",
+     "pipe_codes": [
+      2
+     ]
+    }
+   ],
+   "failed_step": 2,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "oom_killed",
+     "first_word_found"
+    ],
+    "first_word": "make",
+    "listing": "/home/newcomer/litellm\n.\n..\n.git\n.github\n.gitignore\n.greptile\n.venv\nAGENTS.md\nLICENSE\nMakefile\nREADME.md\nlitellm\nmodel_prices_and_context_window.json\npolicy_templates.json\nprovider_endpoints_support.json\npyproject.toml\ntests\nuv.lock\n"
+   },
+   "commits": [
+    "a05dbfe742d222ecee8653b0a8b79e320e442194"
+   ]
+  },
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "run": "git clone https://github.com/BerriAI/litellm.git",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 193.8,
+     "stdout": "",
+     "stderr": "Cloning into 'litellm'...\nUpdating files:  74% (13759/18368)\rUpdating files:  75% (13776/18368)\rUpdating files:  76% (13960/18368)\rUpdating files:  77% (14144/18368)\rUpdating files:  78% (14328/18368)\rUpdating files:  79% (14511/18368)\rUpdating files:  80% (14695/18368)\rUpdating files:  81% (14879/18368)\rUpdating files:  82% (15062/18368)\rUpdating files:  83% (15246/18368)\rUpdating files:  84% (15430/18368)\rUpdating files:  85% (15613/18368)\rUpdating files:  86% (15797/18368)\rUpdating files:  87% (15981/18368)\rUpdating files:  88% (16164/18368)\rUpdating files:  89% (16348/18368)\rUpdating files:  90% (16532/18368)\rUpdating files:  91% (16715/18368)\rUpdating files:  92% (16899/18368)\rUpdating files:  93% (17083/18368)\rUpdating files:  94% (17266/18368)\rUpdating files:  95% (17450/18368)\rUpdating files:  96% (17634/18368)\rUpdating files:  97% (17817/18368)\rUpdating files:  98% (18001/18368)\rUpdating files:  99% (18185/18368)\rUpdating files: 100% (18368/18368)\rUpdating files: 100% (18368/18368), done.\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "cd litellm",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "make install-dev",
+     "exit_code": 2,
+     "timed_out": false,
+     "seconds": 324.3,
+     "stdout": "uv sync --inexact --frozen\n",
+     "stderr": "Using CPython 3.12.3 interpreter at: /usr/bin/python3\nCreating virtual environment at: .venv\n   Building litellm @ file:///home/newcomer/litellm\nDownloading openai (1.1MiB)\nDownloading tiktoken (1.1MiB)\nDownloading pydantic-core (2.0MiB)\nDownloading aiohttp (1.8MiB)\nDownloading pygments (1.2MiB)\nDownloading botocore (15.3MiB)\nDownloading pillow (6.8MiB)\nDownloading cryptography (4.5MiB)\nDownloading hf-xet (4.3MiB)\nDownloading numpy (15.9MiB)\nDownloading psycopg-binary (5.0MiB)\nDownloading tokenizers (3.2MiB)\nDownloading reportlab (1.9MiB)\nDownloading grpcio (6.8MiB)\nDownloading grpcio-tools (2.4MiB)\nDownloading nodejs-wheel-binaries (57.9MiB)\nDownloading ruff (10.6MiB)\nDownloading hypothesis (1.1MiB)\nDownloading mypy (14.0MiB)\nDownloading basedpyright (12.6MiB)\n Downloaded tiktoken\n Downloaded aiohttp\n Downloaded pydantic-core\n Downloaded hypothesis\n Downloaded grpcio-tools\n Downloaded tokenizers\n Downloaded hf-xet\n Downloaded reportlab\n Downloaded pygments\n Downloaded psycopg-binary\n Downloaded cryptography\n Downloaded grpcio\n Downloaded pillow\n Downloaded openai\n Downloaded ruff\n Downloaded numpy\n Downloaded botocore\n Downloaded mypy\n Downloaded basedpyright\n Downloaded nodejs-wheel-binaries\n  \u00d7 Failed to build `litellm @ file:///home/newcomer/litellm`\n  \u251c\u2500\u25b6 The build backend returned an error\n  \u2570\u2500\u25b6 Call to `build_backend.build_editable` failed (exit status: 1)\n\n      [stdout]\n      Running `maturin pep517 build-wheel -i\n      /home/newcomer/.cache/uv/builds-v0/.tmp3pWVp1/b\n[... cut ...]\nories-b31c9cec8ebe5062.rlib\n      --extern\n      litellm_router_core=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_router_core-1845281abc3e12f2.rlib\n      --extern\n      litellm_router_types=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_router_types-1841d07466eb5b68.rlib\n      --extern\n      litellm_secret_value=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_secret_value-aaf79f7105b45d68.rlib\n      --extern\n      litellm_secrets=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_secrets-70d199665f6939d3.rlib\n      --extern\n      litellm_secrets_types=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_secrets_types-c129b1f3c304bf56.rlib\n      --extern\n      litellm_spend_clickhouse=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_spend_clickhouse-a20207331dab36f0.rlib\n      --extern\n      litellm_spend_log_row=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_spend_log_row-272f1b85c73a881d.rlib\n      --extern\n      litellm_spend_log_writer=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_spend_log_writer-eaf8c32f466c127d.rlib\n      --extern\n      litellm_storage_clickhouse=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_storage_clickhouse-7166870c91ba3c2e.rlib\n      --extern\n      litellm_token_counter=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_token_counter-598c4947ff5b71fe.rlib\n      --extern\n      litellm_tracing=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_tracing-e56c282f49bdc13d.rlib\n      --extern\n      parking_lot=/home/newcomer/litellm/litellm/rust/target/debug/deps/libparking_lot-15c327781be20293.rlib\n      --extern\n      prost=/home/newcomer/litellm/litellm/rust/target/debug/deps/libprost-800fa31783d50342.rlib\n      --extern\n      pyo3=/home/newcomer/litellm/litellm/rust/target/debug/deps/libpyo3-a394b986aec17542.rlib\n      --extern\n      pyo3_async_runtimes=/home/newcomer/litellm/litellm/rust/target/debug/deps/libpyo3_async_runtimes-cbaf7681f7c9594e.rlib\n      --extern\n      reqwest=/home/newcomer/litellm/litellm/rust/target/debug/deps/libreqwest-d8ea80bb26ee375f.rlib\n      --extern\n      rustls=/home/newcomer/litellm/litellm/rust/target/debug/deps/librustls-2201f85d732f1dbc.rlib\n      --extern\n      serde=/home/newcomer/litellm/litellm/rust/target/debug/deps/libserde-06b0d62002c81932.rlib\n      --extern\n      serde_json=/home/newcomer/litellm/litellm/rust/target/debug/deps/libserde_json-8159a17752ab2e19.rlib\n      --extern\n      strum=/home/newcomer/litellm/litellm/rust/target/debug/deps/libstrum-9f1c818473483b63.rlib\n      --extern\n      thiserror=/home/newcomer/litellm/litellm/rust/target/debug/deps/libthiserror-587167f916de2f97.rlib\n      --extern\n      tokio=/home/newcomer/litellm/litellm/rust/target/debug/deps/libtokio-8eae512636df4514.rlib\n      --extern\n      tracing=/home/newcomer/litellm/litellm/rust/target/debug/deps/libtracing-4ad1ec53a32214ba.rlib\n      --extern\n      veil=/home/newcomer/litellm/litellm/rust/target/debug/deps/libveil-03942b6a24f01a2d.rlib\n      -L\n      native=/home/newcomer/litellm/litellm/rust/target/debug/build/aws-lc-sys-6d8cdb82f8265182/out\n      -L\n      native=/home/newcomer/litellm/litellm/rust/target/debug/build/onig_sys-1ff86ba1eb99c1da/out`\n      (signal: 9, SIGKILL: kill)\n      \ud83d\udca5 maturin failed\n        Caused by: Failed to build a native library through cargo\n        Caused by: Cargo build finished with \"exit status:\n      101\": `env -u CARGO PYO3_BUILD_EXTENSION_MODULE=\"1\"\n      PYO3_CONFIG_FILE=\"/home/newcomer/litellm/litellm/rust/target/maturin/pyo3-config-x86_64-unknown-linux-gnu-3.12-abi3.txt\"\n      PYO3_ENVIRONMENT_SIGNATURE=\"cpython-3.12-64bit\"\n      PYO3_PYTHON=\"/home/newcomer/.cache/uv/builds-v0/.tmp3pWVp1/bin/python\"\n      PYTHON_SYS_EXECUTABLE=\"/home/newcomer/.cache/uv/builds-v0/.tmp3pWVp1/bin/python\"\n      \"cargo\" \"rustc\" \"--profile\" \"dev\" \"--features\" \"extension-module\"\n      \"--message-format\" \"json-render-diagnostics\" \"--manifest-path\"\n      \"/home/newcomer/litellm/litellm/rust/crates/python-bridge/Cargo.toml\"\n      \"--lib\"`\n      Error: command ['maturin', 'pep517', 'build-wheel', '-i',\n      '/home/newcomer/.cache/uv/builds-v0/.tmp3pWVp1/bin/python',\n      '--compatibility', 'off', '--editable'] returned non-zero exit status 1\n\n\nhint: Build failures usually indicate a problem with the package or the build environment\nmake: *** [Makefile:95: install-dev] Error 1\n",
+     "pipe_codes": [
+      2
+     ]
+    }
+   ],
+   "failed_step": 2,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "oom_killed",
+     "first_word_found"
+    ],
+    "first_word": "make",
+    "listing": "/home/newcomer/litellm\n.\n..\n.git\n.github\n.gitignore\n.greptile\n.venv\nAGENTS.md\nLICENSE\nMakefile\nREADME.md\nlitellm\nmodel_prices_and_context_window.json\npolicy_templates.json\nprovider_endpoints_support.json\npyproject.toml\ntests\nuv.lock\n"
+   },
+   "commits": [
+    "0d10930b67e4f209d12aadd26939a99827c35882"
+   ]
+  },
+  {
+   "machine": "b",
+   "steps": [
+    {
+     "run": "git clone https://github.com/BerriAI/litellm.git",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 223.2,
+     "stdout": "",
+     "stderr": "Cloning into 'litellm'...\nUpdating files:  73% (13541/18370)\rUpdating files:  74% (13594/18370)\rUpdating files:  75% (13778/18370)\rUpdating files:  76% (13962/18370)\rUpdating files:  77% (14145/18370)\rUpdating files:  78% (14329/18370)\rUpdating files:  79% (14513/18370)\rUpdating files:  80% (14696/18370)\rUpdating files:  81% (14880/18370)\rUpdating files:  82% (15064/18370)\rUpdating files:  83% (15248/18370)\rUpdating files:  84% (15431/18370)\rUpdating files:  85% (15615/18370)\rUpdating files:  86% (15799/18370)\rUpdating files:  87% (15982/18370)\rUpdating files:  88% (16166/18370)\rUpdating files:  89% (16350/18370)\rUpdating files:  90% (16533/18370)\rUpdating files:  91% (16717/18370)\rUpdating files:  92% (16901/18370)\rUpdating files:  93% (17085/18370)\rUpdating files:  94% (17268/18370)\rUpdating files:  95% (17452/18370)\rUpdating files:  96% (17636/18370)\rUpdating files:  97% (17819/18370)\rUpdating files:  98% (18003/18370)\rUpdating files:  99% (18187/18370)\rUpdating files: 100% (18370/18370)\rUpdating files: 100% (18370/18370), done.\n",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "cd litellm",
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ]
+    },
+    {
+     "run": "make install-dev",
+     "exit_code": 2,
+     "timed_out": false,
+     "seconds": 352.6,
+     "stdout": "uv sync --inexact --frozen\n",
+     "stderr": "Using CPython 3.13.18 interpreter at: /usr/local/bin/python3\nCreating virtual environment at: .venv\n   Building litellm @ file:///home/newcomer/litellm\nDownloading reportlab (1.9MiB)\nDownloading aiohttp (1.8MiB)\nDownloading tokenizers (3.2MiB)\nDownloading cryptography (4.5MiB)\nDownloading pydantic-core (2.0MiB)\nDownloading basedpyright (12.6MiB)\nDownloading botocore (15.3MiB)\nDownloading psycopg-binary (5.0MiB)\nDownloading pillow (6.8MiB)\nDownloading openai (1.1MiB)\nDownloading hf-xet (4.3MiB)\nDownloading nodejs-wheel-binaries (57.9MiB)\nDownloading numpy (15.9MiB)\nDownloading pygments (1.2MiB)\nDownloading grpcio (6.8MiB)\nDownloading tiktoken (1.1MiB)\nDownloading ruff (10.6MiB)\nDownloading hypothesis (1.1MiB)\nDownloading mypy (14.0MiB)\nDownloading grpcio-tools (2.4MiB)\n Downloaded tiktoken\n Downloaded aiohttp\n Downloaded pydantic-core\n Downloaded hypothesis\n Downloaded grpcio-tools\n Downloaded tokenizers\n Downloaded hf-xet\n Downloaded reportlab\n Downloaded psycopg-binary\n Downloaded pygments\n Downloaded cryptography\n Downloaded pillow\n Downloaded grpcio\n Downloaded openai\n Downloaded ruff\n Downloaded numpy\n Downloaded botocore\n Downloaded mypy\n Downloaded basedpyright\n Downloaded nodejs-wheel-binaries\n  \u00d7 Failed to build `litellm @ file:///home/newcomer/litellm`\n  \u251c\u2500\u25b6 The build backend returned an error\n  \u2570\u2500\u25b6 Call to `build_backend.build_editable` failed (exit status: 1)\n\n      [stdout]\n      Running `maturin pep517 build-wheel -i\n      /home/newcomer/.cache/uv/builds-v0/.tmpw\n[... cut ...]\nories-b31c9cec8ebe5062.rlib\n      --extern\n      litellm_router_core=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_router_core-1845281abc3e12f2.rlib\n      --extern\n      litellm_router_types=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_router_types-1841d07466eb5b68.rlib\n      --extern\n      litellm_secret_value=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_secret_value-aaf79f7105b45d68.rlib\n      --extern\n      litellm_secrets=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_secrets-70d199665f6939d3.rlib\n      --extern\n      litellm_secrets_types=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_secrets_types-c129b1f3c304bf56.rlib\n      --extern\n      litellm_spend_clickhouse=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_spend_clickhouse-a20207331dab36f0.rlib\n      --extern\n      litellm_spend_log_row=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_spend_log_row-272f1b85c73a881d.rlib\n      --extern\n      litellm_spend_log_writer=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_spend_log_writer-eaf8c32f466c127d.rlib\n      --extern\n      litellm_storage_clickhouse=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_storage_clickhouse-7166870c91ba3c2e.rlib\n      --extern\n      litellm_token_counter=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_token_counter-598c4947ff5b71fe.rlib\n      --extern\n      litellm_tracing=/home/newcomer/litellm/litellm/rust/target/debug/deps/liblitellm_tracing-e56c282f49bdc13d.rlib\n      --extern\n      parking_lot=/home/newcomer/litellm/litellm/rust/target/debug/deps/libparking_lot-15c327781be20293.rlib\n      --extern\n      prost=/home/newcomer/litellm/litellm/rust/target/debug/deps/libprost-800fa31783d50342.rlib\n      --extern\n      pyo3=/home/newcomer/litellm/litellm/rust/target/debug/deps/libpyo3-a394b986aec17542.rlib\n      --extern\n      pyo3_async_runtimes=/home/newcomer/litellm/litellm/rust/target/debug/deps/libpyo3_async_runtimes-cbaf7681f7c9594e.rlib\n      --extern\n      reqwest=/home/newcomer/litellm/litellm/rust/target/debug/deps/libreqwest-d8ea80bb26ee375f.rlib\n      --extern\n      rustls=/home/newcomer/litellm/litellm/rust/target/debug/deps/librustls-2201f85d732f1dbc.rlib\n      --extern\n      serde=/home/newcomer/litellm/litellm/rust/target/debug/deps/libserde-06b0d62002c81932.rlib\n      --extern\n      serde_json=/home/newcomer/litellm/litellm/rust/target/debug/deps/libserde_json-8159a17752ab2e19.rlib\n      --extern\n      strum=/home/newcomer/litellm/litellm/rust/target/debug/deps/libstrum-9f1c818473483b63.rlib\n      --extern\n      thiserror=/home/newcomer/litellm/litellm/rust/target/debug/deps/libthiserror-587167f916de2f97.rlib\n      --extern\n      tokio=/home/newcomer/litellm/litellm/rust/target/debug/deps/libtokio-8eae512636df4514.rlib\n      --extern\n      tracing=/home/newcomer/litellm/litellm/rust/target/debug/deps/libtracing-4ad1ec53a32214ba.rlib\n      --extern\n      veil=/home/newcomer/litellm/litellm/rust/target/debug/deps/libveil-03942b6a24f01a2d.rlib\n      -L\n      native=/home/newcomer/litellm/litellm/rust/target/debug/build/aws-lc-sys-6d8cdb82f8265182/out\n      -L\n      native=/home/newcomer/litellm/litellm/rust/target/debug/build/onig_sys-1ff86ba1eb99c1da/out`\n      (signal: 9, SIGKILL: kill)\n      \ud83d\udca5 maturin failed\n        Caused by: Failed to build a native library through cargo\n        Caused by: Cargo build finished with \"exit status:\n      101\": `env -u CARGO PYO3_BUILD_EXTENSION_MODULE=\"1\"\n      PYO3_CONFIG_FILE=\"/home/newcomer/litellm/litellm/rust/target/maturin/pyo3-config-x86_64-unknown-linux-gnu-3.13-abi3.txt\"\n      PYO3_ENVIRONMENT_SIGNATURE=\"cpython-3.13-64bit\"\n      PYO3_PYTHON=\"/home/newcomer/.cache/uv/builds-v0/.tmpw36Xrx/bin/python\"\n      PYTHON_SYS_EXECUTABLE=\"/home/newcomer/.cache/uv/builds-v0/.tmpw36Xrx/bin/python\"\n      \"cargo\" \"rustc\" \"--profile\" \"dev\" \"--features\" \"extension-module\"\n      \"--message-format\" \"json-render-diagnostics\" \"--manifest-path\"\n      \"/home/newcomer/litellm/litellm/rust/crates/python-bridge/Cargo.toml\"\n      \"--lib\"`\n      Error: command ['maturin', 'pep517', 'build-wheel', '-i',\n      '/home/newcomer/.cache/uv/builds-v0/.tmpw36Xrx/bin/python',\n      '--compatibility', 'off', '--editable'] returned non-zero exit status 1\n\n\nhint: Build failures usually indicate a problem with the package or the build environment\nmake: *** [Makefile:95: install-dev] Error 1\n",
+     "pipe_codes": [
+      2
+     ]
+    }
+   ],
+   "failed_step": 2,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "oom_killed",
+     "first_word_found"
+    ],
+    "first_word": "make",
+    "listing": "/home/newcomer/litellm\n.\n..\n.git\n.github\n.gitignore\n.greptile\n.venv\nAGENTS.md\nLICENSE\nMakefile\nREADME.md\nlitellm\nmodel_prices_and_context_window.json\npolicy_templates.json\nprovider_endpoints_support.json\npyproject.toml\ntests\nuv.lock\n"
+   },
+   "commits": [
+    "c704371e2022cf231c17e4cb3221d6725256bad6"
+   ]
+  }
+ ]
+}

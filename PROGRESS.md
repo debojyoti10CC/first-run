@@ -1,8 +1,34 @@
 # Progress
 
+## Milestone 2 (23 Dec 2026): it runs for real
+| What | How it was checked |
+|---|---|
+| 18 repos, answers fixed before any run: 11 right, 1 of 3 docs mistakes missed, 0 false alarms | Claude read every failing log. No person has checked them yet |
+| Same 18 after two rule changes: 16 right | Not a fair test, the changes came from these logs |
+| Sandbox on the new machines: 20 of 20 | Tests run 51262584021 |
+| Whole agent with a real model (Groq gpt-oss-120b) on Climate-Shield: docs_wrong, and it refused to invent a fix | The missing requirements.txt is nowhere in that repo |
+| Future AGI tracing | The run shows in the dashboard under project first-run |
+| Future AGI hosted evals | 2 real scores on one claim, both passed. Far too few to mean anything |
+
+Changed because of these runs: pip's refusal on stock Ubuntu no longer counts as unclear, installers that need systemd
+are called ours, memory limit 4 GB to 8 GB (litellm ran out), reports show every line of a step.
+
+### Not proven yet
+- The new rules and the 8 GB limit on repos we haven't seen.
+- The whole agent across the test set, and enough hosted evals to report.
+- An independent review.
+
+### Next
+1. Fresh repos picked by the same rule, answers fixed first.
+2. Whole agent over the test set, inside Groq's free limits.
+3. Independent reviewer, fix, review again.
+4. Paper, submission text, video script, walkthrough.
+5. For the user: register by 31 Dec 11:59 PM IST, say who the entrants are, pick the Cloudflare subdomain.
+
+
 Read this first if a session stopped early.
 
-## Now (23 Dec 2026)
+## Milestone 1 (23 Dec 2026): risk test
 **Milestone 1, the risk test, has run once on 5 real repos.** Waiting for the user's go-ahead before building the rest.
 
 | Set | Cases | Right | Missed docs bugs | False alarms | Unclear |

@@ -145,6 +145,22 @@
     "why": "Needs systemd, which our sandbox does not have."
    }
   },
+  "litellm": {
+   "expected": {
+    "verdict": "docs_wrong",
+    "step": 2
+   },
+   "rules_before": {
+    "verdict": "sandbox_difference",
+    "step": 2,
+    "why": "The machine ran out of the memory we gave it."
+   },
+   "rules_after": {
+    "verdict": "sandbox_difference",
+    "step": 2,
+    "why": "The machine ran out of the memory we gave it."
+   }
+  },
   "memorix": {
    "expected": {
     "verdict": "ok",
@@ -274,6 +290,6 @@
    }
   }
  },
- "rules_before_right": "11 of 17",
- "rules_after_right": "16 of 17"
+ "rules_before_right": "11 of 18",
+ "rules_after_right": "16 of 18"
 }
