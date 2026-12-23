@@ -1,6 +1,7 @@
 """Turn a guide into a plan. A model reads the guide, and code checks every step against the guide's own text."""
 from __future__ import annotations
 
+import html
 import json
 import re
 import secrets
@@ -11,6 +12,10 @@ import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 from difflib import SequenceMatcher
+from functools import lru_cache
+from html.parser import HTMLParser
+
+from markdown_it import MarkdownIt
 
 from .llm import BOOL, INT, STR, arr, maybe, obj
 
@@ -97,7 +102,8 @@ PROMPT_RE = re.compile(r"^(?:\$|%|>|PS [^>]*>|\S+@\S+[$%])\s+")
 OS_WORDS = {"windows": re.compile(r"\b(windows|powershell|cmd\.exe|command prompt|win(?:32|64|10|11))\b", re.I),
             "mac": re.compile(r"\b(mac ?os(?: x)?|osx|homebrew|macs?)\b", re.I),
             "linux": re.compile(r"\b(linux|ubuntu|debian|unix|wsl2?|posix|\*nix)\b", re.I)}
-OTHER_SYNTAX = re.compile(r"\\Scripts\\|^\.\\|Set-ExecutionPolicy|^(?:choco|winget|scoop|iwr|irm|py -\d)\b|\| *iex\b|^set \w+=", re.I)
+PY_LAUNCHER = re.compile(r"^py -\d")  # comes with Python on Windows, but plenty of guides show it under a bash heading
+OTHER_SYNTAX = re.compile(r"\\Scripts\\|^\.\\|Set-ExecutionPolicy|^(?:choco|winget|scoop|iwr|irm)\b|\| *iex\b|^set \w+=", re.I)
 SETUP_WORDS = set("cd git pip pip3 pipx python python3 npm npx yarn pnpm bun node source . make cp mv mkdir export cargo go "
                   "docker docker-compose uv poetry pipenv conda bundle gem rake sudo apt apt-get dnf curl wget chmod touch "
                   "composer php mvn gradle dotnet mix cmake ninja nvm corepack virtualenv ln tar unzip".split())
@@ -160,6 +166,31 @@ def _unseen(text: str) -> str:
     return ALT_RE.sub("![]", TITLE_RE.sub(r"\1)", text))
 
 
+class _Page(HTMLParser):
+    """The text a browser would show. Tags, attributes, comments and other declarations are not text."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.text, self.off = [], 0
+
+    def handle_starttag(self, tag, attrs):
+        self.off += tag in ("script", "style", "template", "title")
+
+    def handle_endtag(self, tag):
+        self.off -= tag in ("script", "style", "template", "title") and self.off > 0
+
+    def handle_data(self, data):
+        if not self.off:
+            self.text.append(data)
+
+
+@lru_cache(maxsize=16)
+def shown(guide: str) -> str:
+    """The guide as a rendered page, words only. A command that is not in here is hidden from readers."""
+    page = _Page()
+    page.feed(MarkdownIt("commonmark", {"html": True, "maxNesting": 20}).render(guide))
+    return " ".join(re.sub(r"\\\n\s*(?:> )?", " ", "".join(page.text)).split())
+
+
 def _bare(text: str) -> str:
     return " ".join(PROMPT_RE.sub("", re.sub(r"\\\n\s*(?:> )?", " ", text.strip())).split())
 
@@ -212,7 +243,8 @@ def commands(guide: str) -> list[Command]:
                 if text:
                     found.append(Command(n, n, s.start(), text, False))
     flush()
-    return found
+    page = shown(guide) if found else ""
+    return [c for c in found if " ".join(c.text.split()) in page or " ".join(html.unescape(c.text).split()) in page]
 
 
 def system_of(lines: list[str], n: int) -> str | None:
@@ -287,12 +319,29 @@ def fill(text: str, filled: dict) -> str:
     return text
 
 
+# These are ordinary words too. "Make sure" doesn't ask for make.
+EVERYDAY = {"make", "just", "task", "go"}
+
+
+def _everyday(line: str, word: str) -> bool:
+    after = r"(?=\s*(?:$|[,.;:)(\]*`>=\u2265]|v?\d|installed\b|and\b|or\b|toolchain|compiler|language|is (?:required|needed)))"
+    before = r"(?:^|(?:\b(?:install|installed|need|needs|require|requires|required|have|and|or|with|using|plus|gnu)|[,*+`\[(:-])\s*)"
+    return bool(re.search(before + re.escape(word) + after, line.strip(), re.I))
+
+
 def _states(line: str, tool: str) -> bool:
-    return any(re.search(rf"(?<![A-Za-z]){re.escape(w)}(?![A-Za-z])", re.sub(r"node\.?js", "node", line, flags=re.I), re.I)
+    return any(_everyday(line, w) if w in EVERYDAY else re.search(rf"(?<![A-Za-z]){re.escape(w)}(?![A-Za-z])", re.sub(r"node\.?js", "node", line, flags=re.I), re.I) is not None
                for w in [tool, *ALIASES.get(tool, [])])
 
 
 NEEDS_RE = re.compile(r"\b(?:need|require|prerequisite|must|depend|install|assum|have|version|ensure|make sure|at least|or (?:newer|later|higher))", re.I)
+
+
+def _denied(prose: str, tool: str) -> bool:
+    """"You don't need pnpm" and "pnpm is optional" don't ask for pnpm."""
+    names = "|".join(re.escape(w) for w in [tool, *ALIASES.get(tool, [])])
+    return bool(re.search(rf"\b(?:not|no longer|without|never|no)\b[^,.;]*\b(?:{names})\b|n['\u2019]t\b[^,.;]*\b(?:{names})\b|"
+                          rf"\b(?:{names})\b[^,.;]*(?:\bnot\b|n['\u2019]t\b|\boptional)", prose, re.I))
 
 
 def _guide_asks_for(guide: str, tool: str) -> bool:
@@ -308,8 +357,9 @@ def _guide_asks_for(guide: str, tool: str) -> bool:
             needs = bool(re.search(r"prerequisite|requirement|before you|dependenc", line, re.I))
         # `pnpm install` in a sentence is a command. `pnpm` alone is a name.
         prose = re.sub(r"`[^`]*\s[^`]*`", " ", line)
-        if (needs or NEEDS_RE.search(prose) or re.search(r"\d+(?:\.\d+)?\s*\+", prose)) and _states(prose, tool):
-            return True
+        for part in re.split(r"(?<=[.;!?])\s+", prose):
+            if (needs or NEEDS_RE.search(part) or re.search(r"\d+(?:\.\d+)?\s*\+", part)) and _states(part, tool) and not _denied(part, tool):
+                return True
     return False
 
 
@@ -404,6 +454,7 @@ def check_plan(plan: dict, guide: str) -> list[str]:
     owner, name = plan["repo"].split("/")
     filled, steps = plan["filled"], plan["steps"]
     guide_clones = _guide_clones(cmds, name, filled)
+    has_python = any(re.match(r"python3?\s|pip3?\s", c.text) for c in cmds)
     if not steps:
         return ["there are no steps"]
     if len(steps) > MAX_STEPS:
@@ -438,8 +489,9 @@ def check_plan(plan: dict, guide: str) -> list[str]:
         if (cmd.line, cmd.pos) <= last:
             bad.append(f"step {i} is out of order or repeated")
         last = max(last, (cmd.line, cmd.pos))
-        if OTHER_SYNTAX.search(s["run"]) or (system := system_of(lines, cmd.line)):
-            bad.append(f"step {i} is for {'Windows' if OTHER_SYNTAX.search(s['run']) else system}, not Linux")
+        windows = OTHER_SYNTAX.search(s["run"]) or (has_python and PY_LAUNCHER.search(s["run"]))
+        if windows or (system := system_of(lines, cmd.line)):
+            bad.append(f"step {i} is for {'Windows' if windows else system}, not Linux")
         if (url := s.get("serves")) and not re.fullmatch(r"https?://(localhost|127\.0\.0\.1|0\.0\.0\.0)(:\d{1,5})?(/[\w./-]*)?", url):
             bad.append(f"step {i} serves an address that is not on this machine")
         if any(len(a) > 100 or not a.isprintable() for a in s.get("answers", [])) or len(s.get("answers", [])) > 10:
@@ -488,8 +540,11 @@ def _shape(raw: dict, guide: dict) -> tuple[dict, list[str]]:
         steps.append(step)
     if any(s.get("implied") for s in steps) and not _guide_clones(commands(text), name, filled):
         # The model only says "you need the repo first". There is one right way to do that, so code writes it.
+        real = [s for s in steps if not s.get("implied")]
+        # "Clone the repo, then `cd demo`" already moves the reader. Doing it twice would break a good guide.
+        moves = any(re.search(rf"(?:^|&&\s*|\n)cd\s+(?:\./)?{re.escape(name)}(?:/|\s|$)", s["run"], re.I) for s in real)
         steps = [{"run": f"git clone https://github.com/{repo}.git", "source_line": 0, "implied": True},
-                 {"run": f"cd {name}", "source_line": 0, "implied": True}] + [s for s in steps if not s.get("implied")]
+                 *([] if moves else [{"run": f"cd {name}", "source_line": 0, "implied": True}])] + real
     prereqs += [t for s in steps for t in _programs(s["run"]) if t not in prereqs and _guide_asks_for(text, t)]
     if any(re.search(r"\bgit clone\b", s["run"]) for s in steps):
         prereqs.append("git")

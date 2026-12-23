@@ -8,6 +8,7 @@ import shlex
 import unicodedata
 import urllib.parse
 
+from . import jobs
 from .llm import INT, STR, arr, maybe, obj
 from .planner import (SETUP_WORDS, GuideError, changed_lines, check_plan, commands, fetch_text, fill, numbered,
                       refusal, replan, visible)
@@ -32,12 +33,8 @@ HIDES_FAILURE = re.compile(r"\|\||;|`|\$\(|(?<!&)&(?!&)|[<>]|(?:^|&&\s*)(?:true|
 URL_RE = re.compile(r"(?:https?|git|ssh)://[^\s'\"<>|)\\`]+|git@[\w.-]+:[\w./-]+")
 
 
-# These run fine and fix nothing, or make the missing thing up.
-EMPTY = re.compile(r"(?:cd|pushd)(?:\s+-\w+)*(?:\s+\.?/?)?$|(?:mkdir|touch|ls|pwd|which|type|command|test|\[|sleep|cat|head|tail|printf|echo|true|:)(?:\s|$)"
-                   r"|\S+(?:\s+\S+)?\s+-(?:V|v|h)$|make\b.*\s-[a-zA-Z]*[nikqt]|\S.*\s-h(?:\s|$)")
 SAFE_FLAGS = set("-r -e -m -g -y -p -D -U -q -C -b -L -f -s -S -o -O -fsSL -LsSf -sSL -sSfL -fsS --save-dev --dev --global --yes --upgrade --user --locked --frozen-lockfile --recursive "
                  "--recurse-submodules --editable --requirement --bind --port --host --no-install-recommends --prefix --workspace --all".split())
-SAME_TOOL = {"python3": "python", "pip3": "pip", "nodejs": "node", "pushd": "cd"}
 TO_SHELL = re.compile(r"\|\s*(?:sudo\s+)?(?:\S*/)?(?:ba|z|da|k)?sh\b|\|\s*(?:python|node|perl|ruby)")
 
 
@@ -58,6 +55,7 @@ Rules. Code checks every one.
 - find is copied exactly from the guide, without line numbers, and appears in it exactly once. Take in more of the line if you need to.
 - replace is what goes there instead. Change at most {MAX_LINES} lines in one place, at or above the failing step.
 - Keep the guide's own words and style. Fix only this problem. Leave other mistakes alone.
+- Each command you replace must keep its job: the same script, target, package or folder, at the right name or path. Extra commands may only install, fetch or switch on something, or go to a folder that is in the repo. Never create the missing thing yourself.
 - The change must add or correct a command. Deleting a step, turning it into a remark, or hiding its error does not count.
 - Use only files, folders and tools that appear in the evidence, the file list or the guide. If the right fix is not supported by them, return empty strings for find and replace.
 - A download address that is not already in the guide needs source: an https page on one of these sites that shows that exact address, or a file path in this repo that does: {', '.join(sorted(SOURCE_HOSTS))}. Otherwise source is null.
@@ -129,35 +127,6 @@ def _words_ok(run: str, guide: str, repo: str, files: list[str], outputs: str) -
                 raise FixRejected(f"Nothing in the guide, the output or the repo supports {part[:60]!r}.")
 
 
-def _parts(run: str) -> list[list[str]]:
-    out = []
-    for part in re.split(r"\n|&&|\|\|?|;", run):
-        words = [w for w in part.split() if w != "sudo" and not re.match(r"\w+=", w)]
-        if words[:2] in (["python", "-m"], ["python3", "-m"]) and len(words) > 2:
-            words = words[2:]
-        if words:
-            out.append([SAME_TOOL.get(words[0], words[0]), *words[1:]])
-    return out
-
-
-def _same_job(broken: str, runs: list[str], files: list[str]) -> bool:
-    """The step that failed must still be attempted. Passing something easier in its place proves nothing."""
-    if broken in runs:
-        return True
-    old, new = _parts(broken), [p for r in runs for p in _parts(r)]
-    if not {p[0] for p in old} <= {p[0] for p in new}:
-        return False
-    base = lambda w: w.rstrip("/").rsplit("/", 1)[-1]  # noqa: E731
-    for o in old:
-        if len(o) > 1 and o[1] in ("install", "add", "i", "ci", "sync"):
-            mine = [n for n in new if n[0] == o[0] and len(n) > 1 and n[1] in ("install", "add", "i", "ci", "sync")]
-            had = {base(w) for w in o[2:] if not w.startswith("-")}
-            if not mine or (had and not any({base(w) for w in n[2:]} & had or
-                                            any(w == "." or w.removeprefix("./") in files for w in n[2:]) for n in mine)):
-                return False
-    return True
-
-
 def check_fix(fix: dict, guide: dict, plan: dict, step: int, evidence: dict, read) -> tuple[str, dict, int]:
     """Raise FixRejected, or return the edited guide, its plan, and the last step that must pass."""
     old, find, new_part = guide["text"], fix["find"], fix["replace"]
@@ -202,13 +171,24 @@ def check_fix(fix: dict, guide: dict, plan: dict, step: int, evidence: dict, rea
         if hidden - {m.group().strip() for r in before for m in HIDES_FAILURE.finditer(r)} or \
                 (hidden and re.match(r"(?:true|:|echo|exit|printf)\b", run)):
             raise FixRejected("The new command could hide a failure instead of fixing it.")
-        if any(EMPTY.match(" ".join(p)) for p in _parts(run)):
-            raise FixRejected("The new command does nothing useful, or makes up the thing that was missing.")
         if TO_SHELL.search(run) and not URL_RE.search(run) and not any(TO_SHELL.search(r) for r in before):
             raise FixRejected("The new command feeds something to a shell, which the guide never did.")
         _words_ok(run, old, plan["repo"], guide["files"], outputs)
-    if not _same_job(broken["run"], [s["run"] for s in new_plan["steps"]], guide["files"]):
-        raise FixRejected("The edited guide no longer does what the failing step was for.")
+    kept = [s["run"] for i, s in enumerate(new_plan["steps"]) if i not in added]
+    replaced = []
+    for s in plan["steps"]:
+        if s["run"] in kept:
+            kept.remove(s["run"])
+        else:
+            replaced.append(s["run"])
+    if why := jobs.why_not(replaced, [new_plan["steps"][i]["run"] for i in added], plan["repo"].split("/")[1], guide["files"]):
+        raise FixRejected(why)
+    if jobs.only_moves(broken["run"]):  # so the step that uses the folder has to work too
+        must_pass = min(must_pass + 1, len(new_plan["steps"]) - 1)
+    known = visible(old) + "\n" + outputs + "\n" + "\n".join(guide["files"])
+    for dotted in re.findall(r"(?<![\w./@-])(?:[\w-]+\.)+[a-z]{2,}(?![\w/])", re.sub(URL_RE, " ", new_part), re.I):
+        if not re.search(rf"(?<![\w.-]){re.escape(dotted)}(?![\w-])", known) and dotted.lower() not in ("node.js", "python.org"):
+            raise FixRejected(f"The new text brings in {dotted[:80]!r}, which is not in the guide, the output or the repo.")
     for loose in re.findall(r"(?<![\w:/.])//[\w.-]+\S*|(?<![\w/.@-])(?:[\w-]+\.)+[a-z]{2,}/[^\s)`]*", re.sub(URL_RE, " ", new_part), re.I):
         if loose not in visible(old) and loose.split("/")[0] not in {f.split("/")[0] for f in guide["files"]}:
             raise FixRejected(f"The new text points to {loose[:80]!r}, which is not in the guide.")

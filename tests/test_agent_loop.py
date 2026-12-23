@@ -54,7 +54,7 @@ def test_finds_fixes_and_proves(tmp_path):
 
 
 def test_failed_fix_is_remembered_and_not_repeated(tmp_path):
-    bad = fix("$ cd demo")
+    bad = fix("$ cd demo\n$ cd docker")
     m = FakeModel(reply(), bad, bad, GOOD)
     runner = FakeRunner(BROKEN, fails_at(1), passes)
     r = go(tmp_path, m, runner)

@@ -8,23 +8,24 @@
 | Simple check on the same sets: 14 of 18 with 4 false alarms, 7 of 8 with 1 | Recomputed from the same evidence |
 | Whole agent on vdo.ninja: fix proven on machines a, b and c | Run 20261223-080459-7ea2, report committed |
 | Future AGI evals caught an invented cause, then the check was fixed | evals/results/agent-vdo-ninja-before and -after |
-| Independent review: 3 critical, 8 important findings | Fixed in code, with tests from its attacks |
+| First review: 3 critical, 8 important findings | Fixed, with tests from its attacks |
+| Second review: 2 critical, 6 important findings | Fixed, with tests. Allowed edits are now a short list instead of a list of bad ones |
+| Sandbox self-test with the 8 GB limit: 20 of 20 | GitHub run 51285190867 |
 
 ### Not proven yet
 - The whole agent across the test set.
-- A second review of the fixes.
-- The sandbox self-test since the memory limit went to 8 GB.
+- A third review, of the fixes to the second one.
 - No person has checked the expected answers.
 
 ### Next
-1. Second review. 2. Whole agent over more repos. 3. Trace screenshots.
+1. Whole agent over more repos. 2. Third review.
 4. For the user: register by 31 Dec 11:59 PM IST, entrant names, licence, Cloudflare subdomain, interviews, video.
 
 ## Milestone 2 (23 Dec 2026): first real model run
 Climate-Shield: right verdict, and it refused to invent a fix. Tracing and hosted evals switched on.
 
 ## Milestone 1 (23 Dec 2026): risk test
-**Milestone 1, the risk test, has run once on 5 real repos.** Waiting for the user's go-ahead before building the rest.
+**Milestone 1, the risk test, has run once on 5 real repos.** The rest was built after that.
 
 | Set | Cases | Right | Missed docs bugs | False alarms | Unclear |
 |---|---|---|---|---|---|

@@ -15,8 +15,9 @@ approves before a draft is written, and it never contacts the project.
 **How it avoids making things up.** The model never decides the result. It can only pick commands a reader can see in the
 guide, and code compares repeated runs on different machines to decide the cause. Each claim needs the command, its exit
 code and an exact quote, and code drops claims that use words the step never showed. If the evidence doesn't settle it, the
-answer is "unclear". On 26 real repos, first try, it never blamed a guide that wasn't at fault. It was unsure a lot, and it
-missed one of three real mistakes.
+answer is "unclear". We tested those judging rules on 26 real repos, with the steps written by hand. First try, they never blamed a guide that
+wasn't at fault. They got 16 right, were unsure a lot, and missed one of three real mistakes. Calling every failure a docs
+mistake gets 21 right, but wrongly blames 5 good projects.
 
 **What Future AGI caught.** The model blamed an option the output never mentioned, and our check let it through. The
 groundedness and context adherence evals scored it 0. We tightened the check and ran it again.

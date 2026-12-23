@@ -13,7 +13,7 @@ Record real runs only. If a cloud run takes minutes, cut the wait and say so on 
 | 1:40 | `approve`, typing the repo name | Nothing gets sent. I read it, I approve it, and it writes a draft on my computer. |
 | 1:55 | Future AGI trace of the same run | Every step is traced in Future AGI. |
 | 2:10 | The eval that scored 0, then the fixed run | This eval caught the AI making up a cause. Our own check had missed it. Here's the fix, and the run after it. |
-| 2:30 | Results table, misses included | On 18 real repos, first try: 11 right, one mistake missed, no project wrongly blamed. |
+| 2:30 | Results table, misses included | On 18 real repos, first try: 11 right, one mistake missed, nobody wrongly blamed. Just calling every failure a docs bug gets 14 right, but blames 4 good projects. |
 | 2:45 | Repo link | It's called First Run. |
 
 Before recording: hide `.env`, other tabs, notifications and the account menu.

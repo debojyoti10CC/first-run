@@ -21,7 +21,11 @@ into is isn't it its line machine machines means message missing no nor not of o
 present program project readme referenced refers repo repository required requires returned returning run running runs says
 shell shows since so step steps stopped system that the their them then there therefore this to tool tools tried tries trying
 unable unavailable up used uses using was wasn't were when where which while with within without absent available clean
-calls causing cause ended ran time b c environment expected following get same script setup status""".split())
+calls causing cause wrong incorrect nonexistent contain contains enter into working change changing changed ended ran time b c environment expected following get same script setup status""".split())
+
+
+GOES_WELL = re.compile(r"\bwithout (?:an? |any )?(?:errors?|fail\w*)|\bno (?:errors?|fail\w*)\b|\b(?:not|n['\u2019]t|never) fail|\bsucce(?:ss|ed)|\bpassed\b|"
+                       r"\b(?:exit code|exited with) 0\b|\bnot (?:at fault|to blame|missing|wrong)\b", re.I)
 
 
 class BadEvidence(ValueError):
@@ -168,6 +172,11 @@ def claim_problem(claim: dict, rounds: list[dict]) -> str | None:
     if e["exit_code"] != step["exit_code"]:
         return "the exit code does not match"
     text = claim["text"]
+    if not step_ok(step) and GOES_WELL.search(text):
+        return "it says a failed step went well"
+    for thing in re.findall(r"\b(?:no|lacks? an?|without an?) (shell|system|network|machine|terminal|environment|script)\b", text.lower()):
+        if thing not in (step["stdout"] + step["stderr"]).lower():
+            return f"it says there is no {thing}, which the output never mentions"
     names = re.findall(r"`([^`]+)`", text) + re.findall(r"(?<!\w)['\"\u2018\u201c]([^'\"\u2019\u201d\n]+)['\"\u2019\u201d](?!\w)", text)
     for option in re.findall(r"(?<![\w-])--[a-z][\w-]*", text):
         if option not in step["stdout"] and option not in step["stderr"]:

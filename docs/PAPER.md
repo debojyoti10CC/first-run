@@ -44,15 +44,20 @@ proved an edit on all three machines.
 One run each on one repo. This shows the evals found a bug. It doesn't measure a trend.
 
 ## Independent review
-A separate Claude agent that had not seen the build attacked the code. It got empty fixes such as `pip -V` marked proven,
-got the guide blamed for memory, GPU and rate-limit failures, and hid commands in link titles and image text. Those cases
-are now tests. The table's scores come from the rules as they stood before that review. On both sets, the rules after it
-give the same answers as the rules just before it: 16 of 18, and 5 of 8.
+A separate Claude agent that had not seen the build attacked the code twice. The first time it got empty fixes such as
+`pip -V` marked proven, got the guide blamed for memory, GPU and rate-limit failures, and hid commands in link titles and
+image text. We refused those cases one by one. The second time it got through again with `npm init -y && npm install`, which
+makes up the missing file. So we stopped listing bad edits and listed good ones: a changed command must keep its job, and an
+extra command must be a known kind of setup. Hidden text is now found by rendering the page. All these cases are tests.
+
+The table's scores come from the rules as they stood before either review. The current rules score 16 of 18 and 5 of 8,
+the same as the rules just before the reviews.
 
 ## Limits
 - 3 docs mistakes is too few to estimate how many we miss.
 - Claude wrote the expected answers and read the logs. No person has checked them.
 - Step lists in the table were written by hand, so planning mistakes aren't counted.
+- The list of allowed edits is short on purpose, so some good fixes are refused.
 - We can't see a command that succeeds but does the wrong thing, or test guides needing Docker, a GPU or a screen.
 
 ## Related work

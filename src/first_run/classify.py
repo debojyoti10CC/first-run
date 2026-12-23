@@ -8,6 +8,7 @@ Machines are compared by name, so there can be any number of kinds.
 from __future__ import annotations
 
 import re
+import shlex
 
 NETWORK_RE = re.compile(
     r"could not resolve|temporary failure in name resolution|name or service not known|"
@@ -18,7 +19,7 @@ NETWORK_RE = re.compile(
 LOCAL_FILE_RE = re.compile(
     r"no such file or directory|could not open requirements file|missing script|"
     r"can't open file|cannot find module|enoent.*package\.json|no rule to make target|"
-    r"does not appear to be a python project", re.I)
+    r"does not appear to be a python project|command \"?[\w:.-]+\"? not found|no module named", re.I)
 NOT_FOUND_RE = re.compile(r"([\w.+-]+): (?:command )?not found", re.I)
 BASE_TOOLS = {"sudo", "apt", "apt-get", "brew", "dnf", "yum", "pacman", "systemctl", "snap", "choco", "winget"}
 # `npm install` in a guide already tells the reader which language tools the project uses.
@@ -35,10 +36,15 @@ PIP_REFUSED_RE = re.compile(r"externally[- ]managed[- ]environment|See PEP 668",
 NO_MEMORY_RE = re.compile(r"heap out of memory|reached heap limit|cannot allocate memory|killed signal terminated|MemoryError", re.I)
 BUSY_RE = re.compile(r"too many requests|rate limit(?:ed| exceeded)|\b(?:HTTP|error|code|status)\W{0,3}(?:E?429|E?50[234])\b", re.I)
 # What the output says is missing. The guide is only to blame when its own command names that thing.
-MISSING_RES = [re.compile(p, re.I) for p in (
-    r"no such file or directory: '([^']+)'", r"([^\s:'\"]+)'?: (?:cannot open: )?no such file or directory",
-    r"can't open file '([^']+)'", r"missing script:? \"?([\w:.-]+)", r"no rule to make target [`']([^']+)'",
-    r"cannot find module '([^']+)'")]
+MISSING_FILES = [re.compile(p, re.I) for p in (
+    r"no such file or directory:? (?:open |stat |scandir )?'([^']+)'", r"no such file or directory, \w+ '([^']+)'",
+    r"\bcd: ([^\n]+?): no such file or directory", r"([^\s:'\"]+)'?: (?:cannot open: )?no such file or directory",
+    r"can't open file '([^']+)'", r"cannot find module '([^']*/[^']*)'")]
+MISSING_TARGETS = [re.compile(p, re.I) for p in (
+    r"missing script:? \"?([\w:.-]+)", r"command \"([\w:.-]+)\" not found", r"no rule to make target [`']([^']+)'")]
+TASKS = re.compile(r"(?:make|just|task|rake|(?:npm|yarn|pnpm|bun)(?!\s+(?:install|i|ci|add)\b))\b")
+LOGIN_RE = re.compile(r"could not read (?:username|password)|authentication (?:failed|required)|permission denied|\b40[13]\b|unauthori[sz]ed|forbidden", re.I)
+INDEX_RE = r"(?:^|\s)(?:-i|-f|--(?:extra-)?index-url|--index|--registry|--find-links|--repo)[ =]+[\"']?"
 LOCAL_ADDRESS_RE = re.compile(r"localhost|127\.0\.0\.1|0\.0\.0\.0|\[?::1\]?", re.I)
 STOPPED = {"disk_limit": "The machine ran out of disk.", "output_limit": "The step printed more than we allow.",
            "machine_died": "The machine died during the step."}
@@ -66,15 +72,47 @@ def _kind(a: dict) -> tuple:
     return ("other", s["exit_code"])
 
 
+def _parts(run: str) -> list[list[str]]:
+    out = []
+    for part in re.split(r"\n|&&|\|\|?|;", run):
+        try:
+            out.append(shlex.split(part))
+        except ValueError:
+            out.append(part.split())
+    return [p for p in out if p]
+
+
+def _names_path(word: str, path: str) -> bool:
+    """`server.js` in the guide is `/home/x/demo/server.js` in an error, and isn't one inside node_modules."""
+    word, path = (re.sub(r"^(?:\./)+", "", x).rstrip("/") for x in (word.removeprefix("~/"), path))
+    if not word or any(d in path and d not in word for d in ("node_modules/", "site-packages/")):
+        return False
+    return path == word or (path.startswith("/") and path.endswith("/" + word))
+
+
 def _guide_names_it(step: dict) -> bool:
     """Does the guide's own command name the thing that is missing? A file some script wanted is another matter."""
     text, run = _text(step), step["run"]
-    if re.search(r"enoent.*package\.json", text, re.I) and re.search(r"\b(?:npm|npx|yarn|pnpm|bun)\b", run):
+    wanted = re.findall(r"open '([^']*package\.json)'", text) or re.findall(r"enoent.*?([^\s']*package\.json)", text, re.I)
+    if wanted and all("node_modules/" not in w for w in wanted) and re.search(r"\b(?:npm|npx|yarn|pnpm|bun)\b", run):
         return True
     if re.search(r"does not appear to be a python project", text, re.I) and re.search(r"\bpip3? install\b", run):
         return True
-    names = {m.rstrip("/").rsplit("/", 1)[-1] for rx in MISSING_RES for m in rx.findall(text)}
-    return any(n and re.search(rf"(?<![\w.-]){re.escape(n)}(?![\w-])", run) for n in names)
+    module = re.search(r"no module named ['\"]?([\w-]+)", text, re.I)
+    if module and re.search(rf"\bpython[\d.]* -m {re.escape(module[1])}\b", run) and module[1] not in ("pip", "venv", "ensurepip"):
+        return True
+    targets = {m for rx in MISSING_TARGETS for m in rx.findall(text)}
+    files = {m for rx in MISSING_FILES for m in rx.findall(text)}
+    for words in _parts(run):
+        # `make build` names a target called build, which is not a file called build.
+        if TASKS.match(words[1] if words[0] == "sudo" and len(words) > 1 else words[0] + " " + " ".join(words[1:2])):
+            if targets & set(words[1:]):
+                return True
+            continue
+        names = [w.split("=", 1)[-1] if w.startswith("--") else re.sub(r"^-r(?=.)", "", w) for w in words]
+        if any(_names_path(n, f) for n in names for f in files):
+            return True
+    return False
 
 
 def _canaries_up(p: dict) -> int:
@@ -95,6 +133,8 @@ def _target_state(a: dict) -> str:
         for t in rnd:
             # The first recorded runs have no source.
             ours = t["source"] == "guide" if t.get("source") else t["url"] in run
+            # A package index may answer 404 at its root and still work.
+            ours = ours and not re.search(INDEX_RE + re.escape(t["url"]), run)
             if ours and (t["curl_exit"] in (6, 60) or t["http"] in (404, 410)):
                 states.append("dead")
             elif t["curl_exit"] != 0 or t["http"] >= 500:
@@ -200,6 +240,8 @@ def classify(attempts: list[dict], stated_prereqs: list[str]) -> dict:
         if any(map(got_past, others)):
             return say("network", "Another machine got through.")
         states = {_target_state(a) for a in attempts if a["failed_step"] == step}
+        if states == {"dead"} and LOGIN_RE.search(_text(first["steps"][step])):
+            return say("unclear", "The address in the guide doesn't open without signing in. It may be private, or gone.")
         if states == {"dead"}:
             return say("docs_wrong", "The address in the guide is dead on every try while other sites work.")
         if "unreachable" in states:
@@ -226,6 +268,8 @@ def classify(attempts: list[dict], stated_prereqs: list[str]) -> dict:
             return say("unclear", "A file is missing on every machine, but the guide's command doesn't name it. It could be a bug in the project.")
         return say("docs_wrong", "The guide points at something that is not there, on every machine we tried.")
     if all(a["failed_step"] == step and _target_state(a) == "dead" for a in attempts):
+        if any(LOGIN_RE.search(_text(a["steps"][step])) for a in here):
+            return say("unclear", "The address in the guide doesn't open without signing in. It may be private, or gone.")
         # `curl dead-link | sh` without -f feeds a 404 page to the shell, so no network text appears.
         return say("docs_wrong", "The address in the guide is dead on every try while other sites work.")
     return say("unclear", "It fails, but the evidence does not show the guide is to blame.")

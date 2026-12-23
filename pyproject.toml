@@ -3,11 +3,12 @@ name = "first-run"
 version = "0.0.1"
 description = "Follows a project's setup guide like a newcomer and proves where it breaks."
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["markdown-it-py>=3"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
-fi = ["fi-instrumentation-otel>=1.5", "ai-evaluation>=1.0.2"]
+fi = ["fi-instrumentation-otel>=1.5"]
+evals = ["ai-evaluation>=1.0.2"]
 
 [build-system]
 requires = ["setuptools>=75"]

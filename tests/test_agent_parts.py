@@ -320,12 +320,12 @@ def test_good_fix_keeps_every_other_step():
     text, plan, upto = try_fix()
     assert [s["run"] for s in plan["steps"]] == ["git clone https://github.com/acme/demo.git", "cd demo/docker",
                                                  "cp .env.example .env", "./start.sh up"]
-    assert upto == 1 and text.count("cd demo/docker") == 1
+    assert upto == 2 and text.count("cd demo/docker") == 1  # the step that uses the folder has to work too
 
 
 def test_added_line_moves_the_broken_step_down():
     _, plan, upto = try_fix(replace="$ cd demo\n$ cd docker")
-    assert [s["run"] for s in plan["steps"]][1:3] == ["cd demo", "cd docker"] and upto == 2
+    assert [s["run"] for s in plan["steps"]][1:3] == ["cd demo", "cd docker"] and upto == 3
     assert plan["steps"][-1]["source_line"] == line("start.sh") + 1
 
 
@@ -521,7 +521,7 @@ def test_a_server_that_was_already_there_proves_nothing():
 
 
 def test_a_windows_only_guide_says_so(tmp_path):
-    text = f"# D\n\n```bash\n{CLONE}\npy -3 -m pip install .\n```\n"
-    steps = reply([st(CLONE, 4), st("py -3 -m pip install .", 5)], stated_prereqs=[])
+    text = f"# D\n\n```bash\n{CLONE}\n.venv\\Scripts\\activate\n```\n"
+    steps = reply([st(CLONE, 4), st(".venv\\Scripts\\activate", 5)], stated_prereqs=[])
     r = agent.check("acme/demo", None, FakeModel(steps, steps), None, runs_dir=tmp_path, fetch=lambda *_: guide(text))
     assert r["verdict"]["verdict"] == "unclear" and "for Windows" in r["verdict"]["why"]

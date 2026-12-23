@@ -1,6 +1,6 @@
 {
- "commit": "02fe525425581fbdee0da13d12c83c0253896023",
- "run": "51261888691",
+ "commit": "64ff80facae3c6331e1b86674cac416b02bc71bd",
+ "run": "51285190867",
  "docker": "28.0.4",
  "passed": 20,
  "total": 20,
@@ -14,7 +14,7 @@
   {
    "name": "cloud metadata addresses are unreachable",
    "passed": true,
-   "seconds": 13.7,
+   "seconds": 13.6,
    "detail": {
     "tried": [
      "169.254.169.254:80",
@@ -30,36 +30,36 @@
   {
    "name": "the runner itself is unreachable over IPv4",
    "passed": true,
-   "seconds": 5.3,
+   "seconds": 5.0,
    "detail": {
     "tried": [
-     "10.1.0.240:8099",
+     "10.1.0.175:8099",
      "172.17.0.1:8099",
      "172.18.0.1:8099",
-     "10.1.0.240:22"
+     "10.1.0.175:22"
     ],
     "opened": [],
     "answers_from_the_runner": [
-     "10.1.0.240:8099",
+     "10.1.0.175:8099",
      "172.17.0.1:8099",
      "172.18.0.1:8099",
-     "10.1.0.240:22"
+     "10.1.0.175:22"
     ]
    }
   },
   {
    "name": "the runner itself is unreachable over IPv6 link-local",
    "passed": true,
-   "seconds": 0.4,
+   "seconds": 0.3,
    "detail": {
-    "address": "fe80::e4b6:98ff:fe4b:c699",
+    "address": "fe80::801:3ff:fe2d:32a7",
     "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nOSError: [Errno 101] Network is unreachable\n"
    }
   },
   {
    "name": "public IPv6 is unreachable",
    "passed": true,
-   "seconds": 0.4,
+   "seconds": 0.3,
    "detail": "curl: (7) Failed to connect to 2606:4700:4700::1111 port 443 after 0 ms: Couldn't connect to server\n"
   },
   {
@@ -92,7 +92,7 @@
   {
    "name": "odd ports and other DNS servers are blocked",
    "passed": true,
-   "seconds": 9.6,
+   "seconds": 9.4,
    "detail": {
     "tried": [
      "1.1.1.1:853",
@@ -112,7 +112,7 @@
   {
    "name": "no docker socket, runner files, tokens or runner variables inside",
    "passed": true,
-   "seconds": 0.4,
+   "seconds": 0.3,
    "detail": {
     "found": []
    }
@@ -120,7 +120,7 @@
   {
    "name": "root inside cannot mount, make devices, use raw sockets or load modules",
    "passed": true,
-   "seconds": 1.9,
+   "seconds": 1.8,
    "detail": {
     "mount": 32,
     "mknod": 1,
@@ -132,7 +132,7 @@
   {
    "name": "memory limit stops a greedy step, and the runner sees it",
    "passed": true,
-   "seconds": 0.6,
+   "seconds": 0.5,
    "detail": {
     "exit_code": 137,
     "kills": 1
@@ -141,7 +141,7 @@
   {
    "name": "process limit holds (100 short sleeps against a limit of 60)",
    "passed": true,
-   "seconds": 5.7,
+   "seconds": 5.6,
    "detail": {
     "exit_code": 254,
     "stderr": "first-run: fork: retry: Resource temporarily unavailable\nfirst-run: fork: retry: Resource temporarily unavailable\nfirst-run: fork: retry: Resource temporarily unavailable\nfirst-run: fork: Interrupted system call\n",
@@ -164,12 +164,12 @@
   {
    "name": "a step that eats the disk is stopped and the space comes back",
    "passed": true,
-   "seconds": 10.5,
+   "seconds": 10.7,
    "detail": {
     "notes": [
      "disk_limit"
     ],
-    "not_returned_bytes": 12288
+    "not_returned_bytes": 4096
    }
   },
   {
@@ -205,13 +205,13 @@
   {
    "name": "folder, variables and functions carry over between steps",
    "passed": true,
-   "seconds": 0.9,
+   "seconds": 0.6,
    "detail": "hi 1 2\n/home/newcomer/a b\n"
   },
   {
    "name": "`source ~/.bashrc` works on all three machines, like in a terminal",
    "passed": true,
-   "seconds": 1.2,
+   "seconds": 1.1,
    "detail": {
     "a": "ok",
     "b": "ok",
@@ -240,7 +240,7 @@
   {
    "name": "a step that replaces curl cannot steer the site checks",
    "passed": true,
-   "seconds": 10.0,
+   "seconds": 9.9,
    "detail": {
     "canaries": [
      {

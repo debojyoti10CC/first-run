@@ -14,7 +14,7 @@ Built for Future AGI Hacks, track 02, Engineering at enterprise scale.
 - **Every claim carries its proof:** the command, its exit code and a word-for-word quote. Code drops a claim that uses words the step never showed.
 - **It says "unclear" when it is unclear.** That is the default.
 
-"Proven" has a narrow meaning here: the edited guide still attempts the same job, and it ran from a clean start on every machine that failed before, and on at least two kinds. It doesn't mean the maintainers would choose that edit.
+"Proven" has a narrow meaning here: every command that was changed keeps its job, any extra command is an ordinary setup step, and it ran from a clean start on every machine that failed before, and on at least two kinds. It doesn't mean the maintainers would choose that edit.
 
 ## Results so far
 
@@ -55,7 +55,7 @@ You need Python 3.11 or newer, [GitHub CLI](https://cli.github.com) and a GitHub
    source .venv/bin/activate
    pip install -e ".[dev,fi]"
    ```
-   On Windows PowerShell, use `python -m venv .venv` and `.venv\Scripts\Activate.ps1` for the first two. `fi` adds Future AGI tracing and evals. Leave it out if you don't want them.
+   On Windows PowerShell, use `python -m venv .venv` and `.venv\Scripts\Activate.ps1` for the first two. `fi` adds Future AGI tracing. Leave it out if you don't want it. To score reports with Future AGI's evals, also install `.[evals]` on Linux or macOS. Its dependencies don't install cleanly on Windows.
 3. Copy `.env.example` to `.env`. Fill in one model provider, and your Future AGI keys if you want traces, or run `python -m first_run.keys` to paste them at a hidden prompt. Set `FIRST_RUN_REPO` to your fork.
    ```bash
    cp .env.example .env

@@ -10,8 +10,8 @@ fails, and proves a small fix by starting over.
 3. The steps go to a throwaway GitHub machine. Nothing runs on your laptop.
 4. If a step fails, it starts again from clean, then tries another kind of machine.
 5. Code compares the results: the guide, our machine, the network, or unclear.
-6. If the guide is to blame, the model suggests a small edit. Code refuses edits that hide errors, delete steps or add
-   unknown downloads.
+6. If the guide is to blame, the model suggests a small edit. Code refuses edits that hide errors, delete steps, swap in
+   an easier command or add unknown downloads.
 7. The edited guide runs from clean. It counts as proven only if it passes on every machine that failed, and on two kinds.
 8. A person reads it and approves. The result is a draft file.
 
@@ -39,6 +39,9 @@ from a clean start.
 but do the wrong thing.
 
 **Why 11 of 18?** That was the first try, with answers fixed before we ran it. Six of the seven misses said "unclear".
+
+**Wouldn't something simpler do better?** "Any failure means the guide is wrong" gets 14 of 18. It also blames 4 good
+projects, and we blamed none. We'd rather be unsure than send a maintainer a false report.
 
 **Who wrote the code?** Claude wrote most of it, directed by a person. We say so in the README.
 
