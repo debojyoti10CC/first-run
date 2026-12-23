@@ -1,0 +1,33 @@
+name: follow
+run-name: "follow ${{ inputs.run_id }}"
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: { description: "Letters, digits and dashes", required: true, type: string }
+      plan_b64: { description: "The plan, JSON as base64", required: true, type: string }
+      # GitHub keeps one running and one waiting job per lane and cancels the rest, so wait for a lane to be free.
+      lane: { description: "At most four guides at once", type: choice, options: ["1", "2", "3", "4"], default: "1" }
+permissions: {}
+concurrency: { group: "follow-${{ inputs.lane }}", cancel-in-progress: false }
+jobs:
+  # Runs another project's commands. No secrets, and the job token has no permissions.
+  untrusted:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Get First Run
+        run: git clone -q "https://github.com/$GITHUB_REPOSITORY" r && git -C r checkout -q "$GITHUB_SHA"
+      - name: Check the inputs before anything runs
+        env:
+          RUN_ID: "${{ inputs.run_id }}"
+          PLAN_B64: "${{ inputs.plan_b64 }}"
+        run: PYTHONPATH=r/src python3 -m first_run.runner --check plan.json packages.txt
+      - name: Build the clean machines
+        run: bash r/sandbox/setup.sh "$(cat packages.txt)"
+      - name: Follow the guide
+        env: { RUN_ID: "${{ inputs.run_id }}" }
+        run: |
+          mkdir out
+          PYTHONPATH=r/src python3 -m first_run.runner --plan --run-id "$RUN_ID" plan.json out/evidence.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with: { name: "evidence-${{ inputs.run_id }}", path: out/evidence.json, if-no-files-found: error, retention-days: 30 }

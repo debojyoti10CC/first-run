@@ -1,0 +1,25 @@
+name: tests
+on:
+  push:
+  workflow_dispatch:
+permissions: {}
+concurrency: { group: "tests-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - run: git clone -q "https://github.com/$GITHUB_REPOSITORY" r && git -C r checkout -q "$GITHUB_SHA"
+      - run: python3 -m venv v && v/bin/pip install -q -e "r[dev]"
+      - run: cd r && ../v/bin/python -m pytest -q
+  # Our own harmless probes try to get out of the sandbox, on a real runner.
+  sandbox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - run: git clone -q "https://github.com/$GITHUB_REPOSITORY" r && git -C r checkout -q "$GITHUB_SHA"
+      - run: bash r/sandbox/setup.sh "python3"
+      - run: mkdir out && PYTHONPATH=r/src python3 r/sandbox/selftest.py out/selftest.json
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with: { name: sandbox-selftest, path: out/, if-no-files-found: error, retention-days: 30 }

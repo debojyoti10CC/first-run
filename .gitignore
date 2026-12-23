@@ -13,3 +13,5 @@ out/
 CLAUDE.md
 IDEAS.md
 .secrets/
+.deps-alk/
+runs/

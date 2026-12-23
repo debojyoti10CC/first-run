@@ -6,5 +6,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       nodejs npm \
  && useradd -m -s /bin/bash newcomer \
  && echo 'newcomer ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/newcomer
+# The stock .bashrc stops at once in a non-interactive shell, so `source ~/.bashrc` in a guide would do nothing.
+RUN sed -i '/^case \$- in/,/^esac/d' /home/newcomer/.bashrc
 USER newcomer
 WORKDIR /home/newcomer

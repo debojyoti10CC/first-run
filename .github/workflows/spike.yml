@@ -1,8 +1,5 @@
 name: spike
 on:
-  push:
-    branches: [main]
-    paths: ["spike/cases/**", "spike/plans/**", "sandbox/**", "src/first_run/runner.py", ".github/workflows/spike.yml"]
   workflow_dispatch:
 permissions: {}
 concurrency: { group: spike, cancel-in-progress: true }
