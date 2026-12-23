@@ -158,3 +158,23 @@ def test_a_file_the_reader_is_meant_to_write(above, want):
     plan = make([st(CLONE, n), st("cd demo", n + 1), st("demo train model.yaml", n + 2)], text)
     err = "FileNotFoundError: [Errno 2] No such file or directory: '/home/newcomer/demo/model.yaml'\n"
     assert agent.judge(plan, {"attempts": [trial(m, plan, fail_at=2, err=err) for m in "aab"]}, text)["verdict"] == want
+
+
+def test_a_dropped_connection_is_tried_again(monkeypatch):
+    import io
+    import urllib.error
+    replies = [urllib.error.URLError("dropped"), io.BytesIO(b"# D")]
+
+    class Opener:
+        def open(self, req, timeout):
+            r = replies.pop(0)
+            if isinstance(r, Exception):
+                raise r
+            return r
+
+    monkeypatch.setattr(planner.urllib.request, "build_opener", lambda *a: Opener())
+    monkeypatch.setattr(planner.time, "sleep", lambda s: None)
+    assert planner.fetch_text("https://a.test/README.md") == "# D"
+    replies[:] = [urllib.error.HTTPError("https://a.test", 404, "gone", {}, None), io.BytesIO(b"no")]
+    with pytest.raises(planner.GuideError, match="404"):
+        planner.fetch_text("https://a.test/README.md")

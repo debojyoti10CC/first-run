@@ -6,6 +6,7 @@ import json
 import re
 import secrets
 import subprocess
+import time
 import unicodedata
 import urllib.error
 import urllib.parse
@@ -47,6 +48,21 @@ class _SameHost(urllib.request.HTTPRedirectHandler):
 
 
 def fetch_text(url: str, cap: int = MAX_GUIDE, accept: str = "*/*") -> str:
+    """One page. A dropped connection is tried twice more. An answer such as 404 is final."""
+    for wait in (2, 8, 0):
+        try:
+            return _fetch_once(url, cap, accept)
+        except _Dropped:
+            if not wait:
+                raise
+            time.sleep(wait)
+
+
+class _Dropped(GuideError):
+    pass
+
+
+def _fetch_once(url: str, cap: int, accept: str) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": "first-run", "Accept": accept})
     try:
         with urllib.request.build_opener(_SameHost).open(req, timeout=30) as r:
@@ -54,7 +70,7 @@ def fetch_text(url: str, cap: int = MAX_GUIDE, accept: str = "*/*") -> str:
     except urllib.error.HTTPError as e:
         raise GuideError(f"{urllib.parse.urlsplit(url).hostname} answered HTTP {e.code}.") from None
     except (OSError, ValueError) as e:
-        raise GuideError(f"Could not read {urllib.parse.urlsplit(url).hostname}: {type(e).__name__}.") from None
+        raise _Dropped(f"Could not read {urllib.parse.urlsplit(url).hostname}: {type(e).__name__}.") from None
     if len(data) > cap:
         raise GuideError(f"The file is larger than our limit of {cap} bytes.")
     return data.decode("utf-8", "replace")
