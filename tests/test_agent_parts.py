@@ -414,6 +414,17 @@ def test_gives_up_after_one_retry_and_hides_the_key(monkeypatch):
     assert len(sent) == 2 and "secret-key" not in str(e.value) and "secret-key" not in repr(m)
 
 
+def test_a_busy_free_plan_is_waited_out(monkeypatch):
+    busy = llm._Retry("HTTP 429: limit for `org_01abc` reached", 0.4, busy=True)
+    m, sent = make(monkeypatch, busy, busy, chat('{"x": 1}'))
+    assert m.ask("s", "u", SCHEMA, "t") == {"x": 1}
+    assert len(sent) == 3 and m.usage["model_calls"] == 1
+    m, sent = make(monkeypatch, *[busy] * 9, calls=12)
+    with pytest.raises(llm.ModelError) as e:
+        m.ask("s", "u", SCHEMA, "t")
+    assert len(sent) == 7 and "org_01abc" not in str(e.value)
+
+
 def test_call_cap(monkeypatch):
     m, _ = make(monkeypatch, chat("nope"), calls=1)
     with pytest.raises(llm.OutOfCalls):

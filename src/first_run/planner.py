@@ -447,14 +447,14 @@ def _guide_clones(cmds: list[Command], name: str, filled: dict) -> bool:
     return any(clones.search(fill(c.text, filled)) for c in cmds)
 
 
-def check_plan(plan: dict, guide: str) -> list[str]:
-    """Every rule a plan must meet. Corrects line numbers, and returns what is wrong."""
+def check_plan(plan: dict, guide: str, original: str | None = None) -> list[str]:
+    """Every rule a plan must meet. Corrects line numbers, and returns what is wrong. `original` is the guide before an edit."""
     bad: list[str] = []
     lines, cmds = visible(guide).split("\n"), commands(guide)
     owner, name = plan["repo"].split("/")
     filled, steps = plan["filled"], plan["steps"]
     guide_clones = _guide_clones(cmds, name, filled)
-    has_python = any(re.match(r"python3?\s|pip3?\s", c.text) for c in cmds)
+    has_python = any(re.match(r"python3?\s|pip3?\s", c.text) for c in (commands(original) if original else cmds))
     if not steps:
         return ["there are no steps"]
     if len(steps) > MAX_STEPS:

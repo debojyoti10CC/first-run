@@ -1,7 +1,7 @@
 """Cases from the second independent review, plus our own tries at breaking the rules it led to. Made-up inputs."""
 import pytest
 
-from first_run import evidence, jobs, planner
+from first_run import evidence, fixer, jobs, planner
 from first_run.classify import classify
 from test_agent_parts import CLONE, EVIL, FakeModel, guide, reply, result, st, trial
 
@@ -110,3 +110,14 @@ def test_claims(text, kept):
     s = rounds[0]["evidence"]["attempts"][0]["steps"][1]
     where = {"round": 0, "attempt": 0, "step": 1, "exit_code": s["exit_code"], "quote": s["stderr"].strip()}
     assert (evidence.claim_problem({"text": text, "evidence": where}, rounds) is None) is kept
+
+
+def test_fixing_one_of_several_py_lines_is_allowed():
+    # From a real run on RL-ADN: once one line said python3, the other `py` lines were taken for Windows ones.
+    text = f"# D\n\n```bash\n{CLONE}\ncd demo\npy -3 -m pip install .\npy -3 -m pytest\n```\n"
+    steps = [st(CLONE, 4), st("cd demo", 5), st("py -3 -m pip install .", 6), st("py -3 -m pytest", 7)]
+    plan = planner.make_plan(FakeModel(reply(steps, stated_prereqs=[])), guide(text))
+    ev = {"attempts": [trial(m, plan, fail_at=2, err="py: command not found\n", code=127) for m in "aab"]}
+    edit = {"find": "py -3 -m pip install .", "replace": "python3 -m pip install .", "reason": "", "source": None}
+    _, new, upto = fixer.check_fix(edit, guide(text), plan, 2, ev, lambda s: "")
+    assert [s["run"] for s in new["steps"]][2:] == ["python3 -m pip install .", "py -3 -m pytest"] and upto == 2

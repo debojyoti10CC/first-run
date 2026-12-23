@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import socket
 import time
 import urllib.error
@@ -28,6 +29,7 @@ PROVIDERS = {
 }
 MAX_REPLY = 2_000_000
 MAX_WAIT = 65
+BUSY_WAITS = 5
 
 
 class ModelError(Exception):
@@ -43,9 +45,9 @@ class OutOfCalls(ModelError):
 
 
 class _Retry(Exception):
-    def __init__(self, why: str, wait: float = 0):
+    def __init__(self, why: str, wait: float = 0, busy: bool = False):
         super().__init__(why)
-        self.wait = wait
+        self.wait, self.busy = wait, busy
 
 
 class _Silent:
@@ -136,7 +138,7 @@ def _post(url: str, headers: dict, body: dict, timeout: int) -> dict:
                 wait = float(e.headers.get("retry-after") or 5)
             except ValueError:
                 wait = 5
-            raise _Retry(f"HTTP {e.code}: {detail[:300]}", wait) from None
+            raise _Retry(f"HTTP {e.code}: {detail[:300]}", wait, busy=e.code == 429) from None
         raise ModelError(f"HTTP {e.code}: {detail[:300]}") from None
     except (urllib.error.URLError, socket.timeout, ConnectionError) as e:
         raise _Retry(f"no answer from the model service: {e}", 3) from None
@@ -214,18 +216,18 @@ class Model:
         self.usage["output_tokens"] += got or 0
 
     def _scrub(self, text: str) -> str:
-        return text.replace(self._key, "[key]")
+        return re.sub(r"\borg[-_]\w+", "[account]", text.replace(self._key, "[key]"))
 
     def ask(self, system: str, user: str, schema: dict, name: str) -> dict:
         if len(system) + len(user) > self.prompt_chars * 1.25:
             raise ModelError(f"The text is too long for {self.name}. Use a provider with a bigger limit.")
-        problem = ""
-        for turn in range(2):
+        problem, turn, waits = "", 0, 0
+        while turn < 2:
             if self.usage["model_calls"] >= self.max_calls:
                 raise OutOfCalls(f"Reached the limit of {self.max_calls} model calls for this run.")
             self.usage["model_calls"] += 1
             before = dict(self.usage)
-            wait = 0.0
+            wait, busy = 0.0, False
             with span(f"model: {name}", "LLM", model=self.model, provider=self.provider) as s:
                 s.set("input", f"{system}\n\n{user}")
                 try:
@@ -236,7 +238,7 @@ class Model:
                     if not problem:
                         return value
                 except _Retry as e:
-                    problem, wait = self._scrub(str(e)), e.wait
+                    problem, wait, busy = self._scrub(str(e)), e.wait, e.busy
                 except ValueError:
                     problem = "the reply was not valid JSON"
                 except ModelError as e:
@@ -248,6 +250,13 @@ class Model:
                         s.set("problem", problem)
             if wait > MAX_WAIT:
                 break
+            if busy and waits < BUSY_WAITS:
+                # Free plans allow so many tokens a minute. The model never saw this call, so it doesn't count as a try.
+                waits += 1
+                self.usage["model_calls"] -= 1
+                time.sleep(max(wait, 5) + 5 * waits)
+                continue
             if turn == 0 and wait:
                 time.sleep(wait)
+            turn += 1
         raise ModelError(f"No usable answer from {self.name}: {problem}")

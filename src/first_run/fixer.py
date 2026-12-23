@@ -196,7 +196,7 @@ def check_fix(fix: dict, guide: dict, plan: dict, step: int, evidence: dict, rea
         url = url.rstrip(".,;:")
         if url not in visible(old):
             _url_ok(url, old, plan["repo"], fix.get("source"), guide["files"], read)
-    if bad := check_plan(new_plan, new):
+    if bad := check_plan(new_plan, new, old):
         raise FixRejected("The edited guide no longer makes a valid plan: " + "; ".join(bad[:3]) + ".")
     return new, new_plan, must_pass
 
