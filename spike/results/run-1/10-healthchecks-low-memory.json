@@ -1,0 +1,177 @@
+{
+ "case": "10-healthchecks-low-memory",
+ "repo": "healthchecks/healthchecks",
+ "stated_prereqs": [
+  "git",
+  "sudo"
+ ],
+ "attempts": [
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "exit_code": 137,
+     "timed_out": false,
+     "seconds": 1.0,
+     "stdout": "Hit:1 http://security.ubuntu.com/ubuntu noble-security InRelease\nHit:2 http://archive.ubuntu.com/ubuntu noble InRelease\nHit:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease\nHit:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease\nReading package lists...",
+     "stderr": "\nWARNING: apt does not have a stable CLI interface. Use with caution in scripts.\n\n/tmp/.fr/step.sh: line 1:    25 Killed                  sudo apt update\n",
+     "pipe_codes": [
+      137
+     ],
+     "run": "sudo apt update"
+    }
+   ],
+   "failed_step": 0,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "first_word_found",
+     "oom_killed"
+    ],
+    "first_word": "apt",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.profile\n"
+   },
+   "commits": []
+  },
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "exit_code": 137,
+     "timed_out": false,
+     "seconds": 1.1,
+     "stdout": "Hit:1 http://security.ubuntu.com/ubuntu noble-security InRelease\nHit:2 http://archive.ubuntu.com/ubuntu noble InRelease\nHit:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease\nHit:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease\nReading package lists...",
+     "stderr": "\nWARNING: apt does not have a stable CLI interface. Use with caution in scripts.\n\n/tmp/.fr/step.sh: line 1:    25 Killed                  sudo apt update\n",
+     "pipe_codes": [
+      137
+     ],
+     "run": "sudo apt update"
+    }
+   ],
+   "failed_step": 0,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "first_word_found",
+     "oom_killed"
+    ],
+    "first_word": "apt",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.profile\n"
+   },
+   "commits": []
+  },
+  {
+   "machine": "b",
+   "steps": [
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.6,
+     "stdout": "Hit:1 http://deb.debian.org/debian bookworm InRelease\nHit:2 http://deb.debian.org/debian bookworm-updates InRelease\nHit:3 http://deb.debian.org/debian-security bookworm-security InRelease\nReading package lists...\nBuilding dependency tree...\nReading state information...\n2 packages can be upgraded. Run 'apt list --upgradable' to see them.\n",
+     "stderr": "\nWARNING: apt does not have a stable CLI interface. Use with caution in scripts.\n\n",
+     "pipe_codes": [
+      0
+     ],
+     "run": "sudo apt update"
+    },
+    {
+     "exit_code": 137,
+     "timed_out": false,
+     "seconds": 0.7,
+     "stdout": "Reading package lists...\nBuilding dependency tree...\nReading state information...\nThe following additional packages will be installed:\n  python3-pip-whl python3-setuptools-whl python3.11-venv\nThe following NEW packages will be installed:\n  python3-pip-whl python3-setuptools-whl python3-venv python3.11-venv\n0 upgraded, 4 newly installed, 0 to remove and 2 not upgraded.\nNeed to get 2836 kB of archives.\nAfter this operation, 3171 kB of additional disk space will be used.\nGet:1 http://deb.debian.org/debian bookworm/main amd64 python3-pip-whl all 23.0.1+dfsg-1 [1717 kB]\nGet:2 http://deb.debian.org/debian bookworm/main amd64 python3-setuptools-whl all 66.1.1-1+deb12u2 [1112 kB]\nGet:3 http://deb.debian.org/debian-security bookworm-security/main amd64 python3.11-venv amd64 3.11.2-6+deb12u9 [5896 B]\nGet:4 http://deb.debian.org/debian bookworm/main amd64 python3-venv amd64 3.11.2-1+b1 [1200 B]\n",
+     "stderr": "\nWARNING: apt does not have a stable CLI interface. Use with caution in scripts.\n\n/tmp/.fr/step.sh: line 1:   152 Killed                  sudo apt install -y python3-venv\n",
+     "pipe_codes": [
+      137
+     ],
+     "run": "sudo apt install -y python3-venv"
+    }
+   ],
+   "failed_step": 1,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "first_word_found",
+     "oom_killed"
+    ],
+    "first_word": "apt",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.profile\n"
+   },
+   "commits": []
+  }
+ ]
+}

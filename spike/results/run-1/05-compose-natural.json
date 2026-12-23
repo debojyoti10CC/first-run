@@ -1,0 +1,229 @@
+{
+ "case": "05-compose-natural",
+ "repo": "docker/awesome-compose",
+ "stated_prereqs": [
+  "docker",
+  "git"
+ ],
+ "attempts": [
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 1.6,
+     "stdout": "",
+     "stderr": "Cloning into 'awesome-compose'...\n",
+     "pipe_codes": [
+      0
+     ],
+     "run": "git clone https://github.com/docker/awesome-compose.git"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ],
+     "run": "cd awesome-compose/nginx-golang"
+    },
+    {
+     "exit_code": 127,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "/tmp/.fr/step.sh: line 1: docker: command not found\n",
+     "pipe_codes": [
+      127
+     ],
+     "run": "docker compose up -d"
+    }
+   ],
+   "failed_step": 2,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [],
+    "first_word": "docker",
+    "listing": "/home/newcomer/awesome-compose/nginx-golang\n.\n..\nREADME.md\nbackend\ncompose.yaml\nproxy\n"
+   },
+   "commits": [
+    "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959"
+   ]
+  },
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 1.3,
+     "stdout": "",
+     "stderr": "Cloning into 'awesome-compose'...\n",
+     "pipe_codes": [
+      0
+     ],
+     "run": "git clone https://github.com/docker/awesome-compose.git"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ],
+     "run": "cd awesome-compose/nginx-golang"
+    },
+    {
+     "exit_code": 127,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "/tmp/.fr/step.sh: line 1: docker: command not found\n",
+     "pipe_codes": [
+      127
+     ],
+     "run": "docker compose up -d"
+    }
+   ],
+   "failed_step": 2,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [],
+    "first_word": "docker",
+    "listing": "/home/newcomer/awesome-compose/nginx-golang\n.\n..\nREADME.md\nbackend\ncompose.yaml\nproxy\n"
+   },
+   "commits": [
+    "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959"
+   ]
+  },
+  {
+   "machine": "b",
+   "steps": [
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 1.3,
+     "stdout": "",
+     "stderr": "Cloning into 'awesome-compose'...\n",
+     "pipe_codes": [
+      0
+     ],
+     "run": "git clone https://github.com/docker/awesome-compose.git"
+    },
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "",
+     "pipe_codes": [
+      0
+     ],
+     "run": "cd awesome-compose/nginx-golang"
+    },
+    {
+     "exit_code": 127,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "/tmp/.fr/step.sh: line 1: docker: command not found\n",
+     "pipe_codes": [
+      127
+     ],
+     "run": "docker compose up -d"
+    }
+   ],
+   "failed_step": 2,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [],
+    "first_word": "docker",
+    "listing": "/home/newcomer/awesome-compose/nginx-golang\n.\n..\nREADME.md\nbackend\ncompose.yaml\nproxy\n"
+   },
+   "commits": [
+    "2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959"
+   ]
+  }
+ ]
+}

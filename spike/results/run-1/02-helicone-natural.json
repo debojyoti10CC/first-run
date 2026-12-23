@@ -1,0 +1,202 @@
+{
+ "case": "02-helicone-natural",
+ "repo": "Helicone/helicone",
+ "stated_prereqs": [
+  "docker",
+  "git"
+ ],
+ "attempts": [
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 20.6,
+     "stdout": "",
+     "stderr": "Cloning into 'helicone'...\n",
+     "pipe_codes": [
+      0
+     ],
+     "run": "git clone https://github.com/Helicone/helicone.git"
+    },
+    {
+     "exit_code": 1,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "/tmp/.fr/step.sh: line 1: cd: docker: No such file or directory\n",
+     "pipe_codes": [
+      1
+     ],
+     "run": "cd docker"
+    }
+   ],
+   "failed_step": 1,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "cd",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.profile\nhelicone\n"
+   },
+   "commits": [
+    "e50da43d7689a41fb3f51998591656d2b9fd3577"
+   ]
+  },
+  {
+   "machine": "a",
+   "steps": [
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 22.0,
+     "stdout": "",
+     "stderr": "Cloning into 'helicone'...\n",
+     "pipe_codes": [
+      0
+     ],
+     "run": "git clone https://github.com/Helicone/helicone.git"
+    },
+    {
+     "exit_code": 1,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "/tmp/.fr/step.sh: line 1: cd: docker: No such file or directory\n",
+     "pipe_codes": [
+      1
+     ],
+     "run": "cd docker"
+    }
+   ],
+   "failed_step": 1,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "cd",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.profile\nhelicone\n"
+   },
+   "commits": [
+    "e50da43d7689a41fb3f51998591656d2b9fd3577"
+   ]
+  },
+  {
+   "machine": "b",
+   "steps": [
+    {
+     "exit_code": 0,
+     "timed_out": false,
+     "seconds": 16.5,
+     "stdout": "",
+     "stderr": "Cloning into 'helicone'...\n",
+     "pipe_codes": [
+      0
+     ],
+     "run": "git clone https://github.com/Helicone/helicone.git"
+    },
+    {
+     "exit_code": 1,
+     "timed_out": false,
+     "seconds": 0.1,
+     "stdout": "",
+     "stderr": "/tmp/.fr/step.sh: line 1: cd: docker: No such file or directory\n",
+     "pipe_codes": [
+      1
+     ],
+     "run": "cd docker"
+    }
+   ],
+   "failed_step": 1,
+   "probes": {
+    "canaries": [
+     {
+      "url": "https://pypi.org/simple/pip/",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://github.com/robots.txt",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://registry.npmjs.org/npm/latest",
+      "http": 200,
+      "curl_exit": 0
+     },
+     {
+      "url": "https://deb.debian.org/debian/README",
+      "http": 200,
+      "curl_exit": 0
+     }
+    ],
+    "targets": [
+     [],
+     []
+    ],
+    "machine_has": [
+     "first_word_found"
+    ],
+    "first_word": "cd",
+    "listing": "/home/newcomer\n.\n..\n.bash_logout\n.bashrc\n.profile\nhelicone\n"
+   },
+   "commits": [
+    "e50da43d7689a41fb3f51998591656d2b9fd3577"
+   ]
+  }
+ ]
+}
